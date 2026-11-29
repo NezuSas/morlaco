@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-11-29T03:16:37+00:00",
+    "actualizado": "2026-11-29T16:57:45+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -71,7 +71,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-11-28T16:54:05+00:00",
+    "actualizado": "2026-11-29T16:57:32+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -93,7 +93,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-11-28T16:53:57+00:00",
+    "actualizado": "2026-11-29T16:57:26+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -124,7 +124,7 @@
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-11-28T16:53:36+00:00",
+    "actualizado": "2026-11-29T16:57:09+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -152,7 +152,7 @@
     }
   },
   "tranvia": {
-    "ok": true,
+    "ok": false,
     "actualizado": "2026-11-28T16:54:50+00:00",
     "archivos": [
       "buses/tranvia-recorrido.geojson",
@@ -161,6 +161,8 @@
     "resumen": {
       "estaciones": 28,
       "recorrido_km": 19.897
-    }
+    },
+    "ultimo_intento": "2026-11-29T16:59:49+00:00",
+    "error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1011)>"
   }
 }
