@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-11-30T21:27:39+00:00",
+    "actualizado": "2026-11-30T21:51:06+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -39,25 +39,29 @@
         "version": "03e9658dfe36"
       }
     },
-    "ultimo_intento": "2026-11-23T20:54:06+00:00",
+    "ultimo_intento": "2026-11-30T22:00:32+00:00",
     "error": "URLError: <urlopen error [Errno 110] Connection timed out>"
   },
   "calles": {
-    "ok": false,
-    "actualizado": "2026-11-16T21:12:45+00:00",
+    "ok": true,
+    "actualizado": "2026-11-30T21:49:37+00:00",
     "archivos": [
-      "calles/calles.geojson"
+      "calles/calles.geojson",
+      "ciudad/barrios.json",
+      "ciudad/farmacias.json",
+      "ciudad/salud.json"
     ],
     "resumen": {
       "calles": 2836,
-      "tramos": 6778
-    },
-    "ultimo_intento": "2026-11-23T20:54:06+00:00",
-    "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+      "tramos": 6780,
+      "barrios": 367,
+      "salud": 44,
+      "farmacias": 345
+    }
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-11-23T20:45:05+00:00",
+    "actualizado": "2026-11-30T21:51:18+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -71,7 +75,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-11-30T21:26:48+00:00",
+    "actualizado": "2026-11-30T21:50:13+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -83,7 +87,7 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-11-23T20:45:06+00:00",
+    "actualizado": "2026-11-30T21:51:20+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
@@ -93,7 +97,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-11-30T21:26:40+00:00",
+    "actualizado": "2026-11-30T21:42:06+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -107,8 +111,8 @@
     }
   },
   "movilidad": {
-    "ok": false,
-    "actualizado": "2026-11-16T21:13:24+00:00",
+    "ok": true,
+    "actualizado": "2026-11-30T21:50:07+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
       "movilidad/carga.geojson",
@@ -116,15 +120,13 @@
     ],
     "resumen": {
       "bicicletas": 21,
-      "carga": 11,
+      "carga": 12,
       "ciclovias": 174
-    },
-    "ultimo_intento": "2026-11-23T20:54:06+00:00",
-    "error": "URLError: <urlopen error [Errno 101] Network is unreachable>"
+    }
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-11-30T21:26:20+00:00",
+    "actualizado": "2026-11-30T21:41:44+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -153,7 +155,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-11-30T21:27:37+00:00",
+    "actualizado": "2026-11-30T21:51:00+00:00",
     "archivos": [
       "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"

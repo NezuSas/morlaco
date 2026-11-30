@@ -4,7 +4,23 @@
     "fuente": "OpenStreetMap, vía la API Overpass",
     "atribucion": "© colaboradores de OpenStreetMap",
     "licencia": "Open Database License (ODbL) 1.0",
-    "nota": "Todas las farmacias que OpenStreetMap tiene en la ciudad, no solo las de turno. horario es la etiqueta opening_hours de OpenStreetMap tal cual (null si no la tiene; \"24/7\" es abierta siempre). nombre es null si no lo tiene. Los datos son de la comunidad y pueden faltar farmacias: conviene llamar antes de ir."
+    "nota": "Todas las farmacias que OpenStreetMap tiene en la ciudad, no solo las de turno. horario es la etiqueta opening_hours de OpenStreetMap tal cual (null si no la tiene; \"24/7\" es abierta siempre). nombre es null si no lo tiene. Los datos son de la comunidad y pueden faltar farmacias: conviene llamar antes de ir.",
+    "cambios": [
+      {
+        "fecha": "2026-11-30",
+        "nuevas": [],
+        "quitadas": [],
+        "cambiadas": [
+          {
+            "osm": "node/4929218921",
+            "nombre": "Farmacia Popular",
+            "campos": [
+              "nombre"
+            ]
+          }
+        ]
+      }
+    ]
   },
   "farmacias": [
     {
@@ -953,6 +969,15 @@
       "horario": null
     },
     {
+      "osm": "node/4929218921",
+      "nombre": "Farmacia Popular",
+      "lat": -2.89215,
+      "lon": -79.00696,
+      "direccion": null,
+      "telefono": null,
+      "horario": null
+    },
+    {
       "osm": "node/13289188101",
       "nombre": "Farmacia RedMed",
       "lat": -2.9134,
@@ -1057,15 +1082,6 @@
       "lat": -2.89803,
       "lon": -79.00716,
       "direccion": "General Torres 7-21",
-      "telefono": null,
-      "horario": null
-    },
-    {
-      "osm": "node/4929218921",
-      "nombre": "Farmacia popular",
-      "lat": -2.89215,
-      "lon": -79.00696,
-      "direccion": null,
       "telefono": null,
       "horario": null
     },
