@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-01T11:13:20+00:00",
+    "actualizado": "2026-12-01T16:32:23+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -39,12 +39,12 @@
         "version": "03e9658dfe36"
       }
     },
-    "ultimo_intento": "2026-11-30T22:00:32+00:00",
+    "ultimo_intento": "2026-12-01T16:41:27+00:00",
     "error": "URLError: <urlopen error [Errno 110] Connection timed out>"
   },
   "calles": {
     "ok": true,
-    "actualizado": "2026-11-30T21:49:37+00:00",
+    "actualizado": "2026-12-01T16:30:35+00:00",
     "archivos": [
       "calles/calles.geojson",
       "ciudad/barrios.json",
@@ -54,14 +54,14 @@
     "resumen": {
       "calles": 2836,
       "tramos": 6780,
-      "barrios": 367,
+      "barrios": 366,
       "salud": 44,
       "farmacias": 345
     }
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-11-30T21:51:18+00:00",
+    "actualizado": "2026-12-01T16:32:31+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -75,7 +75,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-11-30T21:50:13+00:00",
+    "actualizado": "2026-12-01T16:31:20+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -87,7 +87,7 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-11-30T21:51:20+00:00",
+    "actualizado": "2026-12-01T16:32:32+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
@@ -97,7 +97,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-11-30T21:42:06+00:00",
+    "actualizado": "2026-12-01T16:23:02+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -112,7 +112,7 @@
   },
   "movilidad": {
     "ok": true,
-    "actualizado": "2026-11-30T21:50:07+00:00",
+    "actualizado": "2026-12-01T16:31:14+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
       "movilidad/carga.geojson",
@@ -126,7 +126,7 @@
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-11-30T21:41:44+00:00",
+    "actualizado": "2026-12-01T16:22:44+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -155,7 +155,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-11-30T21:51:00+00:00",
+    "actualizado": "2026-12-01T16:32:18+00:00",
     "archivos": [
       "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"
