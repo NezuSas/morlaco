@@ -11,10 +11,19 @@ PR para que una persona lo apruebe.
 
 ## Antes de empezar
 
-- Ve a la carpeta del repositorio (`C:\Users\ocuen\Developer\Nezu\morlaco`) y haz
-  `git fetch origin --prune`. **No hagas `pull`, `checkout`, `stash` ni `reset` en esa
-  carpeta**: puede tener cambios sin guardar de otra persona. Todo lo que escribas va en un
-  worktree propio desde `origin/main` (las skills ya lo hacen así).
+- Esta revisión corre en su propia carpeta, `C:\Users\ocuen\Developer\Nezu\morlaco-diaria`
+  (un worktree del repositorio solo para ella; la tarea programada debe abrir la sesión ahí).
+  Ponla al día: `git fetch origin --prune` y `git checkout --detach origin/main`. Si
+  `git status --short` muestra cambios ahí, son de una revisión anterior que se cortó:
+  anótalos en el informe y descártalos con `git checkout -- .` (esa carpeta no es de nadie más).
+  Si la carpeta no existe, créala:
+  `git -C C:\Users\ocuen\Developer\Nezu\morlaco worktree add --detach ..\morlaco-diaria origin/main`.
+- **No toques la carpeta principal `C:\Users\ocuen\Developer\Nezu\morlaco`** (nada de
+  `pull`, `checkout`, `stash` ni `reset`): puede tener cambios sin guardar de otra persona.
+- Si la skill se cambió en `main`, esta sesión la cargó antes del `checkout`: vuelve a leer
+  `.claude/skills/revision-diaria/SKILL.md` después de ponerte al día y sigue esa versión.
+- Lo que escribas (PR de datos) va en un worktree aparte desde `origin/main`, como dicen las
+  otras skills.
 - Comprueba que `gh auth status` funciona. Si no, escribe en el informe «gh no tiene sesión»
   y termina.
 
