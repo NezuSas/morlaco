@@ -9,6 +9,10 @@ Corre sin nadie mirando. Por eso: no preguntes, no unas nada a `main`, no borres
 hayas creado tú, y termina siempre con un informe corto. Todo lo que cambie datos va en un
 PR para que una persona lo apruebe.
 
+Ningún comando puede preguntar nada en pantalla: todo `gh` lleva `--repo NezuSas/morlaco` y
+todos sus datos (`--title`, `--body` o `--body-file`), y `git push` va con
+`GIT_TERMINAL_PROMPT=0`. Si algo necesita una respuesta, decide lo razonable o anótalo en el informe.
+
 ## Antes de empezar
 
 - Esta revisión corre en su propia carpeta, `C:\Users\ocuen\Developer\Nezu\morlaco-diaria`
@@ -24,13 +28,13 @@ PR para que una persona lo apruebe.
   `.claude/skills/revision-diaria/SKILL.md` después de ponerte al día y sigue esa versión.
 - Lo que escribas (PR de datos) va en un worktree aparte desde `origin/main`, como dicen las
   otras skills.
-- Comprueba que `gh auth status` funciona. Si no, escribe en el informe «gh no tiene sesión»
+- Comprueba que `gh auth status --hostname github.com` funciona. Si no, escribe en el informe «gh no tiene sesión»
   y termina.
 
 ## 1. Cortes de agua pendientes
 
-1. `gh issue list --label corte-agua --state open --json number,title,url,createdAt`.
-2. Para cada issue, mira si ya tiene PR: `gh pr list --state open --search "in:body \"#N\""`
+1. `gh issue list --repo NezuSas/morlaco --label corte-agua --state open --json number,title,url,createdAt`.
+2. Para cada issue, mira si ya tiene PR: `gh pr list --repo NezuSas/morlaco --state open --search "in:body \"#N\""`
    y `git ls-remote --heads origin datos/corte-agua-N`. Si ya tiene PR o rama, sáltalo.
 3. Para cada uno sin PR, sigue la skill **corte-de-agua** (`.claude/skills/corte-de-agua/SKILL.md`)
    con ese número, de principio a fin, uno por uno. Si uno falla, anota por qué y sigue con
@@ -42,9 +46,9 @@ PR para que una persona lo apruebe.
    de `origin/main`). Cada línea es una fuente sin un dato bueno desde hace más de 3 días,
    con su error.
 2. Si sale alguna, avisa en el issue abierto con etiqueta `revisar-datos`
-   (`gh issue list --label revisar-datos --state open --json number`). Para no repetir
+   (`gh issue list --repo NezuSas/morlaco --label revisar-datos --state open --json number`). Para no repetir
    el aviso cada día: lee los comentarios del issue
-   (`gh issue view N --json comments`) y no comentes si ya hay un comentario de los últimos
+   (`gh issue view --repo NezuSas/morlaco N --json comments`) y no comentes si ya hay un comentario de los últimos
    7 días que empiece por «Revisión diaria:» y nombre la misma fuente. El comentario:
    «Revisión diaria: la fuente `X` no trae datos nuevos desde el AAAA-MM-DD (N días).
    Último error: … La página sigue con el último dato bueno.» Si no hay issue

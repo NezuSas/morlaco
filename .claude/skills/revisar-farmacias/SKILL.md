@@ -17,6 +17,7 @@ persona.
   dices y una persona lo deshace allí.
 - No inventes. Si no puedes leer el historial de una farmacia, dilo («por confirmar»).
 - Español simple. Commits solo como NezuSas, sin líneas de atribución. Nunca escribas claves.
+- Ningún comando puede preguntar nada en pantalla: todo `gh` lleva `--repo NezuSas/morlaco` y todos sus datos (`--title`, `--body` o `--body-file`), y `git push` va con `GIT_TERMINAL_PROMPT=0`. Si algo pide una respuesta, decide lo razonable o anótalo en el informe.
 
 ## Pasos
 
@@ -45,8 +46,8 @@ persona.
    `python -m pytest -q` y `node --test "tests/web/*.test.mjs"` (en un worktree, con
    `PYTHONPATH=src` si `morlaco` está instalado desde otra carpeta).
    Commit, por ejemplo «Farmacias revisadas (AAAA-MM-DD): 1 con cambios, todo bien», con un
-   cuerpo que nombra cada farmacia y qué cambió. `git push -u origin <rama>` y
-   `gh pr create --base main` con un cuerpo que lista cada cambio (nombre, qué cambió, enlace
+   cuerpo que nombra cada farmacia y qué cambió. `GIT_TERMINAL_PROMPT=0 git push -u origin <rama>` y
+   `gh pr create --repo NezuSas/morlaco --base main` con un cuerpo que lista cada cambio (nombre, qué cambió, enlace
    al historial, por qué está bien). Sin líneas de atribución. Comenta en el aviso
    `revisar-datos`: «Preparé el PR #M para dar por revisadas las farmacias.»
 

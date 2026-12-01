@@ -19,18 +19,19 @@ pruebas en verde y un comentario en el issue. **Nunca unes a `main`**: lo aprueb
 - Español simple en todo lo que escribas (PR, issue, commit). Commits solo como NezuSas, sin
   líneas de atribución (sin `Co-Authored-By`, sin «Generated with»).
 - Nunca escribas claves ni tokens.
+- Ningún comando puede preguntar nada en pantalla: todo `gh` lleva `--repo NezuSas/morlaco` y todos sus datos (`--title`, `--body` o `--body-file`), y `git push` va con `GIT_TERMINAL_PROMPT=0`. Si algo pide una respuesta, decide lo razonable o anótalo en el informe.
 
 ## Pasos
 
 1. **Datos del aviso.** Con un número de issue:
-   `gh issue view N --json number,title,body,state,labels`. El enlace de la nota es la URL
+   `gh issue view --repo NezuSas/morlaco N --json number,title,body,state,labels`. El enlace de la nota es la URL
    `https://elmercurio.com.ec/...` del cuerpo. Comprueba que tenga la etiqueta `corte-agua`.
 
 2. **¿Ya está?** Lee `datos/manual/agua.json` de `origin/main`
    (`git fetch origin && git show origin/main:datos/manual/agua.json`). Si el enlace ya está
    en `cortes[].fuente.url` o en `descartados[].enlace`, ya se registró: no abras PR. Mira
    también si ya hay un PR abierto para ese issue:
-   `gh pr list --state open --search "in:body \"#N\""` o la rama `datos/corte-agua-N`. En los dos casos, dilo y termina (en prueba en seco, sigue los
+   `gh pr list --repo NezuSas/morlaco --state open --search "in:body \"#N\""` o la rama `datos/corte-agua-N`. En los dos casos, dilo y termina (en prueba en seco, sigue los
    pasos 3 y 4 solo para mostrar lo que saldría, sin escribir nada).
 
 3. **Lee la nota entera** (el resumen del issue viene cortado):
@@ -89,8 +90,8 @@ pruebas en verde y un comentario en el issue. **Nunca unes a `main`**: lo aprueb
    - Commit en español, como los anteriores. Ejemplo:
      «Queda anotado el corte de agua del 20 de noviembre», con un cuerpo de 2–4 líneas
      (qué día, horario, por qué, de dónde sale).
-   - `git push -u origin <rama>` y
-     `gh pr create --base main --title "<mismo título>" --body "<cuerpo>"`.
+   - `GIT_TERMINAL_PROMPT=0 git push -u origin <rama>` y
+     `gh pr create --repo NezuSas/morlaco --base main --title "<mismo título>" --body "<cuerpo>"`.
      El cuerpo dice: qué se agregó, el enlace de la nota, qué revisar (fecha, horas, sectores,
      traducción) y `Cierra #N`. Sin líneas de atribución.
    - Comenta en el issue: «Preparé el PR #M con este corte; falta que una persona lo revise y
