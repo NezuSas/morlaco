@@ -36,5 +36,5 @@ Las pruebas no tocan la red. Para bajar una fuente de verdad: `morlaco actualiza
 - `revisar-farmacias`: revisa los cambios de farmacias de OpenStreetMap y abre un PR que sube
   `revisado` en `datos/manual/farmacias.json`.
 - `revision-diaria`: para correr sola cada día en la PC de NEZU, en su carpeta
-  `C:SERSOCUENDEVELOPERNEZUMORLACO-DIARIA`: REGISTRA LOS CORTES DE AGUA
+  `C:\Users\ocuen\Developer\Nezu\morlaco-diaria`: registra los cortes de agua
   pendientes y avisa de las fuentes caídas por más de 3 días.
