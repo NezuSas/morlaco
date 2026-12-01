@@ -1,0 +1,58 @@
+---
+name: revision-diaria
+description: Revisión diaria de Morlaco, pensada para correr sola cada día en la PC de NEZU. Registra con la skill corte-de-agua cada issue «corte-agua» abierto que aún no tiene PR, y avisa de las fuentes de datos que llevan más de 3 días caídas. Úsala cuando digan «revisión diaria de Morlaco» o la lance una tarea programada.
+---
+
+# Revisión diaria de Morlaco
+
+Corre sin nadie mirando. Por eso: no preguntes, no unas nada a `main`, no borres nada que no
+hayas creado tú, y termina siempre con un informe corto. Todo lo que cambie datos va en un
+PR para que una persona lo apruebe.
+
+## Antes de empezar
+
+- Ve a la carpeta del repositorio (`C:\Users\ocuen\Developer\Nezu\morlaco`) y haz
+  `git fetch origin --prune`. **No hagas `pull`, `checkout`, `stash` ni `reset` en esa
+  carpeta**: puede tener cambios sin guardar de otra persona. Todo lo que escribas va en un
+  worktree propio desde `origin/main` (las skills ya lo hacen así).
+- Comprueba que `gh auth status` funciona. Si no, escribe en el informe «gh no tiene sesión»
+  y termina.
+
+## 1. Cortes de agua pendientes
+
+1. `gh issue list --label corte-agua --state open --json number,title,url,createdAt`.
+2. Para cada issue, mira si ya tiene PR: `gh pr list --state open --search "in:body \"#N\""`
+   y `git ls-remote --heads origin datos/corte-agua-N`. Si ya tiene PR o rama, sáltalo.
+3. Para cada uno sin PR, sigue la skill **corte-de-agua** (`.claude/skills/corte-de-agua/SKILL.md`)
+   con ese número, de principio a fin, uno por uno. Si uno falla, anota por qué y sigue con
+   el siguiente.
+
+## 2. Fuentes caídas
+
+1. `python .claude/skills/revision-diaria/fuentes_caidas.py - 3` (lee `datos/estado.json`
+   de `origin/main`). Cada línea es una fuente sin un dato bueno desde hace más de 3 días,
+   con su error.
+2. Si sale alguna, avisa en el issue abierto con etiqueta `revisar-datos`
+   (`gh issue list --label revisar-datos --state open --json number`). Para no repetir
+   el aviso cada día: lee los comentarios del issue
+   (`gh issue view N --json comments`) y no comentes si ya hay un comentario de los últimos
+   7 días que empiece por «Revisión diaria:» y nombre la misma fuente. El comentario:
+   «Revisión diaria: la fuente `X` no trae datos nuevos desde el AAAA-MM-DD (N días).
+   Último error: … La página sigue con el último dato bueno.» Si no hay issue
+   `revisar-datos` abierto, no abras uno: ponlo solo en el informe.
+3. No intentes arreglar el código de la fuente en esta revisión: eso lo hace una persona o
+   una sesión aparte.
+
+## Informe final
+
+Corto, en español simple:
+
+- Cortes de agua: cuántos issues abiertos, qué PR abriste (número y enlace), cuáles quedaron
+  «por confirmar» o descartados, y los que fallaron.
+- Fuentes caídas: cuáles y desde cuándo, y si comentaste en el aviso.
+- Si no hubo nada: «Todo al día.»
+
+## Prueba en seco
+
+Con «en seco»: haz las lecturas (listas de issues, PR, fuentes caídas) y la parte en seco de
+corte-de-agua, y di qué harías, sin ramas, commits, PR ni comentarios.

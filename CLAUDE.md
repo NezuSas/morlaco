@@ -1,0 +1,39 @@
+# Morlaco
+
+Página pública y gratuita para Cuenca: basura, cortes de luz y agua, farmacias de turno,
+buses, calidad del aire, por calle. CLI en Python (`src/morlaco`, una fuente por archivo en
+`src/morlaco/fuentes/`) que escribe `datos/`, y una web estática (`web/`, MapLibre) en
+GitHub Pages. El README explica cada fuente.
+
+## Cómo probar
+
+```
+pip install -e ".[dev]"
+python -m pytest -q
+node --test "tests/web/*.test.mjs"
+```
+
+En un worktree, si `morlaco` está instalado desde otra carpeta: `PYTHONPATH=src python -m pytest -q`.
+Las pruebas no tocan la red. Para bajar una fuente de verdad: `morlaco actualizar <fuente>`.
+
+## Reglas de datos
+
+- **No inventar nada.** Cada dato sale de una fuente oficial o de una nota de prensa que cita
+  a la empresa (ETAPA, Centro Sur, EMAC…), con su enlace.
+- Un corte de agua sin confirmar se muestra «por confirmar» (desde `datos/agua/avisos.json`);
+  en `datos/manual/agua.json` solo van cortes leídos y confirmados.
+- Lo manual (`datos/manual/`) va en español e inglés y siempre con su fuente.
+- Los cambios de datos a mano van en un PR que aprueba una persona. Nunca escribir claves.
+- GitHub Actions (`.github/workflows/actualizar-datos.yml`) actualiza los datos solo, abre un
+  issue `corte-agua` por cada nota de corte de agua y mantiene el issue `revisar-datos`.
+  Se queda así.
+- Español simple en commits, PR e issues. Commits solo como NezuSas, sin líneas de atribución.
+
+## Skills (`.claude/skills/`)
+
+- `corte-de-agua`: pasa un issue `corte-agua` (o la URL de la nota) a `datos/manual/agua.json`
+  y abre un PR.
+- `revisar-farmacias`: revisa los cambios de farmacias de OpenStreetMap y abre un PR que sube
+  `revisado` en `datos/manual/farmacias.json`.
+- `revision-diaria`: para correr sola cada día en la PC de NEZU: registra los cortes de agua
+  pendientes y avisa de las fuentes caídas por más de 3 días.
