@@ -348,8 +348,11 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   del Río y el IESS (la del shapefile, por la Feria Libre) y la 27 sube por la Tarqui hasta la Pío Bravo (la del
   shapefile se desvía por la Estévez de Toral).
 - **Calles (OpenStreetMap).** Se descargan con la API Overpass todas las vías con nombre de la ciudad, se
-  agrupan por nombre y se simplifica su trazado con 4 m de tolerancia. Overpass a veces está saturado; si
-  falla, basta con volver a correr `morlaco actualizar calles`.
+  agrupan por nombre y se simplifica su trazado con 4 m de tolerancia. Overpass a veces está saturado o no
+  responde a los servidores de GitHub: si el principal (overpass-api.de) falla, se prueba con sus espejos
+  públicos en orden (`src/morlaco/fuentes/overpass.py`), y una respuesta cortada por tiempo no se toma por
+  buena. Si todos fallan, la página sigue con los datos anteriores y basta con volver a correr
+  `morlaco actualizar calles`.
 - **BiciPública, ciclovías y carga eléctrica (OpenStreetMap).** El portal municipal también las publica, pero sus
   versiones actuales vienen en archivos RAR (que necesitan un programa aparte) y los puntos de carga solo como
   enlace a un mapa externo. OpenStreetMap las tiene en un formato abierto y al día.
@@ -587,6 +590,7 @@ src/morlaco/
     cerca.py          WiFi, mercados, pilas y Guardia Ciudadana (CSV del portal Cuenca en Datos)
     tranvia.py        estaciones del tranvía (API de su web)
     calles.py         índice de calles (API Overpass de OpenStreetMap)
+    overpass.py       consultas a Overpass con servidores de respaldo
 web/
   index.html          la página
   datos.html, datos.js  la página "Datos abiertos", hecha a partir del catálogo

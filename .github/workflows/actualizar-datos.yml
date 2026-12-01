@@ -46,7 +46,9 @@ concurrency:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Si Overpass no responde, se prueban sus espejos uno tras otro: en un mal día eso suma
+    # minutos a las fuentes de OpenStreetMap (calles, movilidad y los rieles del tranvía).
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
 
@@ -190,11 +192,21 @@ jobs:
       - name: Avisar si alguna fuente falló
         if: steps.descargar.outputs.fallo == 'si'
         run: |
+          # Una fuente que se sabe caída pero cuyos datos siguen valiendo (por ejemplo buses,
+          # hasta 3 semanas) queda como advertencia y no pinta de rojo la ejecución.
           python - <<'EOF'
-          import json
+          import json, sys
+          from morlaco.revision import falla_tolerada, hoy_en_cuenca
           estado = json.load(open("datos/estado.json", encoding="utf-8"))
+          hoy = hoy_en_cuenca()
+          graves = 0
           for nombre, e in estado.items():
-              if not e.get("ok"):
+              if e.get("ok"):
+                  continue
+              if falla_tolerada(nombre, e, hoy):
+                  print(f"::warning title=Falló {nombre} (datos del {e.get('actualizado', '')[:10]})::{e.get('error')}")
+              else:
+                  graves += 1
                   print(f"::error title=Falló {nombre}::{e.get('error')}")
+          sys.exit(1 if graves else 0)
           EOF
-          exit 1

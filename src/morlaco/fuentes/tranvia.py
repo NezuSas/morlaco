@@ -22,10 +22,10 @@ import heapq
 import json
 import math
 from typing import Any
-from urllib.parse import urlencode
 
 from morlaco import red
 from morlaco.comun import Resultado, decodificar, nombre_propio
+from morlaco.fuentes import overpass
 from morlaco.fuentes.calles import simplificar
 
 PAGINA = "https://tranvia.cuenca.gob.ec/"
@@ -33,7 +33,6 @@ API = "https://tranvia.cuenca.gob.ec/apishopping/api/estaciones?filter%5Border%5
 # NS va hacia Río Tarqui (sur-oeste) y SN hacia el Parque Industrial (nor-este).
 SENTIDOS = {"NS": "Río Tarqui", "SN": "Parque Industrial"}
 CAJA = (-79.10, -2.98, -78.92, -2.82)  # oeste, sur, este, norte
-OVERPASS = "https://overpass-api.de/api/interpreter"
 CONSULTA_RIELES = (
     "[out:json][timeout:90];"
     f'way["railway"="tram"]({CAJA[1]},{CAJA[0]},{CAJA[3]},{CAJA[2]});'
@@ -229,7 +228,7 @@ def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
     # El recorrido es un extra: si OpenStreetMap no responde, las estaciones se publican igual
     # y el recorrido anterior se queda como estaba.
     try:
-        rieles = descargar(f"{OVERPASS}?{urlencode({'data': CONSULTA_RIELES})}")
+        rieles = overpass.consultar(CONSULTA_RIELES, descargar)
         recorrido = parsear_recorrido(estaciones, rieles)
         archivos["buses/tranvia-recorrido.geojson"] = recorrido
         resumen["recorrido_km"] = sum(f["properties"]["longitud_km"] for f in recorrido["features"])

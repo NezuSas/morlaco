@@ -95,7 +95,8 @@ def test_fuente_que_falla_y_farmacias_sin_turnos(tmp_path):
     pendientes = revision.revisar(tmp_path, date(2026, 11, 10))
     assert pendientes[0] == {
         "tema": "farmacias",
-        "mensaje": "La fuente `farmacias` falla desde el 2026-11-01: HTTPError: 404",
+        "mensaje": "La fuente `farmacias` falla (su último dato bueno es del 2026-11-01): "
+        "HTTPError: 404",
     }
     assert pendientes[1]["mensaje"] == "No hay turnos de farmacias publicados."
 
@@ -184,3 +185,26 @@ def test_avisa_si_un_feriado_cercano_no_tiene_anotado_que_cambia(tmp_path):
         },
     )
     assert sin_anotar(date(2026, 12, 20)) == []
+
+
+def test_los_buses_que_no_se_descargan_avisan_solo_tras_tres_semanas(tmp_path):
+    # Cuenca en Datos cambia poco y a veces no responde a GitHub: la página sigue con lo último.
+    _datos(tmp_path, fin_farmacias="2027-06-30", revisado="2026-11-01")
+    _escribir(
+        tmp_path,
+        "estado.json",
+        {"buses": {"ok": False, "actualizado": "2026-11-19T14:46:39+00:00", "error": "URLError"}},
+    )
+    assert not any(p["tema"] == "buses" for p in revision.revisar(tmp_path, date(2026, 12, 10)))
+    tarde = [p for p in revision.revisar(tmp_path, date(2026, 12, 11)) if p["tema"] == "buses"]
+    assert len(tarde) == 1 and "último dato bueno es del 2026-11-19" in tarde[0]["mensaje"]
+
+
+def test_falla_tolerada_solo_para_fuentes_con_tolerancia_y_datos_recientes():
+    hoy = date(2026, 12, 1)
+    reciente = {"ok": False, "actualizado": "2026-11-19T08:00:00+00:00", "error": "x"}
+    viejo = {"ok": False, "actualizado": "2026-11-01T08:00:00+00:00", "error": "x"}
+    assert revision.falla_tolerada("buses", reciente, hoy)
+    assert not revision.falla_tolerada("buses", viejo, hoy)
+    assert not revision.falla_tolerada("buses", {"ok": False, "error": "x"}, hoy)
+    assert not revision.falla_tolerada("tranvia", reciente, hoy)

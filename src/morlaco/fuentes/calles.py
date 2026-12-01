@@ -24,12 +24,11 @@ import json
 import math
 import re
 from typing import Any
-from urllib.parse import urlencode
 
 from morlaco import red
 from morlaco.comun import Resultado, decodificar, limpiar
+from morlaco.fuentes import overpass
 
-OVERPASS = "https://overpass-api.de/api/interpreter"
 # Sur, oeste, norte, este: la ciudad de Cuenca y sus alrededores inmediatos.
 CAJA = (-2.98, -79.10, -2.82, -78.92)
 _CAJA_OVERPASS = f"({CAJA[0]},{CAJA[1]},{CAJA[2]},{CAJA[3]})"
@@ -371,7 +370,7 @@ def parsear_farmacias(contenido: bytes) -> dict[str, Any]:
 
 
 def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
-    contenido = descargar(f"{OVERPASS}?{urlencode({'data': CONSULTA})}")
+    contenido = overpass.consultar(CONSULTA, descargar)
     calles = parsear_overpass(contenido)
     barrios = parsear_barrios(contenido)
     salud = parsear_salud(contenido)

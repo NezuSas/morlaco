@@ -22,6 +22,21 @@ DIAS_AVISOS = 14  # aviso si un cambio de línea o los feriados vencen en menos 
 DIAS_FERIADOS = 30  # aviso si la lista de próximos feriados se acaba antes de esto
 DIAS_REVISION = 90  # aviso si un dato a mano lleva más de esto sin revisarse
 DIAS_SERVICIOS = 5  # aviso si un feriado está a menos de esto y no tiene anotado qué cambia
+# Fuentes que cambian poco y a veces no responden a los servidores de GitHub: si fallan, la
+# página sigue con su último dato bueno y solo se avisa cuando ese dato pasa de estos días.
+# (Cuenca en Datos, de donde salen los buses, se dejó de poder descargar desde GitHub en
+# noviembre de 2026 y sus datos llevaban meses sin cambiar.)
+DIAS_TOLERANCIA_FUENTE = {"buses": 21}
+
+
+def falla_tolerada(nombre: str, entrada: dict[str, Any], hoy: date) -> bool:
+    """Si una fuente que falla todavía tiene datos buenos recientes (dentro de su tolerancia).
+
+    La usan esta revisión y el aviso de fallas de la tarea de GitHub, para que una fuente que
+    se sabe caída no pinte de rojo cada ejecución mientras sus datos sigan valiendo."""
+    tolerancia = DIAS_TOLERANCIA_FUENTE.get(nombre, 0)
+    bueno = _fecha(entrada.get("actualizado"))
+    return bool(tolerancia and bueno and hoy - bueno <= timedelta(days=tolerancia))
 
 
 def _leer(ruta: Path) -> dict[str, Any] | None:
@@ -56,14 +71,17 @@ def revisar(datos: Path, hoy: date, validacion: Path | None = None) -> list[dict
     pendientes: list[dict[str, str]] = []
 
     # 1. Fuentes que fallan: la página sigue mostrando lo último bueno, que puede envejecer.
+    # En estado.json, "actualizado" es la última descarga buena (un fallo no la cambia).
     for nombre, e in sorted((_leer(datos / "estado.json") or {}).items()):
         if e.get("ok") is False:
-            desde = _fecha(e.get("actualizado"))
+            if falla_tolerada(nombre, e, hoy):
+                continue
+            bueno = _fecha(e.get("actualizado"))
             pendientes.append(
                 {
                     "tema": nombre,
                     "mensaje": f"La fuente `{nombre}` falla"
-                    + (f" desde el {desde.isoformat()}" if desde else "")
+                    + (f" (su último dato bueno es del {bueno.isoformat()})" if bueno else "")
                     + f": {e.get('error', 'error desconocido')}",
                 }
             )

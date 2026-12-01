@@ -187,7 +187,14 @@ def _metadata(paquete: dict[str, Any], recurso: dict[str, Any]) -> dict[str, Any
 
 def _paquete(descargar: red.Descargador, identificador: str) -> dict[str, Any]:
     url = f"{CKAN}/api/3/action/package_show?{urlencode({'id': identificador})}"
-    respuesta = json.loads(decodificar(descargar(url)))
+    if descargar is red.descargar:
+        # La ficha es un JSON chico: si el portal no contesta en 30 s, no va a contestar.
+        # Con la espera normal, un portal que no se deja alcanzar (como desde GitHub en
+        # noviembre de 2026) gastaba 18 minutos de la tarea en reintentos.
+        contenido = red.descargar(url, timeout=30, intentos=2)
+    else:
+        contenido = descargar(url)
+    respuesta = json.loads(decodificar(contenido))
     if not respuesta.get("success"):
         raise ValueError(f"CKAN no devolvió el conjunto {identificador}")
     return respuesta["result"]

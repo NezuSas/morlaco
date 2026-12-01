@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import json
 from typing import Any
-from urllib.parse import urlencode
 
 from morlaco import red
 from morlaco.comun import Resultado, decodificar, limpiar
-from morlaco.fuentes.calles import CAJA, OVERPASS, simplificar
+from morlaco.fuentes import overpass
+from morlaco.fuentes.calles import CAJA, simplificar
 
 _CAJA = f"({CAJA[0]},{CAJA[1]},{CAJA[2]},{CAJA[3]})"
 CONSULTA = (
@@ -148,7 +148,7 @@ def parsear_overpass(contenido: bytes) -> dict[str, dict[str, Any]]:
 
 
 def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
-    capas = parsear_overpass(descargar(f"{OVERPASS}?{urlencode({'data': CONSULTA})}"))
+    capas = parsear_overpass(overpass.consultar(CONSULTA, descargar))
     return Resultado(
         archivos={f"movilidad/{nombre}.geojson": capa for nombre, capa in capas.items()},
         resumen={nombre: len(capa["features"]) for nombre, capa in capas.items()},
