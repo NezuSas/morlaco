@@ -253,6 +253,8 @@
               <a href="#s-buses" role="tab" aria-controls="s-buses" class="servicio-buses" data-t="navBuses">Buses</a>
               <a href="#s-cerca" role="tab" aria-controls="s-cerca" class="servicio-cerca" data-t="navCerca">Cerca</a>
               <a id="nav-aire" href="#s-aire" role="tab" aria-controls="s-aire" class="servicio-aire" data-t="navAire" hidden>Aire</a>
+              <!-- En el celular no caben todas: la flecha avisa que hay más y las desliza. -->
+              <button type="button" class="secciones-mas" tabindex="-1" aria-hidden="true" hidden></button>
             </nav>
 
             <section id="s-resumen" class="seccion-resumen" role="tabpanel" aria-labelledby="t-hoy">
@@ -290,6 +292,7 @@
               <p id="basura-falta" class="falta" hidden></p>
               <div id="basura-recorrido"></div>
               <ol id="semana" class="semana" aria-label="Días de recolección en tu zona" data-t-aria-label="semanaAria"></ol>
+              <ul id="semana-leyenda" class="semana-leyenda" aria-hidden="true"></ul>
               <p id="basura-dias" class="solo-impresion"></p>
               <p id="basura-fundas" class="fundas"></p>
               <p id="basura-zona" class="detalle"></p>
@@ -366,7 +369,6 @@
               </form>
               <ol id="ruta-opciones" class="ruta-opciones"></ol>
               <p id="ruta-nota" class="detalle" hidden data-t="rutaNota"></p>
-              <div id="pasaje" class="pasaje" hidden></div>
               <!-- Cierres de vías y desvíos que anuncia la prensa (sin revisar). -->
               <div id="cierres-vias" class="avisos-prensa" hidden></div>
               <h3 class="subtitulo" data-t="subtituloLineas">Líneas que pasan cerca</h3>
@@ -379,6 +381,8 @@
               <h3 class="subtitulo" data-t="subtituloBici">BiciPública más cercana</h3>
               <p id="bici" class="bici-cercana"></p>
               <p id="bici-nota" class="detalle" data-t="bicicletaNota"></p>
+              <!-- El pasaje va al final: es de consulta, no de cada viaje (cada ruta ya dice el suyo). -->
+              <div id="pasaje" class="pasaje" hidden></div>
             </section>
 
             <section id="s-cerca" role="tabpanel" class="servicio-cerca" aria-labelledby="t-cerca">
@@ -429,11 +433,14 @@
             Sin abrir el mapa: <a href="info/">horario de la basura por zona, farmacias de turno y cortes de agua</a>.
             ¿Quieres que tus vecinos lo usen? <a href="cartel.html">Imprime un cartel con el código QR</a>.
           </p>
+          <details class="mas-detalles pie-privacidad">
+            <summary data-t="privacidadTitulo">Qué se envía a otros sitios</summary>
           <p data-t="pieAviso">
             Las calles se buscan en esta página; solo cuando buscas un lugar (como un parque o un centro comercial),
             el texto se envía a OpenStreetMap (Nominatim) para ubicarlo. La calidad del aire se pide a la web
             de la EMOV y el pronóstico de lluvia a Open-Meteo, sin enviarles tu ubicación.
           </p>
+          </details>
           <p class="autoria" data-t-html="pieAutoria">
             Hecho en Cuenca por <a href="https://www.nezuecuador.com/">Nezu S.A.S.</a> Código y datos abiertos.
           </p>
@@ -445,7 +452,10 @@
         <div class="mapa-barra">
           <p id="mapa-lugar" class="mapa-lugar" aria-hidden="true"></p>
         </div>
-        <div id="mapa" class="mapa"></div>
+        <div id="mapa" class="mapa">
+          <!-- Mientras llegan MapLibre y las teselas (unos segundos con señal floja): se quita al cargar. -->
+          <p class="mapa-cargando" role="status" data-t="mapaCargando">Cargando el mapa…</p>
+        </div>
         <div class="leyenda" aria-hidden="true">
           <span><i class="muestra lmv"></i><span data-t="leyendaLmv">Lunes, miércoles y viernes</span></span>
           <span><i class="muestra mjs"></i><span data-t="leyendaMjs">Martes, jueves y sábado</span></span>

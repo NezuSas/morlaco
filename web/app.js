@@ -71,7 +71,7 @@ import {
   pasajeDeOpcion,
   trazadosTranvia,
 } from "./buses.js";
-import { alarguesUnidos, paradasDeRecorrido, planificar, prepararLineas } from "./rutas.js";
+import { alarguesUnidos, minutosHastaLlegar, paradasDeRecorrido, planificar, prepararLineas } from "./rutas.js";
 import { proximosDeLinea } from "./vehiculos.js";
 import { SVG_BICI, SVG_GLIFO, SVG_GLIFO_TRANVIA, crearMapa } from "./mapa.js";
 import { estadoDeLinea, estadoDelTranvia, filasDeLinea, filasDelTranvia, tramosVisibles, tusEstaciones } from "./diagrama.js";
@@ -196,6 +196,16 @@ function elemento(etiqueta, atributos = {}, ...hijos) {
   }
   nodo.append(...hijos.filter((h) => h !== null && h !== undefined));
   return nodo;
+}
+
+/**
+ * Lo secundario de una sección (de dónde sale el dato, cómo se calcula, cómo funciona un
+ * calendario), plegado bajo «Más detalles»: a la vista queda solo lo que hace falta saber.
+ */
+function masDetalles(...hijos) {
+  const contenido = hijos.filter(Boolean);
+  if (!contenido.length) return null;
+  return elemento("details", { class: "mas-detalles" }, elemento("summary", {}, t("masDetalles")), ...contenido);
 }
 
 function leer(clave) {
@@ -337,7 +347,13 @@ function pintarRecorrido(caja, opciones) {
     caja.replaceChildren();
     return;
   }
-  caja.replaceChildren(elemento("h3", { class: "subtitulo" }, t("recolectorHoy")), dibujo);
+  // Si tu zona no está en el dibujo, se dice: si no, parece que falta.
+  const fuera = opciones?.miZona != null && !dibujo.querySelector(".dia-fila.mia");
+  caja.replaceChildren(
+    elemento("h3", { class: "subtitulo" }, t("recolectorHoy")),
+    dibujo,
+    ...(fuera ? [elemento("p", { class: "dia-nota" }, t("hoyNoPasaTuZona", { zona: opciones.miZona }))] : []),
+  );
 }
 
 /**
@@ -376,6 +392,13 @@ function actualizarFalta() {
   valor.textContent = titular;
   valor.className = proxima.estado === "ahora" ? "ficha-valor pastilla estado-ok" : proxima.estado === "hoy" ? "ficha-valor pastilla estado-atencion" : "ficha-valor";
   enResumen.querySelector(".ficha-detalle").textContent = texto || t("zonaRecoleccion", { zona: zonaConFalta.zona });
+  // Cuando el recolector termina, su ficha deja el primer lugar.
+  const li = enResumen.closest("li");
+  const prioridad = proxima.estado === "ahora" || proxima.estado === "hoy" ? "1" : "2";
+  if (li && li.dataset.prioridad !== prioridad) {
+    li.dataset.prioridad = prioridad;
+    ordenarResumen();
+  }
 }
 setInterval(() => !document.hidden && actualizarFalta(), 30_000);
 
@@ -393,6 +416,7 @@ function pintarBasura(zona, rural) {
     $("basura-falta").hidden = true;
     $("punto-hoy").hidden = true;
     $("basura-recorrido").replaceChildren();
+    $("semana-leyenda").replaceChildren();
     if (rural) {
       fundas.replaceChildren(
         rural[idioma()] ?? rural.es,
@@ -435,6 +459,15 @@ function pintarBasura(zona, rural) {
       ),
     );
   }
+
+  // Qué quiere decir cada azulejo (lo mismo va en texto para lectores de pantalla).
+  const muestra = (clase, texto) =>
+    elemento("li", { class: clase }, elemento("i", { class: "leyenda-azulejo", "aria-hidden": "true" }), t(texto));
+  $("semana-leyenda").replaceChildren(
+    muestra("toca", "leyendaToca"),
+    muestra("hoy", "semanaHoy"),
+    ...(reciclaje ? [muestra("reciclaje", "leyendaCeleste")] : []),
+  );
 
   // Qué va en cada funda y si la celeste sale en la próxima recolección (la de arriba).
   const linea = (color, nombre, ...texto) =>
@@ -865,7 +898,7 @@ function pintarCalendario(zona) {
       elemento("a", { class: "boton-claro", href: enlaces.webcal }, t("calendarioApple")),
       elemento("a", { class: "enlace-claro", href: enlaces.archivo, download: `basura-zona-${zona}.ics` }, t("calendarioDescargar")),
     ),
-    elemento("p", { class: "detalle" }, t("calendarioNota")),
+    masDetalles(elemento("p", { class: "detalle" }, t("calendarioNota"))),
   );
 }
 
@@ -882,7 +915,7 @@ function pintarCalendarioAgua() {
       elemento("a", { class: "boton-claro", href: enlaces.webcal }, t("calendarioApple")),
       elemento("a", { class: "enlace-claro", href: enlaces.archivo, download: "cortes-de-agua-cuenca.ics" }, t("calendarioDescargar")),
     ),
-    elemento("p", { class: "detalle" }, t("aguaCalendarioNota")),
+    masDetalles(elemento("p", { class: "detalle" }, t("aguaCalendarioNota"))),
   );
 }
 
@@ -923,19 +956,21 @@ function pintarLuz(suspensiones) {
       t("luzPaginaProgramacion"),
     );
     const otra = estado.otraReciente;
-    const partes =
-      estado.diasSinPublicar !== null && estado.diasSinPublicar > 2
-        ? [
-            elemento("strong", {}, t("luzSinPublicarCuenca", { fecha: fechaLarga().format(new Date(estado.ultima)) })),
-            otra?.provincias?.length
-              ? t("luzOtraZona", { fecha: fechaDia(otra.fecha), zonas: listar(otra.provincias) })
-              : "",
-            t("luzRevisa"),
-            programacion,
-            t("luzRevisaFin"),
-          ]
-        : [t("luzNoHayHoy"), fuente, "."];
-    caja.replaceChildren(elemento("p", { class: "aviso" }, ...partes));
+    const sinPublicar = estado.diasSinPublicar !== null && estado.diasSinPublicar > 2;
+    const partes = sinPublicar
+      ? [
+          elemento("strong", {}, t("luzSinPublicarCuenca", { fecha: fechaLarga().format(new Date(estado.ultima)) })),
+          t("luzRevisa"),
+          programacion,
+          t("luzRevisaFin"),
+        ]
+      : [t("luzNoHayHoy"), fuente, "."];
+    // Para qué zona fue su última programación es contexto, no lo que hay que saber.
+    const otraZona =
+      sinPublicar && otra?.provincias?.length
+        ? elemento("p", { class: "detalle" }, t("luzOtraZona", { fecha: fechaDia(otra.fecha), zonas: listar(otra.provincias) }).trim())
+        : null;
+    caja.replaceChildren(elemento("p", { class: "aviso" }, ...partes), masDetalles(otraZona));
     return;
   }
 
@@ -2037,7 +2072,7 @@ function iconoServicio(servicio) {
  * "alerta") el valor va en una pastilla de su color; un aviso sin estado es una alerta.
  * Devuelve el nodo del detalle para actualizarlo.
  */
-function ficha(servicio, valor, detalle, { aviso = false, estado = null, href = `#s-${servicio}` } = {}) {
+function ficha(servicio, valor, detalle, { aviso = false, estado = null, href = `#s-${servicio}`, prioridad = null } = {}) {
   const nodoDetalle = elemento("span", { class: "ficha-detalle" }, detalle ?? "");
   const tono = estado ?? (aviso ? "alerta" : null);
   const clase = `ficha servicio-${servicio}${aviso ? " con-aviso" : ""}`;
@@ -2049,7 +2084,21 @@ function ficha(servicio, valor, detalle, { aviso = false, estado = null, href = 
     elemento("strong", { class: tono ? `ficha-valor pastilla estado-${tono}` : "ficha-valor" }, valor),
     nodoDetalle,
   );
-  return { li: elemento("li", {}, enlace), detalle: nodoDetalle };
+  const li = elemento("li", {}, enlace);
+  // Lo que pasa hoy va primero (ordenarResumen): un aviso, luego lo que pide atención.
+  li.dataset.prioridad = String(prioridad ?? (tono === "alerta" ? 0 : tono === "atencion" ? 1 : 2));
+  return { li, detalle: nodoDetalle };
+}
+
+/**
+ * Ordena las fichas del resumen: primero lo que pasa hoy (un corte, el recolector que pasa hoy)
+ * y después lo de siempre. Entre las del mismo peso se respeta el orden en que se pusieron.
+ */
+function ordenarResumen() {
+  const lista = $("resumen");
+  const fichas = [...lista.children];
+  const ordenadas = [...fichas].sort((a, b) => Number(a.dataset.prioridad ?? 2) - Number(b.dataset.prioridad ?? 2));
+  if (ordenadas.some((li, i) => li !== fichas[i])) lista.append(...ordenadas);
 }
 
 /**
@@ -2169,7 +2218,8 @@ function pintarResumen({ zona, suspensiones, turnos, cercanas }) {
       p ? describirRecoleccion(proxima) : t("fueraZonas"),
       p ? t("zonaRecoleccion", { zona: p.zona }) : "",
       // Pasando ahora, en verde; hoy más tarde (hay que sacar la funda), en ámbar.
-      { estado: proxima?.estado === "ahora" ? "ok" : proxima?.estado === "hoy" ? "atencion" : null },
+      // Pasa hoy (ahora o más tarde): va arriba, aunque "pasando ahora" sea verde.
+      { estado: proxima?.estado === "ahora" ? "ok" : proxima?.estado === "hoy" ? "atencion" : null, prioridad: proxima?.estado === "ahora" || proxima?.estado === "hoy" ? 1 : 2 },
     ),
   );
 
@@ -2223,6 +2273,7 @@ function pintarResumen({ zona, suspensiones, turnos, cercanas }) {
   }
 
   $("resumen").replaceChildren(...fichas.map((f) => f.li));
+  ordenarResumen();
   return {
     farmaciaCercana(farmacia) {
       // Cuál es la más cercana, con su nombre: "13 de turno" no dice a dónde ir. De día es la
@@ -2309,15 +2360,17 @@ function pintarAire(estacion, { uv = null, clima = null, lluvia = null, solHoy =
     const { li } = ficha("aire", valorFicha, detalleFicha, { aviso: gravedad >= 3, estado });
     li.classList.add("ficha-aire");
     $("resumen").append(li);
+    ordenarResumen();
   }
 
   const bloquesSol = [];
+  const fuentesSol = []; // de dónde salen la lluvia, el sol y el clima: van plegadas al final
   if (lluvia) {
     bloquesSol.push(
       elemento("h3", { class: "subtitulo" }, t("lluviaTitulo")),
       elemento("p", { class: "luz-resumen" }, textoLluvia),
-      elemento("p", { class: "detalle" }, t("lluviaFuente"), elemento("a", { href: PAGINA_LLUVIA, target: "_blank", rel: "noopener" }, "Open-Meteo"), "."),
     );
+    fuentesSol.push(elemento("p", { class: "detalle" }, t("lluviaFuente"), elemento("a", { href: PAGINA_LLUVIA, target: "_blank", rel: "noopener" }, "Open-Meteo"), "."));
   }
   if (uv) {
     bloquesSol.push(
@@ -2346,6 +2399,8 @@ function pintarAire(estacion, { uv = null, clima = null, lluvia = null, solHoy =
     );
   }
   if (clima) {
+    // De noche, sin índice UV ni pronóstico de sol, la temperatura quedaba bajo «Lluvia».
+    if (!uv && !solHoy) bloquesSol.push(elemento("h3", { class: "subtitulo" }, t("climaTitulo")));
     bloquesSol.push(
       elemento(
         "p",
@@ -2356,11 +2411,11 @@ function pintarAire(estacion, { uv = null, clima = null, lluvia = null, solHoy =
   }
   if (uv || clima) {
     // De noche no hay índice UV: la frase sobre el sol de altura ya no viene al caso.
-    bloquesSol.push(elemento("p", { class: "detalle" }, t(uv ? "uvFuente" : "climaFuente", { hora: horaDe((uv ?? clima).fecha) })));
+    fuentesSol.push(elemento("p", { class: "detalle" }, t(uv ? "uvFuente" : "climaFuente", { hora: horaDe((uv ?? clima).fecha) })));
   }
 
   if (!estacion) {
-    $("aire-estado").replaceChildren(...bloquesSol);
+    $("aire-estado").replaceChildren(...bloquesSol, masDetalles(...fuentesSol));
     return;
   }
 
@@ -2386,21 +2441,27 @@ function pintarAire(estacion, { uv = null, clima = null, lluvia = null, solHoy =
         distancia: formatoDistancia(estacion.metros),
         hora,
       }),
-      " ",
-      t("aireMide", {
-        dominante: t("aireContaminantes")[estacion.dominante] ?? nombreContaminante(estacion.dominante),
-        lista: listar(estacion.parametros.map((p) => nombreContaminante(p.nombre))),
-      }),
-    ),
-    elemento(
-      "p",
-      { class: "detalle" },
-      t("aireFuente"),
-      " ",
-      elemento("a", { href: PAGINA_AIRE, target: "_blank", rel: "noopener" }, t("aireFuenteEnlace")),
-      ".",
     ),
     ...bloquesSol,
+    masDetalles(
+      elemento(
+        "p",
+        { class: "detalle" },
+        t("aireMide", {
+          dominante: t("aireContaminantes")[estacion.dominante] ?? nombreContaminante(estacion.dominante),
+          lista: listar(estacion.parametros.map((p) => nombreContaminante(p.nombre))),
+        }),
+      ),
+      elemento(
+        "p",
+        { class: "detalle" },
+        t("aireFuente"),
+        " ",
+        elemento("a", { href: PAGINA_AIRE, target: "_blank", rel: "noopener" }, t("aireFuenteEnlace")),
+        ".",
+      ),
+      ...fuentesSol,
+    ),
   );
 }
 
@@ -2447,6 +2508,7 @@ function elegirPestana(id, { desplazar = true, foco = false } = {}) {
   if (desplazar && barra && panel && panel.getBoundingClientRect().top < barra.getBoundingClientRect().bottom) {
     panel.scrollIntoView({ behavior: "auto", block: "start" });
   }
+  mostrarRutaSiToca();
   // Si se pidió la segunda sección de la pestaña (el agua), se baja hasta ella.
   if (desplazar && pedida !== id && pedida !== (SECCIONES_DE[id] ?? [])[0]) {
     document.getElementById(pedida)?.scrollIntoView({ behavior: "auto", block: "nearest" });
@@ -2587,6 +2649,28 @@ function piezaDeTramo(tramo, esUltimo) {
 
 let relojOpciones = 0;
 
+// La ruta elegida en "¿Qué bus me lleva?" se dibuja en el mapa solo con la pestaña Buses a la
+// vista: si no, al volver a la página (se recuerda 12 horas) el Resumen o el Aire mostraban un
+// recorrido y "el próximo bus de la línea 5…" que nadie estaba mirando.
+let rutaEnMapa = null; // { mapa, opcion, destino, paradas }
+let rutaDibujada = false;
+
+function enPestanaBuses() {
+  return document.querySelector('.secciones a[aria-selected="true"]')?.getAttribute("href") === "#s-buses";
+}
+
+function mostrarRutaSiToca() {
+  if (!rutaEnMapa) return;
+  const { mapa, opcion, destino, paradas } = rutaEnMapa;
+  if (enPestanaBuses()) {
+    mapa.dibujarRuta(opcion, destino, paradas);
+    rutaDibujada = true;
+  } else if (rutaDibujada) {
+    mapa.dibujarRuta(null);
+    rutaDibujada = false;
+  }
+}
+
 /** Cuándo pasa el primer bus de una opción, con las mismas cuentas que el panel del mapa. */
 function textoCuando(opcion, transporte) {
   const buses = opcion.tramos.filter((tramo) => tramo.modo === "bus");
@@ -2612,6 +2696,12 @@ function textoCuando(opcion, transporte) {
   }
   if (buses.length > 1) cuando.push(t("rutaTransbordo"));
   return cuando.join(", ");
+}
+
+/** "Llegas hacia las 10:50", o null si la opción está fuera de horario. */
+function textoLlegas(opcion) {
+  const minutos = minutosHastaLlegar(opcion);
+  return minutos === null ? null : t("rutaLlegas", { hora: horaDentroDe(minutos) });
 }
 
 /**
@@ -2651,6 +2741,7 @@ function pintarOpciones(opciones, destino, mapa, paradas, transporte) {
 
       // Cuándo pasa: del primer bus de la opción (estimado con su horario).
       const cuando = textoCuando(opcion, transporte);
+      const llegas = textoLlegas(opcion);
 
       // Lo que la distingue de las otras opciones.
       const ultimo = opcion.tramos.at(-1);
@@ -2671,7 +2762,15 @@ function pintarOpciones(opciones, destino, mapa, paradas, transporte) {
           elemento("span", { class: "oculto-accesible" }, tiraTexto),
           pasaje !== null ? elemento("span", { class: "opcion-pasaje" }, dolares(pasaje)) : null,
         ),
-        cuando ? elemento("span", { class: "opcion-cuando" }, cuando) : null,
+        llegas || cuando
+          ? elemento(
+              "span",
+              { class: "opcion-cuando" },
+              llegas ? elemento("strong", { class: "opcion-llegas" }, llegas) : null,
+              llegas && cuando ? ". " : null,
+              cuando ? elemento("span", { class: "opcion-proximo" }, cuando) : null,
+            )
+          : null,
         opcion.variante
           ? elemento(
               "span",
@@ -2698,7 +2797,8 @@ function pintarOpciones(opciones, destino, mapa, paradas, transporte) {
       boton.addEventListener("click", () => {
         for (const b of botones) b.setAttribute("aria-pressed", "false");
         boton.setAttribute("aria-pressed", "true");
-        mapa.dibujarRuta(opcion, destino, paradasRegistradas);
+        rutaEnMapa = { mapa, opcion, destino, paradas: paradasRegistradas };
+        mostrarRutaSiToca();
         verMapaEnCelular();
       });
       botones.push(boton);
@@ -2706,7 +2806,10 @@ function pintarOpciones(opciones, destino, mapa, paradas, transporte) {
     }),
   );
   $("ruta-nota").hidden = !opciones.length;
-  if (opciones.length) mapa.dibujarRuta(opciones[0], destino, paradasRegistradas);
+  if (opciones.length) {
+    rutaEnMapa = { mapa, opcion: opciones[0], destino, paradas: paradasRegistradas };
+    mostrarRutaSiToca();
+  }
   // Los minutos al próximo bus se ponen al día, igual que el panel del mapa.
   relojOpciones = setInterval(() => {
     if (!botones[0]?.isConnected) {
@@ -2715,14 +2818,18 @@ function pintarOpciones(opciones, destino, mapa, paradas, transporte) {
     }
     if (document.hidden) return;
     botones.forEach((boton, i) => {
-      const nodo = boton.querySelector(".opcion-cuando");
-      const texto = textoCuando(opciones[i], transporte);
-      if (nodo && nodo.textContent !== texto) nodo.textContent = texto;
+      for (const [clase, texto] of [
+        [".opcion-proximo", textoCuando(opciones[i], transporte)],
+        [".opcion-llegas", textoLlegas(opciones[i])],
+      ]) {
+        const nodo = boton.querySelector(clase);
+        if (nodo && texto && nodo.textContent !== texto) nodo.textContent = texto;
+      }
     });
   }, 15_000);
 }
 
-/** El pasaje vigente, bajo el buscador de rutas. */
+/** El pasaje vigente, al final de la pestaña Buses. */
 function pintarPasaje(tarifas, revisado) {
   const caja = $("pasaje");
   if (!tarifas?.bus || !tarifas?.tranvia) {
@@ -3364,11 +3471,13 @@ async function iniciar() {
       );
       li.classList.add("ficha-agua");
       $("resumen").append(li);
+      ordenarResumen();
     } else if (posible) {
       // Un corte que la prensa anunció y nadie ha revisado: se avisa, diciendo que falta confirmarlo.
       const { li } = ficha("agua", t("aguaPosibleFicha"), enMayuscula(cuandoAviso(posible)), { estado: "atencion" });
       li.classList.add("ficha-agua");
       $("resumen").append(li);
+      ordenarResumen();
     }
     pintarFeriado($("feriado-resumen"), diasFeriado, { basura, transporte, turnos: turnosFarmacias });
     pintarSalud(punto, salud, mapa);
@@ -3560,15 +3669,26 @@ async function iniciar() {
   deslizarEntreSecciones($("respuesta"));
   document.querySelector(".secciones").addEventListener("keydown", pestanasConTeclado);
   // En el celular las pestañas se deslizan de lado: un desvanecido avisa de que hay más.
+  // A la derecha, además, una flecha que se toca para ver las que faltan.
   const barraPestanas = document.querySelector(".secciones");
+  const flechaPestanas = barraPestanas.querySelector(".secciones-mas");
   const avisarDeMas = () => {
-    const resto = barraPestanas.scrollWidth - barraPestanas.clientWidth - barraPestanas.scrollLeft;
+    // La flecha ocupa sitio al final: se mide sin ella para no confundirla con una pestaña más.
+    const ancho = flechaPestanas.hidden ? 0 : flechaPestanas.offsetWidth;
+    const resto = barraPestanas.scrollWidth - ancho - barraPestanas.clientWidth - barraPestanas.scrollLeft;
     barraPestanas.classList.toggle("mas-a-la-derecha", resto > 4);
     barraPestanas.classList.toggle("mas-a-la-izquierda", barraPestanas.scrollLeft > 4);
+    flechaPestanas.hidden = resto <= 4;
   };
+  flechaPestanas.addEventListener("click", () => {
+    barraPestanas.scrollBy({ left: barraPestanas.clientWidth * 0.7, behavior: SIN_MOVIMIENTO ? "auto" : "smooth" });
+  });
   barraPestanas.addEventListener("scroll", avisarDeMas, { passive: true });
   window.addEventListener("resize", avisarDeMas);
-  new ResizeObserver(avisarDeMas).observe(barraPestanas);
+  // También cuando aparece una pestaña (Aire) o cambia el idioma: cambia lo que mide la fila.
+  const medirPestanas = new ResizeObserver(avisarDeMas);
+  medirPestanas.observe(barraPestanas);
+  barraPestanas.querySelectorAll("a").forEach((a) => medirPestanas.observe(a));
 
   // "Más": se cierra al tocar fuera, con Escape o al usar una de sus acciones que salen de ahí.
   const masAcciones = $("mas-acciones");
@@ -3689,6 +3809,8 @@ async function iniciar() {
     $("ruta-nota").hidden = true;
     $("ruta-mensaje").textContent = "";
     $("ruta-mensaje").classList.remove("error");
+    rutaEnMapa = null;
+    rutaDibujada = false;
     mapa.dibujarRuta(null);
   };
   const limpiarDestino = prepararLimpiar($("destino"), quitarRuta);

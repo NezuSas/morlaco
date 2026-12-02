@@ -321,6 +321,12 @@ const escapar = (texto) =>
 
 async function montar(contenedor, zonas, alElegir, { cargarJson, sinMovimiento, centro = null }) {
   const SIN_MOVIMIENTO = sinMovimiento;
+  // El aviso de "Cargando…": si a los 15 s el mapa no está, se dice que tarda (sin señal, las
+  // teselas no llegan y MapLibre no avisa de un error).
+  const cargando = contenedor.querySelector(".mapa-cargando");
+  const tarda = setTimeout(() => {
+    if (cargando?.isConnected) cargando.textContent = t("mapaTarda");
+  }, 15_000);
   const maplibregl = await cargarBiblioteca();
   const { sur, oeste, norte, este } = LIMITES_CUENCA;
   const mapa = new maplibregl.Map({
@@ -374,6 +380,8 @@ async function montar(contenedor, zonas, alElegir, { cargarJson, sinMovimiento, 
     true,
   );
   mapa.once("load", () => {
+    clearTimeout(tarda);
+    cargando?.remove();
     plegarCreditos();
     const creditos = contenedor.querySelector(".maplibregl-ctrl-attrib");
     if (!creditos) return;

@@ -273,6 +273,28 @@ for (const p of PANTALLAS) {
   }
   await js("document.querySelector('.secciones a[href=\"#s-resumen\"]').click(); scrollTo(0, 0);");
 
+  // Si no caben todas las pestañas, la flecha de la derecha se ve y, tocándola, se llega a la
+  // última; allí desaparece. Si caben, no se ve.
+  await js("document.querySelector('.secciones').scrollLeft = 0;");
+  await espera(300);
+  const filaPestanas = await js(`
+    const barra = document.querySelector('.secciones');
+    const flecha = barra.querySelector('.secciones-mas');
+    const ultima = [...barra.querySelectorAll('a')].filter((a) => !a.hidden).at(-1);
+    const fuera = ultima.getBoundingClientRect().right > barra.getBoundingClientRect().right;
+    if (fuera === flecha.hidden) return fuera ? 'hay pestañas fuera de la vista y no se ve la flecha' : 'se ve la flecha aunque caben todas';
+    if (!fuera) return 'ok';
+    for (let i = 0; i < 4 && !flecha.hidden; i++) {
+      flecha.click();
+      await new Promise((r) => setTimeout(r, 700));
+    }
+    if (!flecha.hidden) return 'la flecha sigue visible después de llegar al final';
+    if (ultima.getBoundingClientRect().right > barra.getBoundingClientRect().right + 1) return 'tocando la flecha no se llega a la última pestaña';
+    barra.scrollLeft = 0;
+    return 'ok';`);
+  if (filaPestanas !== "ok") problemas.push(de(`fila de pestañas: ${filaPestanas}`));
+  await espera(300);
+
   // "Más", abierto.
   await js("document.getElementById('mas-acciones').open = true;");
   await espera(200);

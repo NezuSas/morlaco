@@ -779,9 +779,15 @@ button.boton-letra[aria-pressed="true"] {
     padding-top: 1rem;
     padding-bottom: 1.1rem;
   }
+  /* Las cúpulas se quedan en la portada: con tu calle elegida ocupaban casi 100 px de la
+     primera pantalla y empujaban "Hoy en tu calle" fuera de ella. Su suelo dorado queda
+     como filete bajo el letrero. */
   .con-respuesta .muro .cupulas {
-    width: 10.5rem;
-    margin-bottom: 0.8rem;
+    display: none;
+  }
+  /* .consulta delante: el muro azul de día (muro-claro.css) le quita el borde. */
+  .consulta.con-respuesta .muro {
+    border-bottom: 3px solid var(--oro-grafico);
   }
   .con-respuesta .punto-nombre {
     font-size: clamp(1.45rem, 5.8vw, 1.9rem);
@@ -804,6 +810,12 @@ button.boton-letra[aria-pressed="true"] {
   .consulta .mapa {
     height: 42vh;
     min-height: 280px;
+  }
+  /* Con tu calle, el mapa más bajo: debajo asoman las pestañas y la frase de hoy. Para verlo
+     grande está el botón de ampliar. */
+  .con-respuesta .mapa {
+    height: 30vh;
+    min-height: 220px;
   }
 }
 
@@ -1994,20 +2006,45 @@ a.ficha .pastilla.estado-alerta {
   color: var(--cupula);
 }
 
-/* Cuando hay pestañas fuera de la vista, el borde de ese lado se desvanece. */
-.secciones.mas-a-la-derecha {
-  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
-  mask-image: linear-gradient(to right, #000 calc(100% - 2.75rem), transparent);
-}
-
+/* Cuando hay pestañas fuera de la vista: a la izquierda el borde se desvanece; a la derecha
+   queda fija una flecha sobre un degradado, que se toca para ver las que faltan. */
 .secciones.mas-a-la-izquierda {
-  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 2.75rem), transparent);
-  mask-image: linear-gradient(to left, #000 calc(100% - 2.75rem), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.75rem);
+  mask-image: linear-gradient(to right, transparent, #000 2.75rem);
 }
 
-.secciones.mas-a-la-derecha.mas-a-la-izquierda {
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.75rem, #000 calc(100% - 2.75rem), transparent);
-  mask-image: linear-gradient(to right, transparent, #000 2.75rem, #000 calc(100% - 2.75rem), transparent);
+.secciones-mas {
+  position: sticky;
+  right: calc(-1 * var(--margen));
+  flex: none;
+  width: 3.25rem;
+  min-height: 44px;
+  margin: 0 calc(-1 * var(--margen)) 0 -2.25rem;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(to right, transparent, var(--superficie) 45%);
+  color: var(--tinta);
+  cursor: pointer;
+}
+
+.secciones-mas[hidden] {
+  display: none;
+}
+
+.secciones-mas::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(var(--margen) + 0.1rem);
+  width: 0.5rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.secciones-mas:hover {
+  color: var(--cupula);
 }
 
 /* La sección que se está viendo: texto en tinta y subrayado azul de 3 px. */
@@ -2148,6 +2185,63 @@ a.ficha .pastilla.estado-alerta {
 .azulejo.hoy {
   outline: 3px solid var(--oro-grafico);
   outline-offset: 2px;
+}
+
+/* Qué es cada azulejo: los mismos estilos, en pequeño. */
+.semana-leyenda {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  color: var(--tinta-suave);
+  font-size: var(--t-0);
+}
+
+.semana-leyenda:empty {
+  display: none;
+}
+
+.semana-leyenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.leyenda-azulejo {
+  position: relative;
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: none;
+  border-radius: 3px;
+  border: 1.5px solid var(--linea);
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+.semana-leyenda .toca .leyenda-azulejo {
+  border-color: var(--tinta);
+  background: var(--tinta);
+}
+
+.semana-leyenda .hoy .leyenda-azulejo {
+  outline: 2px solid var(--oro-grafico);
+  outline-offset: 1px;
+}
+
+.semana-leyenda .reciclaje .leyenda-azulejo::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 35%;
+  background: var(--funda-celeste);
+}
+
+.dia-nota {
+  margin: 0.5rem 0 0;
+  color: var(--tinta-suave);
+  font-size: var(--t-0);
 }
 
 .fundas {
@@ -2542,11 +2636,18 @@ button.opcion-ruta[aria-pressed="true"] {
 }
 
 /* La cabecera de una opción: minutos, la tira del viaje y el pasaje a la derecha. */
+/* Arriba los minutos y el pasaje; debajo, a lo ancho, la tira del viaje. Con flex-wrap el
+   pasaje de un transbordo se caía solo a un renglón propio. */
 .opcion-cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0.8rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.35rem 0.8rem;
+}
+
+.opcion-cabecera > .opcion-tira {
+  grid-column: 1 / -1;
+  grid-row: 2;
 }
 
 .opcion-minutos {
@@ -2557,7 +2658,9 @@ button.opcion-ruta[aria-pressed="true"] {
 }
 
 .opcion-pasaje {
-  margin-left: auto;
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
   color: var(--tinta-suave);
   font-size: var(--t-0);
   font-variant-numeric: tabular-nums;
@@ -2600,6 +2703,11 @@ button.opcion-ruta[aria-pressed="true"] {
 .opcion-cuando {
   color: var(--tinta-suave);
   font-size: var(--t-0);
+}
+
+.opcion-llegas {
+  color: var(--tinta);
+  font-weight: 700;
 }
 
 /* Algunos buses de la línea siguen por una variante que te deja más cerca. */
@@ -3423,6 +3531,49 @@ button.lugar-fila[aria-pressed="true"] {
   outline-offset: 2px;
 }
 
+/* «Más detalles»: de dónde sale un dato o cómo funciona algo, plegado bajo lo importante. */
+.mas-detalles {
+  margin-top: 0.75rem;
+}
+
+.mas-detalles > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tinta-suave);
+  font-size: var(--t-0);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mas-detalles > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* La misma flecha que «Más» en el letrero. */
+.mas-detalles > summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  margin-left: 0.5em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.18em) rotate(45deg);
+}
+
+.mas-detalles[open] > summary::after {
+  transform: translateY(0.05em) rotate(225deg);
+}
+
+.mas-detalles > summary:hover {
+  color: var(--tinta);
+}
+
+.mas-detalles > :not(summary) {
+  margin-top: 0.4rem;
+}
+
 /* Mercados y trámites, en la pestaña Cerca. */
 .plegable > summary {
   padding: 0.5rem 0;
@@ -3723,6 +3874,32 @@ button.lugar-fila[aria-pressed="true"] {
 }
 
 /* Sin WebGL: un aviso en el lugar del mapa. */
+/* Mientras carga el mapa: unas calles tenues y el aviso al centro. */
+.mapa {
+  position: relative;
+}
+
+.mapa-cargando {
+  position: absolute;
+  inset: 0;
+  /* Sobre los botones y la marca (z-index 2 y 3): hasta que el mapa cargue, no sirven. */
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--tinta-suave);
+  font-size: var(--t-0);
+  /* El fondo del mapa (claro u oscuro) bajo unas calles tenues. */
+  background-color: inherit;
+  background-image:
+    linear-gradient(105deg, transparent 47%, color-mix(in srgb, var(--tinta) 7%, transparent) 47% 49%, transparent 49%),
+    linear-gradient(15deg, transparent 58%, color-mix(in srgb, var(--tinta) 6%, transparent) 58% 59.5%, transparent 59.5%),
+    repeating-linear-gradient(0deg, transparent 0 46px, color-mix(in srgb, var(--tinta) 4%, transparent) 46px 48px),
+    repeating-linear-gradient(90deg, transparent 0 58px, color-mix(in srgb, var(--tinta) 4%, transparent) 58px 60px);
+}
+
 .mapa-ausente {
   display: grid;
   place-items: center;
@@ -4734,6 +4911,10 @@ button.lugar-fila[aria-pressed="true"] {
   /* El día de hoy solo tiene sentido en pantalla. */
   .azulejo.hoy {
     outline: 0;
+  }
+
+  .semana-leyenda .hoy {
+    display: none;
   }
 
   .farmacias-lista > li[hidden] {

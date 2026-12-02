@@ -10,7 +10,7 @@
 
 import { horarioDeHoy } from "./buses.js";
 import { aMinutos, horaCuenca } from "./logica.js";
-import { minutosAlProximo } from "./vehiculos.js";
+import { minutosAlProximo, proximoBus } from "./vehiculos.js";
 
 const METROS_POR_GRADO = 111_320;
 const COS_CUENCA = Math.cos((-2.9 * Math.PI) / 180);
@@ -262,6 +262,26 @@ function conTransbordo(origen, destino, recorridos, fecha, ajustes) {
  * Las mejores formas de ir de `origen` a `destino` ({lat, lon}), de la más rápida a la más
  * lenta. Las opciones con un bus que ya no pasa a esta hora van al final.
  */
+/**
+ * Minutos desde `fecha` hasta llegar al destino. Los minutos de la opción cuentan la espera
+ * media; aquí se cuenta la del primer bus que alcanzas, caminando hasta su parada. Si ese bus
+ * no se puede estimar (variante, sin horario), quedan los minutos de la opción; null si la
+ * opción está fuera de horario.
+ */
+export function minutosHastaLlegar(opcion, fecha = new Date(), ajustes = AJUSTES) {
+  if (opcion.fueraDeHorario) return null;
+  const i = opcion.tramos.findIndex((t) => t.modo === "bus");
+  if (i < 0) return opcion.minutos;
+  const bus = opcion.tramos[i];
+  if (bus.variante || bus.espera === null || !bus.horario?.intervalo_min) return opcion.minutos;
+  const pie = opcion.tramos.slice(0, i).reduce((suma, t) => suma + minutosPie(t.metros, ajustes), 0);
+  // El próximo que pasa por la parada cuando llegas a ella.
+  const alLlegar = new Date(fecha.getTime() + pie * 60_000);
+  const proximo = proximoBus(bus.horario, bus.largo, bus.metrosSubida, alLlegar, bus.velocidad);
+  if (!proximo) return opcion.minutos;
+  return Math.max(0, Math.round(opcion.minutos - bus.espera + proximo.minutos));
+}
+
 export function planificar(origen, destino, recorridos, { fecha = new Date(), ajustes: propios = {} } = {}) {
   const ajustes = { ...AJUSTES, ...propios };
   const recta = distancia(aMetros([origen.lon, origen.lat]), aMetros([destino.lon, destino.lat]));

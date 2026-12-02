@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { alarguesUnidos, paradasDeRecorrido, variantesDeLinea, planificar, prepararLineas, proyectar, tramo } from "../../web/rutas.js";
+import { alarguesUnidos, minutosHastaLlegar, paradasDeRecorrido, variantesDeLinea, planificar, prepararLineas, proyectar, tramo } from "../../web/rutas.js";
 
 const enCuenca = (iso) => new Date(`${iso}-05:00`);
 const lunes10h = enCuenca("2026-11-09T10:00");
@@ -249,4 +249,24 @@ test("pasada la última salida, el último bus todavía cuenta si no ha llegado 
   assert.equal(bus.linea, "7");
   assert.ok(bus.espera > 0 && bus.espera < 6, `espera ${bus.espera}`);
   assert.equal(opciones[0].fueraDeHorario, false);
+});
+
+test("minutosHastaLlegar cuenta el bus que alcanzas a pie, no la espera media", () => {
+  const origen = { lat: -2.9005, lon: -79.025 };
+  const destino = { lat: -2.8995, lon: -78.975 };
+  const llegadas = [];
+  // A lo largo de un ciclo de 10 min, la llegada sube y baja alrededor de la media.
+  for (let m = 0; m < 10; m++) {
+    const fecha = new Date(lunes10h.getTime() + m * 60_000);
+    const [mejor] = planificar(origen, destino, recorridos, { fecha });
+    const llega = minutosHastaLlegar(mejor, fecha);
+    assert.ok(llega >= mejor.minutos - 5 && llega <= mejor.minutos + 5, `${llega} vs ${mejor.minutos}`);
+    llegadas.push(llega);
+  }
+  assert.ok(new Set(llegadas).size > 3, `${llegadas}`);
+  const aPie = planificar({ lat: -2.9, lon: -79.02 }, { lat: -2.9, lon: -79.015 }, recorridos, { fecha: lunes10h }).find((o) => o.tipo === "pie");
+  assert.equal(minutosHastaLlegar(aPie, lunes10h), aPie.minutos);
+  const noche = enCuenca("2026-11-09T23:00");
+  const [deNoche] = planificar(origen, destino, recorridos, { fecha: noche });
+  assert.equal(minutosHastaLlegar(deNoche, noche), null);
 });
