@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Morlaco: tu calle hoy en Cuenca</title>
     <meta
       name="description"
@@ -87,6 +87,12 @@
       <symbol id="i-aire" viewBox="0 0 24 24">
         <path d="M3 9h10.5a2.5 2.5 0 1 0-2.4-3.2M3 13h15a2.5 2.5 0 1 1-2.4 3.2M3 17h7.5a2 2 0 1 1-1.9 2.6" />
       </symbol>
+      <symbol id="i-hoy" viewBox="0 0 24 24">
+        <path d="M4 11.5 12 4.5l8 7M6.5 9.8V19.5h11V9.8M10 19.5v-5h4v5" />
+      </symbol>
+      <symbol id="i-mas" viewBox="0 0 24 24">
+        <path style="stroke-width:3" d="M5.5 12h.01M12 12h.01M18.5 12h.01" />
+      </symbol>
       <symbol id="i-borrar" viewBox="0 0 24 24">
         <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
       </symbol>
@@ -117,6 +123,11 @@
 
     <main class="disposicion">
       <div class="columna">
+        <!-- En el celular, con una calle elegida, la columna es un panel sobre el mapa: esta asa
+             lo sube y lo baja (también se arrastra el panel entero). -->
+        <button type="button" class="hoja-asa" aria-expanded="false" data-t-aria-label="hojaSubir" aria-label="Ver más">
+          <span aria-hidden="true"></span>
+        </button>
         <section id="contenido" class="consulta" aria-labelledby="titulo" tabindex="-1">
           <div class="muro">
           <!-- Las tres cúpulas de la Catedral Nueva de Cuenca: grandes en la portada y, con tu
@@ -462,6 +473,23 @@
         </div>
       </section>
     </main>
+
+    <!-- En el celular, con el panel sobre el mapa: las secciones en una barra fija abajo, al
+         alcance del pulgar, como en una app. Las tres menos usadas van en "Más". -->
+    <nav class="pestanas-abajo" aria-label="Secciones de la respuesta" data-t-aria-label="seccionesAria">
+      <a href="#s-resumen"><svg class="icono" aria-hidden="true"><use href="#i-hoy" /></svg><span data-t="navResumen">Resumen</span></a>
+      <a href="#s-basura"><svg class="icono" aria-hidden="true"><use href="#i-funda" /></svg><span data-t="navBasura">Basura</span></a>
+      <a href="#s-cortes"><svg class="icono" aria-hidden="true"><use href="#i-rayo" /></svg><span data-t="navCortes">Cortes</span></a>
+      <a href="#s-buses"><svg class="icono" aria-hidden="true"><use href="#i-bus" /></svg><span data-t="navBuses">Buses</span></a>
+      <button type="button" class="pestanas-mas-boton" aria-expanded="false" aria-controls="pestanas-mas">
+        <svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg><span data-t="navMas">Más</span>
+      </button>
+      <div id="pestanas-mas" class="pestanas-mas" hidden>
+        <a href="#s-farmacias"><svg class="icono" aria-hidden="true"><use href="#i-cruz" /></svg><span data-t="navFarmacias">Farmacias</span></a>
+        <a href="#s-cerca"><svg class="icono" aria-hidden="true"><use href="#i-ubicar" /></svg><span data-t="navCerca">Cerca</span></a>
+        <a href="#s-aire" hidden><svg class="icono" aria-hidden="true"><use href="#i-aire" /></svg><span data-t="navAire">Aire</span></a>
+      </div>
+    </nav>
 
     <!-- El mapa (MapLibre) llega en paralelo: la página no lo espera para mostrar las respuestas. -->
     <script

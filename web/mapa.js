@@ -229,7 +229,7 @@ function sinMapa(contenedor) {
   contenedor.replaceChildren(Object.assign(document.createElement("p"), { textContent: t("mapaNoDisponible") }));
 }
 
-const METODOS = ["ponerAire", "agregarMercados", "agregarSalud", "agregarFarmacias", "mostrarCercanos", "verLugar", "agregarCapas", "mostrarCapa", "resaltar", "resaltarLinea", "dibujarRuta", "mostrar", "mostrarFarmacias", "verFarmacia", "marcarHoy", "olvidar"];
+const METODOS = ["modoHoja", "margenAbajo", "ponerAire", "agregarMercados", "agregarSalud", "agregarFarmacias", "mostrarCercanos", "verLugar", "agregarCapas", "mostrarCapa", "resaltar", "resaltarLinea", "dibujarRuta", "mostrar", "mostrarFarmacias", "verFarmacia", "marcarHoy", "olvidar"];
 
 /**
  * El mapa de la página. Se devuelve enseguida: la página no espera a MapLibre para mostrar
@@ -356,10 +356,11 @@ async function montar(contenedor, zonas, alElegir, { cargarJson, sinMovimiento, 
   mapa.touchZoomRotate.disableRotation();
   const angosto = window.matchMedia("(max-width: 899px)");
   let amplio = false; // a pantalla completa (solo en el celular)
+  let enHoja = false; // en el celular, a pantalla completa bajo el panel de tu calle (app.js)
   // Cómo volver a encuadrar la línea o la ruta que se está mirando, si hay una.
   let reencuadre = null;
   const ajustarGestos = () =>
-    angosto.matches && !amplio ? mapa.cooperativeGestures.enable() : mapa.cooperativeGestures.disable();
+    angosto.matches && !amplio && !enHoja ? mapa.cooperativeGestures.enable() : mapa.cooperativeGestures.disable();
   ajustarGestos();
   angosto.addEventListener("change", ajustarGestos);
   // Los créditos empiezan plegados (se abren con la "i"): abiertos, en el celular tapaban
@@ -2060,6 +2061,32 @@ async function montar(contenedor, zonas, alElegir, { cargarJson, sinMovimiento, 
       const vista = { center: [CENTRO_CUENCA.lon, CENTRO_CUENCA.lat], zoom: ZOOM_INICIAL };
       if (SIN_MOVIMIENTO) mapa.jumpTo(vista);
       else mapa.flyTo({ ...vista, speed: 1.4, curve: 1.42, essential: false });
+    },
+    /**
+     * En el celular, el mapa pasa a ocupar la pantalla bajo el panel de tu calle (o vuelve a
+     * su sitio en la página): ahí se mueve con un dedo, porque ya no hay página que bajar.
+     */
+    modoHoja(si) {
+      if (enHoja === si) return;
+      enHoja = si;
+      ajustarGestos();
+      mapa.resize();
+      if (!si) mapa.setPadding({ top: 0, right: 0, bottom: 0, left: 0 });
+    },
+    /**
+     * Lo que tapa el panel por abajo: lo que se centra o encuadra queda en la parte que se ve.
+     * El punto que se estaba mirando sigue a la vista (se mueve con el panel).
+     */
+    margenAbajo(px) {
+      const bottom = Math.max(0, Math.round(px));
+      if (Math.abs(mapa.getPadding().bottom - bottom) < 2) return;
+      // Con una línea o una ruta a la vista, se vuelve a encuadrar en lo que queda libre.
+      if (reencuadre) {
+        mapa.setPadding({ top: 0, right: 0, bottom, left: 0 });
+        reencuadre();
+        return;
+      }
+      mapa.easeTo({ padding: { top: 0, right: 0, bottom, left: 0 }, duration: SIN_MOVIMIENTO ? 0 : 320 });
     },
   };
 }

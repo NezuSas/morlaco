@@ -120,6 +120,10 @@
   --radio-azulejo: 6px;
   --margen: 1.125rem;
   --alto-barra: 3.5rem;
+  --alto-asa: 1.6rem;
+  /* La barra de arriba con la franja de la hora del teléfono, si la página llega hasta ahí. */
+  --alto-arriba: calc(var(--alto-barra) + env(safe-area-inset-top));
+  --alto-pestanas: 3.6rem;
   --sombra-tarjeta: 0 1px 2px rgb(16 32 64 / 0.08), 0 12px 32px rgb(16 32 64 / 0.14);
   --patron-azulejo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.1'%3E%3Cpath d='M22 4c5 6 5 12 0 18-5-6-5-12 0-18zM22 40c5-6 5-12 0-18-5 6-5 12 0 18zM4 22c6-5 12-5 18 0-6 5-12 5-18 0zM40 22c-6-5-12-5-18 0 6 5 12 5 18 0z'/%3E%3Cpath d='M0 0h44v44H0z'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -577,8 +581,10 @@ button.limpiar-campo[hidden] {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  height: var(--alto-barra); /* exacto: el escritorio resta este alto a la ventana */
-  padding: 0.5rem var(--margen);
+  height: var(--alto-arriba); /* exacto: el escritorio resta este alto a la ventana */
+  /* Con la página hasta los bordes (viewport-fit=cover), lejos de la hora y del notch. */
+  padding: calc(0.5rem + env(safe-area-inset-top)) max(var(--margen), env(safe-area-inset-right)) 0.5rem
+    max(var(--margen), env(safe-area-inset-left));
   border-bottom: 1px solid var(--linea);
   background: var(--superficie);
   color: var(--tinta);
@@ -942,7 +948,7 @@ html.con-mapa-amplio {
   .disposicion {
     display: grid;
     grid-template-columns: minmax(25rem, 35rem) 1fr;
-    height: calc(100dvh - var(--alto-barra));
+    height: calc(100dvh - var(--alto-arriba));
   }
   .columna {
     /* Con position, lo que va oculto en absoluto (el texto para el lector de pantalla)
@@ -962,6 +968,235 @@ html.con-mapa-amplio {
   .mapa {
     flex: 1;
     height: auto;
+  }
+}
+
+/* ---------- El panel sobre el mapa (celular, con una calle elegida) ----------
+   Como en una app de mapas: el mapa ocupa la pantalla y se mueve con un dedo; lo demás va en
+   un panel que sube desde abajo, con tres alturas (solo tu calle, la mitad o entero). La
+   portada, sin calle, sigue siendo una página. app.js pone .con-hoja y mueve el panel. */
+.hoja-asa,
+.pestanas-abajo {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  html.con-hoja,
+  html.con-hoja body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  /* Lo que ocupa abajo la barra de secciones (con la franja del gesto del iPhone). */
+  html.con-hoja {
+    --abajo-fijo: calc(var(--alto-pestanas) + env(safe-area-inset-bottom));
+  }
+  /* Las pestañas de arriba sobran: las secciones van en la barra de abajo. */
+  .con-hoja .secciones {
+    display: none;
+  }
+  .con-hoja .pestanas-abajo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: var(--abajo-fijo);
+    padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    border-top: 1px solid var(--linea);
+    background: var(--superficie);
+  }
+  .pestanas-abajo > a,
+  .pestanas-mas-boton,
+  .pestanas-mas > a {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.15rem;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.3rem 0.1rem;
+    border: 0;
+    background: none;
+    color: var(--tinta-suave);
+    font: 600 0.72rem / 1.1 var(--letra);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .pestanas-abajo span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pestanas-abajo .icono {
+    box-sizing: content-box;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 0.15rem 0.9rem;
+    border-radius: 999px;
+  }
+  /* La sección que se está viendo: en tinta, con una pastilla azul bajo el ícono. */
+  .pestanas-abajo [aria-current="page"],
+  .pestanas-mas-boton.activa {
+    color: var(--tinta);
+    font-weight: 700;
+  }
+  .pestanas-abajo [aria-current="page"] .icono,
+  .pestanas-mas-boton.activa .icono {
+    background: color-mix(in srgb, var(--cupula) 16%, transparent);
+    color: var(--cupula);
+  }
+  .pestanas-abajo > a:hover,
+  .pestanas-mas > a:hover,
+  .pestanas-mas-boton:hover {
+    background: none;
+    color: var(--tinta);
+  }
+  .pestanas-abajo a:focus-visible,
+  .pestanas-mas-boton:focus-visible {
+    outline: 3px solid var(--foco-halo);
+    outline-offset: -3px;
+  }
+  /* "Más": las otras secciones, en una tarjeta que sale sobre la barra. */
+  .pestanas-mas {
+    position: absolute;
+    right: 0.5rem;
+    bottom: calc(100% + 0.4rem);
+    display: grid;
+    min-width: 11rem;
+    padding: 0.3rem;
+    border: 1px solid var(--borde-flotante);
+    border-radius: var(--radio-control);
+    background: var(--superficie);
+    box-shadow: var(--sombra-flotante);
+  }
+  .pestanas-mas[hidden],
+  .pestanas-mas > a[hidden] {
+    display: none;
+  }
+  .pestanas-mas > a {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    gap: 0.7rem;
+    padding: 0.4rem 0.6rem;
+    font-size: var(--t-0);
+  }
+  .pestanas-mas > a .icono {
+    padding: 0;
+  }
+  .con-hoja .mapa-contenedor {
+    position: fixed;
+    inset: var(--alto-arriba) 0 0 0;
+    z-index: 1;
+    margin: 0;
+    border: 0;
+  }
+  .con-hoja .mapa-contenedor .mapa {
+    flex: 1;
+    height: auto;
+    min-height: 0;
+  }
+  /* El mapa ya ocupa la pantalla: "Ampliar" sobra (se baja el panel). */
+  .con-hoja .mapa .boton-ampliar {
+    display: none;
+  }
+  /* La leyenda de colores, justo encima del panel; con el panel alto no cabe. */
+  .con-hoja .leyenda {
+    bottom: calc(var(--hoja-visible, 0px) + var(--abajo-fijo) + 0.6rem);
+    transition: bottom 0.3s cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  .con-hoja[data-hoja="alta"] .leyenda,
+  .con-hoja[data-hoja="media"] .leyenda {
+    display: none;
+  }
+  /* Lo de la línea elegida (sentidos, variantes) flota sobre el mapa, justo encima del
+     panel, como en pantallas anchas. Solo con el panel abajo, que es cuando se mira el mapa. */
+  .con-hoja .panel-linea {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(var(--hoja-visible, 0px) + var(--abajo-fijo) + 0.6rem);
+    z-index: 2;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid var(--borde-flotante);
+    border-radius: var(--radio-control);
+    box-shadow: var(--sombra-flotante);
+  }
+  /* El aviso de "Cargando el mapa…", en la parte del mapa que el panel deja ver. */
+  .con-hoja .mapa-cargando {
+    padding-bottom: calc(var(--hoja-visible, 0px) + var(--abajo-fijo) + 1.5rem);
+  }
+  .con-hoja:not([data-hoja="baja"]) .panel-linea {
+    display: none;
+  }
+  .con-hoja .panel-linea .sentidos {
+    margin: -0.25rem -0.6rem;
+    padding: 0.25rem 0.6rem;
+  }
+  .con-hoja .columna {
+    display: block;
+    position: fixed;
+    top: calc(var(--alto-arriba) + 0.6rem);
+    right: 0;
+    bottom: var(--abajo-fijo);
+    left: 0;
+    z-index: 10;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 16px 16px 0 0;
+    background: var(--superficie);
+    box-shadow: 0 -2px 6px rgb(16 32 64 / 0.1), 0 -12px 32px rgb(16 32 64 / 0.14);
+    transform: translateY(var(--hoja-y, 50%));
+    transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.3, 1);
+    will-change: transform;
+  }
+  /* Mientras el dedo lo arrastra, el panel lo sigue sin retraso. */
+  .con-hoja .columna.arrastrando {
+    transition: none;
+  }
+  /* Solo con el panel entero se recorre su contenido; abajo, deslizar lo sube. */
+  .con-hoja:not([data-hoja="alta"]) .columna {
+    overflow-y: hidden;
+  }
+  .con-hoja .hoja-asa {
+    position: sticky;
+    top: 0;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: var(--alto-asa);
+    padding: 0;
+    border: 0;
+    background: var(--superficie);
+    cursor: grab;
+    touch-action: none;
+  }
+  .con-hoja .hoja-asa span {
+    width: 2.5rem;
+    height: 5px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tinta) 30%, transparent);
+  }
+  .con-hoja .hoja-asa:focus-visible {
+    outline: 3px solid var(--foco-halo);
+    outline-offset: -3px;
+  }
+  /* El asa es una franja fija arriba del panel; las pestañas quedan fijas bajo ella. */
+  .con-hoja .muro {
+    padding-top: 0.6rem;
+  }
+  .con-hoja .secciones {
+    top: var(--alto-asa);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .con-hoja .columna,
+    .con-hoja .leyenda {
+      transition: none;
+    }
   }
 }
 
@@ -4774,6 +5009,8 @@ button.lugar-fila[aria-pressed="true"] {
   .resumen,
   .resumen-nota,
   .secciones,
+  .pestanas-abajo,
+  .hoja-asa,
   .cuando,
   .solo-pantalla,
   .donde-llevar,

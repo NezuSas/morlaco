@@ -1740,17 +1740,247 @@ function colocarMapa() {
   const principal = document.querySelector(".disposicion");
   if (!mapa || !muro || !principal) return;
   const angosto = window.matchMedia("(max-width: 899px)");
-  const ubicar = () => {
-    if (angosto.matches) muro.after(mapa);
-    else principal.append(mapa);
+  // Con el panel sobre el mapa (.con-hoja), el mapa sale de la columna: el panel se mueve con
+  // transform y, dentro de él, el mapa fijo se movería también.
+  reubicarMapa = () => {
+    const enMuro = angosto.matches && !document.documentElement.classList.contains("con-hoja");
+    if (enMuro && mapa.previousElementSibling !== muro) muro.after(mapa);
+    else if (!enMuro && mapa.parentElement !== principal) principal.append(mapa);
   };
-  ubicar();
-  angosto.addEventListener("change", ubicar);
+  reubicarMapa();
+  angosto.addEventListener("change", reubicarMapa);
 }
+let reubicarMapa = () => {};
 
 function verMapaEnCelular() {
   if (!window.matchMedia("(max-width: 899px)").matches) return;
+  // Con el panel, se baja para que se vea el mapa; sin él, se sube la página hasta el mapa.
+  if (hoja.activa()) return hoja.poner("baja");
   document.querySelector(".mapa-contenedor")?.scrollIntoView({ behavior: SIN_MOVIMIENTO ? "auto" : "smooth", block: "start" });
+}
+
+// ---------- El panel sobre el mapa (celular) ----------
+/**
+ * En el celular, con una calle elegida, el mapa ocupa la pantalla y la columna (tu calle, las
+ * pestañas y sus secciones) va encima, en un panel que se arrastra entre tres alturas: "baja"
+ * (solo tu calle), "media" y "alta" (entero; solo así se recorre su contenido). Sin calle, o en
+ * pantallas anchas, todo sigue como página.
+ */
+const ALTURAS_HOJA = ["baja", "media", "alta"];
+const hoja = { activa: () => false, poner: () => {} };
+
+function prepararHoja(mapa) {
+  const raiz = document.documentElement;
+  const columna = document.querySelector(".columna");
+  const consulta = document.querySelector(".consulta");
+  const asa = columna?.querySelector(".hoja-asa");
+  if (!columna || !consulta || !asa) return;
+  const angosto = window.matchMedia("(max-width: 899px)");
+  const barraAbajo = document.querySelector(".pestanas-abajo");
+  let altura = "media";
+
+  /** Cuánto del panel se ve en cada altura, en px. */
+  const visibles = () => {
+    const total = columna.clientHeight;
+    const muro = consulta.querySelector(".muro");
+    // Abajo se ve tu calle entera (su nombre, cuándo pasa el recolector y sus botones).
+    const baja = Math.min(Math.max(muro ? muro.offsetHeight : 0, 120), total * 0.45);
+    const media = Math.max(total * 0.55, baja + 80);
+    return { baja, media, alta: total };
+  };
+  /** Cuánto baja el panel desde arriba en cada altura (0 = entero). */
+  const desplazamiento = (cual) => columna.clientHeight - visibles()[cual];
+
+  const aplicar = ({ mover = true } = {}) => {
+    const visible = visibles()[altura];
+    columna.style.setProperty("--hoja-y", `${desplazamiento(altura)}px`);
+    raiz.dataset.hoja = altura;
+    raiz.style.setProperty("--hoja-visible", `${visible}px`);
+    if (altura === "baja" && columna.scrollTop) {
+      reposando = true;
+      columna.scrollTop = 0;
+    }
+    const subir = altura !== "alta";
+    asa.setAttribute("aria-expanded", String(!subir));
+    asa.setAttribute("aria-label", t(subir ? "hojaSubir" : "hojaBajar"));
+    // Lo que el mapa centra o encuadra queda sobre el panel y la barra de abajo (con el panel
+    // entero, no importa).
+    if (mover && altura !== "alta") mapa.margenAbajo(visible + (barraAbajo?.offsetHeight ?? 0));
+  };
+
+  const activa = () => raiz.classList.contains("con-hoja");
+  const revisar = () => {
+    const debe = angosto.matches && consulta.classList.contains("con-respuesta");
+    if (debe === activa()) return;
+    raiz.classList.toggle("con-hoja", debe);
+    reubicarMapa();
+    mapa.modoHoja(debe);
+    if (debe) {
+      // Buscando otra calle, el panel entero (el buscador y sus sugerencias); si no, a la mitad.
+      altura = consulta.classList.contains("cambiando") ? "alta" : "media";
+      reposando = columna.scrollTop > 0;
+      columna.scrollTop = 0;
+      aplicar();
+    } else {
+      columna.style.removeProperty("--hoja-y");
+      raiz.style.removeProperty("--hoja-visible");
+      delete raiz.dataset.hoja;
+    }
+  };
+  hoja.activa = activa;
+  hoja.poner = (cual) => {
+    if (!activa() || !ALTURAS_HOJA.includes(cual)) return;
+    altura = cual;
+    aplicar();
+  };
+
+  new MutationObserver(() => {
+    revisar();
+    // "Cambiar de lugar" abre el buscador: el panel sube entero para escribir.
+    if (activa() && consulta.classList.contains("cambiando") && altura !== "alta") hoja.poner("alta");
+  }).observe(consulta, { attributes: true, attributeFilter: ["class"] });
+  angosto.addEventListener("change", revisar);
+  // El teclado, girar el teléfono o la letra grande cambian las alturas.
+  new ResizeObserver(() => activa() && aplicar({ mover: false })).observe(columna);
+  // Si algo lleva a un punto del panel (un botón que baja a un bloque, una pestaña) con el
+  // panel abajo, el panel sube entero: si no, el bloque quedaba fuera de la vista.
+  let reposando = false;
+  columna.addEventListener(
+    "scroll",
+    () => {
+      if (reposando) {
+        reposando = false;
+        return;
+      }
+      if (activa() && altura !== "alta" && columna.scrollTop > 0) hoja.poner("alta");
+    },
+    { passive: true },
+  );
+  // "Más" (Compartir por WhatsApp, Guardar como…) se abre hacia abajo: con el panel entero cabe.
+  $("mas-acciones")?.addEventListener("toggle", (e) => {
+    if (e.target.open && altura !== "alta") hoja.poner("alta");
+  });
+
+  // Arrastrar: con el dedo en cualquier parte del panel (o con el ratón en el asa).
+  let arrastre = null;
+  let recienArrastrado = false;
+  const empezar = (y, x, cuando, desdeAsa) => {
+    arrastre = { y0: y, x0: x, base: desplazamiento(altura), decidido: desdeAsa, vertical: desdeAsa, movido: false, velocidad: 0, ultimo: { y, cuando } };
+  };
+  /** Devuelve true si el gesto es del panel (y hay que impedir que la página lo use). */
+  const mover = (y, x, cuando) => {
+    if (!arrastre) return false;
+    const dy = y - arrastre.y0;
+    const dx = x - arrastre.x0;
+    if (!arrastre.decidido) {
+      if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return false;
+      arrastre.decidido = true;
+      // Es del panel si es vertical y el panel no está entero, o si está entero, arriba del
+      // todo, y se tira hacia abajo. Si no, es del contenido (recorrerlo o deslizar de lado).
+      arrastre.vertical = Math.abs(dy) > Math.abs(dx) && (altura !== "alta" || (columna.scrollTop <= 0 && dy > 0));
+    }
+    if (!arrastre.vertical) return false;
+    arrastre.movido = true;
+    columna.classList.add("arrastrando");
+    const y2 = Math.min(Math.max(arrastre.base + dy, 0), desplazamiento("baja"));
+    columna.style.setProperty("--hoja-y", `${y2}px`);
+    arrastre.velocidad = (y - arrastre.ultimo.y) / Math.max(cuando - arrastre.ultimo.cuando, 1);
+    arrastre.ultimo = { y, cuando };
+    return true;
+  };
+  const soltar = () => {
+    const fue = arrastre;
+    arrastre = null;
+    columna.classList.remove("arrastrando");
+    if (!fue?.movido) return;
+    // El "click" que el navegador manda al soltar no debe mover el panel otra vez.
+    recienArrastrado = true;
+    setTimeout(() => (recienArrastrado = false), 0);
+    const actual = parseFloat(columna.style.getPropertyValue("--hoja-y")) || 0;
+    // De arriba (alta) a abajo (baja), por cuánto baja el panel.
+    const orden = ALTURAS_HOJA.map((a) => ({ a, y: desplazamiento(a) })).sort((p, q) => p.y - q.y);
+    let destino;
+    if (fue.velocidad < -0.5) {
+      // Un gesto rápido hacia arriba va a la siguiente altura por encima.
+      destino = [...orden].reverse().find((o) => o.y < actual - 1) ?? orden[0];
+    } else if (fue.velocidad > 0.5) {
+      destino = orden.find((o) => o.y > actual + 1) ?? orden.at(-1);
+    } else {
+      destino = orden.reduce((p, q) => (Math.abs(q.y - actual) < Math.abs(p.y - actual) ? q : p));
+    }
+    altura = destino.a;
+    aplicar();
+  };
+
+  // El asa: tocarla sube un paso (desde arriba, baja del todo).
+  asa.addEventListener("click", () => {
+    if (recienArrastrado) return;
+    hoja.poner(altura === "alta" ? "baja" : ALTURAS_HOJA[ALTURAS_HOJA.indexOf(altura) + 1]);
+  });
+  columna.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!activa() || e.touches.length !== 1) {
+        arrastre = null;
+        return;
+      }
+      const d = e.touches[0];
+      empezar(d.clientY, d.clientX, e.timeStamp, e.target.closest(".hoja-asa") !== null);
+    },
+    { passive: true },
+  );
+  columna.addEventListener(
+    "touchmove",
+    (e) => {
+      const d = e.touches[0];
+      if (mover(d.clientY, d.clientX, e.timeStamp) && e.cancelable) e.preventDefault();
+    },
+    { passive: false },
+  );
+  columna.addEventListener("touchend", soltar);
+  columna.addEventListener("touchcancel", soltar);
+  asa.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || !activa()) return;
+    empezar(e.clientY, e.clientX, e.timeStamp, true);
+    asa.setPointerCapture(e.pointerId);
+  });
+  asa.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "touch") mover(e.clientY, e.clientX, e.timeStamp);
+  });
+  asa.addEventListener("pointerup", (e) => {
+    if (e.pointerType !== "touch") soltar();
+  });
+
+  // La barra de abajo: tocar una sección la abre y, con el panel abajo, lo sube a la mitad.
+  const botonMas = barraAbajo?.querySelector(".pestanas-mas-boton");
+  const menuMas = barraAbajo?.querySelector(".pestanas-mas");
+  const abrirMas = (si) => {
+    menuMas.hidden = !si;
+    botonMas.setAttribute("aria-expanded", String(si));
+  };
+  botonMas?.addEventListener("click", () => abrirMas(menuMas.hidden));
+  barraAbajo?.addEventListener("click", (e) => {
+    const enlace = e.target.closest('a[href^="#s-"]');
+    if (!enlace) return;
+    e.preventDefault();
+    abrirMas(false);
+    elegirPestana(enlace.getAttribute("href").slice(1), { desplazar: false, historial: true });
+    if (altura === "baja") hoja.poner("media");
+    // Con el panel entero y leído más abajo, la sección nueva empieza desde su título.
+    const respuesta = $("respuesta");
+    if (altura === "alta" && columna.scrollTop > respuesta.offsetTop) columna.scrollTop = respuesta.offsetTop;
+  });
+  document.addEventListener("pointerdown", (e) => {
+    if (menuMas && !menuMas.hidden && !e.target.closest(".pestanas-mas, .pestanas-mas-boton")) abrirMas(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuMas && !menuMas.hidden) {
+      abrirMas(false);
+      botonMas.focus();
+    }
+  });
+
+  revisar();
 }
 
 /**
@@ -2318,6 +2548,8 @@ function pintarAire(estacion, { uv = null, clima = null, lluvia = null, solHoy =
   const hay = Boolean(estacion || uv || clima || lluvia || solHoy);
   $("s-aire").hidden = !hay;
   $("nav-aire").hidden = !hay;
+  const aireAbajo = document.querySelector('.pestanas-abajo a[href="#s-aire"]');
+  if (aireAbajo) aireAbajo.hidden = !hay;
   if (!hay) return;
 
   const horaDe = (fecha) =>
@@ -2478,7 +2710,7 @@ const PESTANA_PEDIDA = new URLSearchParams(location.search).get("ver");
 const SECCIONES_DE = { "s-cortes": ["s-luz", "s-agua"] };
 const PESTANA_DE = { "s-luz": "s-cortes", "s-agua": "s-cortes" };
 
-function elegirPestana(id, { desplazar = true, foco = false } = {}) {
+function elegirPestana(id, { desplazar = true, foco = false, historial = false } = {}) {
   const enlaces = [...document.querySelectorAll(".secciones a")];
   // Una ficha o un enlace antiguo (?ver=agua) pide una sección que vive dentro de una pestaña.
   const pedida = id;
@@ -2500,7 +2732,17 @@ function elegirPestana(id, { desplazar = true, foco = false } = {}) {
   const direccion = new URL(location.href);
   if (id === "s-resumen") direccion.searchParams.delete("ver");
   else direccion.searchParams.set("ver", id.slice(2));
-  history.replaceState(history.state, "", direccion);
+  // Como en las apps: desde el resumen, abrir otra sección deja una entrada en el historial,
+  // y "atrás" (el botón del teléfono) vuelve al resumen en vez de salir de Morlaco. Entre
+  // secciones no se apila nada: atrás siempre lleva al resumen, de un solo toque.
+  const enSeccion = history.state?.seccion === true;
+  if (historial && !enSeccion && id !== "s-resumen") {
+    history.pushState({ ...history.state, morlaco: true, seccion: true }, "", direccion);
+  } else if (historial && enSeccion && id === "s-resumen") {
+    history.back(); // el "popstate" muestra el resumen
+  } else {
+    history.replaceState(history.state, "", direccion);
+  }
   // Si se estaba leyendo más abajo (la barra quedó fija arriba), la nueva sección empieza
   // desde su título y no a media página.
   const barra = document.querySelector(".secciones");
@@ -2509,10 +2751,27 @@ function elegirPestana(id, { desplazar = true, foco = false } = {}) {
     panel.scrollIntoView({ behavior: "auto", block: "start" });
   }
   mostrarRutaSiToca();
+  marcarPestanasAbajo(id);
   // Si se pidió la segunda sección de la pestaña (el agua), se baja hasta ella.
   if (desplazar && pedida !== id && pedida !== (SECCIONES_DE[id] ?? [])[0]) {
     document.getElementById(pedida)?.scrollIntoView({ behavior: "auto", block: "nearest" });
   }
+}
+
+/** En la barra de abajo (celular), marca la sección que se está viendo; "Más", si es una suya. */
+function marcarPestanasAbajo(id) {
+  const barra = document.querySelector(".pestanas-abajo");
+  if (!barra) return;
+  // Aire solo existe cuando hay datos de la EMOV: la barra hace lo mismo que la pestaña.
+  barra.querySelector('a[href="#s-aire"]').hidden = $("nav-aire").hidden;
+  let enMas = false;
+  for (const a of barra.querySelectorAll("a")) {
+    const activa = a.getAttribute("href") === `#${id}`;
+    if (activa) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+    if (activa && a.closest(".pestanas-mas")) enMas = true;
+  }
+  barra.querySelector(".pestanas-mas-boton").classList.toggle("activa", enMas);
 }
 
 /** Tocar una pestaña o una ficha del resumen abre esa sección, sin tocar la dirección (#lat,lon). */
@@ -2520,7 +2779,7 @@ function irASeccion(evento) {
   const enlace = evento.target.closest('a[href^="#s-"]');
   if (!enlace) return;
   evento.preventDefault();
-  elegirPestana(enlace.getAttribute("href").slice(1));
+  elegirPestana(enlace.getAttribute("href").slice(1), { historial: true });
 }
 
 /** Con el teclado, las flechas pasan de una pestaña a otra (como en cualquier lista de pestañas). */
@@ -2579,7 +2838,7 @@ function deslizarEntreSecciones(zona) {
       const destino = enlaces[actual + (dx < 0 ? 1 : -1)];
       if (actual < 0 || !destino) return;
       const id = destino.getAttribute("href").slice(1);
-      elegirPestana(id);
+      elegirPestana(id, { historial: true });
       // La sección entra desde el lado hacia el que se deslizó, para que se note el cambio.
       if (SIN_MOVIMIENTO) return;
       for (const seccion of zona.querySelectorAll(":scope > section:not(.fuera-de-pestana)")) {
@@ -3543,6 +3802,7 @@ async function iniciar() {
     horario: horarioTranvia(datosTranvia),
     velocidad: datosTranvia?.velocidad_kmh,
   });
+  prepararHoja(mapa);
   pintarBasuraManual(basura, diasFeriado);
 
   $("buscar").addEventListener("submit", async (evento) => {
@@ -3903,6 +4163,31 @@ async function iniciar() {
       .join(": "));
   new MutationObserver(copiarLugar).observe($("punto-nombre"), { childList: true, characterData: true, subtree: true });
   copiarLugar();
+  // "Atrás" (o "adelante") entre secciones: se muestra la de la dirección. El punto es siempre
+  // el de ahora: si la entrada anterior era de otra calle, no se vuelve a ella (la dirección
+  // se corrige antes de que llegue el "hashchange", que así no hace nada).
+  // Las entradas del historial que pone Morlaco llevan la marca "morlaco". Una sin ella es un
+  // enlace a otra calle (#lat,lon) recién abierto: de eso se encarga el "hashchange".
+  history.replaceState({ ...history.state, morlaco: true }, "");
+  // Al volver atrás, el navegador devolvía la página adonde estaba y cortaba lo que se estaba
+  // desplazando (el buscador al cambiar de lugar): de dónde se ve cada sección lo decide Morlaco.
+  history.scrollRestoration = "manual";
+  window.addEventListener("popstate", (evento) => {
+    if (!evento.state?.morlaco) {
+      history.replaceState({ ...history.state, morlaco: true }, "");
+      return;
+    }
+    if (!puntoActual) return;
+    const direccion = new URL(location.href);
+    direccion.hash = hashDesdePunto(puntoActual);
+    history.replaceState(history.state, "", direccion);
+    const ver = direccion.searchParams.get("ver");
+    const id = ver ? `s-${ver}` : "s-resumen";
+    // Si ya se ve (tocar "Resumen" vuelve atrás y lo muestra enseguida), no se toca nada: volver
+    // a elegirla movería la barra de pestañas y cortaría lo que se estaba desplazando.
+    if (document.querySelector(".secciones a[aria-selected='true']")?.getAttribute("href") === `#${id}`) return;
+    elegirPestana(id, { desplazar: false });
+  });
   window.addEventListener("morlaco:mapa-cerrado", () => {
     history.replaceState(history.state, "", puntoActual ? hashDesdePunto(puntoActual) : location.pathname);
   });
