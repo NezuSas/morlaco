@@ -1,4 +1,5 @@
 import json
+import urllib.error
 
 import pytest
 from test_trazados import _zip_shapefile
@@ -133,7 +134,8 @@ def _entidad_ide(linea, nombre, direccion):
     }  # fmt: skip
 
 
-def test_obtener_consulta_la_api_de_ckan():
+def _descargador(ide=None, publicadas=None):
+    """Un portal falso. `ide` reemplaza la respuesta de la IDE (una excepción para que falle)."""
     contenidos = {"rutas": RUTAS, "recorridos": RECORRIDOS, "paradas": PARADAS}
     shapefile_zip = _zip_shapefile(
         [
@@ -163,7 +165,13 @@ def test_obtener_consulta_la_api_de_ckan():
         if url == trazados.CALLES:
             return b'{"features": []}'  # sin calles: los alargues quedan como vienen
         if url in capas_ide:
+            if isinstance(ide, Exception):
+                raise ide
             return capas_ide[url]
+        if url == trazados.LINEAS_PUBLICADAS and publicadas is not None:
+            if isinstance(publicadas, Exception):
+                raise publicadas
+            return publicadas
         for clave, identificador in buses.DATASETS.items():
             if url.endswith(f"package_show?id={identificador}"):
                 paquete = {
@@ -182,6 +190,11 @@ def test_obtener_consulta_la_api_de_ckan():
                 return contenidos[clave].encode("cp1252")
         raise AssertionError(f"URL inesperada: {url}")
 
+    return falso
+
+
+def test_obtener_consulta_la_api_de_ckan():
+    falso = _descargador()
     resultado = buses.obtener(falso)
     assert resultado.resumen == {
         "trazados": 1 + 2 * len(trazados.LINEAS_IDE),
@@ -202,3 +215,38 @@ def test_obtener_consulta_la_api_de_ckan():
     for linea in trazados.LINEAS_IDE:
         de_ide = [f["properties"] for f in lineas["features"] if f["properties"]["linea"] == linea]
         assert [(p["sentido"], p["fuente"]) for p in de_ide] == [("ida", "ide"), ("retorno", "ide")]
+
+
+def _publicadas(*lineas):
+    return json.dumps({"features": [
+        {"type": "Feature", "properties": {"linea": linea, "tipo": "linea", "sentido": sentido,
+         "fuente": "ide", "hacia": sentido}, "geometry": {"type": "LineString",
+         "coordinates": [[-79.0, -2.9], [-78.99, -2.89]]}}
+        for linea in lineas for sentido in ("ida", "retorno")
+    ]}).encode()  # fmt: skip
+
+
+def test_si_la_ide_no_responde_usa_los_trazados_publicados(capsys):
+    caida = urllib.error.URLError("ide.cuenca.gob.ec: [Errno 110] Connection timed out")
+    resultado = buses.obtener(_descargador(caida, _publicadas(*trazados.LINEAS_IDE)))
+    lineas = resultado.archivos["buses/lineas.geojson"]
+    assert lineas["metadata"]["ide_sin_respuesta"] == list(trazados.LINEAS_IDE)
+    for linea in trazados.LINEAS_IDE:
+        de_ide = [f["properties"] for f in lineas["features"] if f["properties"]["linea"] == linea]
+        assert [p["sentido"] for p in de_ide] == ["ida", "retorno"]
+    assert "la IDE no responde" in capsys.readouterr().err
+
+
+def test_si_la_ide_no_responde_y_no_hay_publicados_falla_con_el_error_de_la_ide():
+    caida = urllib.error.URLError("ide.cuenca.gob.ec: timed out")
+    with pytest.raises(urllib.error.URLError, match="ide.cuenca.gob.ec"):
+        buses.obtener(_descargador(caida, urllib.error.URLError("sin red")))
+    with pytest.raises(urllib.error.URLError, match="ide.cuenca.gob.ec"):
+        buses.obtener(_descargador(caida, _publicadas("99")))
+
+
+def test_un_error_de_datos_de_la_ide_no_se_tapa_con_los_publicados():
+    with pytest.raises(urllib.error.HTTPError):
+        buses.obtener(_descargador(
+            urllib.error.HTTPError("u", 400, "Bad Request", None, None), _publicadas("4", "27")
+        ))  # fmt: skip

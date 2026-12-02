@@ -346,7 +346,8 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   [IDE del Municipio](https://ide.cuenca.gob.ec/geoserver/ows?service=WFS&request=GetCapabilities) (capas
   `ide:dmt_linea4` y `ide:dmt_linea27`), que coinciden con el recorrido de abril de 2026: la 4 pasa por el Mall
   del Río y el IESS (la del shapefile, por la Feria Libre) y la 27 sube por la Tarqui hasta la Pío Bravo (la del
-  shapefile se desvía por la Estévez de Toral).
+  shapefile se desvía por la Estévez de Toral). Si la IDE no responde, esas dos líneas se quedan con el trazado
+  ya publicado y el resto de buses se actualiza igual.
 - **Calles (OpenStreetMap).** Se descargan con la API Overpass todas las vías con nombre de la ciudad, se
   agrupan por nombre y se simplifica su trazado con 4 m de tolerancia. Overpass a veces está saturado o no
   responde a los servidores de GitHub: si el principal (overpass-api.de) falla, se prueba con sus espejos

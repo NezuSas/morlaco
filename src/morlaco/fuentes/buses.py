@@ -17,6 +17,7 @@ import csv
 import io
 import json
 import re
+import sys
 from typing import Any
 from urllib.parse import urlencode
 
@@ -200,6 +201,38 @@ def _paquete(descargar: red.Descargador, identificador: str) -> dict[str, Any]:
     return respuesta["result"]
 
 
+def _trazado_ide(
+    descargar: red.Descargador, linea: str, publicadas: list[bytes]
+) -> list[dict[str, Any]] | None:
+    """Los trazados de una línea en la IDE, o None si la IDE no responde y hay que usar los
+    ya publicados (que quedan en `publicadas`).
+
+    La IDE es un extra: que no responda no debe tumbar rutas, horarios y paradas. Si los
+    publicados tampoco se pueden bajar o no traen la línea, se lanza el error de la IDE."""
+    url = trazados.url_ide(linea)
+    try:
+        if descargar is red.descargar:
+            return trazados.parsear_ide(red.descargar(url, timeout=45, intentos=2))
+        return trazados.parsear_ide(descargar(url))
+    except Exception as error:
+        if not red.es_error_de_red(error):
+            raise
+        try:
+            if not publicadas:
+                publicadas.append(descargar(trazados.LINEAS_PUBLICADAS))
+            hay = trazados.ide_publicada(publicadas[0], linea)
+        except Exception:
+            hay = []
+        if not hay:
+            raise error from None
+        print(
+            f"[aviso] buses: la IDE no responde ({error}); la línea {linea} queda con su "
+            "trazado ya publicado",
+            file=sys.stderr,
+        )
+        return None
+
+
 def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
     fuentes = {}
     paquetes = {}
@@ -223,10 +256,16 @@ def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
         },
         "features": trazados.parsear_shapefile(descargar(recurso_zip["url"])),
     }
+    publicadas: list[bytes] = []  # se descargan una sola vez, si hacen falta
+    sin_ide = []
     for linea in trazados.LINEAS_IDE:
-        lineas["features"] = trazados.reemplazar_lineas(
-            lineas["features"], trazados.parsear_ide(descargar(trazados.url_ide(linea)))
-        )
+        nuevas = _trazado_ide(descargar, linea, publicadas)
+        if nuevas is None:
+            sin_ide.append(linea)
+            nuevas = trazados.ide_publicada(publicadas[0], linea)
+        lineas["features"] = trazados.reemplazar_lineas(lineas["features"], nuevas)
+    if sin_ide:
+        lineas["metadata"]["ide_sin_respuesta"] = sin_ide
     # Los alargues que no tocan su línea se unen a ella por las calles (índice de Morlaco).
     # Sin el índice, se publican como vienen: la página no dibuja los que quedan sueltos.
     try:

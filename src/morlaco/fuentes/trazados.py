@@ -47,6 +47,8 @@ IDE_PAGINA = f"{IDE_WFS}?service=WFS&request=GetCapabilities"
 LINEAS_IDE = ("4", "27")
 # El índice de calles de Morlaco (OpenStreetMap), para unir los alargues sueltos a su línea.
 CALLES = "https://nezusas.github.io/morlaco/datos/calles/calles.geojson"
+# Los trazados ya publicados: si la IDE no responde, sus líneas se toman de aquí.
+LINEAS_PUBLICADAS = "https://nezusas.github.io/morlaco/datos/buses/lineas.geojson"
 _ORDEN_TIPO = {"linea": 0, "alimentador": 1, "tranvia": 2, "alargue": 3}
 
 
@@ -220,6 +222,17 @@ def parsear_ide(contenido: bytes) -> list[dict[str, Any]]:
             }
         )
     return entidades
+
+
+def ide_publicada(contenido: bytes, linea: str) -> list[dict[str, Any]]:
+    """Los trazados de la IDE de una línea tal como se publicaron la última vez."""
+    return [
+        f
+        for f in json.loads(contenido).get("features", [])
+        if f.get("properties", {}).get("linea") == linea
+        and f["properties"].get("tipo") == "linea"
+        and f["properties"].get("fuente") == "ide"
+    ]
 
 
 def reemplazar_lineas(
