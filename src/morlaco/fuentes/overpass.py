@@ -48,7 +48,8 @@ def consultar(consulta: str, descargar: red.Descargador = red.descargar) -> byte
 
     Con el descargador de verdad, el principal se reintenta una vez y los espejos se prueban
     una sola vez cada uno (si no, una caída de todos tardaría más que la tarea entera). Si
-    ninguno responde, se lanza el error del principal: es el que importa revisar.
+    ninguno responde, se lanza el error del principal (del mismo tipo, para que la tarea sepa
+    si reintentar), con lo que dijo cada espejo al final del mensaje.
     """
     errores: list[BaseException] = []
     for i, servidor in enumerate(SERVIDORES):
@@ -65,4 +66,30 @@ def consultar(consulta: str, descargar: red.Descargador = red.descargar) -> byte
             if not _vale_otro_servidor(error):
                 raise
             errores.append(error)
-    raise errores[0]
+    raise _con_los_espejos(errores[0], errores[1:]) from errores[0]
+
+
+def _texto(error: BaseException) -> str:
+    if isinstance(error, urllib.error.HTTPError):
+        return f"HTTP {error.code} {error.msg}"
+    if isinstance(error, urllib.error.URLError):
+        return str(error.reason)
+    return str(error)
+
+
+def _con_los_espejos(principal: BaseException, espejos: list[BaseException]) -> BaseException:
+    """El error del principal, con lo que respondió cada espejo (en diciembre de 2026 el
+    principal no respondía a GitHub y no se veía que los espejos se quedaban sin tiempo)."""
+    if not espejos:
+        return principal
+    texto = f"{_texto(principal)} (espejos: {'; '.join(_texto(e) for e in espejos)})"
+    if isinstance(principal, urllib.error.HTTPError):
+        return urllib.error.HTTPError(
+            principal.filename, principal.code, texto, principal.hdrs, None
+        )
+    if isinstance(principal, urllib.error.URLError):
+        return urllib.error.URLError(texto)
+    try:
+        return type(principal)(texto)
+    except Exception:
+        return principal

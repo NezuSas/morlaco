@@ -66,7 +66,25 @@ def test_si_ninguno_responde_se_lanza_el_error_del_principal():
 
     with pytest.raises(urllib.error.URLError) as atrapado:
         overpass.consultar("x", falso)
-    assert atrapado.value is errores[0]
+    # Del mismo tipo que el del principal, que va primero, y con lo que dijo cada espejo.
+    assert atrapado.value.__cause__ is errores[0]
+    mensaje = str(atrapado.value)
+    assert mensaje.index("falla 0") < mensaje.index("espejos")
+    for i in range(1, len(overpass.SERVIDORES)):
+        assert f"falla {i}" in mensaje
+
+
+def test_un_espejo_con_http_error_tambien_sale_en_el_mensaje():
+    espejo = urllib.error.HTTPError("u", 504, "Gateway Time-out", None, None)
+    llamadas = iter([urllib.error.URLError("red inalcanzable")] + [espejo] * 3)
+
+    def falso(url):
+        raise next(llamadas)
+
+    with pytest.raises(urllib.error.URLError) as atrapado:
+        overpass.consultar("x", falso)
+    assert "red inalcanzable" in str(atrapado.value)
+    assert "HTTP 504 Gateway Time-out" in str(atrapado.value)
 
 
 def test_un_error_de_la_consulta_no_se_disimula_con_otro_servidor():

@@ -25,8 +25,10 @@ DIAS_SERVICIOS = 5  # aviso si un feriado está a menos de esto y no tiene anota
 # Fuentes que cambian poco y a veces no responden a los servidores de GitHub: si fallan, la
 # página sigue con su último dato bueno y solo se avisa cuando ese dato pasa de estos días.
 # (Cuenca en Datos, de donde salen los buses, se dejó de poder descargar desde GitHub en
-# noviembre de 2026 y sus datos llevaban meses sin cambiar.)
-DIAS_TOLERANCIA_FUENTE = {"buses": 21}
+# noviembre de 2026 y sus datos llevaban meses sin cambiar. Movilidad, de OpenStreetMap: su
+# consulta es pesada y solo la aguanta el servidor principal de Overpass, que a veces no
+# responde a GitHub; las ciclovías y los puntos de carga cambian poco de un día a otro.)
+DIAS_TOLERANCIA_FUENTE = {"buses": 21, "movilidad": 7}
 
 
 def falla_tolerada(nombre: str, entrada: dict[str, Any], hoy: date) -> bool:

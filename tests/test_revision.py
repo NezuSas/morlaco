@@ -208,3 +208,7 @@ def test_falla_tolerada_solo_para_fuentes_con_tolerancia_y_datos_recientes():
     assert not revision.falla_tolerada("buses", viejo, hoy)
     assert not revision.falla_tolerada("buses", {"ok": False, "error": "x"}, hoy)
     assert not revision.falla_tolerada("tranvia", reciente, hoy)
+    # Movilidad aguanta una semana: con datos de hace 6 días sí, con los de hace 12 no.
+    hace_6_dias = {"ok": False, "actualizado": "2026-11-25T08:00:00+00:00", "error": "x"}
+    assert revision.falla_tolerada("movilidad", hace_6_dias, hoy)
+    assert not revision.falla_tolerada("movilidad", reciente, hoy)

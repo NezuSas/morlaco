@@ -356,7 +356,10 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   `morlaco actualizar calles`.
 - **BiciPública, ciclovías y carga eléctrica (OpenStreetMap).** El portal municipal también las publica, pero sus
   versiones actuales vienen en archivos RAR (que necesitan un programa aparte) y los puntos de carga solo como
-  enlace a un mapa externo. OpenStreetMap las tiene en un formato abierto y al día.
+  enlace a un mapa externo. OpenStreetMap las tiene en un formato abierto y al día. Su consulta a Overpass
+  es pesada y los espejos no la aguantan: si el principal no responde a GitHub, la página sigue con los
+  datos anteriores y la tarea solo lo marca como advertencia durante 7 días (el error dice qué contestó
+  cada servidor).
 - **Farmacias de turno (ARCSA).** Se leen del PDF mensual de Azuay. La tabla tiene celdas combinadas y textos
   partidos que Morlaco reconstruye, y **errores de la propia fuente**: años mal escritos (que se corrigen),
   farmacias de otros cantones listadas como de Cuenca (se descartan las que nombran otro cantón) y teléfonos
