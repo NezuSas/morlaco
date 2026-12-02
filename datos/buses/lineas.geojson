@@ -9,6 +9,10 @@
     "licencia": "Creative Commons Non-Commercial (Cualquiera)",
     "nota": "Trazado publicado por el municipio en septiembre de 2022; algunas líneas han cambiado desde entonces. Las líneas 4 y 27 se toman de la IDE del Municipio, que coincide con el recorrido de 2026. Simplificado con 4 m de tolerancia.",
     "ide": "https://ide.cuenca.gob.ec/geoserver/ows?service=WFS&request=GetCapabilities",
+    "ide_sin_respuesta": [
+      "4",
+      "27"
+    ],
     "alargues_unidos_por_calles": [
       "8 ida Dolorosa (2060 m)",
       "8 retorno Dolorosa (2075 m)"
