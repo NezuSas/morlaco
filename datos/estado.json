@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-02T14:32:34+00:00",
+    "actualizado": "2026-12-02T15:01:13+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -15,7 +15,7 @@
   },
   "buses": {
     "ok": true,
-    "actualizado": "2026-12-02T14:22:50+00:00",
+    "actualizado": "2026-12-02T14:57:25+00:00",
     "archivos": [
       "buses/lineas.geojson",
       "buses/paradas.geojson",
@@ -42,7 +42,7 @@
   },
   "calles": {
     "ok": true,
-    "actualizado": "2026-12-02T14:26:18+00:00",
+    "actualizado": "2026-12-02T14:58:00+00:00",
     "archivos": [
       "calles/calles.geojson",
       "ciudad/barrios.json",
@@ -59,7 +59,7 @@
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-12-02T14:32:38+00:00",
+    "actualizado": "2026-12-02T15:01:23+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -73,7 +73,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-02T14:32:25+00:00",
+    "actualizado": "2026-12-02T14:59:52+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -85,7 +85,7 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-12-02T14:32:42+00:00",
+    "actualizado": "2026-12-02T15:01:31+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
@@ -95,7 +95,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-12-02T14:19:29+00:00",
+    "actualizado": "2026-12-02T14:53:44+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -109,8 +109,8 @@
     }
   },
   "movilidad": {
-    "ok": false,
-    "actualizado": "2026-12-01T16:31:14+00:00",
+    "ok": true,
+    "actualizado": "2026-12-02T14:59:45+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
       "movilidad/carga.geojson",
@@ -118,15 +118,13 @@
     ],
     "resumen": {
       "bicicletas": 21,
-      "carga": 12,
-      "ciclovias": 174
-    },
-    "ultimo_intento": "2026-12-02T14:40:46+00:00",
-    "error": "URLError: <urlopen error overpass-api.de: [Errno 101] Network is unreachable>"
+      "carga": 11,
+      "ciclovias": 173
+    }
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-02T14:19:19+00:00",
+    "actualizado": "2026-12-02T14:53:23+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -155,7 +153,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-02T14:32:28+00:00",
+    "actualizado": "2026-12-02T15:00:30+00:00",
     "archivos": [
       "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"
