@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-07T03:48:01+00:00",
+    "actualizado": "2026-12-07T22:15:43+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -15,7 +15,7 @@
   },
   "buses": {
     "ok": true,
-    "actualizado": "2026-12-02T14:57:25+00:00",
+    "actualizado": "2026-12-07T22:13:57+00:00",
     "archivos": [
       "buses/lineas.geojson",
       "buses/paradas.geojson",
@@ -42,7 +42,7 @@
   },
   "calles": {
     "ok": true,
-    "actualizado": "2026-12-02T14:58:00+00:00",
+    "actualizado": "2026-12-07T22:14:45+00:00",
     "archivos": [
       "calles/calles.geojson",
       "ciudad/barrios.json",
@@ -50,8 +50,8 @@
       "ciudad/salud.json"
     ],
     "resumen": {
-      "calles": 2836,
-      "tramos": 6780,
+      "calles": 2833,
+      "tramos": 6793,
       "barrios": 366,
       "salud": 44,
       "farmacias": 345
@@ -59,7 +59,7 @@
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-12-02T15:01:23+00:00",
+    "actualizado": "2026-12-07T22:15:50+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -73,7 +73,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-05T17:13:52+00:00",
+    "actualizado": "2026-12-07T22:15:37+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -85,7 +85,7 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-12-02T15:01:31+00:00",
+    "actualizado": "2026-12-07T22:15:58+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
@@ -95,7 +95,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-12-05T17:13:45+00:00",
+    "actualizado": "2026-12-07T22:10:33+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -110,7 +110,7 @@
   },
   "movilidad": {
     "ok": true,
-    "actualizado": "2026-12-02T14:59:45+00:00",
+    "actualizado": "2026-12-07T22:15:31+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
       "movilidad/carga.geojson",
@@ -118,13 +118,13 @@
     ],
     "resumen": {
       "bicicletas": 21,
-      "carga": 11,
-      "ciclovias": 173
+      "carga": 12,
+      "ciclovias": 174
     }
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-05T17:13:28+00:00",
+    "actualizado": "2026-12-07T22:10:15+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -153,7 +153,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-05T17:22:55+00:00",
+    "actualizado": "2026-12-07T22:15:41+00:00",
     "archivos": [
       "buses/tranvia.geojson"
     ],
