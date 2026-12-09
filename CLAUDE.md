@@ -27,7 +27,10 @@ Las pruebas no tocan la red. Para bajar una fuente de verdad: `morlaco actualiza
 - Un corte de agua sin confirmar se muestra «por confirmar» (desde `datos/agua/avisos.json`);
   en `datos/manual/agua.json` solo van cortes leídos y confirmados.
 - Lo manual (`datos/manual/`) va en español e inglés y siempre con su fuente.
-- Los cambios de datos a mano van en un PR que aprueba una persona. Nunca escribir claves.
+- Los cambios de datos a mano necesitan que una persona los apruebe. Si Oscar lo pide en el chat,
+  esa es la aprobación y el cambio va directo a `main`, sin PR. Lo que corre solo (las skills
+  `corte-de-agua` y `revisar-farmacias`, la revisión diaria) abre un PR para que una persona lo
+  revise. Nunca escribir claves.
 - GitHub Actions (`.github/workflows/actualizar-datos.yml`) actualiza los datos solo, abre un
   issue `corte-agua` por cada nota de corte de agua y mantiene el issue `revisar-datos`.
   Se queda así.
