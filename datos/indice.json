@@ -298,7 +298,7 @@
       "formato": "JSON",
       "tema": "transporte",
       "titulo": "Cierres de vías y desvíos anunciados en la prensa",
-      "descripcion": "Notas de prensa de las últimas tres semanas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la app Cuenca hoy las muestra con su título y su enlace.",
+      "descripcion": "Notas de prensa de las últimas tres semanas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la app Cuenca Hoy las muestra con su título y su enlace.",
       "campos": {
         "avisos[]": "publicado, titulo, enlace, resumen, menciona_emov y, si la nota los dice, fecha, desde y hasta (null si no)"
       },
@@ -309,7 +309,7 @@
       "url": "https://nezusas.github.io/morlaco/datos/movilidad/cierres.json",
       "en": {
         "titulo": "Road closures and detours reported in the press",
-        "descripcion": "Recent press articles whose headline announces a road closure or a detour in Cuenca. Not reviewed: the Cuenca hoy app shows them with their headline and link.",
+        "descripcion": "Recent press articles whose headline announces a road closure or a detour in Cuenca. Not reviewed: the Cuenca Hoy app shows them with their headline and link.",
         "frecuencia": "daily",
         "campos": {
           "avisos[]": "publicado, titulo, enlace, resumen, menciona_emov and, if the article says so, fecha, desde and hasta (null otherwise)"
@@ -352,7 +352,7 @@
       "formato": "JSON",
       "tema": "agua",
       "titulo": "Avisos de cortes de agua por confirmar",
-      "descripcion": "Notas de prensa de las últimas tres semanas cuyo título anuncia un corte de agua. Sin revisar: la app Cuenca hoy muestra como «por confirmar» las que citan a ETAPA; los cortes revisados están en manual/agua.json.",
+      "descripcion": "Notas de prensa de las últimas tres semanas cuyo título anuncia un corte de agua. Sin revisar: la app Cuenca Hoy muestra como «por confirmar» las que citan a ETAPA; los cortes revisados están en manual/agua.json.",
       "campos": {
         "avisos[]": "publicado, titulo, enlace, resumen, menciona_etapa y, si la nota los dice, fecha, desde y hasta del corte (null si no)"
       },
@@ -363,7 +363,7 @@
       "url": "https://nezusas.github.io/morlaco/datos/agua/avisos.json",
       "en": {
         "titulo": "Water cut notices to confirm",
-        "descripcion": "Press articles from the last three weeks whose headline announces a water cut. Not reviewed: the Cuenca hoy app shows the ones that quote ETAPA as 'to be confirmed'; reviewed cuts are in manual/agua.json.",
+        "descripcion": "Press articles from the last three weeks whose headline announces a water cut. Not reviewed: the Cuenca Hoy app shows the ones that quote ETAPA as 'to be confirmed'; reviewed cuts are in manual/agua.json.",
         "frecuencia": "daily",
         "campos": {
           "avisos[]": "published, title, link, summary, whether it mentions ETAPA and, when the article states them, date and hours of the cut (fecha, desde, hasta; null otherwise)"

@@ -1,4 +1,4 @@
-// Cartel para imprimir: el código QR que invita a la app Cuenca hoy y, si se elige, el horario de la basura
+// Cartel para imprimir: el código QR que invita a la app Cuenca Hoy y, si se elige, el horario de la basura
 // de una zona. Se imprime en español o en inglés, siempre con una línea en el otro idioma.
 
 import { horaLegible, nombreDia } from "./logica.js";

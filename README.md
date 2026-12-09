@@ -3,7 +3,7 @@
   Morlaco
 </h1>
 
-<h3 align="center">La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, Ecuador: la app Cuenca hoy y sus datos abiertos.</h3>
+<h3 align="center">La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, Ecuador: la app Cuenca Hoy y sus datos abiertos.</h3>
 
 <p align="center">
   <a href="https://nezusas.github.io/morlaco/web/"><b>Conocer la app</b></a> |
@@ -14,7 +14,7 @@
 
 <table>
   <tr>
-    <td width="25%"><img src="web/portada/dia-hoy.webp" alt="La pantalla Hoy de Cuenca hoy: cuándo pasa el camión de la basura, su parada de bus con las líneas que pasan y la farmacia de turno más cercana"></td>
+    <td width="25%"><img src="web/portada/dia-hoy.webp" alt="La pantalla Hoy de Cuenca Hoy: cuándo pasa el camión de la basura, su parada de bus con las líneas que pasan y la farmacia de turno más cercana"></td>
     <td width="25%"><img src="web/portada/dia-basura.webp" alt="La semana de la basura: qué días pasa el camión y qué bolsa sacar cada día"></td>
     <td width="25%"><img src="web/portada/dia-buses.webp" alt="Las líneas de bus cerca de su parada, con cada cuánto pasan y su primer y último bus"></td>
     <td width="25%"><img src="web/portada/noche-avisos.webp" alt="Los avisos de la semana en modo oscuro: cortes, feriados y cierres de vías"></td>
@@ -25,7 +25,7 @@ Morlaco reúne en un solo lugar lo que hoy hay que buscar en seis sitios distint
 cuándo pasa el camión de la basura, si van a cortar el agua o la luz, qué farmacia está de turno, qué bus
 sirve y cómo está el aire. Tiene tres partes:
 
-- **La app Cuenca hoy**, para Android. Muy pronto en Google Play. Su código está en un repositorio aparte, privado; usa los datos de este.
+- **La app Cuenca Hoy**, para Android. Muy pronto en Google Play. Su código está en un repositorio aparte, privado; usa los datos de este.
 - **Los datos abiertos**, en [`datos/`](datos/): archivos que se actualizan solos cada día y que cualquiera
   puede usar.
 - **La web**, en [`web/`](web/): la portada que invita a usar la app, la página de datos abiertos, un cartel
@@ -41,7 +41,7 @@ fuentes públicas y quedan aquí, abiertos.
 
 **Para usar la app y la web**
 
-- [La app Cuenca hoy](#la-app-cuenca-hoy)
+- [La app Cuenca Hoy](#la-app-cuenca-hoy)
 - [La web](#la-web)
 - [Privacidad](#privacidad)
 - [De dónde salen los datos](#de-dónde-salen-los-datos)
@@ -60,7 +60,7 @@ fuentes públicas y quedan aquí, abiertos.
 - [Próximos pasos](#próximos-pasos)
 - [Quién lo hace](#quién-lo-hace), [Colaborar](#colaborar) y [Licencia de los datos](#licencia-de-los-datos)
 
-## La app Cuenca hoy
+## La app Cuenca Hoy
 
 La persona elige su calle o su barrio una sola vez (o toca «Usar mi ubicación») y la app le dice lo de su
 calle, en cuatro pestañas:
@@ -140,7 +140,7 @@ El mapa completo de dónde está cada dato, qué tan al día está y qué no tie
 
 Morlaco brings together what's happening today on your street in Cuenca, Ecuador: when the garbage truck
 comes, planned water and power cuts, on-duty pharmacies, nearby buses, the tram and air quality. It is made
-of three parts: **Cuenca hoy**, a free Android app with no account (coming soon to Google Play), in Spanish
+of three parts: **Cuenca Hoy**, a free Android app with no account (coming soon to Google Play), in Spanish
 and English; the open data; and a [website](https://nezusas.github.io/morlaco/web/) that introduces the app,
 with simple [pages](https://nezusas.github.io/morlaco/web/info/en/) for each garbage zone, on-duty pharmacies
 and water cuts, and a [printable poster](https://nezusas.github.io/morlaco/web/cartel.html?lang=en) with a
@@ -361,7 +361,8 @@ QR de la portada. Se imprime en una hoja A4, en español o en inglés, y si se e
 qué hora pasa la basura (`cartel.html?zona=4`).
 
 **La tarjeta al compartir.** La imagen que sale en WhatsApp o en redes al compartir la portada, datos
-abiertos y las páginas simples es `web/portada/compartir.png`; las de cada zona, las de `web/info/img/`.
+abiertos y las páginas simples es `web/portada/compartir.png`, hecha con `docs/compartir-portada.html` (usa la
+captura `dia-hoy.webp`: si cambia, hay que rehacerla); las de cada zona, las de `web/info/img/`.
 
 **Accesibilidad.** Contraste suficiente en claro y en oscuro, navegación con teclado, títulos en orden para
 lectores de pantalla, textos alternativos en las capturas y botones de buen tamaño.
@@ -476,7 +477,7 @@ src/morlaco/
     calles.py         índice de calles (API Overpass de OpenStreetMap)
     overpass.py       consultas a Overpass con servidores de respaldo
 web/
-  index.html, portada.css, portada.js  la portada: invita a usar la app Cuenca hoy
+  index.html, portada.css, portada.js  la portada: invita a usar la app Cuenca Hoy
   portada/            capturas de la app (de día y de noche), ícono e imagen para compartir
   datos.html, datos.js  la página "Datos abiertos", hecha a partir del catálogo
   cartel.html, cartel.js  el cartel con código QR para imprimir
@@ -491,6 +492,7 @@ tests/web/            pruebas de la web (node --test)
 docs/
   fuentes.md          dónde está cada dato y qué tan al día está
   compartir-zona.html de dónde salen las imágenes para compartir el horario de cada zona
+  compartir-portada.html de dónde sale la imagen para compartir la portada (web/portada/compartir.png)
 ```
 
 Para añadir una fuente: crea un módulo en `fuentes/` con una función `obtener(descargar) -> Resultado`,
@@ -508,7 +510,7 @@ regístrala en `FUENTES` de `cli.py` y añade sus pruebas.
 
 Morlaco lo hace y lo mantiene [Nezu S.A.S.](https://www.nezuecuador.com/), una empresa de Cuenca, como aporte a
 la ciudad: los datos y el código que los prepara y publica (este repositorio) son abiertos y cualquiera
-puede usarlos. La app Cuenca hoy es gratuita. No es un servicio oficial ni tiene
+puede usarlos. La app Cuenca Hoy es gratuita. No es un servicio oficial ni tiene
 relación con las instituciones que publican los datos. Para escribirnos: <nezu.ec@nezuecuador.com>.
 
 ## Colaborar

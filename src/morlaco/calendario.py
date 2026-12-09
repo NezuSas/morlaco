@@ -109,7 +109,7 @@ def _evento(zona: dict[str, Any], dias: list[int], reciclaje: int | None) -> lis
             f"📍 Zona {numero} de EMAC: {_lista(zona['dias'])}.",
             "",
             "🏛️ Cuenca es Patrimonio Cultural de la Humanidad: ayudemos a mantenerla limpia.",
-            f"Conozca la app Cuenca hoy: {PAGINA}",
+            f"Conozca la app Cuenca Hoy: {PAGINA}",
             "Datos de EMAC EP. Morlaco no es un servicio oficial.",
         ]
     )
@@ -210,7 +210,7 @@ def _evento_agua(corte: dict[str, Any], uid: str) -> list[str]:
         f"Fuente: {fuente['nombre']}. {fuente.get('url', '')}".strip() if fuente else "",
         "ETAPA EP anuncia sus cortes en redes sociales y en su línea 188; Morlaco los toma "
         "de la prensa, así que puede haber cortes que no estén aquí.",
-        f"Conozca la app Cuenca hoy: {PAGINA}",
+        f"Conozca la app Cuenca Hoy: {PAGINA}",
     ]
     descripcion = "\n".join([*filter(None, del_corte), "", *filter(None, de_donde)])
     return [
@@ -303,7 +303,7 @@ def calendario_feriados(feriados: dict[str, Any]) -> str:
                     f"Fuente: {fuente.get('nombre', '')} {fuente.get('url', '')}".strip()
                     if fuente
                     else "",
-                    f"Conozca la app Cuenca hoy: {PAGINA}",
+                    f"Conozca la app Cuenca Hoy: {PAGINA}",
                 ],
             )
         )

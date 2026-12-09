@@ -49,7 +49,7 @@ async function compartir() {
   const aviso = document.querySelector(".aviso-copiado");
   if (navigator.share) {
     try {
-      await navigator.share({ title: "Cuenca hoy", text: texto, url: ENLACE });
+      await navigator.share({ title: "Cuenca Hoy", text: texto, url: ENLACE });
     } catch {
       // La persona cerró el menú: no hace falta avisar nada.
     }

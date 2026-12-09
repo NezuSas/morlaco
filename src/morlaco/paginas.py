@@ -33,7 +33,7 @@ DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", 
 T = {
     "es": {
         "inicio": "Abrir Morlaco",
-        "volver": "Conozca la app Cuenca hoy",
+        "volver": "Conozca la app Cuenca Hoy",
         "otro": "English",
         "y": "y",
         "medianoche": "medianoche",
@@ -44,7 +44,7 @@ T = {
         "zona_fundas": "Bolsa negra: restos de comida y todo lo que no se recicla. Bolsa celeste: papel, cartón, plásticos, latas y tetrapak, limpios y secos.",
         "zona_antes": "Saque las bolsas antes de que empiece el horario.",
         "zona_calendario": "Reciba un aviso antes de cada recolección: suscríbase al calendario de la zona {zona}.",
-        "zona_saber": "¿No sabe en qué zona está? La app Cuenca hoy se lo dice con su calle, junto con los cortes de agua y luz, las farmacias de turno y los buses que pasan cerca.",
+        "zona_saber": "¿No sabe en qué zona está? La app Cuenca Hoy se lo dice con su calle, junto con los cortes de agua y luz, las farmacias de turno y los buses que pasan cerca.",
         "zona_otras": "Otras zonas",
         "faq_p": "¿A qué hora pasa la basura en la zona {zona} de Cuenca?",
         "far_titulo": "Farmacias de turno en Cuenca",
@@ -52,7 +52,7 @@ T = {
         "far_turno": "Del {inicio} al {fin} a las 06:00",
         "far_sin": "ARCSA todavía no ha publicado el turno de esta semana.",
         "far_siguiente": "La semana siguiente",
-        "far_aviso": "Datos de ARCSA, que pueden tener errores: llame antes de ir. En la app Cuenca hoy aparecen ordenadas por cercanía a su calle.",
+        "far_aviso": "Datos de ARCSA, que pueden tener errores: llame antes de ir. En la app Cuenca Hoy aparecen ordenadas por cercanía a su calle.",
         "agua_titulo": "Cortes de agua en Cuenca",
         "agua_desc": "Cortes de agua anunciados por ETAPA EP en Cuenca, con sus sectores y horario.",
         "agua_sin": "No hay cortes de agua anunciados para los próximos días.",
@@ -70,7 +70,7 @@ T = {
     },
     "en": {
         "inicio": "Open Morlaco",
-        "volver": "Meet the Cuenca hoy app",
+        "volver": "Meet the Cuenca Hoy app",
         "otro": "Español",
         "y": "and",
         "medianoche": "midnight",
@@ -81,7 +81,7 @@ T = {
         "zona_fundas": "Black bag: food scraps and anything that isn’t recycled. Light-blue bag: paper, cardboard, plastics, cans and Tetra Pak, clean and dry.",
         "zona_antes": "Put the bags out before the collection window starts.",
         "zona_calendario": "Get a reminder before every collection: subscribe to the zone {zona} calendar.",
-        "zona_saber": "Not sure which zone you’re in? The Cuenca hoy app tells you from your street, along with water and power cuts, on-duty pharmacies and the buses nearby.",
+        "zona_saber": "Not sure which zone you’re in? The Cuenca Hoy app tells you from your street, along with water and power cuts, on-duty pharmacies and the buses nearby.",
         "zona_otras": "Other zones",
         "faq_p": "What time is garbage collected in zone {zona} of Cuenca?",
         "far_titulo": "On-duty pharmacies in Cuenca",
@@ -156,7 +156,7 @@ def _documento(
     imagen: str = "portada/compartir.png",
     datos_estructurados: dict[str, Any] | None = None,
 ) -> str:
-    """Una página completa con el estilo de Cuenca hoy, su versión en el otro idioma y sus metadatos."""
+    """Una página completa con el estilo de Cuenca Hoy, su versión en el otro idioma y sus metadatos."""
     raiz = "../" if idioma == "es" else "../../"
     otro = "en" if idioma == "es" else "es"
     url = WEB + _ruta(idioma, nombre)
@@ -195,12 +195,12 @@ def _documento(
   </head>
   <body class="pagina-datos">
     <header class="barra">
-      <a class="marca" href="{raiz}" aria-label="Cuenca hoy">
+      <a class="marca" href="{raiz}" aria-label="Cuenca Hoy">
         <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect width="24" height="24" rx="6" />
           <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
         </svg>
-        <span>Cuenca hoy</span>
+        <span>Cuenca Hoy</span>
       </a>
       <div class="barra-acciones">
         <a class="enlace-datos" href="{href_otro}" hreflang="{otro}" lang="{otro}">{_t(idioma, "otro")}</a>

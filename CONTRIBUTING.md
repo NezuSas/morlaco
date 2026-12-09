@@ -14,7 +14,7 @@ Morlaco es de y para la gente de Cuenca. Puedes ayudar aunque no sepas programar
 - **¿Se te ocurre algo útil para la ciudad?** Cuéntalo en
   [Una idea para Morlaco](https://github.com/NezuSas/morlaco/issues/new?template=idea.yml), y si sabes dónde se
   publican esos datos, mejor.
-- **Comparte la app Cuenca hoy** con tu familia, tu barrio o tu grupo de WhatsApp:
+- **Comparte la app Cuenca Hoy** con tu familia, tu barrio o tu grupo de WhatsApp:
   <https://nezusas.github.io/morlaco/web/>.
 
 Para abrir un reporte necesitas una cuenta de GitHub (es gratis). Si no tienes, escribe a
