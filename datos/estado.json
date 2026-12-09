@@ -1,14 +1,14 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-08T20:27:46+00:00",
+    "actualizado": "2026-12-09T07:11:43+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
       "movilidad/cierres.json"
     ],
     "resumen": {
-      "avisos": 1,
+      "avisos": 2,
       "cierres_movilidad": 2,
       "avisos_luz": 3
     }
