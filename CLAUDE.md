@@ -5,6 +5,10 @@ buses, calidad del aire, por calle. CLI en Python (`src/morlaco`, una fuente por
 `src/morlaco/fuentes/`) que escribe `datos/`, y una web estática (`web/`: la portada que invita a la app, datos abiertos, cartel) en
 GitHub Pages. El README explica cada fuente.
 
+La app Android «Cuenca hoy» está en el repositorio privado `NezuSas/cuenca-hoy`, clonado dentro
+de esta carpeta como `android/` (este repo lo ignora; al compilar copia `../datos`). Nada de la
+app se sube aquí: este repositorio es público.
+
 ## Cómo probar
 
 ```

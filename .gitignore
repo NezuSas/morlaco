@@ -7,6 +7,9 @@ dist/
 .pytest_cache/
 .ruff_cache/
 
+# La app Android vive en su propio repositorio privado, clonado aquí como android/.
+android/
+
 # Archivos de trabajo que no se suben: APK de prueba y capturas de diseño.
 *.apk
 capturas_stitch/

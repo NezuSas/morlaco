@@ -25,7 +25,7 @@ Morlaco reúne en un solo lugar lo que hoy hay que buscar en seis sitios distint
 cuándo pasa el camión de la basura, si van a cortar el agua o la luz, qué farmacia está de turno, qué bus
 sirve y cómo está el aire. Tiene tres partes:
 
-- **La app Cuenca hoy**, para Android, en [`android/`](android/). Muy pronto en Google Play.
+- **La app Cuenca hoy**, para Android. Muy pronto en Google Play. Su código está en un repositorio aparte.
 - **Los datos abiertos**, en [`datos/`](datos/): archivos que se actualizan solos cada día y que cualquiera
   puede usar.
 - **La web**, en [`web/`](web/): la portada que invita a usar la app, la página de datos abiertos, un cartel
@@ -81,7 +81,7 @@ Además:
 - **Español e inglés**, y **modo claro y oscuro**.
 
 Los buses no se ven en vivo: en Cuenca no hay GPS público de los buses, así que la app usa la frecuencia
-oficial de cada línea. Cómo está hecha y cómo probarla: [`android/README.md`](android/README.md).
+oficial de cada línea.
 
 ## La web
 
@@ -382,7 +382,7 @@ Con la calle elegida y un destino, la app busca, con los recorridos y las frecue
 
 El tiempo suma lo que se camina (4,5 km/h), lo que se va en bus (15 km/h) y la espera (media frecuencia de
 hoy). De cada línea se muestra una sola opción, la que deja más cerca. Las opciones con un bus que ya no pasa a esa hora quedan al final y lo dicen. El tranvía no tiene horario
-publicado: se remite a su web. Todo se calcula en el teléfono, en milisegundos (`android/app/src/main/java/ec/nezu/morlaco/logica/Rutas.kt`). La app suma el tranvía por sus rieles; los detalles están en [`android/README.md`](android/README.md).
+publicado: se remite a su web. Todo se calcula en el teléfono, en milisegundos. La app suma el tranvía por sus rieles.
 
 ## Uso
 
@@ -453,12 +453,8 @@ de Centro Sur de `tests/fixtures` es uno real). En la web pasa lo mismo: `web/lo
 tocan la página ni la red, y sus pruebas corren con Node 20 o superior. Las de la portada revisan, además,
 que cada archivo que pide exista y que cada captura esté de día, de noche y en los dos idiomas.
 
-Las pruebas de la app están en `android/` (cómo correrlas, en [`android/README.md`](android/README.md)):
-
-```bash
-cd android
-./gradlew :app:testDebugUnitTest
-```
+La app tiene su propio repositorio, privado. Para compilarla se clona dentro de esta carpeta como `android/`
+(este repositorio la ignora), porque al compilar copia los archivos de `datos/`.
 
 ```
 src/morlaco/
