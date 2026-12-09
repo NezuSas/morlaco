@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "titulo": "Basura: feriados y dónde llevar lo que no va en las fundas",
+    "titulo": "Basura: feriados y dónde llevar lo que no va en las bolsas",
     "nota": "Datos mantenidos a mano a partir de las páginas de EMAC EP y ETAPA EP y de comunicados publicados en prensa. Cada dato lleva su fuente. Hay que revisarlos cuando cambie un horario o al acercarse la fecha «hasta».",
     "revisado": "2026-11-19"
   },
@@ -12,7 +12,7 @@
     }
   },
   "rural": {
-    "es": "Ese punto no está en ninguna de las 8 zonas urbanas de EMAC. En las parroquias rurales y sus comunidades, EMAC recoge la basura dos días por semana entre las 08:00 y las 15:00, con vehículos contratados. No publica qué días toca en cada comunidad: pregunta en tu junta parroquial o en la línea 139.",
+    "es": "Ese punto no está en ninguna de las 8 zonas urbanas de EMAC. En las parroquias rurales y sus comunidades, EMAC recoge la basura dos días por semana entre las 08:00 y las 15:00, con vehículos contratados. No publica qué días toca en cada comunidad: pregunte en su junta parroquial o en la línea 139.",
     "en": "That point isn’t in any of EMAC’s 8 urban zones. In the rural parishes and their communities, EMAC collects twice a week between 08:00 and 15:00, with contracted trucks. It doesn’t publish which days each community gets: ask your parish council or call 139.",
     "fuente": {
       "nombre": "EMAC EP",
@@ -20,7 +20,7 @@
     }
   },
   "feriados": {
-    "es": "En feriados el recolector pasa igual, con los mismos días y horarios. Lo que cierra o cambia de horario son BIOEMAC, la escombrera y las oficinas de EMAC.",
+    "es": "En feriados el camión de la basura pasa igual, con los mismos días y horarios. Lo que cierra o cambia de horario son BIOEMAC, la escombrera y las oficinas de EMAC.",
     "en": "On public holidays the truck comes as usual, on the same days and at the same times. What closes or changes hours are BIOEMAC, the rubble dump and EMAC’s offices.",
     "nota": "EMAC lo informó así para Año Nuevo, Carnaval, el 1 de mayo y el feriado de noviembre de 2026. Para Navidad no hay un comunicado propio.",
     "desde": "2025-12-30",
@@ -35,7 +35,7 @@
       "id": "organicos",
       "es": {
         "que": "Restos de frutas y verduras, cáscaras, pasto y ramas delgadas",
-        "donde": "BIOEMAC, en la Av. 24 de Mayo y Ambato (diagonal al colegio Garaicoa), todos los días de 07:00 a 17:00. Recibe hasta 300 kg y te devuelve en compost el 10 % del peso. No recibe carnes, mariscos ni líquidos. Si son más de 300 kg, van a la Planta de Compostaje de El Valle, de lunes a viernes de 08:00 a 16:00."
+        "donde": "BIOEMAC, en la Av. 24 de Mayo y Ambato (diagonal al colegio Garaicoa), todos los días de 07:00 a 17:00. Recibe hasta 300 kg y le devuelve en compost el 10 % del peso. No recibe carnes, mariscos ni líquidos. Si son más de 300 kg, van a la Planta de Compostaje de El Valle, de lunes a viernes de 08:00 a 16:00."
       },
       "en": {
         "que": "Fruit and vegetable scraps, peels, grass and thin branches",
@@ -59,7 +59,7 @@
       "id": "vidrio-roto",
       "es": {
         "que": "Vidrio roto y latas cortantes",
-        "donde": "En la funda negra, envueltos en papel periódico y con cinta de embalaje, para que nadie se corte al recogerla."
+        "donde": "En la bolsa negra, envueltos en papel periódico y con cinta de embalaje, para que nadie se corte al recogerla."
       },
       "en": {
         "que": "Broken glass and sharp cans",
@@ -70,8 +70,8 @@
     {
       "id": "agujas",
       "es": {
-        "que": "Agujas, palillos y palos de chuzo",
-        "donde": "Dentro de una botella rígida con tapa y esa botella, en la funda negra. Para las agujas, EMAC pide llamar al 139."
+        "que": "Agujas, palillos y pinchos de brocheta",
+        "donde": "Dentro de una botella rígida con tapa y esa botella, en la bolsa negra. Para las agujas, EMAC pide llamar al 139."
       },
       "en": {
         "que": "Needles, toothpicks and skewers",
@@ -83,7 +83,7 @@
       "id": "escombros",
       "es": {
         "que": "Escombros y restos de construcción",
-        "donde": "Escombrera de San Pedro de Llacao, de 08:00 a 17:00. Se paga por metro cúbico: confirma el valor y los requisitos con EMAC antes de ir."
+        "donde": "Escombrera de San Pedro de Llacao, de 08:00 a 17:00. Se paga por metro cúbico: confirme el valor y los requisitos con EMAC antes de ir."
       },
       "en": {
         "que": "Rubble and construction waste",
@@ -110,7 +110,7 @@
       "id": "muebles",
       "es": {
         "que": "Muebles viejos y objetos grandes",
-        "donde": "EMAC no publica un servicio para recogerlos. Pregunta en su línea 139 antes de sacarlos a la vereda."
+        "donde": "EMAC no publica un servicio para recogerlos. Pregunte en su línea 139 antes de sacarlos a la acera."
       },
       "en": {
         "que": "Old furniture and bulky items",
