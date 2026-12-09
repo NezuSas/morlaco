@@ -1,0 +1,1470 @@
+{
+  "metadata": {
+    "titulo": "Primer y último bus de cada línea",
+    "fuente": "Consorcio SIR Cuenca (Movilízate) y Cámara de Transporte de Cuenca",
+    "pagina": "https://sircuenca.com/index.php/es/j-stuff/18-noticias",
+    "pdf": "https://sircuenca.com/images/Comunicados/Tablas_Octubre_82_copia2.pdf",
+    "fecha": "2025-10-01",
+    "nota": "Tabla publicada con el comunicado del 1 de octubre de 2025: el servicio de noche termina hacia las 20:00. No dice si cambia el fin de semana, así que solo se usa para recortar el último bus de los horarios del Municipio."
+  },
+  "lineas": [
+    {
+      "nombre": "22",
+      "primer_bus": [
+        {
+          "desde": "Salesianos",
+          "hora": "05:50"
+        },
+        {
+          "desde": "Gapal",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Salesianos",
+          "sale": "19:17",
+          "hasta": "Gapal",
+          "llega": "20:07"
+        },
+        {
+          "desde": "Gapal",
+          "sale": "19:27",
+          "hasta": "Salesianos",
+          "llega": "20:12"
+        }
+      ],
+      "linea_municipio": "22"
+    },
+    {
+      "nombre": "27",
+      "primer_bus": [
+        {
+          "desde": "Cochas",
+          "hora": "05:35"
+        },
+        {
+          "desde": "Baños",
+          "hora": "05:50"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Cochas",
+          "sale": "19:05",
+          "hasta": "Baños",
+          "llega": "20:10"
+        },
+        {
+          "desde": "Baños",
+          "sale": "19:02",
+          "hasta": "Cochas",
+          "llega": "20:12"
+        }
+      ],
+      "linea_municipio": "27"
+    },
+    {
+      "nombre": "24",
+      "primer_bus": [
+        {
+          "desde": "Auquilula",
+          "hora": "05:55"
+        },
+        {
+          "desde": "Cruce del Carmen",
+          "hora": "05:57"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Cochapamba",
+          "sale": "19:10",
+          "hasta": "Miraflores",
+          "llega": "20:00"
+        },
+        {
+          "desde": "Cruce del Carmen",
+          "sale": "19:06",
+          "hasta": "Auquilula",
+          "llega": "20:06"
+        }
+      ],
+      "linea_municipio": "24"
+    },
+    {
+      "nombre": "25",
+      "primer_bus": [
+        {
+          "desde": "Santa María",
+          "hora": "06:25"
+        },
+        {
+          "desde": "Jaime Roldós",
+          "hora": "06:05"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Santa María",
+          "sale": "19:24",
+          "hasta": "Jaime Roldós",
+          "llega": "20:10"
+        },
+        {
+          "desde": "Jaime Roldós",
+          "sale": "18:10",
+          "hasta": "Santa María",
+          "llega": "19:00"
+        }
+      ],
+      "linea_municipio": "25"
+    },
+    {
+      "nombre": "26",
+      "primer_bus": [
+        {
+          "desde": "Checa",
+          "hora": "05:42"
+        },
+        {
+          "desde": "M. 27 de Febrero",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Checa",
+          "sale": "19:07",
+          "hasta": "M. 27 de Febrero",
+          "llega": "20:00"
+        },
+        {
+          "desde": "M. 27 de Febrero",
+          "sale": "19:06",
+          "hasta": "Checa",
+          "llega": "19:59"
+        }
+      ],
+      "linea_municipio": "26"
+    },
+    {
+      "nombre": "28",
+      "primer_bus": [
+        {
+          "desde": "Capulispamba",
+          "hora": "05:50"
+        },
+        {
+          "desde": "Feria Libre",
+          "hora": "05:55"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Chaullabamba",
+          "sale": "19:15",
+          "hasta": "Feria Libre",
+          "llega": "20:12"
+        },
+        {
+          "desde": "Feria Libre",
+          "sale": "19:33",
+          "hasta": "Capulispamba",
+          "llega": "20:15"
+        }
+      ],
+      "linea_municipio": "28"
+    },
+    {
+      "nombre": "50",
+      "primer_bus": [
+        {
+          "desde": "IESS",
+          "hora": "05:58"
+        },
+        {
+          "desde": "Balzay",
+          "hora": "06:16"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "IESS",
+          "sale": "19:14",
+          "hasta": "Balzay",
+          "llega": "20:00"
+        },
+        {
+          "desde": "Balzay",
+          "sale": "19:15",
+          "hasta": "IESS",
+          "llega": "19:59"
+        }
+      ],
+      "linea_municipio": "50"
+    },
+    {
+      "nombre": "100",
+      "primer_bus": [
+        {
+          "desde": "Ricaurte",
+          "hora": "05:40"
+        },
+        {
+          "desde": "Baños",
+          "hora": "05:40"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Ricaurte",
+          "sale": "21:23",
+          "hasta": "Baños",
+          "llega": "22:21"
+        },
+        {
+          "desde": "Baños",
+          "sale": "21:18",
+          "hasta": "Ricaurte",
+          "llega": "22:17"
+        }
+      ],
+      "linea_municipio": "100"
+    },
+    {
+      "nombre": "Nulti",
+      "primer_bus": [
+        {
+          "desde": "Nulti",
+          "hora": "06:00"
+        },
+        {
+          "desde": "Cementerio",
+          "hora": "06:30"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Nulti",
+          "sale": "17:50",
+          "hasta": "Cementerio",
+          "llega": "18:20"
+        },
+        {
+          "desde": "Cementerio",
+          "sale": "19:10",
+          "hasta": "Nulti",
+          "llega": "19:40"
+        }
+      ],
+      "linea_municipio": "34"
+    },
+    {
+      "nombre": "Santa Rosa",
+      "primer_bus": [
+        {
+          "desde": "Santa Rosa",
+          "hora": "05:30"
+        },
+        {
+          "desde": "Tomás Ordóñez",
+          "hora": "06:33"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Santa Rosa",
+          "sale": "18:00",
+          "hasta": "T. Ordóñez",
+          "llega": "18:55"
+        },
+        {
+          "desde": "Cementerio",
+          "sale": "19:00",
+          "hasta": "Santa Rosa",
+          "llega": "20:00"
+        }
+      ],
+      "linea_municipio": null
+    },
+    {
+      "nombre": "Tarqui",
+      "primer_bus": [
+        {
+          "desde": "El Verde",
+          "hora": "05:40"
+        },
+        {
+          "desde": "El Vado",
+          "hora": "06:38"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "El Verde",
+          "sale": "17:55",
+          "hasta": "El Vado",
+          "llega": "18:50"
+        },
+        {
+          "desde": "Feria Libre",
+          "sale": "19:20",
+          "hasta": "El Verde",
+          "llega": "20:23"
+        }
+      ],
+      "linea_municipio": "21"
+    },
+    {
+      "nombre": "Llacao",
+      "primer_bus": [
+        {
+          "desde": "Llacao",
+          "hora": "05:50"
+        },
+        {
+          "desde": "Tomás Ordóñez",
+          "hora": "06:50"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Llacao",
+          "sale": "18:00",
+          "hasta": "T. Ordóñez",
+          "llega": "18:40"
+        },
+        {
+          "desde": "T. Ordóñez",
+          "sale": "18:25",
+          "hasta": "Llacao",
+          "llega": "19:10"
+        }
+      ],
+      "linea_municipio": "31"
+    },
+    {
+      "nombre": "Raya",
+      "primer_bus": [
+        {
+          "desde": "La Raya",
+          "hora": "07:15"
+        },
+        {
+          "desde": "Tomás Ordóñez",
+          "hora": "06:25"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "La Raya",
+          "sale": "18:30",
+          "hasta": "T. Ordóñez",
+          "llega": "19:05"
+        },
+        {
+          "desde": "T. Ordóñez",
+          "sale": "19:05",
+          "hasta": "La Raya",
+          "llega": "19:45"
+        }
+      ],
+      "linea_municipio": "33"
+    },
+    {
+      "nombre": "Paccha",
+      "primer_bus": [
+        {
+          "desde": "La Dolorosa",
+          "hora": "06:00"
+        },
+        {
+          "desde": "Cementerio",
+          "hora": "06:35"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "La Dolorosa",
+          "sale": "18:25",
+          "hasta": "Cementerio",
+          "llega": "19:00"
+        },
+        {
+          "desde": "Cementerio",
+          "sale": "19:25",
+          "hasta": "La Dolorosa",
+          "llega": "20:05"
+        }
+      ],
+      "linea_municipio": "29"
+    },
+    {
+      "nombre": "Turi SP",
+      "primer_bus": [
+        {
+          "desde": "San Pedro",
+          "hora": "06:00"
+        },
+        {
+          "desde": "Centenario",
+          "hora": "06:25"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "San Pedro",
+          "sale": "18:45",
+          "hasta": "Centenario",
+          "llega": "19:10"
+        },
+        {
+          "desde": "Centenario",
+          "sale": "18:50",
+          "hasta": "San Pedro",
+          "llega": "19:15"
+        }
+      ],
+      "linea_municipio": "11B"
+    },
+    {
+      "nombre": "Rayoloma",
+      "primer_bus": [
+        {
+          "desde": "Rayoloma",
+          "hora": "06:05"
+        },
+        {
+          "desde": "Cementerio",
+          "hora": "06:30"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Rayoloma",
+          "sale": "19:00",
+          "hasta": "Cementerio",
+          "llega": "19:30"
+        },
+        {
+          "desde": "Cementerio",
+          "sale": "19:30",
+          "hasta": "Rayoloma",
+          "llega": "20:00"
+        }
+      ],
+      "linea_municipio": "23"
+    },
+    {
+      "nombre": "Guabo",
+      "primer_bus": [
+        {
+          "desde": "El Guabo",
+          "hora": "05:55"
+        },
+        {
+          "desde": "Tomás Ordóñez",
+          "hora": "06:45"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "El Guabo",
+          "sale": "19:00",
+          "hasta": "T. Ordóñez",
+          "llega": "19:45"
+        },
+        {
+          "desde": "T. Ordóñez",
+          "sale": "19:30",
+          "hasta": "El Guabo",
+          "llega": "20:15"
+        }
+      ],
+      "linea_municipio": "32"
+    },
+    {
+      "nombre": "Turi AS",
+      "primer_bus": [
+        {
+          "desde": "Agua Santa",
+          "hora": "05:55"
+        },
+        {
+          "desde": "Centenario",
+          "hora": "06:15"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Agua Santa",
+          "sale": "18:25",
+          "hasta": "Centenario",
+          "llega": "18:45"
+        },
+        {
+          "desde": "Centenario",
+          "sale": "19:15",
+          "hasta": "Agua Santa",
+          "llega": "19:40"
+        }
+      ],
+      "linea_municipio": null
+    },
+    {
+      "nombre": "1B",
+      "primer_bus": [
+        {
+          "desde": "Lirio",
+          "hora": "05:52"
+        },
+        {
+          "desde": "Eucaliptos",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Lirio",
+          "sale": "20:40",
+          "hasta": "Eucaliptos",
+          "llega": "21:34"
+        },
+        {
+          "desde": "Eucaliptos",
+          "sale": "20:30",
+          "hasta": "Lirio",
+          "llega": "21:27"
+        }
+      ],
+      "linea_municipio": "1"
+    },
+    {
+      "nombre": "5",
+      "primer_bus": [
+        {
+          "desde": "Totoracocha",
+          "hora": "06:00"
+        },
+        {
+          "desde": "Control Sur",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Totoracocha",
+          "sale": "19:15",
+          "hasta": "Control Sur",
+          "llega": "20:01"
+        },
+        {
+          "desde": "Control Sur",
+          "sale": "19:15",
+          "hasta": "Totoracocha",
+          "llega": "19:58"
+        }
+      ],
+      "linea_municipio": "5"
+    },
+    {
+      "nombre": "2",
+      "primer_bus": [
+        {
+          "desde": "Totoracocha",
+          "hora": "06:14"
+        },
+        {
+          "desde": "Eloy Alfaro",
+          "hora": "06:25"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Totoracocha",
+          "sale": "19:07",
+          "hasta": "Eloy Alfaro",
+          "llega": "19:47"
+        },
+        {
+          "desde": "Eloy Alfaro",
+          "sale": "19:22",
+          "hasta": "Totoracocha",
+          "llega": "20:05"
+        }
+      ],
+      "linea_municipio": "2"
+    },
+    {
+      "nombre": "3",
+      "primer_bus": [
+        {
+          "desde": "Bellavista",
+          "hora": "05:55"
+        },
+        {
+          "desde": "Kennedy",
+          "hora": "06:05"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Bellavista",
+          "sale": "19:03",
+          "hasta": "Kennedy",
+          "llega": "19:56"
+        },
+        {
+          "desde": "Kennedy",
+          "sale": "19:01",
+          "hasta": "Bellavista",
+          "llega": "19:57"
+        }
+      ],
+      "linea_municipio": "3"
+    },
+    {
+      "nombre": "4",
+      "primer_bus": [
+        {
+          "desde": "C. Ciudad de Cuenca",
+          "hora": "05:52"
+        },
+        {
+          "desde": "Super Akí",
+          "hora": "05:50"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "C.C. de Cuenca",
+          "sale": "19:47",
+          "hasta": "P. Itinerante",
+          "llega": "20:28"
+        },
+        {
+          "desde": "Super Akí",
+          "sale": "19:09",
+          "hasta": "C.C de Cuenca",
+          "llega": "19:53"
+        }
+      ],
+      "linea_municipio": "4"
+    },
+    {
+      "nombre": "6",
+      "primer_bus": [
+        {
+          "desde": "Mayancela",
+          "hora": "05:50"
+        },
+        {
+          "desde": "Tomás Ordóñez",
+          "hora": "06:30"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Mayancela",
+          "sale": "18:50",
+          "hasta": "T. Ordóñez",
+          "llega": "19:35"
+        },
+        {
+          "desde": "T. Ordoñez",
+          "sale": "19:35",
+          "hasta": "Mayancela",
+          "llega": "20:20"
+        }
+      ],
+      "linea_municipio": "6"
+    },
+    {
+      "nombre": "7",
+      "primer_bus": [
+        {
+          "desde": "Trigales",
+          "hora": "05:42"
+        },
+        {
+          "desde": "Mall del Río",
+          "hora": "05:50"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Trigales",
+          "sale": "19:15",
+          "hasta": "M. del Río",
+          "llega": "20:15"
+        },
+        {
+          "desde": "M. del Río",
+          "sale": "19:08",
+          "hasta": "Trigales",
+          "llega": "20:13"
+        }
+      ],
+      "linea_municipio": "7"
+    },
+    {
+      "nombre": "8T",
+      "primer_bus": [
+        {
+          "desde": "Trigales",
+          "hora": "06:00"
+        },
+        {
+          "desde": "San Joaquín",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Trigales",
+          "sale": "19:10",
+          "hasta": "San Joaquín",
+          "llega": "19:59"
+        },
+        {
+          "desde": "San Joaquín",
+          "sale": "19:20",
+          "hasta": "Trigales",
+          "llega": "20:15"
+        }
+      ],
+      "linea_municipio": "8"
+    },
+    {
+      "nombre": "12",
+      "primer_bus": [
+        {
+          "desde": "Baños",
+          "hora": "05:40"
+        },
+        {
+          "desde": "Quinta Chica",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Baños",
+          "sale": "19:00",
+          "hasta": "Quinta Chica",
+          "llega": "19:57"
+        },
+        {
+          "desde": "Quinta Chica",
+          "sale": "19:15",
+          "hasta": "Baños",
+          "llega": "20:15"
+        }
+      ],
+      "linea_municipio": "12"
+    },
+    {
+      "nombre": "10",
+      "primer_bus": [
+        {
+          "desde": "Paluncay",
+          "hora": "05:42"
+        },
+        {
+          "desde": "Florida",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Paluncay",
+          "sale": "18:30",
+          "hasta": "Florida",
+          "llega": "19:30"
+        },
+        {
+          "desde": "Florida",
+          "sale": "19:05",
+          "hasta": "Paluncay",
+          "llega": "20:10"
+        }
+      ],
+      "linea_municipio": "10"
+    },
+    {
+      "nombre": "13T",
+      "primer_bus": [
+        {
+          "desde": "IESS",
+          "hora": "06:08"
+        },
+        {
+          "desde": "Tejar",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "IESS",
+          "sale": "19:00",
+          "hasta": "Tejar",
+          "llega": "19:47"
+        },
+        {
+          "desde": "Tejar",
+          "sale": "19:24",
+          "hasta": "IESS",
+          "llega": "20:09"
+        }
+      ],
+      "linea_municipio": "13"
+    },
+    {
+      "nombre": "13M",
+      "primer_bus": [
+        {
+          "desde": "IESS",
+          "hora": "06:16"
+        },
+        {
+          "desde": "Mall Del Río",
+          "hora": "06:04"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "IESS",
+          "sale": "19:20",
+          "hasta": "M. del Río",
+          "llega": "20:10"
+        },
+        {
+          "desde": "M. del Río",
+          "sale": "19:10",
+          "hasta": "IESS",
+          "llega": "20:00"
+        }
+      ],
+      "linea_municipio": "13B"
+    },
+    {
+      "nombre": "14",
+      "primer_bus": [
+        {
+          "desde": "UPC",
+          "hora": "05:36"
+        },
+        {
+          "desde": "Feria Libre",
+          "hora": "06:06"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "UPC",
+          "sale": "18:56",
+          "hasta": "Feria Libre",
+          "llega": "19:27"
+        },
+        {
+          "desde": "Feria Libre",
+          "sale": "19:19",
+          "hasta": "UPC",
+          "llega": "20:01"
+        }
+      ],
+      "linea_municipio": "14"
+    },
+    {
+      "nombre": "15",
+      "primer_bus": [
+        {
+          "desde": "Baguanchi",
+          "hora": "06:00"
+        },
+        {
+          "desde": "Feria Libre",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Baguanchi",
+          "sale": "18:42",
+          "hasta": "Feria Libre",
+          "llega": "19:27"
+        },
+        {
+          "desde": "Feria Libre",
+          "sale": "19:17",
+          "hasta": "Baguanchi",
+          "llega": "20:02"
+        }
+      ],
+      "linea_municipio": "15"
+    },
+    {
+      "nombre": "17",
+      "primer_bus": [
+        {
+          "desde": "Iglesia del Carmen",
+          "hora": "06:10"
+        },
+        {
+          "desde": "5 Esquinas",
+          "hora": "06:02"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "I. del Carmen",
+          "sale": "19:27",
+          "hasta": "5 Esquinas",
+          "llega": "20:30"
+        },
+        {
+          "desde": "5 Esquinas",
+          "sale": "18:51",
+          "hasta": "I. del Carmen",
+          "llega": "19:54"
+        }
+      ],
+      "linea_municipio": "17"
+    },
+    {
+      "nombre": "18",
+      "primer_bus": [
+        {
+          "desde": "Zhucay",
+          "hora": "05:55"
+        },
+        {
+          "desde": "Graiman",
+          "hora": "06:07"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Zhucay",
+          "sale": "19:30",
+          "hasta": "Graiman",
+          "llega": "20:18"
+        },
+        {
+          "desde": "Graiman",
+          "sale": "19:28",
+          "hasta": "Zhucay",
+          "llega": "20:17"
+        }
+      ],
+      "linea_municipio": "18"
+    },
+    {
+      "nombre": "16",
+      "primer_bus": [
+        {
+          "desde": "Racar",
+          "hora": "05:52"
+        },
+        {
+          "desde": "Hospital del Río",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Racar",
+          "sale": "19:02",
+          "hasta": "H. del Río",
+          "llega": "19:59"
+        },
+        {
+          "desde": "H. del Río",
+          "sale": "19:00",
+          "hasta": "Racar",
+          "llega": "20:04"
+        }
+      ],
+      "linea_municipio": "16"
+    },
+    {
+      "nombre": "19",
+      "primer_bus": [
+        {
+          "desde": "Plataforma",
+          "hora": "05:55"
+        },
+        {
+          "desde": "Tennis Club",
+          "hora": "06:00"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Plataforma",
+          "sale": "18:58",
+          "hasta": "Tennis Club",
+          "llega": "19:48"
+        },
+        {
+          "desde": "Tennis Club",
+          "sale": "18:56",
+          "hasta": "Plataforma",
+          "llega": "19:46"
+        }
+      ],
+      "linea_municipio": "19"
+    },
+    {
+      "nombre": "20",
+      "primer_bus": [
+        {
+          "desde": "Carmen",
+          "hora": "06:00"
+        },
+        {
+          "desde": "Ricaurte",
+          "hora": "06:04"
+        }
+      ],
+      "ultimo_bus": [
+        {
+          "desde": "Carmen",
+          "sale": "19:11",
+          "hasta": "Ricaurte",
+          "llega": "20:12"
+        },
+        {
+          "desde": "Molinopamba",
+          "sale": "19:09",
+          "hasta": "Carmen",
+          "llega": "20:10"
+        }
+      ],
+      "linea_municipio": "20"
+    }
+  ],
+  "rutas": [
+    {
+      "linea": "1",
+      "sentido": "ida",
+      "ultimo_bus": "20:40",
+      "exacto": true
+    },
+    {
+      "linea": "1",
+      "sentido": "retorno",
+      "ultimo_bus": "20:30",
+      "exacto": true
+    },
+    {
+      "linea": "2",
+      "sentido": "ida",
+      "ultimo_bus": "19:22",
+      "exacto": false
+    },
+    {
+      "linea": "2",
+      "sentido": "retorno",
+      "ultimo_bus": "19:22",
+      "exacto": false
+    },
+    {
+      "linea": "3",
+      "sentido": "ida",
+      "ultimo_bus": "19:03",
+      "exacto": true
+    },
+    {
+      "linea": "3",
+      "sentido": "retorno",
+      "ultimo_bus": "19:01",
+      "exacto": true
+    },
+    {
+      "linea": "4",
+      "sentido": "ida",
+      "ultimo_bus": "19:47",
+      "exacto": false
+    },
+    {
+      "linea": "4",
+      "sentido": "retorno",
+      "ultimo_bus": "19:47",
+      "exacto": false
+    },
+    {
+      "linea": "5",
+      "sentido": "ida",
+      "ultimo_bus": "19:15",
+      "exacto": true
+    },
+    {
+      "linea": "5",
+      "sentido": "retorno",
+      "ultimo_bus": "19:15",
+      "exacto": true
+    },
+    {
+      "linea": "6",
+      "sentido": "ida",
+      "ultimo_bus": "18:50",
+      "exacto": true
+    },
+    {
+      "linea": "6",
+      "sentido": "retorno",
+      "ultimo_bus": "19:35",
+      "exacto": true
+    },
+    {
+      "linea": "7",
+      "sentido": "ida",
+      "ultimo_bus": "19:15",
+      "exacto": true
+    },
+    {
+      "linea": "7",
+      "sentido": "retorno",
+      "ultimo_bus": "19:08",
+      "exacto": true
+    },
+    {
+      "linea": "8",
+      "sentido": "ida",
+      "ultimo_bus": "19:10",
+      "exacto": true
+    },
+    {
+      "linea": "8",
+      "sentido": "retorno",
+      "ultimo_bus": "19:20",
+      "exacto": true
+    },
+    {
+      "linea": "10",
+      "sentido": "ida",
+      "ultimo_bus": "18:30",
+      "exacto": true
+    },
+    {
+      "linea": "10",
+      "sentido": "retorno",
+      "ultimo_bus": "19:05",
+      "exacto": true
+    },
+    {
+      "linea": "11B",
+      "sentido": "ida",
+      "ultimo_bus": "18:45",
+      "exacto": true
+    },
+    {
+      "linea": "11B",
+      "sentido": "retorno",
+      "ultimo_bus": "18:50",
+      "exacto": true
+    },
+    {
+      "linea": "12",
+      "sentido": "ida",
+      "ultimo_bus": "19:00",
+      "exacto": true
+    },
+    {
+      "linea": "12",
+      "sentido": "retorno",
+      "ultimo_bus": "19:15",
+      "exacto": true
+    },
+    {
+      "linea": "13",
+      "sentido": "ida",
+      "ultimo_bus": "19:24",
+      "exacto": true
+    },
+    {
+      "linea": "13",
+      "sentido": "retorno",
+      "ultimo_bus": "19:00",
+      "exacto": true
+    },
+    {
+      "linea": "13B",
+      "sentido": "ida",
+      "ultimo_bus": "19:10",
+      "exacto": true
+    },
+    {
+      "linea": "13B",
+      "sentido": "retorno",
+      "ultimo_bus": "19:20",
+      "exacto": true
+    },
+    {
+      "linea": "14",
+      "sentido": "ida",
+      "ultimo_bus": "18:56",
+      "exacto": true
+    },
+    {
+      "linea": "14",
+      "sentido": "retorno",
+      "ultimo_bus": "19:19",
+      "exacto": true
+    },
+    {
+      "linea": "15",
+      "sentido": "ida",
+      "ultimo_bus": "18:42",
+      "exacto": true
+    },
+    {
+      "linea": "15",
+      "sentido": "retorno",
+      "ultimo_bus": "19:17",
+      "exacto": true
+    },
+    {
+      "linea": "16",
+      "sentido": "ida",
+      "ultimo_bus": "19:02",
+      "exacto": true
+    },
+    {
+      "linea": "16",
+      "sentido": "retorno",
+      "ultimo_bus": "19:00",
+      "exacto": true
+    },
+    {
+      "linea": "17",
+      "sentido": "ida",
+      "ultimo_bus": "19:27",
+      "exacto": false
+    },
+    {
+      "linea": "17",
+      "sentido": "retorno",
+      "ultimo_bus": "19:27",
+      "exacto": false
+    },
+    {
+      "linea": "18",
+      "sentido": "ida",
+      "ultimo_bus": "19:30",
+      "exacto": true
+    },
+    {
+      "linea": "18",
+      "sentido": "retorno",
+      "ultimo_bus": "19:28",
+      "exacto": true
+    },
+    {
+      "linea": "19",
+      "sentido": "ida",
+      "ultimo_bus": "18:58",
+      "exacto": true
+    },
+    {
+      "linea": "19",
+      "sentido": "retorno",
+      "ultimo_bus": "18:56",
+      "exacto": true
+    },
+    {
+      "linea": "20",
+      "sentido": "ida",
+      "ultimo_bus": "19:11",
+      "exacto": false
+    },
+    {
+      "linea": "20",
+      "sentido": "retorno",
+      "ultimo_bus": "19:11",
+      "exacto": false
+    },
+    {
+      "linea": "21",
+      "sentido": "ida",
+      "ultimo_bus": "19:20",
+      "exacto": false
+    },
+    {
+      "linea": "21",
+      "sentido": "retorno",
+      "ultimo_bus": "19:20",
+      "exacto": true
+    },
+    {
+      "linea": "22",
+      "sentido": "ida",
+      "ultimo_bus": "19:27",
+      "exacto": false
+    },
+    {
+      "linea": "22",
+      "sentido": "retorno",
+      "ultimo_bus": "19:27",
+      "exacto": false
+    },
+    {
+      "linea": "23",
+      "sentido": "ida",
+      "ultimo_bus": "19:00",
+      "exacto": true
+    },
+    {
+      "linea": "23",
+      "sentido": "retorno",
+      "ultimo_bus": "19:30",
+      "exacto": true
+    },
+    {
+      "linea": "24",
+      "sentido": "ida",
+      "ultimo_bus": "19:10",
+      "exacto": false
+    },
+    {
+      "linea": "24",
+      "sentido": "retorno",
+      "ultimo_bus": "19:10",
+      "exacto": false
+    },
+    {
+      "linea": "25",
+      "sentido": "ida",
+      "ultimo_bus": "18:10",
+      "exacto": true
+    },
+    {
+      "linea": "25",
+      "sentido": "retorno",
+      "ultimo_bus": "19:24",
+      "exacto": true
+    },
+    {
+      "linea": "26",
+      "sentido": "ida",
+      "ultimo_bus": "19:07",
+      "exacto": true
+    },
+    {
+      "linea": "26",
+      "sentido": "retorno",
+      "ultimo_bus": "19:06",
+      "exacto": true
+    },
+    {
+      "linea": "27",
+      "sentido": "ida",
+      "ultimo_bus": "19:02",
+      "exacto": true
+    },
+    {
+      "linea": "27",
+      "sentido": "retorno",
+      "ultimo_bus": "19:05",
+      "exacto": true
+    },
+    {
+      "linea": "28",
+      "sentido": "ida",
+      "ultimo_bus": "19:15",
+      "exacto": true
+    },
+    {
+      "linea": "28",
+      "sentido": "retorno",
+      "ultimo_bus": "19:33",
+      "exacto": true
+    },
+    {
+      "linea": "29",
+      "sentido": "ida",
+      "ultimo_bus": "19:25",
+      "exacto": false
+    },
+    {
+      "linea": "29",
+      "sentido": "retorno",
+      "ultimo_bus": "19:25",
+      "exacto": true
+    },
+    {
+      "linea": "31",
+      "sentido": "ida",
+      "ultimo_bus": "18:00",
+      "exacto": true
+    },
+    {
+      "linea": "31",
+      "sentido": "retorno",
+      "ultimo_bus": "18:25",
+      "exacto": true
+    },
+    {
+      "linea": "32",
+      "sentido": "ida",
+      "ultimo_bus": "19:00",
+      "exacto": true
+    },
+    {
+      "linea": "32",
+      "sentido": "retorno",
+      "ultimo_bus": "19:30",
+      "exacto": true
+    },
+    {
+      "linea": "33",
+      "sentido": "ida",
+      "ultimo_bus": "18:30",
+      "exacto": true
+    },
+    {
+      "linea": "33",
+      "sentido": "retorno",
+      "ultimo_bus": "19:05",
+      "exacto": true
+    },
+    {
+      "linea": "34",
+      "sentido": "ida",
+      "ultimo_bus": "17:50",
+      "exacto": true
+    },
+    {
+      "linea": "34",
+      "sentido": "retorno",
+      "ultimo_bus": "19:10",
+      "exacto": true
+    },
+    {
+      "linea": "50",
+      "sentido": "ida",
+      "ultimo_bus": "19:15",
+      "exacto": true
+    },
+    {
+      "linea": "50",
+      "sentido": "retorno",
+      "ultimo_bus": "19:14",
+      "exacto": true
+    },
+    {
+      "linea": "100",
+      "sentido": "ida",
+      "ultimo_bus": "21:23",
+      "exacto": true
+    },
+    {
+      "linea": "100",
+      "sentido": "retorno",
+      "ultimo_bus": "21:18",
+      "exacto": true
+    }
+  ]
+}

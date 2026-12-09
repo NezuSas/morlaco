@@ -42,6 +42,10 @@ def test_corregir_semana():
         date(2026, 12, 26),
         date(2027, 1, 2),
     )
+    # La misma semana en el PDF de enero de 2027 y en el de diciembre de 2026.
+    semana = (date(2026, 12, 26), date(2027, 1, 2))
+    assert farmacias.corregir_semana((2026, 12, 26), (2026, 1, 2), 2027, 1) == semana
+    assert farmacias.corregir_semana((2026, 12, 26), (2027, 1, 2), 2026, 12) == semana
     assert (
         farmacias.corregir_semana((2026, 11, 7), (2026, 12, 30), 2026) is None
     )  # no es una semana

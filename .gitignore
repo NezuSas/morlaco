@@ -6,3 +6,7 @@ build/
 dist/
 .pytest_cache/
 .ruff_cache/
+
+# Archivos de trabajo que no se suben: APK de prueba y capturas de diseño.
+*.apk
+capturas_stitch/

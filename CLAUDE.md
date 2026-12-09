@@ -2,7 +2,7 @@
 
 Página pública y gratuita para Cuenca: basura, cortes de luz y agua, farmacias de turno,
 buses, calidad del aire, por calle. CLI en Python (`src/morlaco`, una fuente por archivo en
-`src/morlaco/fuentes/`) que escribe `datos/`, y una web estática (`web/`, MapLibre) en
+`src/morlaco/fuentes/`) que escribe `datos/`, y una web estática (`web/`: la portada que invita a la app, datos abiertos, cartel) en
 GitHub Pages. El README explica cada fuente.
 
 ## Cómo probar

@@ -39,6 +39,8 @@ INICIO = "20260101"
 FIN = "20271231"
 VELOCIDAD_KMH = 15
 DISTANCIA_PARADA_M = 25
+# Menos que esto entre dos paradas seguidas de un recorrido y son la misma.
+MINIMO_ENTRE_PARADAS_M = 60
 SERVICIOS = {
     "lunes_viernes": ("LV", (1, 1, 1, 1, 1, 0, 0)),
     "sabados": ("SA", (0, 0, 0, 0, 0, 1, 0)),
@@ -287,6 +289,7 @@ def construir(
             ):
                 parada = _terminal(paradas_gtfs, ruta_id, nombre, extremo)
                 candidatas.append((metros, parada[0], parada))
+            terminales = {c[1] for c in candidatas}
             for p in paradas:
                 lon, lat = p["geometry"]["coordinates"]
                 metros, distancia = proyectar([lon, lat], puntos, acumulado)
@@ -296,15 +299,25 @@ def construir(
                     candidatas.append((metros, parada_id, [parada_id, nombre, lat, lon]))
             candidatas.sort(key=lambda c: c[0])
             # Cada parada una vez y con distancias estrictamente crecientes (ya redondeadas).
+            # Dos paradas a menos de MINIMO_ENTRE_PARADAS_M (las de los dos lados de una
+            # esquina) quedan en una: el bus no para dos veces en media cuadra. Las
+            # terminales se quedan siempre.
             vistas: set[str] = set()
-            ordenadas: list[tuple[float, str]] = []
+            ordenadas: list[tuple[float, str, list[Any]]] = []
             for metros, parada_id, fila_parada in candidatas:
                 metros = round(metros, 1)
                 if parada_id in vistas or (ordenadas and metros <= ordenadas[-1][0]):
                     continue
+                cerca = ordenadas and metros - ordenadas[-1][0] < MINIMO_ENTRE_PARADAS_M
+                if cerca and parada_id not in terminales:
+                    continue
+                if cerca and ordenadas[-1][1] not in terminales:
+                    vistas.discard(ordenadas.pop()[1])
                 vistas.add(parada_id)
-                ordenadas.append((metros, parada_id))
+                ordenadas.append((metros, parada_id, fila_parada))
+            for _, parada_id, fila_parada in ordenadas:
                 paradas_gtfs.setdefault(parada_id, fila_parada)
+            ordenadas = [(m, i) for m, i, _ in ordenadas]
 
             direccion = 0 if sentido == "ida" else 1
             for dia, (servicio, _) in SERVICIOS.items():

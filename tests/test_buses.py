@@ -107,6 +107,7 @@ def test_parsear_paradas_descarta_rotas_y_fuera_de_cuenca():
         "ubicacion": "AV 3 DE NOVIEMBRE INTERSECCION RAMON BORRERO",
         "nombre": "Av. 3 de Noviembre y Ramón Borrero",
         "tiene_paleta": True,
+        "fuente": "portal",
     }
     assert segunda["properties"]["tiene_paleta"] is False
 
@@ -124,6 +125,16 @@ def test_csv_mas_reciente():
         buses.csv_mas_reciente({"name": "vacio", "resources": []})
 
 
+# La IDE: una parada a unos 15 m de la 2 del portal (la misma), una nueva y una sin punto.
+PARADAS_IDE = json.dumps({"features": [
+    {"geometry": {"type": "MultiPoint", "coordinates": [[-79.0101, -2.9001]]},
+     "properties": {"gid": 7, "descripcio": "Av. 10 de Agosto y Fray Vicente Solano"}},
+    {"geometry": {"type": "MultiPoint", "coordinates": [[-79.02, -2.91]]},
+     "properties": {"gid": 8, "descripcio": "CALLE LARGA INTERSECCION HUAYNA CAPAC"}},
+    {"geometry": None, "properties": {"gid": 9, "descripcio": "Sin punto"}},
+]}).encode()  # fmt: skip
+
+
 def _entidad_ide(linea, nombre, direccion):
     return {
         "type": "Feature",
@@ -134,7 +145,7 @@ def _entidad_ide(linea, nombre, direccion):
     }  # fmt: skip
 
 
-def _descargador(ide=None, publicadas=None):
+def _descargador(ide=None, publicadas=None, paradas_ide=PARADAS_IDE, paradas_publicadas=None):
     """Un portal falso. `ide` reemplaza la respuesta de la IDE (una excepción para que falle)."""
     contenidos = {"rutas": RUTAS, "recorridos": RECORRIDOS, "paradas": PARADAS}
     shapefile_zip = _zip_shapefile(
@@ -168,6 +179,12 @@ def _descargador(ide=None, publicadas=None):
             if isinstance(ide, Exception):
                 raise ide
             return capas_ide[url]
+        if url == buses.PARADAS_IDE:
+            if isinstance(paradas_ide, Exception):
+                raise paradas_ide
+            return paradas_ide
+        if url == buses.PARADAS_PUBLICADAS and paradas_publicadas is not None:
+            return paradas_publicadas
         if url == trazados.LINEAS_PUBLICADAS and publicadas is not None:
             if isinstance(publicadas, Exception):
                 raise publicadas
@@ -201,8 +218,9 @@ def test_obtener_consulta_la_api_de_ckan():
         "rutas": 3,
         "lineas": 2,
         "lineas_con_recorrido": 3,
-        "paradas": 2,
+        "paradas": 3,
         "paradas_descartadas": 2,
+        "paradas_ide": 1,
         "gtfs": resultado.resumen["gtfs"],
     }
     assert resultado.resumen["gtfs"]["rutas"] == 1
@@ -250,3 +268,49 @@ def test_un_error_de_datos_de_la_ide_no_se_tapa_con_los_publicados():
         buses.obtener(_descargador(
             urllib.error.HTTPError("u", 400, "Bad Request", None, None), _publicadas("4", "27")
         ))  # fmt: skip
+
+
+def test_suma_las_paradas_de_la_ide_que_no_estan_en_el_portal():
+    paradas = buses.obtener(_descargador()).archivos["buses/paradas.geojson"]
+    nuevas = [f["properties"] for f in paradas["features"] if f["properties"]["fuente"] == "ide"]
+    assert nuevas == [{
+        "id": buses.ID_IDE + 8, "ubicacion": "CALLE LARGA INTERSECCION HUAYNA CAPAC",
+        "nombre": "Calle Larga y Huayna Cápac", "fuente": "ide",
+    }]  # fmt: skip
+    assert paradas["metadata"]["ide"]["sumadas"] == 1
+    assert paradas["metadata"]["ide"]["repetidas"] == 1
+    assert "ide_sin_respuesta" not in paradas["metadata"]
+
+
+def test_si_la_ide_no_responde_quedan_sus_paradas_publicadas(capsys):
+    caida = urllib.error.URLError("ide.cuenca.gob.ec: timed out")
+
+    def parada(identificador, lon, lat, fuente):
+        return {
+            "type": "Feature",
+            "geometry": {"type": "Point", "coordinates": [lon, lat]},
+            "properties": {"id": identificador, "ubicacion": "X", "nombre": "X", "fuente": fuente},
+        }
+
+    publicada = parada(buses.ID_IDE + 50, -79.03, -2.92, "ide")
+    del_portal = parada(1, -79.0, -2.9, "portal")
+    publicadas = json.dumps({"features": [publicada, del_portal]}).encode()
+    falso = _descargador(paradas_ide=caida, paradas_publicadas=publicadas)
+    paradas = buses.obtener(falso).archivos["buses/paradas.geojson"]
+    ids = [f["properties"]["id"] for f in paradas["features"]]
+    assert ids[-1] == buses.ID_IDE + 50 and 1 not in ids[2:]
+    assert paradas["metadata"]["ide_sin_respuesta"] is True
+    assert "la IDE no responde" in capsys.readouterr().err
+
+
+def test_paradas_de_la_ide_con_datos_rotos_fallan():
+    with pytest.raises(ValueError):
+        buses.parsear_paradas_ide(b'{"error": "capa no encontrada"}')
+
+
+def test_los_trazados_que_faltan_dicen_que_fuente_falta():
+    lineas = buses.obtener(_descargador()).archivos["buses/lineas.geojson"]
+    pendientes = lineas["metadata"]["trazados_pendientes"]
+    nombradas = {linea for p in pendientes for linea in p["lineas"]}
+    assert {"100", "18", "1", "5", "10", "13", "14", "23", "26"} <= nombradas
+    assert all(p["falta"] and p["que"] for p in pendientes)

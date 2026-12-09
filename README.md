@@ -1,42 +1,48 @@
 <h1 align="center">
-  <img src="web/icono.svg" alt="" width="72" height="72"><br>
+  <img src="web/portada/icono.svg" alt="" width="72" height="72"><br>
   Morlaco
 </h1>
 
-<h3 align="center">¿Qué pasa hoy en tu calle? Basura, luz, agua, farmacias, buses y aire de Cuenca, Ecuador.</h3>
+<h3 align="center">La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, Ecuador: la app Cuenca hoy y sus datos abiertos.</h3>
 
 <p align="center">
-  <a href="https://nezusas.github.io/morlaco/web/"><b>Abrir Morlaco</b></a> |
+  <a href="https://nezusas.github.io/morlaco/web/"><b>Conocer la app</b></a> |
   <a href="https://nezusas.github.io/morlaco/web/datos.html">Datos abiertos</a> |
   <a href="CONTRIBUTING.md">Colaborar</a> |
   <a href="https://github.com/NezuSas/morlaco/issues/new/choose">Avisar de un error</a>
 </p>
 
-<p align="center">
-  <a href="https://nezusas.github.io/morlaco/web/">
-    <img src="docs/imagenes/recorrido.webp" alt="Un recorrido por Morlaco en siete escenas, dentro de una ventana de navegador: se escribe «Sucre y Borrero»; el resumen dice lo de hoy en una frase, con tu línea de bus arriba; el mapa marca los mercados, el hospital con emergencias y el centro de salud cercanos; cada línea dice cuándo pasa su próximo bus; el tranvía avanza por sus rieles; se pide una ruta al Mall del Río; y la pestaña Cerca muestra el botón del 911 y el hospital más cercano" width="880">
-  </a>
-</p>
+<table>
+  <tr>
+    <td width="25%"><img src="web/portada/dia-hoy.webp" alt="La pantalla Hoy de Cuenca hoy: cuándo pasa el camión de la basura, su parada de bus con las líneas que pasan y la farmacia de turno más cercana"></td>
+    <td width="25%"><img src="web/portada/dia-basura.webp" alt="La semana de la basura: qué días pasa el camión y qué bolsa sacar cada día"></td>
+    <td width="25%"><img src="web/portada/dia-buses.webp" alt="Las líneas de bus cerca de su parada, con cada cuánto pasan y su primer y último bus"></td>
+    <td width="25%"><img src="web/portada/noche-avisos.webp" alt="Los avisos de la semana en modo oscuro: cortes, feriados y cierres de vías"></td>
+  </tr>
+</table>
 
-<p align="center"><sub>Siete escenas en medio minuto. Los buses y tranvías se mueven más rápido que en la página, donde van a su velocidad real (estimada con su frecuencia: en Cuenca no hay GPS público de los buses).</sub></p>
+Morlaco reúne en un solo lugar lo que hoy hay que buscar en seis sitios distintos para vivir en Cuenca:
+cuándo pasa el camión de la basura, si van a cortar el agua o la luz, qué farmacia está de turno, qué bus
+sirve y cómo está el aire. Tiene tres partes:
 
-Morlaco es una página web gratuita para quien vive en Cuenca. Escribes tu esquina y te dice, en una sola
-pantalla, lo que hoy hay que buscar en seis sitios distintos: cuándo pasa el recolector, si te van a cortar
-la luz o el agua, qué farmacia está de turno, qué bus te lleva y cómo está el aire.
+- **La app Cuenca hoy**, para Android, en [`android/`](android/). Muy pronto en Google Play.
+- **Los datos abiertos**, en [`datos/`](datos/): archivos que se actualizan solos cada día y que cualquiera
+  puede usar.
+- **La web**, en [`web/`](web/): la portada que invita a usar la app, la página de datos abiertos, un cartel
+  para imprimir y páginas simples con los horarios de la basura por zona.
 
-No pide cuenta, no tiene publicidad y no guarda nada tuyo en ningún servidor. Los datos salen de fuentes
-públicas y quedan aquí, abiertos, para que cualquiera los use.
+No pide cuenta, no tiene publicidad y no guarda nada de nadie en ningún servidor. Los datos salen de
+fuentes públicas y quedan aquí, abiertos.
 
 > Morlaco **no es un servicio oficial** ni está afiliado a EMAC EP, Centro Sur, ETAPA EP ni al GAD
 > Municipal de Cuenca. Cada archivo indica de dónde salió. Ante cualquier duda, manda la fuente oficial.
 
 ## Contenido
 
-**Para usar la página**
+**Para usar la app y la web**
 
-- [Cómo se usa](#cómo-se-usa)
-- [Qué te responde](#qué-te-responde)
-- [Qué más hace](#qué-más-hace)
+- [La app Cuenca hoy](#la-app-cuenca-hoy)
+- [La web](#la-web)
 - [Privacidad](#privacidad)
 - [De dónde salen los datos](#de-dónde-salen-los-datos)
 - [In English](#in-english)
@@ -48,165 +54,65 @@ públicas y quedan aquí, abiertos, para que cualquiera los use.
 
 **Para entender o cambiar el proyecto**
 
-- [Cómo funciona la página](#cómo-funciona-la-página)
+- [Cómo está hecha la web](#cómo-está-hecha-la-web)
 - [Uso](#uso)
 - [Desarrollo](#desarrollo)
 - [Próximos pasos](#próximos-pasos)
 - [Quién lo hace](#quién-lo-hace), [Colaborar](#colaborar) y [Licencia de los datos](#licencia-de-los-datos)
 
-## Cómo se usa
+## La app Cuenca hoy
 
-1. **Abre** <https://nezusas.github.io/morlaco/web/> en el celular o en la computadora.
-2. **Di dónde estás**, de una de tres formas:
-   - escribe tu esquina como se dan las direcciones en Cuenca: "Sucre y Borrero", "Av. Solano y Remigio
-     Crespo". Mientras escribes, la página sugiere calles; después de la "y" solo propone las que de verdad
-     cruzan a la primera;
-   - toca **Usar mi ubicación**;
-   - o toca tu calle en el mapa. Con una calle ya elegida se cambia con dos toques seguidos, para que no
-     cambie por un toque sin querer.
-3. **Lee el resumen** "Hoy en tu calle" y, si quieres el detalle, entra a la pestaña de cada servicio.
+La persona elige su calle o su barrio una sola vez (o toca «Usar mi ubicación») y la app le dice lo de su
+calle, en cuatro pestañas:
 
-La próxima vez que abras la página, vuelve sola a tu calle.
-
-<table>
-  <tr>
-    <td width="68%"><img src="docs/imagenes/escritorio.webp" alt="Morlaco en el escritorio: la esquina Mariscal Sucre y Presidente Borrero en el encabezado azul con las cúpulas de la Catedral, el resumen «Hoy en tu calle» en fichas de basura, farmacias, buses y aire, y el mapa de la zona 4 de recolección"></td>
-    <td width="32%"><img src="docs/imagenes/movil-oscuro.webp" alt="Morlaco en el móvil con el modo oscuro: el nombre de la esquina bajo las cúpulas, cuándo pasa el recolector, el mapa y las pestañas del resumen"></td>
-  </tr>
-  <tr>
-    <td align="center">En la computadora, la respuesta a la izquierda y el mapa a la derecha.</td>
-    <td align="center">En el celular, con el modo oscuro del sistema.</td>
-  </tr>
-</table>
-
-## Qué te responde
-
-La respuesta está repartida en pestañas. **Resumen** junta lo principal en fichas; cada ficha lleva a su
-pestaña.
-
-| Pestaña | Lo que te dice |
+| Pestaña | Lo que le dice |
 |---|---|
-| **Resumen** | Cuándo pasa el recolector, la farmacia más cercana con su nombre (de noche, la de turno), las líneas de bus que pasan por tu esquina y la calidad del aire. Cada ficha se tiñe según su estado: ámbar si el recolector pasa hoy, verde si todo está bien, rojo si hay un aviso. |
-| **Basura** | Los días y el horario de tu zona, cuánto falta para que empiece (cuando ya falta poco), el recorrido del recolector por la ciudad hoy, qué va en la funda negra y en la celeste y qué día toca la celeste. También qué pasa en feriados y dónde llevar lo que no va en las fundas (orgánicos, vidrio, escombros, pilas). |
-| **Cortes** | Los cortes de luz programados por Centro Sur para hoy, y si publicó cronogramas nuevos. Debajo, los cortes de agua anunciados por ETAPA para los próximos días, con sus sectores y horario. |
-| **Farmacias** | De día, las farmacias más cercanas a tu calle, de todas las de Cuenca (y si su horario dice que están abiertas); de noche, primero las de turno de la semana (abiertas las 24 horas). Todas con su distancia, su teléfono para llamar con un toque, un botón para verlas en el mapa y otro para que Google Maps te lleve. |
-| **Buses** | Qué bus te lleva a donde vas, las líneas que pasan cerca y cada cuánto pasan hoy, su recorrido en el mapa, las paradas y la estación del tranvía más cercanas, el pasaje vigente y los cambios recientes de líneas. |
-| **Cerca** | La zona WiFi gratis, el mercado, el punto para dejar pilas y el destacamento de la Guardia Ciudadana más cercanos, con su horario o su teléfono, y la estación de BiciPública más cercana. |
-| **Aire** | El índice de calidad del aire de la estación de la EMOV más cercana, con su recomendación, el índice UV y la temperatura. |
+| **Hoy** | Si pasa hoy el camión de la basura y a qué hora, qué bolsa sacar, su parada de bus con las líneas que pasan y cuándo sale el próximo, la farmacia de turno más cercana, la lluvia, la temperatura y si hay cortes de agua. |
+| **Buses** | «¿A dónde va?»: hasta tres formas de llegar, con un bus directo, el tranvía, un cambio de línea o a pie. Las líneas que pasan cerca de su parada, cada cuánto pasan y a qué hora sale el primero y el último. |
+| **Mapa** | Su casa, sus paradas, las zonas de la basura, las farmacias de turno, los mercados y el hospital más cercano; se pueden sumar el tranvía, los puntos de recarga de la tarjeta, la BiciPública y el WiFi gratis. |
+| **Avisos** | Los cortes de agua de ETAPA, los de luz de Centro Sur, los feriados y los cierres de vías de la semana, cada uno con su fuente. |
 
-### ¿Qué bus me lleva?
+Además:
 
-En la pestaña **Buses** escribes a dónde vas y la página propone varias formas de llegar: con una línea
-directa, con un transbordo o a pie. Cada opción dice cuánto tarda, cuánto se camina, cuánto cuesta y cuándo
-pasa el próximo bus, y la que eliges se dibuja en el mapa con sus paradas. Si a esa hora la línea ya no
-pasa, lo dice, y de madrugada indica a qué hora pasa el primero.
+- **La alarma de la basura**: un aviso una hora antes de que pase el camión, los días de su zona, aunque la
+  app esté cerrada.
+- **Widgets** para la pantalla de inicio: la hora del camión, qué bolsa toca y los buses de su parada.
+- **Funciona sin internet** con los últimos datos guardados, y lo dice («Datos guardados del…»).
+- **Español e inglés**, y **modo claro y oscuro**.
 
-Si escribes solo una calle ("Av. Solano"), ves las líneas que la recorren.
+Los buses no se ven en vivo: en Cuenca no hay GPS público de los buses, así que la app usa la frecuencia
+oficial de cada línea. Cómo está hecha y cómo probarla: [`android/README.md`](android/README.md).
 
-<table>
-  <tr>
-    <td width="68%"><img src="docs/imagenes/ruta.webp" alt="La pestaña Buses con el destino «Mall del Río»: tres opciones de ruta, la primera en la línea 5 con 32 minutos y sus tres pasos, y el recorrido dibujado en el mapa desde el centro hasta el destino"></td>
-    <td width="32%"><img src="docs/imagenes/movil-basura.webp" alt="La pestaña Basura en el móvil: «El lunes, de 20:00 a medianoche», el recorrido del recolector de hoy por zonas con la hora actual marcada, los días de la semana y qué va en cada funda"></td>
-  </tr>
-  <tr>
-    <td align="center">Una ruta al Mall del Río: las opciones a la izquierda y el recorrido en el mapa.</td>
-    <td align="center">La pestaña Basura, con el recorrido del día.</td>
-  </tr>
-</table>
+## La web
 
-### En el mapa
-
-El mapa muestra las zonas de recolección (resaltadas las que tienen recolección hoy), tu punto, las paradas
-y los buses que vienen según su frecuencia. Al elegir el tranvía también se ven sus unidades en camino,
-estimadas con su frecuencia y su horario habitual (no es su posición real). Con el botón "Servicios" del mapa se prenden las estaciones del tranvía, la
-BiciPública, las ciclovías y los puntos de carga para autos eléctricos.
-
-Al tocar una línea en la pestaña Buses, debajo aparece su diagrama: las paradas en orden de punta a punta,
-como el letrero de una línea de metro, con tu parada marcada, cuánto falta para el próximo bus y los minutos
-desde ella hasta cada parada siguiente. Los buses estimados avanzan sobre el diagrama, en un sentido o en el
-otro. Las paradas son las del registro municipal (el bus también para en otros puntos); en el tranvía son
-sus estaciones, y tu parada es la más cercana.
-
-El tranvía tiene además su propio bloque en la pestaña Buses, siempre a la vista aunque vivas lejos de la
-vía: sus estaciones de punta a punta en dos rieles, rojo el de ida y dorado el de vuelta (en el centro cada
-sentido va por su calle y para en sus estaciones), tu estación en cada sentido con cuánto falta para el
-próximo, y los tranvías estimados avanzando. Si la estación más cercana queda a más de 1,5 km, solo dice
-cuál es y a qué distancia.
-
-## Qué más hace
-
-- **Avisarte antes de cada recolección.** Desde la pestaña Basura te suscribes al calendario de tu zona
-  (Google Calendar, iPhone u Outlook) y recibes un aviso una hora antes. Si EMAC cambia el horario, el
-  calendario se actualiza solo.
-- **Compartir tu calle.** El botón Compartir abre el menú de tu teléfono; en la computadora copia el enlace.
-  En "Más" está el envío directo por WhatsApp.
-- **Decirte lo de hoy en una frase**, arriba del resumen: si pasa el recolector, si hay cortes anunciados,
-  cuándo llega tu bus, si va a llover y cómo está el sol.
-- **Poner tu línea arriba.** Marcas una línea de bus (o el tranvía) como tuya y su próximo paso sale siempre
-  al inicio, en las calles por donde pasa.
-- **Avisar si va a llover** en las próximas horas y **cuándo quema el sol**: el máximo de UV del día y las horas
-  de sol fuerte, con el pronóstico abierto de Open-Meteo para el centro de Cuenca.
-- **Mostrar las estaciones de calidad del aire** de la EMOV en el mapa, cada una con su índice y el color de su
-  nivel, desde el botón "Servicios".
-- **Buscar por barrio o parroquia** ("Totoracocha", "El Vecino"), además de por calle o lugar.
-- **Decir si un corte de agua nombra tu sector**, comparando los sectores del aviso con tu calle y tu barrio.
-- **Mostrar cierres de vías y cortes de luz que anuncia la prensa**, sin revisar y con el enlace a la nota.
-- **Marcar en el mapa lo que tienes cerca**: los dos mercados más cercanos, el hospital con emergencias y el
-  centro de salud público más cercano, siempre a la vista alrededor de tu calle (se esconden mientras miras una
-  línea o una ruta). Todos los mercados, todos los centros de salud y todas las farmacias de la ciudad están, además, en el botón "Servicios" del mapa.
-- **Listar los mercados municipales**, del más cercano al más lejano; al tocar uno (o el hospital), el mapa va
-  hasta él. Y las páginas oficiales de trámites, pagos y reclamos.
-- **Emergencias y salud**: el botón para llamar al ECU 911 y el hospital con emergencias y el centro de salud
-  público más cercanos, de OpenStreetMap.
-- **Decir qué buses pasan por cada parada cercana** y cuándo llega el próximo de cada línea.
-- **Compartir una ruta**: un enlace que abre la misma búsqueda de bus desde la misma calle. Si el destino es
-  tu Casa o tu Trabajo, se manda solo su punto, no el nombre.
-- **Avisar de los días de descanso** en la frase del día, con un calendario de feriados al que suscribirse.
-  Desde una semana antes, **lo que cambia ese día**: la basura, lo que anunciaron las instituciones en la
-  prensa, las farmacias de turno, el tranvía, los trámites y las emergencias, cada cosa con su fuente.
-- **Atajos al mantener presionado el ícono** de la app instalada: Casa, Trabajo, farmacias de turno y buses.
-- **Decir de cuándo son los datos sin conexión** ("actualizados hace 5 h").
-- **Guardar dos lugares**, Casa y Trabajo. Quedan a la vista bajo el nombre de la calle, para pasar de uno a
-  otro con un toque, y bajo "¿A dónde vas?", para pedir la ruta de todos los días sin escribirla.
-- **Decirte cuánto falta para el próximo bus** de cada línea cercana, en cada sentido ("Hacia Ricaurte: en
-  unos 3 min"). Es una estimación con la frecuencia de la línea, no un GPS.
-- **Avisarte de los cortes de agua.** Desde la pestaña Cortes te suscribes a un calendario: cada corte
-  confirmado aparece solo, con un aviso la tarde anterior.
-- **Instalarse como app** en el celular o la computadora. En Android y en Chrome o Edge aparece el botón
-  "Instalar"; en el iPhone, desde Safari, con Compartir y "Añadir a pantalla de inicio".
-- **Funcionar sin conexión** con los últimos datos descargados, útil en un corte de luz o sin megas.
-- **Hablar español e inglés.** Elige el idioma del navegador y tiene un botón para cambiarlo.
-- **Pasar de una sección a otra deslizando el dedo** en el celular: de Resumen a Basura, Cortes, Farmacias…,
-  sin tener que tocar cada pestaña.
-- **Ampliar el mapa en el celular.** Dentro de la página el mapa se mueve con dos dedos, para poder seguir
-  bajando con uno; el botón de ampliar lo pone a pantalla completa, donde se mueve con un dedo como en
-  cualquier app de mapas. Se cierra con la X o con el botón atrás del teléfono.
-- **Verse en claro o en oscuro.** Sigue el modo de tu dispositivo, y el botón de la luna (o el sol) de la
-  barra lo cambia cuando quieras.
-- **Letra grande.** El botón «Aa» de la barra agranda toda la página, botones incluidos, para quien lee con
-  la letra del celular al máximo. Queda guardado en ese dispositivo.
-- **Imprimir la hoja de tu zona**, con los días de recolección y las farmacias de turno, para la
-  refrigeradora o la cartelera del edificio.
+- **La portada**, <https://nezusas.github.io/morlaco/web/>: cuenta qué hace la app, con capturas de día o de
+  noche según el modo del teléfono, y en español o inglés.
+- **[Datos abiertos](https://nezusas.github.io/morlaco/web/datos.html)**: cada archivo de `datos/`, qué trae,
+  de dónde sale y cómo usarlo.
 - **Un [cartel con código QR](https://nezusas.github.io/morlaco/web/cartel.html)** para la puerta de un
-  edificio, una tienda o la casa comunal.
-- **Páginas simples, sin mapa**, para quien llega desde un buscador: el
+  edificio, una tienda o la casa comunal. Invita a la app y, si se elige una zona, trae el horario de la
+  basura.
+- **Páginas simples** para quien llega desde un buscador: el
   [horario de la basura por zona](https://nezusas.github.io/morlaco/web/info/), las farmacias de turno y los
   cortes de agua.
+- **Calendarios** para suscribirse desde Google Calendar, el iPhone u Outlook: la recolección de cada zona,
+  los cortes de agua y los feriados (los `.ics` de `datos/`).
+
+Hasta diciembre de 2026 la web era un mapa con la respuesta para cada calle. Ese trabajo pasó a la app y la
+web quedó como portada; a quien tenía guardada la web vieja, su copia se borra sola.
 
 ## Privacidad
 
-- **No hay cuentas, cookies ni analítica.**
-- La página recuerda **solo en tu navegador** el último punto que consultaste, tus dos lugares, el idioma y, si lo
-  cambiaste, el modo claro u oscuro.
-  En "Más", "Borrar dirección" quita el punto guardado.
-- Las direcciones se buscan **dentro de la página**, con un índice de calles que se descarga una vez. Solo
-  cuando lo que escribes no es una calle (un parque, un centro comercial) el texto se envía a Nominatim, de
-  OpenStreetMap, para ubicarlo.
-- La calidad del aire se pide a la web de la EMOV **sin enviarle tu ubicación**: la estación más cercana se
-  elige en tu navegador.
-- El pronóstico de lluvia se pide a Open-Meteo siempre para el mismo punto, el centro de Cuenca: tampoco
-  recibe tu ubicación.
-- El mapa pide su programa (MapLibre) a unpkg y sus imágenes a OpenFreeMap, como cualquier mapa en línea.
+- **No hay cuentas, cookies ni analítica**, ni en la app ni en la web.
+- La app guarda **solo en el teléfono** la calle elegida, el idioma y la alarma. «Usar mi ubicación» lee el
+  GPS una vez y no lo envía a nadie.
+- Las calles se buscan **dentro de la app**: lo que escribe la persona no sale del teléfono.
+- Los datos se bajan de `nezusas.github.io`, los mismos para todos, sin decir de qué calle se trata.
+- La calidad del aire se pide a la EMOV **sin enviar la ubicación**: la EMOV devuelve todas sus estaciones y
+  la app elige la más cercana. La lluvia se pide a Open-Meteo siempre para el mismo punto, el centro de
+  Cuenca.
+- El mapa pide sus imágenes a OpenFreeMap, como cualquier mapa en línea.
+- La web solo recuerda el idioma elegido, en el navegador.
 
 ## De dónde salen los datos
 
@@ -216,13 +122,14 @@ Todo sale de **fuentes oficiales y públicas** y, cuando una institución solo l
 | Servicio | Fuente | Qué tan al día está |
 |---|---|---|
 | Recolección de basura | EMAC EP, mapa de zonas | Se revisa todos los días |
-| Cortes de luz | Centro Sur, suspensiones programadas | Se revisa todos los días, pero **Centro Sur no actualiza su cronograma desde julio de 2026**; la página lo dice |
+| Cortes de luz | Centro Sur, suspensiones programadas | Se revisa todos los días, pero **Centro Sur no actualiza su cronograma desde julio de 2026**; la app lo dice |
 | Cortes de agua | ETAPA EP, a través de El Mercurio | Se busca todos los días. Lo que cita a ETAPA se muestra enseguida como "por confirmar"; una persona lo revisa después |
 | Farmacias de turno | ARCSA, lista mensual de Azuay | Se revisa todos los días |
 | Las demás farmacias | OpenStreetMap | Se revisa cada lunes |
 | Buses | GAD Municipal, portal Cuenca en Datos | Horarios de 2025 y recorridos de 2022: manda el letrero del bus |
 | Tranvía | Tranvía de Cuenca | Se revisa todos los días |
-| Aire, sol y temperatura | Red de Monitoreo de la EMOV EP | En vivo, cada vez que abres la página |
+| Aire y temperatura | Red de Monitoreo de la EMOV EP | En vivo, cada vez que se abre la app |
+| Lluvia | Open-Meteo, para el centro de Cuenca | En vivo, cada vez que se abre la app |
 | Calles, ciclovías, BiciPública | OpenStreetMap | Se revisa cada lunes |
 
 El mapa completo de dónde está cada dato, qué tan al día está y qué no tiene fuente vive en
@@ -231,11 +138,13 @@ El mapa completo de dónde está cada dato, qué tan al día está y qué no tie
 
 ## In English
 
-Morlaco tells you what's happening today on your street in Cuenca, Ecuador: when the garbage truck comes,
-planned power and water cuts, on-duty pharmacies, nearby buses, the tram and air quality. The
-[website](https://nezusas.github.io/morlaco/web/) is available in Spanish and English, with simple
-[pages](https://nezusas.github.io/morlaco/web/info/en/) for each garbage zone, on-duty pharmacies and water
-cuts, and a [printable poster](https://nezusas.github.io/morlaco/web/cartel.html?lang=en) with a QR code.
+Morlaco brings together what's happening today on your street in Cuenca, Ecuador: when the garbage truck
+comes, planned water and power cuts, on-duty pharmacies, nearby buses, the tram and air quality. It is made
+of three parts: **Cuenca hoy**, a free Android app with no account (coming soon to Google Play), in Spanish
+and English; the open data; and a [website](https://nezusas.github.io/morlaco/web/) that introduces the app,
+with simple [pages](https://nezusas.github.io/morlaco/web/info/en/) for each garbage zone, on-duty pharmacies
+and water cuts, and a [printable poster](https://nezusas.github.io/morlaco/web/cartel.html?lang=en) with a
+QR code.
 
 All the data is open: static JSON, GeoJSON, GTFS and iCalendar files at
 `https://nezusas.github.io/morlaco/datos/`, readable from any program or website (open CORS) and updated
@@ -256,6 +165,8 @@ bot, una app o un análisis.
 | [`datos/recoleccion/calendarios/zona-N.ics`](datos/recoleccion/calendarios/) | Un calendario por zona (iCalendar) con los días de recolección, el día de la funda celeste y un aviso una hora antes, para suscribirse desde Google Calendar, el iPhone u Outlook | Generado a partir de las zonas de EMAC EP |
 | [`datos/luz/suspensiones.json`](datos/luz/suspensiones.json) | Suspensiones programadas del servicio eléctrico: alimentador, dirección, hora de inicio y de fin, trabajo. En `otras_publicaciones`, los cronogramas sueltos recientes: fecha, provincias y si mencionan Cuenca | [Centro Sur, suspensiones programadas](https://www.centrosur.gob.ec/suspensiones-programadas/) y [programación de cortes](https://www.centrosur.gob.ec/intermedia-programacion/) |
 | [`datos/buses/rutas.json`](datos/buses/rutas.json) | Líneas de bus con compañía, origen, destino, horario e intervalo entre buses (lunes a viernes, sábados, domingos) | [Cuenca en Datos](https://cuencaendatos.cuenca.gob.ec/dataset/f15c8808-0d12-4f97-bfd4-3b2f85ea84d1) |
+| [`datos/buses/turnos.json`](datos/buses/turnos.json) | Primer y último bus de cada línea según la tabla del comunicado del 1 de octubre de 2025 (el servicio de noche termina hacia las 20:00). La app y la web la usan solo para recortar el último bus de `rutas.json` | [Consorcio SIR Cuenca](https://sircuenca.com/index.php/es/j-stuff/18-noticias) |
+| [`datos/buses/parroquiales.json`](datos/buses/parroquiales.json) | Líneas a las parroquias: empresa, paradas en orden (por nombre) y primer y último bus cuando el PDF de la ruta lo trae | [Consorcio SIR Cuenca](https://sircuenca.com/index.php/es/features/empresas-de-transporte) |
 | [`datos/buses/recorridos.json`](datos/buses/recorridos.json) | Puntos por los que pasa cada línea, en orden, de ida y de retorno: en `sentidos`, tal como los publica el municipio; en `pasa_por`, con el nombre pulido para mostrarlos | [Cuenca en Datos](https://cuencaendatos.cuenca.gob.ec/dataset/4c727738-890e-445c-9b20-32df271db766) |
 | [`datos/buses/lineas.geojson`](datos/buses/lineas.geojson) | Recorrido de las 38 líneas de bus, los alimentadores y el tranvía en cada sentido, con sus alargues | [Cuenca en Datos](https://cuencaendatos.cuenca.gob.ec/dataset/f15c8808-0d12-4f97-bfd4-3b2f85ea84d1) |
 | [`datos/gtfs/cuenca-buses.zip`](datos/gtfs/cuenca-buses.zip) | **Feed GTFS** de los buses urbanos (38 líneas, frecuencias de lunes a viernes, sábados y domingos), validado sin errores con el validador oficial de MobilityData | Generado a partir de los datos del municipio |
@@ -267,7 +178,7 @@ bot, una app o un análisis.
 | [`datos/manual/agua.json`](datos/manual/agua.json) | **Mantenido a mano**: cortes de agua confirmados (fecha, horario, sectores y la nota de prensa que cita a ETAPA) y las notas descartadas | El Mercurio, a partir de [`datos/agua/avisos.json`](datos/agua/avisos.json) |
 | [`datos/manual/basura.json`](datos/manual/basura.json) | **Mantenido a mano**: qué pasa con la recolección en feriados, qué va en la funda celeste y dónde llevar orgánicos, vidrio, escombros, pilas y objetos grandes, cada dato con su fuente | Páginas de [EMAC EP](https://emac.gob.ec) y [ETAPA EP](https://www.etapa.net.ec) y comunicados en prensa |
 | [`datos/manual/feriados.json`](datos/manual/feriados.json) | **Mantenido a mano**: los próximos días de descanso en Cuenca (feriados nacionales, el local de Cuenca y las suspensiones de jornada por decreto), ya en el día en que se descansa, cada uno con su fuente | Decretos y calendario oficial publicados en prensa |
-| [`datos/feriados/avisos.json`](datos/feriados/avisos.json) | Notas de prensa de los últimos 30 días que anuncian un día de descanso, un feriado decretado o un traslado, **por revisar** (la página no las muestra) | [El Mercurio](https://elmercurio.com.ec/) |
+| [`datos/feriados/avisos.json`](datos/feriados/avisos.json) | Notas de prensa de los últimos 30 días que anuncian un día de descanso, un feriado decretado o un traslado, **por revisar** (la app no las muestra) | [El Mercurio](https://elmercurio.com.ec/) |
 | [`datos/calles/calles.geojson`](datos/calles/calles.geojson) | Las calles de Cuenca con nombre (unas 2.800), con su trazado simplificado y sus nombres alternativos, para buscar direcciones e intersecciones | [OpenStreetMap](https://www.openstreetmap.org) |
 | [`datos/farmacias/turnos.json`](datos/farmacias/turnos.json) | Farmacias de turno de Cuenca por semana (de 06:00 a 06:00), con dirección legible y teléfono para llamar | [ARCSA, turnos de farmacias](https://www.controlsanitario.gob.ec/turnos-de-farmacias/) |
 | [`datos/movilidad/`](datos/movilidad/) | Estaciones de BiciPública (BiciCuenca) con su capacidad, ciclovías (separadas o carriles pintados) y puntos de carga para autos eléctricos (públicos, para clientes o privados) | [OpenStreetMap](https://www.openstreetmap.org) |
@@ -325,11 +236,11 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   revisión de la lista hasta que una persona añade el día, con la nota como fuente, o pone el enlace en
   `descartados`.
 - **Cortes de luz (Centro Sur).** Se leen de los PDF diarios que Centro Sur publica. Las direcciones son texto
-  tal como lo escribe Centro Sur, sin coordenadas. **En noviembre de 2026 la página no se actualizaba desde
-  julio**: revisa `metadata.ultima_publicacion` antes de fiarte de estos datos. Desde octubre de 2026 Centro
+  tal como lo escribe Centro Sur, sin coordenadas. **En noviembre de 2026 la página de Centro Sur no se
+  actualizaba desde julio**: revisa `metadata.ultima_publicacion` antes de fiarte de estos datos. Desde octubre de 2026 Centro
   Sur publica además cronogramas sueltos (carteles en PDF, sin tabla) en su página "Programación de cortes";
   Morlaco los busca allí y en la biblioteca de medios del sitio (API de WordPress) y anota de qué día son, de
-  qué provincias hablan y si mencionan Cuenca. Si uno menciona Cuenca, la página lo avisa y enlaza el PDF.
+  qué provincias hablan y si mencionan Cuenca. Si uno menciona Cuenca, Morlaco lo avisa y enlaza el PDF.
 - **Tranvía.** Las estaciones salen de la API pública que usa su web. El horario en vivo de la web llega por un
   canal no documentado y no se usa; se muestra la frecuencia publicada (cada 8 minutos entre semana y 15 los
   fines de semana, desde octubre de 2025).
@@ -352,12 +263,12 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   agrupan por nombre y se simplifica su trazado con 4 m de tolerancia. Overpass a veces está saturado o no
   responde a los servidores de GitHub: si el principal (overpass-api.de) falla, se prueba con sus espejos
   públicos en orden (`src/morlaco/fuentes/overpass.py`), y una respuesta cortada por tiempo no se toma por
-  buena. Si todos fallan, la página sigue con los datos anteriores y basta con volver a correr
+  buena. Si todos fallan, se quedan los datos anteriores y basta con volver a correr
   `morlaco actualizar calles`.
 - **BiciPública, ciclovías y carga eléctrica (OpenStreetMap).** El portal municipal también las publica, pero sus
   versiones actuales vienen en archivos RAR (que necesitan un programa aparte) y los puntos de carga solo como
   enlace a un mapa externo. OpenStreetMap las tiene en un formato abierto y al día. Su consulta a Overpass
-  es pesada y los espejos no la aguantan: si el principal no responde a GitHub, la página sigue con los
+  es pesada y los espejos no la aguantan: si el principal no responde a GitHub, se quedan los
   datos anteriores y la tarea solo lo marca como advertencia durante 7 días (el error dice qué contestó
   cada servidor).
 - **Farmacias de turno (ARCSA).** Se leen del PDF mensual de Azuay. La tabla tiene celdas combinadas y textos
@@ -365,13 +276,13 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   farmacias de otros cantones listadas como de Cuenca (se descartan las que nombran otro cantón) y teléfonos
   de otras provincias o de relleno. La página pide **llamar antes de ir** y enlaza el PDF oficial. Las
   direcciones de esquina se ubican con el índice de calles para ordenar por cercanía.
-- **Aire (EMOV).** No se guarda en `datos/`: el índice cambia cada hora, así que la página lo pide en vivo a
+- **Aire (EMOV).** No se guarda en `datos/`: el índice cambia cada hora, así que la app lo pide en vivo a
   la web de la [Red de Monitoreo de la EMOV EP](https://caire.emov.gob.ec/) (una API sin documentar, con CORS
-  abierto). Se muestra la estación más cercana que mide partículas, con la hora del dato; si la EMOV no
-  responde en 6 segundos o el dato tiene más de 4 horas, "Aire" no aparece. Su servidor envía el certificado
-  sin el intermedio, así que algunos programas (Python, Node) no lo aceptan aunque los navegadores sí. De la
-  misma web salen el índice UV y la temperatura, medidos en el Centro Histórico; se muestran si tienen menos
-  de dos horas.
+  abierto). Se muestra la estación más cercana que mide partículas, con la hora del dato; si el dato tiene
+  más de 4 horas, no aparece. Sin internet se usa la última respuesta, si todavía sirve. Su servidor envía el
+  certificado sin el intermedio, así que algunos programas (Python, Node) no lo aceptan aunque los
+  navegadores sí. De la misma web sale la temperatura, medida en el Centro Histórico; se muestra si tiene
+  menos de dos horas.
 - **Cerca de ti (municipio).** WiFi, mercados, pilas y Guardia Ciudadana salen de cuatro CSV del portal Cuenca
   en Datos, cada uno con sus propios errores de coordenadas: `-291,509` por `-2.91509`, UTM con puntos de miles,
   longitudes a las que les falta una cifra. Morlaco recupera lo que puede; los mercados con la longitud rota se
@@ -414,62 +325,46 @@ empresas vienen del CSV; como `agency_url` se usa la web de la EMOV, que regula 
 Para que estas rutas aparezcan en Google Maps, Google pide que el feed lo envíe el operador o la autoridad de
 transporte: este archivo puede servir de base para proponérselo a la EMOV o al municipio.
 
-## Cómo funciona la página
+## Cómo está hecha la web
 
-En [`web/`](web/) está la página, publicada en <https://nezusas.github.io/morlaco/web/>. Es HTML, CSS y
-JavaScript sin dependencias que instalar ni paso de compilación: lee los archivos de `datos/` y lo calcula
-todo en el navegador.
+En [`web/`](web/) está la web, publicada en <https://nezusas.github.io/morlaco/web/>. Es HTML, CSS y
+JavaScript sin dependencias que instalar ni paso de compilación.
 
-**El punto y la dirección de la página.** El punto elegido queda en la dirección
-(`web/#-2.89733,-79.00454`) y la pestaña abierta también (`?ver=buses`), así que el enlace que compartes
-abre donde tú estabas. Si tocas el mapa o usas tu ubicación, el punto toma el nombre de la esquina más
-cercana.
+**La portada** (`index.html`, `portada.css`, `portada.js`). Las capturas de la app están en
+[`web/portada/`](web/portada/), de día y de noche (`dia-hoy.webp`, `noche-hoy.webp`…), y en inglés en
+`web/portada/en/` con el mismo nombre: la página elige la de noche si el teléfono está en modo oscuro, y la
+carpeta según el idioma. Si la app cambia, hay que rehacer las capturas en los dos idiomas (una prueba avisa
+si falta alguna). El dibujo de la ciudad (el Puente Roto, las cúpulas de la Catedral y el Tomebamba) va
+dentro del HTML y respeta a quien pide reducir el movimiento. `sw.js` ya no guarda nada: borra la copia que
+guardaba la web vieja y se da de baja.
 
-**La búsqueda de direcciones.** Se hace dentro de la página con el índice de calles: no importan las tildes
-ni las mayúsculas, tolera una letra de más o de menos y entre calles con nombre parecido elige la que de
-verdad cruza a la otra. Si escribes una sola calle larga, la marca en el mapa, te pide la calle que la cruza
-y lista **los buses que pasan por ella**: las líneas cuyo trazado va pegado a la calle un buen tramo, no las
-que solo la cruzan. Solo cuando lo escrito no es una calle se pregunta a
-[Nominatim](https://nominatim.org), limitado a la ciudad de Cuenca.
-
-**El mapa.** Usa [MapLibre GL JS](https://maplibre.org) (licencia BSD) con los mapas vectoriales de
-[OpenFreeMap](https://openfreemap.org), hechos con datos de OpenStreetMap y de uso libre, sin clave ni
-cuenta. Los colores del mapa base son los de Morlaco, con una paleta para el día y otra para la noche. Lo
-dibuja la tarjeta gráfica (WebGL): el zoom es continuo y los recorridos se trazan con una animación; si el
-sistema pide reducir el movimiento, no se anima nada. En un navegador sin WebGL la página avisa y las
-respuestas salen igual.
-
-**Sin conexión.** El service worker (`web/sw.js`) pide primero la página y los datos a la red y, si no hay
-conexión, usa la copia guardada. Guarda también las teselas del mapa ya vistas (hasta 300), con sus letras e
-iconos, y nunca las búsquedas de lugares.
-
-**Idiomas.** Los textos de la interfaz están en `web/textos.js`, en español e inglés. Lo que viene de las
+**Idiomas.** Los textos de la web están en `web/textos.js`, en español e inglés. Lo que viene de las
 fuentes (nombres de calles, paradas y destinos) se queda como se dice en Cuenca.
 
-**Tipografías.** Alegreya y Alegreya Sans, de Huerta Tipográfica, con licencia SIL OFL. Van en
-[`web/fuentes/`](web/fuentes/), así que la página no pide nada a servidores de terceros salvo el mapa y la
-calidad del aire.
+**Tipografías.** Atkinson Hyperlegible Next, la misma de la app, en la portada y el cartel; Alegreya y
+Alegreya Sans, de Huerta Tipográfica, en datos abiertos y en las páginas simples. Todas con licencia SIL OFL,
+en [`web/fuentes/`](web/fuentes/), así que la web no pide nada a servidores de terceros.
 
 **Páginas simples.** En [`web/info/`](web/info/) (y en inglés en `web/info/en/`) están el horario de la
 basura de cada zona, las farmacias de turno de la semana y los cortes de agua anunciados. Son HTML fijo, sin
-JavaScript, para que los buscadores las encuentren ("horario de basura zona 4 Cuenca") y lleven a la
-página; cada zona tiene su imagen para compartir con el horario. Las escribe `morlaco actualizar` con los
-datos del día, junto con el mapa del sitio para buscadores ([`sitemap.xml`](sitemap.xml)). Si EMAC cambia el
-horario de una zona, hay que rehacer su imagen en `web/info/img/` (una prueba avisa si falta alguna).
+JavaScript, para que los buscadores las encuentren ("horario de basura zona 4 Cuenca"); cada zona tiene su
+imagen para compartir con el horario. Las escribe `morlaco actualizar` con los datos del día, junto con el
+mapa del sitio para buscadores ([`sitemap.xml`](sitemap.xml)). Si EMAC cambia el horario de una zona, hay que
+rehacer su imagen en `web/info/img/` (una prueba avisa si falta alguna).
 
 **El cartel.** El [cartel para imprimir](https://nezusas.github.io/morlaco/web/cartel.html) lleva el código
-QR de la página. Se imprime en una hoja A4, en español o en inglés, y si eliges una zona dice también a qué
-hora pasa la basura (`cartel.html?zona=4`).
+QR de la portada. Se imprime en una hoja A4, en español o en inglés, y si se elige una zona dice también a
+qué hora pasa la basura (`cartel.html?zona=4`).
 
-**La tarjeta al compartir.** La imagen que sale en WhatsApp o en redes (`web/compartir.png`) se genera
-desde [`docs/compartir.html`](docs/compartir.html); ahí mismo está cómo rehacerla.
+**La tarjeta al compartir.** La imagen que sale en WhatsApp o en redes al compartir la portada es
+`web/portada/compartir.png`. La de las páginas simples (`web/compartir.png`) se genera desde
+[`docs/compartir.html`](docs/compartir.html); ahí mismo está cómo rehacerla.
 
-**Accesibilidad.** Contraste suficiente en claro y en oscuro, navegación con teclado con un enlace para
-saltar al contenido, pestañas que se recorren con las flechas, títulos en orden para lectores de pantalla y
-controles de buen tamaño.
+**Accesibilidad.** Contraste suficiente en claro y en oscuro, navegación con teclado, títulos en orden para
+lectores de pantalla, textos alternativos en las capturas y botones de buen tamaño.
 
-Para verla en tu computadora, sirve la carpeta del proyecto (no solo `web/`, porque lee los datos de
-`datos/`) y abre <http://127.0.0.1:8765/web/>:
+Para verla en tu computadora, sirve la carpeta del proyecto (no solo `web/`, porque datos abiertos y el
+cartel leen `datos/`) y abre <http://127.0.0.1:8765/web/>:
 
 ```bash
 .venv/Scripts/python -m http.server 8765 --bind 127.0.0.1
@@ -477,7 +372,7 @@ Para verla en tu computadora, sirve la carpeta del proyecto (no solo `web/`, por
 
 ### Cómo se calcula «¿Qué bus me lleva?»
 
-Con el punto elegido y un destino, Morlaco busca, con los recorridos y las frecuencias del municipio:
+Con la calle elegida y un destino, la app busca, con los recorridos y las frecuencias del municipio:
 
 - **líneas directas**: pasan a menos de 500 m del origen y, más adelante en su recorrido (en el sentido
   correcto), a menos de 500 m del destino;
@@ -487,7 +382,7 @@ Con el punto elegido y un destino, Morlaco busca, con los recorridos y las frecu
 
 El tiempo suma lo que se camina (4,5 km/h), lo que se va en bus (15 km/h) y la espera (media frecuencia de
 hoy). De cada línea se muestra una sola opción, la que deja más cerca. Las opciones con un bus que ya no pasa a esa hora quedan al final y lo dicen. El tranvía no tiene horario
-publicado: se remite a su web. Todo se calcula en el navegador, en milisegundos (`web/rutas.js`).
+publicado: se remite a su web. Todo se calcula en el teléfono, en milisegundos (`android/app/src/main/java/ec/nezu/morlaco/logica/Rutas.kt`). La app suma el tranvía por sus rieles; los detalles están en [`android/README.md`](android/README.md).
 
 ## Uso
 
@@ -554,19 +449,16 @@ node --test "tests/web/*.test.mjs"
 ```
 
 Las pruebas no usan la red: el parseo de cada fuente son funciones puras que se prueban con ejemplos (el PDF
-de Centro Sur de `tests/fixtures` es uno real). En la web pasa lo mismo: `web/logica.js`, `web/calles.js`, `web/rutas.js` y
-los demás módulos marcados "sin DOM" no tocan la página ni la red, y sus pruebas corren con Node 20 o superior.
+de Centro Sur de `tests/fixtures` es uno real). En la web pasa lo mismo: `web/logica.js` y `web/textos.js` no
+tocan la página ni la red, y sus pruebas corren con Node 20 o superior. Las de la portada revisan, además,
+que cada archivo que pide exista y que cada captura esté de día, de noche y en los dos idiomas.
 
-Para lo que solo se ve en la pantalla hay una prueba aparte, que sí usa la red y un navegador (Chrome o Edge):
+Las pruebas de la app están en `android/` (cómo correrlas, en [`android/README.md`](android/README.md)):
 
 ```bash
-node tests/ui/celular.mjs
+cd android
+./gradlew :app:testDebugUnitTest
 ```
-
-Abre la página a 320, 360 y 412 px y en escritorio, recorre cada pestaña, despliega el menú "Más", los servicios
-del mapa, una línea de bus, el mapa ampliado y las sugerencias del buscador, y avisa si algo se sale de la
-pantalla o no cabe en su contenedor (el panel "Servicios" dentro del mapa, por ejemplo). También falla si la
-página muestra errores en la consola. Conviene correrla antes de enviar cualquier cambio de la web.
 
 ```
 src/morlaco/
@@ -596,31 +488,21 @@ src/morlaco/
     calles.py         índice de calles (API Overpass de OpenStreetMap)
     overpass.py       consultas a Overpass con servidores de respaldo
 web/
-  index.html          la página
+  index.html, portada.css, portada.js  la portada: invita a usar la app Cuenca hoy
+  portada/            capturas de la app (de día y de noche), ícono e imagen para compartir
   datos.html, datos.js  la página "Datos abiertos", hecha a partir del catálogo
   cartel.html, cartel.js  el cartel con código QR para imprimir
-  logica.js           zonas, próxima recolección, cortes de hoy, paradas cercanas (sin DOM)
-  textos.js           textos de la interfaz en español e inglés
-  sw.js               service worker: la página y los datos sin conexión
-  manifest.webmanifest  datos para instalar la página como app
-  calles.js           búsqueda de calles e intersecciones (sin DOM)
-  buses.js            líneas cercanas y su frecuencia del día (sin DOM)
-  aire.js             calidad del aire: leer la respuesta de la EMOV y elegir estación (sin DOM)
-  rutas.js            "¿qué bus me lleva?": directas, con transbordo o a pie (sin DOM)
-  vehiculos.js        dónde va cada bus según su frecuencia y cuándo llega el próximo (sin DOM)
-  lugares.js          Casa y Trabajo, guardados en el navegador (sin DOM)
-  mapa.js             el mapa: capas, colores, marcadores y el trazado de rutas
-  app.js              búsqueda, pestañas y pintado de la respuesta
-  estilos.css
-  fuentes/            tipografías Alegreya y Alegreya Sans, con su licencia
+  logica.js           zonas y próxima recolección, para el cartel (sin DOM)
+  textos.js           textos de la web en español e inglés
+  sw.js               borra la copia que guardaba la web del mapa, para quien la tenía
+  tema.js, estilos.css, muro-claro.css  el estilo de datos, cartel e info
+  fuentes/            Atkinson Hyperlegible (portada), Alegreya y Alegreya Sans, con su licencia
   info/               páginas simples para buscadores (las escribe paginas.py)
 tests/                pruebas de Python (pytest)
 tests/web/            pruebas de la web (node --test)
-tests/ui/             la página en tamaño de celular, con un navegador
 docs/
   fuentes.md          dónde está cada dato y qué tan al día está
   compartir.html      de dónde sale la tarjeta que se ve al compartir el enlace
-  imagenes/           capturas de este README
 ```
 
 Para añadir una fuente: crea un módulo en `fuentes/` con una función `obtener(descargar) -> Resultado`,
@@ -628,7 +510,7 @@ regístrala en `FUENTES` de `cli.py` y añade sus pruebas.
 
 ## Próximos pasos
 
-- Días de recolección de cada parroquia rural. EMAC solo publica la regla general, que la página ya muestra;
+- Días de recolección de cada parroquia rural. EMAC solo publica la regla general, que la app ya muestra;
   se los pedimos el 19 de noviembre de 2026 con una solicitud de acceso a la información pública.
 - Tomar más trazados de la IDE del Municipio cuando confirme las condiciones de uso de sus capas (hoy solo
   se usan las líneas 4 y 27).

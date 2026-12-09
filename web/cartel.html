@@ -3,44 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cartel de Morlaco para imprimir</title>
-    <meta name="description" content="Un cartel con código QR para la puerta de tu edificio, tu tienda o tu barrio: la basura, los cortes de luz y agua y las farmacias de turno de Cuenca." />
+    <title>Cartel de Cuenca hoy para imprimir</title>
+    <meta name="description" content="Un cartel con código QR para la puerta de su edificio, su tienda o su barrio: invita a usar la app Cuenca hoy y, si quiere, trae el horario de la basura de su zona." />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#1d4489" />
-    <link rel="icon" href="icono.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#fcf0f2" />
+    <link rel="icon" href="portada/icono.svg" type="image/svg+xml" />
+    <link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
-        font-family: "Alegreya";
-        font-weight: 500 800;
+        font-family: "Atkinson Hyperlegible Next";
+        font-weight: 200 800;
         font-display: swap;
-        src: url("fuentes/alegreya.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Alegreya Sans";
-        font-weight: 400;
-        font-display: swap;
-        src: url("fuentes/alegreya-sans-400.woff2") format("woff2");
-      }
-      @font-face {
-        font-family: "Alegreya Sans";
-        font-weight: 700;
-        font-display: swap;
-        src: url("fuentes/alegreya-sans-700.woff2") format("woff2");
+        src: url("fuentes/atkinson.woff2") format("woff2");
       }
 
+      /* Los colores de la app Cuenca hoy. La cabecera va en rosado claro y no en rojo lleno, para
+         que el cartel no gaste tanta tinta al imprimirse. */
       :root {
-        --muro: #1d4489;
-        --muro-hondo: #142f66;
-        --cobalto: #1b3f86;
-        --esmalte: #fcfcf9;
-        --cal: #e9edf3;
-        --tinta: #141d2e;
-        --tinta-suave: #4a5568;
-        --funda-celeste: #8ccbea;
-        --funda-negra: #24272c;
-        --letra: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
-        --serif: "Alegreya", Georgia, serif;
-        --patron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.1' stroke-width='1.1'%3E%3Cpath d='M22 4c5 6 5 12 0 18-5-6-5-12 0-18zM22 40c5-6 5-12 0-18-5 6-5 12 0 18zM4 22c6-5 12-5 18 0-6 5-12 5-18 0zM40 22c-6-5-12-5-18 0 6 5 12 5 18 0z'/%3E%3Cpath d='M0 0h44v44H0z'/%3E%3C/g%3E%3C/svg%3E");
+        --rojo: #c8102e;
+        --oro: #f2a900;
+        --rosa: #fcf0f2;
+        --fondo: #f5f6f8;
+        --tinta: #14161a;
+        --tinta2: #33373d;
+        --tinta3: #484d55;
+        --borde: #e5e7eb;
+        --carbon: #1e2229;
+        --cupula: #9cc3e6;
+        --celeste: #8cc8e8;
+        --letra: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
       }
 
       * {
@@ -49,9 +40,9 @@
       }
 
       body {
-        background: var(--cal);
+        background: var(--fondo);
         color: var(--tinta);
-        font: 400 1.0625rem/1.5 var(--letra);
+        font: 500 1.0625rem/1.5 var(--letra);
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -67,12 +58,16 @@
       }
 
       .controles a {
-        color: var(--cobalto);
+        color: var(--rojo);
         font-weight: 700;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-self: start;
       }
 
       .controles p {
-        color: var(--tinta-suave);
+        color: var(--tinta2);
       }
 
       .controles-fila {
@@ -91,12 +86,12 @@
       .controles select,
       .controles button {
         font: inherit;
-        min-height: 2.6rem;
-        padding: 0.35rem 0.8rem;
-        border-radius: 10px;
-        border: 1.5px solid var(--cobalto);
+        min-height: 2.75rem;
+        padding: 0.35rem 0.9rem;
+        border-radius: 12px;
+        border: 1.5px solid var(--rojo);
         background: #fff;
-        color: var(--cobalto);
+        color: var(--rojo);
       }
 
       .controles button {
@@ -105,12 +100,12 @@
       }
 
       .controles button.principal {
-        background: var(--cobalto);
+        background: var(--rojo);
         color: #fff;
       }
 
       .controles :focus-visible {
-        outline: 3px solid var(--funda-celeste);
+        outline: 3px solid var(--oro);
         outline-offset: 2px;
       }
 
@@ -123,89 +118,138 @@
         display: grid;
         grid-template-rows: auto 1fr auto;
         background: #fff;
-        box-shadow: 0 1px 2px rgb(16 32 64 / 0.08), 0 18px 40px rgb(16 32 64 / 0.16);
+        box-shadow: 0 1px 2px rgb(20 22 26 / 0.08), 0 18px 40px rgb(20 22 26 / 0.16);
         overflow: hidden;
       }
 
       .cabecera {
-        padding: 14mm 18mm 26mm;
-        color: #fff;
-        background-color: var(--muro);
-        background-image: linear-gradient(175deg, transparent 35%, var(--muro-hondo) 100%), var(--patron);
+        padding: 12mm 18mm 0;
+        background: var(--rosa);
       }
 
       .marca {
         display: flex;
         align-items: center;
         gap: 4mm;
-        font: 700 13mm/1 var(--serif);
+        font: 800 9mm/1 var(--letra);
       }
 
-      .marca img {
-        width: 14mm;
-        height: 14mm;
-        border-radius: 3mm;
-        box-shadow: 0 0 0 0.6mm rgb(255 255 255 / 0.35);
+      .isotipo {
+        width: 13mm;
+        height: 13mm;
+      }
+
+      .isotipo rect {
+        fill: var(--rojo);
+      }
+
+      .isotipo path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
 
       .pregunta {
-        margin-top: 9mm;
-        font: 700 17.5mm/1 var(--serif);
-        letter-spacing: -0.01em;
+        margin-top: 7mm;
+        font: 800 19mm/0.98 var(--letra);
+        letter-spacing: -0.035em;
         text-wrap: balance;
+      }
+
+      /* El Puente Roto, las cúpulas de la Catedral y el Tomebamba, como en la app. */
+      .horizonte {
+        display: block;
+        width: calc(100% + 36mm);
+        height: 36mm;
+        margin: 2mm -18mm 0;
+        fill: none;
+        stroke-width: 1.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .horizonte * {
+        vector-effect: non-scaling-stroke;
+      }
+
+      .horizonte .rojo,
+      .horizonte .rojo path {
+        stroke: var(--rojo);
+      }
+
+      .horizonte .oro {
+        stroke: var(--oro);
+      }
+
+      .horizonte .carbon {
+        stroke: var(--carbon);
+      }
+
+      .horizonte .pared {
+        fill: #fff;
+        stroke: var(--carbon);
+      }
+
+      .horizonte .cupula {
+        fill: var(--cupula);
+        stroke: var(--carbon);
+      }
+
+      /* El sol no cabe en la franja recortada; en el cartel se queda solo la ciudad. */
+      .horizonte .luna,
+      .horizonte .sol {
+        display: none;
       }
 
       .centro {
         display: grid;
         justify-items: center;
         align-content: start;
-        gap: 5.5mm;
-        padding: 0 18mm;
+        gap: 5mm;
+        padding: 8mm 18mm 0;
       }
 
-      /* El letrero esmaltado de las calles del Centro Histórico, con el código dentro. */
-      .letrero {
-        margin-top: -17mm;
+      /* El código, en una tarjeta blanca con borde rojo, como las tarjetas de la app. */
+      .tarjeta-qr {
         display: grid;
-        grid-template-columns: 64mm 1fr;
+        grid-template-columns: 62mm 1fr;
         align-items: center;
         gap: 9mm;
         width: 100%;
-        padding: 8mm 10mm 8mm 8mm;
-        border-radius: 2.5mm;
-        background: var(--esmalte);
-        box-shadow:
-          inset 0 0 0 2mm var(--esmalte),
-          inset 0 0 0 2.9mm var(--cobalto),
-          inset 0 0 0 4.2mm var(--esmalte),
-          inset 0 0 0 4.7mm var(--cobalto),
-          0 1mm 0 rgb(0 0 0 / 0.18),
-          0 6mm 14mm rgb(6 18 48 / 0.28);
+        padding: 7mm 9mm 7mm 7mm;
+        border: 0.8mm solid var(--rojo);
+        border-radius: 7mm;
+        background: #fff;
       }
 
-      .letrero svg {
-        width: 64mm;
-        height: 64mm;
+      .tarjeta-qr svg {
+        width: 62mm;
+        height: 62mm;
         display: block;
       }
 
       .escanea {
-        font: 700 9.5mm/1.05 var(--serif);
-        color: var(--cobalto);
+        font: 800 9mm/1.05 var(--letra);
+        letter-spacing: -0.02em;
+        color: var(--tinta);
         text-wrap: balance;
       }
 
       .escanea small {
         display: block;
         margin-top: 4mm;
-        font: 400 5mm/1.3 var(--letra);
-        color: var(--tinta);
+        font: 500 5mm/1.3 var(--letra);
+        letter-spacing: 0;
+        color: var(--tinta2);
       }
 
       .que-hay {
         width: 100%;
         font-size: 5.6mm;
         line-height: 1.35;
+        color: var(--tinta2);
         text-wrap: pretty;
       }
 
@@ -213,44 +257,44 @@
         width: 100%;
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 2mm 5mm;
+        gap: 1.5mm 5mm;
         align-items: center;
-        padding: 4mm 0;
-        border-block: 0.4mm solid var(--cal);
-        font-size: 5.4mm;
+        padding: 5mm 6mm;
+        border-radius: 5mm;
+        background: var(--fondo);
+        font-size: 5.2mm;
         line-height: 1.3;
+        color: var(--tinta2);
       }
 
       .zona[hidden] {
         display: none;
       }
 
-      .fundas {
+      .bolsas {
         display: flex;
-        gap: 1.6mm;
+        gap: 1mm;
         grid-row: span 2;
       }
 
-      .funda {
-        width: 8mm;
+      .bolsas svg {
+        width: 12mm;
         height: 12mm;
-        border-radius: 1.5mm 1.5mm 3mm 3mm;
-        background: var(--funda-negra);
-      }
-
-      .funda.celeste {
-        background: var(--funda-celeste);
+        stroke: var(--tinta);
+        stroke-width: 1.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
 
       .zona strong {
-        font: 700 7mm/1.1 var(--serif);
-        color: var(--cobalto);
+        font: 800 7mm/1.1 var(--letra);
+        color: var(--tinta);
       }
 
       .otro-idioma {
         width: 100%;
-        font: 500 5.6mm/1.3 var(--serif);
-        color: var(--cobalto);
+        font: 700 5.2mm/1.3 var(--letra);
+        color: var(--rojo);
       }
 
       .pie {
@@ -260,12 +304,12 @@
         gap: 8mm;
         padding: 7mm 18mm 10mm;
         font-size: 4mm;
-        color: var(--tinta-suave);
+        color: var(--tinta3);
       }
 
       .pie b {
-        font-size: 5.2mm;
-        color: var(--cobalto);
+        font-size: 5mm;
+        color: var(--tinta);
         white-space: nowrap;
       }
 
@@ -305,8 +349,8 @@
   </head>
   <body>
     <div class="controles">
-      <a href="./" data-t="cartelVolver">Volver a Morlaco</a>
-      <p data-t="cartelAyuda">Para la puerta de tu edificio, tu tienda o la casa comunal. Si eliges tu zona, el cartel dice también a qué hora pasa la basura.</p>
+      <a href="./" data-t="cartelVolver">Volver a la página</a>
+      <p data-t="cartelAyuda">Para la puerta de su edificio, su tienda o la casa comunal. Si elige su zona, el cartel dice también a qué hora pasa el camión de la basura.</p>
       <div class="controles-fila">
         <label>
           <span data-t="cartelZonaEtiqueta">Horario de la basura</span>
@@ -323,29 +367,36 @@
       <article class="hoja" aria-label="Cartel">
         <header class="cabecera">
           <div class="marca">
-            <img src="icono.svg" alt="" />
-            <span>Morlaco</span>
+            <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect width="24" height="24" rx="6" />
+              <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
+            </svg>
+            <span>Cuenca hoy</span>
           </div>
-          <h1 class="pregunta" data-t="cartelPregunta">¿Qué pasa hoy en tu calle?</h1>
+          <h1 class="pregunta" data-t="cartelPregunta">Lo que pasa hoy en su calle</h1>
+          <svg class="horizonte" viewBox="300 64 700 136" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="rio"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><g class="sol"><circle class="oro" cx="580" cy="46" r="12"/><path class="oro" d="M598 46L603 46"/><path class="oro" d="M592.7 58.7L596.3 62.3"/><path class="oro" d="M580 64L580 69"/><path class="oro" d="M567.3 58.7L563.7 62.3"/><path class="oro" d="M562 46L557 46"/><path class="oro" d="M567.3 33.3L563.7 29.7"/><path class="oro" d="M580 28L580 23"/><path class="oro" d="M592.7 33.3L596.3 29.7"/></g><path class="oro luna" d="M574 32a15 15 0 1 0 10 26a12 12 0 1 1-10-26z"/><rect class="pared" x="727" y="137.4" width="30" height="12.6"/><path class="carbon" d="M734.5 140.6V146.8"/><path class="carbon" d="M742 140.6V146.8"/><path class="carbon" d="M749.5 140.6V146.8"/><path class="cupula" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="carbon" d="M742 137.4V122.4"/><rect class="pared" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M742 116.7V110.4M740 112.5H744"/><rect class="pared" x="801" y="137.4" width="30" height="12.6"/><path class="carbon" d="M808.5 140.6V146.8"/><path class="carbon" d="M816 140.6V146.8"/><path class="carbon" d="M823.5 140.6V146.8"/><path class="cupula" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="carbon" d="M816 137.4V122.4"/><rect class="pared" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M816 116.7V110.4M814 112.5H818"/><rect class="pared" x="754" y="129" width="50" height="21"/><path class="carbon" d="M766.5 134.2V144.8"/><path class="carbon" d="M779 134.2V144.8"/><path class="carbon" d="M791.5 134.2V144.8"/><path class="cupula" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="carbon" d="M779 129V104"/><rect class="pared" x="774.5" y="94.5" width="9" height="9.5"/><path class="oro" d="M779 94.5V84M775.8 87.5H782.2"/><path class="carbon" d="M716 150H842"/><g class="rojo" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="rojo" d="M0 150H1200"/><g clip-path="url(#rio)"><path class="rojo ola ola-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="oro ola ola-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
         </header>
 
         <div class="centro">
-          <div class="letrero">
+          <div class="tarjeta-qr">
             <!-- Código QR hacia https://nezusas.github.io/morlaco/web/ (versión 3, corrección M). -->
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="https://nezusas.github.io/morlaco/web/">
-              <rect width="37" height="37" fill="#fcfcf9" />
-              <path fill="#141d2e" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1z" />
+              <rect width="37" height="37" fill="#ffffff" />
+              <path fill="#14161a" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1z" />
             </svg>
             <p class="escanea">
-              <span data-t="cartelEscanea">Escanea el código con la cámara del teléfono</span>
-              <small data-t="cartelEsquina">y escribe tu calle o tu esquina. Gratis, sin anuncios y sin instalar nada.</small>
+              <span data-t="cartelEscanea">Escanee el código con la cámara del teléfono</span>
+              <small data-t="cartelEsquina">y conozca la app Cuenca hoy, muy pronto en Google Play. Es gratis y no pide cuenta.</small>
             </p>
           </div>
 
-          <p class="que-hay" data-t="cartelQueHay">A qué hora pasa el recolector de basura, los cortes de luz y de agua, las farmacias de turno, los buses y el tranvía, y el aire que respiras en Cuenca.</p>
+          <p class="que-hay" data-t="cartelQueHay">A qué hora pasa el camión de la basura, qué bus le sirve, los cortes de agua y luz y las farmacias de turno de Cuenca, en su teléfono.</p>
 
           <div class="zona" id="zona-cartel" hidden>
-            <span class="fundas" aria-hidden="true"><span class="funda"></span><span class="funda celeste"></span></span>
+            <span class="bolsas" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path fill="#24272c" d="M9.6 6.8h4.8c2.9 1.9 4.8 5.4 4.8 9 0 3-2.1 5.4-5 5.4h-4.4c-2.9 0-5-2.4-5-5.4 0-3.6 1.9-7.1 4.8-9z" /><path fill="none" d="M9.2 2.8 12 5.6l2.8-2.8M10 6.3h4" /></svg>
+              <svg viewBox="0 0 24 24"><path fill="#8cc8e8" d="M9.6 6.8h4.8c2.9 1.9 4.8 5.4 4.8 9 0 3-2.1 5.4-5 5.4h-4.4c-2.9 0-5-2.4-5-5.4 0-3.6 1.9-7.1 4.8-9z" /><path fill="none" d="M9.2 2.8 12 5.6l2.8-2.8M10 6.3h4" /></svg>
+            </span>
             <strong id="zona-titulo"></strong>
             <span id="zona-texto"></span>
           </div>
@@ -354,8 +405,8 @@
         </div>
 
         <footer class="pie">
-          <span data-t="cartelPie">Morlaco no es un servicio oficial: usa datos públicos de Cuenca. Hecho en Cuenca por Nezu S.A.S.</span>
-          <b>nezusas.github.io/morlaco</b>
+          <span data-t="cartelPie">Usa datos públicos de Cuenca y no es un servicio oficial. Hecho en Cuenca por Nezu S.A.S.</span>
+          <b>nezusas.github.io/morlaco/web</b>
         </footer>
       </article>
     </div>

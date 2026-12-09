@@ -67,12 +67,18 @@ def _fecha(texto: str) -> tuple[int, int, int] | None:
 
 
 def corregir_semana(
-    inicio: tuple[int, int, int], fin: tuple[int, int, int], anio_esperado: int
+    inicio: tuple[int, int, int],
+    fin: tuple[int, int, int],
+    anio_esperado: int,
+    mes_pdf: int | None = None,
 ) -> tuple[date, date] | None:
     """Corrige años mal escritos ('14/11/2023' en un PDF de 2026) usando el año del PDF
-    y el mes: una semana que pasa de diciembre a enero cambia de año."""
+    y el mes: una semana que pasa de diciembre a enero cambia de año. En el PDF de enero
+    esa semana empezó el año anterior; en el de diciembre empieza en el año del PDF."""
     (_, mes_inicio, dia_inicio), (_, mes_fin, dia_fin) = inicio, fin
-    anio_inicio = anio_esperado - (1 if mes_inicio == 12 and mes_fin == 1 and anio_esperado else 0)
+    cruza = mes_inicio == 12 and mes_fin == 1
+    del_anio_anterior = cruza and (mes_pdf is None or mes_pdf <= 6)
+    anio_inicio = anio_esperado - (1 if del_anio_anterior else 0)
     anio_fin = anio_inicio + (1 if mes_fin < mes_inicio else 0)
     try:
         semana = date(anio_inicio, mes_inicio, dia_inicio), date(anio_fin, mes_fin, dia_fin)
@@ -146,7 +152,10 @@ def _es_cabecera(celdas: list[str]) -> bool:
 
 
 def reconstruir(
-    filas: list[list[str]], anio: int, estado: dict[str, Any] | None = None
+    filas: list[list[str]],
+    anio: int,
+    estado: dict[str, Any] | None = None,
+    mes: int | None = None,
 ) -> list[dict[str, Any]]:
     """Convierte las filas de las tablas en farmacias.
 
@@ -179,7 +188,7 @@ def reconstruir(
                 estado["semana"] = None
                 estado["ciudad"] = ciudad
             if len(fechas) >= 2:
-                estado["semana"] = corregir_semana(fechas[0], fechas[1], anio)
+                estado["semana"] = corregir_semana(fechas[0], fechas[1], anio, mes)
             actual = {
                 "ciudad": ciudad,
                 "nombre": [c for c in celdas[:i_ciudad] if c],
@@ -218,7 +227,7 @@ def _parece_ciudad(texto: str, celdas: list[str], indice: int) -> bool:
     return sin_tildes(texto).upper() in {sin_tildes(c) for c in _CANTONES_AZUAY}
 
 
-def parsear_pdf(contenido: bytes, anio: int) -> list[dict[str, Any]]:
+def parsear_pdf(contenido: bytes, anio: int, mes: int | None = None) -> list[dict[str, Any]]:
     """Todas las farmacias del PDF (de todos los cantones), con su semana de turno."""
     documento = pymupdf.open(stream=contenido, filetype="pdf")
     estado: dict[str, Any] = {}
@@ -226,7 +235,7 @@ def parsear_pdf(contenido: bytes, anio: int) -> list[dict[str, Any]]:
     try:
         for pagina in documento:
             for tabla in pagina.find_tables().tables:
-                farmacias += reconstruir(tabla.extract(), anio, estado)
+                farmacias += reconstruir(tabla.extract(), anio, estado, mes)
     finally:
         documento.close()
     return farmacias
@@ -271,8 +280,8 @@ def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
     # El PDF del mes más reciente y, si ya está, el siguiente.
     usados = pdfs[-2:]
     farmacias: list[dict[str, Any]] = []
-    for anio, _mes, url in usados:
-        farmacias += parsear_pdf(descargar(url), anio)
+    for anio, mes, url in usados:
+        farmacias += parsear_pdf(descargar(url), anio, mes)
     turnos, descartadas = agrupar_cuenca(farmacias)
     datos = {
         "metadata": {

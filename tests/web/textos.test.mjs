@@ -2,11 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { afterEach, test } from "node:test";
 
-import { describirDestinos, describirFrecuencia } from "../../web/buses.js";
 import { describirRecoleccion, formatoDistancia, nombreDia } from "../../web/logica.js";
 import { clavesQueFaltan, idioma, idiomaInicial, listar, t, usarIdioma } from "../../web/textos.js";
-
-const enCuenca = (iso) => new Date(`${iso}-05:00`);
 
 afterEach(() => usarIdioma("es"));
 
@@ -74,13 +71,8 @@ test("recolección y días en inglés", () => {
   assert.equal(describirRecoleccion({ ...base, estado: "proxima", enDias: 3, diaIso: 6 }), "On Saturday, 08:00 to 12:00");
 });
 
-test("frecuencias, destinos y distancias en inglés", () => {
+test("distancias en inglés y en español", () => {
   usarIdioma("en");
-  const h = { inicio: "05:50", fin: "21:15", intervalo_min: 9 };
-  assert.equal(describirFrecuencia(h, enCuenca("2026-11-09T10:00")), "Every 9 min, 05:50 to 21:15");
-  assert.equal(describirFrecuencia(h, enCuenca("2026-11-09T22:00")), "Today 05:50 to 21:15; no more departures");
-  assert.equal(describirFrecuencia(null), "No service today");
-  assert.equal(describirDestinos(["Mall del Rio", "Trigales Altos"]), "Between Mall del Rio and Trigales Altos");
   assert.equal(formatoDistancia(1240), "1.2 km");
   usarIdioma("es");
   assert.equal(formatoDistancia(1240), "1,2 km");

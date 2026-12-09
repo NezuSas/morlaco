@@ -169,7 +169,10 @@ Como OpenStreetMap lo edita cualquiera, cada lunes se compara la lista nueva con
 - **Paradas.** Son conjuntos distintos. La IDE tiene 1.303 paradas, con foto, número de líneas y frecuencia, pero
   sin decir qué líneas paran (solo la capa `dahp_paradas_de_bus_ch` lo dice, para 140 paradas del Centro
   Histórico). Solo 141 de las 382 paradas del portal tienen una de la IDE a menos de 30 m. La licencia de la IDE
-  no está indicada.
+  no está indicada. Desde el 2026-12-04 `buses/paradas.geojson` suma a las del portal las de la IDE sin una del
+  portal a menos de 30 m (unas 1.150; campo `fuente`), y las líneas que paran salen de la cercanía al
+  recorrido, como antes. Si la IDE no responde, quedan sus paradas ya publicadas. En el GTFS, dos paradas
+  seguidas a menos de 60 m (los dos lados de una esquina) quedan en una.
 - **Sentidos.** En la IDE cada trazado lleva el horario del sentido hacia el que va. En las líneas 10, 13, 13B y
   27, el CSV de horarios llama "ida" al sentido que el shapefile llama "retorno". Desde el 2026-11-19 el GTFS
   empareja cada horario con el trazado que termina en su destino, no por la etiqueta.

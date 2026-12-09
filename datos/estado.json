@@ -122,6 +122,18 @@
       "ciclovias": 174
     }
   },
+  "parroquiales": {
+    "ok": true,
+    "actualizado": "2026-12-05T19:38:22+00:00",
+    "archivos": [
+      "buses/parroquiales.json"
+    ],
+    "resumen": {
+      "lineas": 46,
+      "con_horario": 8,
+      "con_paradas": 41
+    }
+  },
   "recoleccion": {
     "ok": true,
     "actualizado": "2026-12-08T20:27:10+00:00",
@@ -159,6 +171,19 @@
     ],
     "resumen": {
       "estaciones": 28
+    }
+  },
+  "turnos": {
+    "ok": true,
+    "actualizado": "2026-12-05T19:36:45+00:00",
+    "archivos": [
+      "buses/turnos.json"
+    ],
+    "resumen": {
+      "lineas": 37,
+      "emparejadas": 35,
+      "sentidos": 70,
+      "sin_punta": 14
     }
   }
 }

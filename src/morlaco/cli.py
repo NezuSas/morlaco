@@ -22,7 +22,9 @@ from morlaco.fuentes import (
     farmacias,
     feriados,
     movilidad,
+    parroquiales,
     tranvia,
+    turnos,
 )
 from morlaco.salida import escribir, escribir_json
 
@@ -35,6 +37,8 @@ FUENTES: dict[str, Fuente] = {
     "recoleccion": emac.obtener,
     "luz": centrosur.obtener,
     "buses": buses.obtener,
+    "parroquiales": parroquiales.obtener,
+    "turnos": turnos.obtener,
     "calles": calles.obtener,
     "movilidad": movilidad.obtener,
     "farmacias": farmacias.obtener,

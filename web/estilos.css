@@ -124,6 +124,11 @@
   /* La barra de arriba con la franja de la hora del teléfono, si la página llega hasta ahí. */
   --alto-arriba: calc(var(--alto-barra) + env(safe-area-inset-top));
   --alto-pestanas: 3.6rem;
+  /* El color del panel del celular: vivo, con el blanco encima (4,6:1). */
+  --panel: #0b7f67;
+  --panel-hondo: #08654f;
+  --panel-texto: #0b7f67; /* el mismo, como letra sobre las islas claras */
+  --panel-texto-hondo: #08654f; /* al pasar el mouse */
   --sombra-tarjeta: 0 1px 2px rgb(16 32 64 / 0.08), 0 12px 32px rgb(16 32 64 / 0.14);
   --patron-azulejo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='52' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09' stroke-width='1.1'%3E%3Cpath d='M22 4c5 6 5 12 0 18-5-6-5-12 0-18zM22 40c5-6 5-12 0-18-5 6-5 12 0 18zM4 22c6-5 12-5 18 0-6 5-12 5-18 0zM40 22c-6-5-12-5-18 0 6 5 12 5 18 0z'/%3E%3Cpath d='M0 0h44v44H0z'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -174,6 +179,10 @@
     --aviso: var(--atencion-grafico);
     --aviso-fondo: var(--atencion-fondo);
     --sombra-tarjeta: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.45);
+    --panel: #0c4f42;
+    --panel-hondo: #093d33;
+    --panel-texto: #5fd3b4;
+    --panel-texto-hondo: #8ae6cc;
   }
 }
 :root[data-theme="dark"] {
@@ -221,6 +230,10 @@
   --aviso: var(--atencion-grafico);
   --aviso-fondo: var(--atencion-fondo);
   --sombra-tarjeta: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px rgb(0 0 0 / 0.45);
+  --panel: #0c4f42;
+  --panel-hondo: #093d33;
+  --panel-texto: #5fd3b4;
+  --panel-texto-hondo: #8ae6cc;
 }
 
 @media (min-width: 900px) {
@@ -1197,6 +1210,171 @@ html.con-mapa-amplio {
     .con-hoja .leyenda {
       transition: none;
     }
+  }
+}
+
+/* ---------- La piel del panel (celular, con una calle elegida) ----------
+   Como las apps de transporte que se ven bien: el panel entero es de un color vivo, lo que se
+   lee va en islas claras encima, la hora importante va en grande y los servicios son azulejos
+   que se tocan. Arriba, Cuenca en línea (cúpulas, puente, tranvía). El color sale de --panel. */
+.servicios-hoja,
+.punto-hoy-hora,
+.hoja-ciudad {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  html.con-hoja {
+    /* La barra de abajo cede su sitio a los azulejos del panel. */
+    --abajo-fijo: env(safe-area-inset-bottom);
+  }
+  .con-hoja .pestanas-abajo {
+    display: none;
+  }
+  .con-hoja .columna {
+    /* Dentro del panel, los enlaces y botones toman su color, no el azul de la página. */
+    --cupula: var(--panel-texto);
+    --cupula-hondo: var(--panel-texto-hondo);
+    --accion: var(--panel-texto);
+    --accion-hondo: var(--panel-texto-hondo);
+    background: var(--panel);
+    box-shadow: 0 -4px 20px rgb(10 30 25 / 0.22);
+  }
+  /* El asa: la franja de arriba, del color del panel, con Cuenca dibujada en línea. */
+  .con-hoja .hoja-asa {
+    height: 3.1rem;
+    align-content: start;
+    gap: 0.25rem;
+    padding-top: 0.5rem;
+    background: var(--panel);
+  }
+  .con-hoja .hoja-asa span {
+    background: rgb(255 255 255 / 0.55);
+  }
+  .con-hoja .hoja-ciudad {
+    display: block;
+    width: min(20rem, 88%);
+    height: auto;
+    fill: none;
+    stroke: rgb(255 255 255 / 0.5);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  /* Tu calle, en una isla clara. Los colores del muro azul (muro-claro.css) vuelven a los de
+     la página: inherit toma los de afuera, en claro y en oscuro. */
+  .con-hoja .consulta .muro {
+    --muro: inherit;
+    --tinta: inherit;
+    --tinta-suave: inherit;
+    --icono: inherit;
+    --cupula: inherit;
+    --accion-hondo: inherit;
+    --linea: inherit;
+    --borde-boton: inherit;
+    --oro: inherit;
+    --oro-grafico: inherit;
+    --foco-anillo: inherit;
+    margin: 0 0.6rem;
+    padding: 1rem var(--margen) 1.1rem;
+    border: 0;
+    border-radius: 20px;
+    background: var(--superficie);
+    color: var(--tinta);
+  }
+  .con-hoja .consulta.con-respuesta .muro {
+    border-bottom: 0;
+  }
+  .con-hoja .consulta .muro button#cambiar-punto,
+  .con-hoja .consulta .muro button.ubicarme,
+  .con-hoja .consulta .muro button.lugar {
+    background: transparent;
+    color: var(--panel-texto);
+  }
+  /* La hora del recolector, en grande, del color del panel. */
+  .con-hoja .punto-hoy {
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .con-hoja .punto-hoy .icono {
+    display: none;
+  }
+  .con-hoja .punto-hoy-hora {
+    display: block;
+    flex: none;
+    color: var(--panel-texto);
+    font-size: 2.7rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+  .con-hoja .punto-hoy > span {
+    font-size: var(--t-0);
+  }
+  /* Los servicios: azulejos grandes sobre el panel. */
+  .con-hoja .servicios-hoja {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    max-width: none;
+    margin: 0.75rem 0 0.9rem;
+  }
+  .servicios-hoja a {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.3rem;
+    min-height: 4.4rem;
+    padding: 0.5rem 0.2rem;
+    border-radius: 16px;
+    background: var(--panel-hondo);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .servicios-hoja a[hidden] {
+    display: none;
+  }
+  .servicios-hoja a span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .servicios-hoja .icono {
+    width: 1.6rem;
+    height: 1.6rem;
+    stroke-width: 1.9;
+  }
+  .servicios-hoja a:hover {
+    background: color-mix(in srgb, var(--panel-hondo) 85%, #000);
+  }
+  /* La sección que se está viendo: el azulejo claro, con la letra del color del panel. */
+  .servicios-hoja a[aria-current="page"] {
+    background: var(--superficie);
+    color: var(--panel-texto);
+  }
+  .servicios-hoja a:focus-visible {
+    outline: 3px solid var(--foco-halo);
+    outline-offset: 2px;
+  }
+  /* Cada sección y el pie, en su isla clara. */
+  .con-hoja .respuesta {
+    padding: 0 0.6rem;
+  }
+  .con-hoja .respuesta > section {
+    max-width: none;
+    margin-bottom: 0.6rem;
+    padding: 1.25rem calc(var(--margen) - 0.6rem) 1.4rem;
+    border-radius: 20px;
+    background: var(--superficie);
+  }
+  .con-hoja .pie {
+    margin: 0 0.6rem 0.6rem;
+    border-radius: 20px;
+    background: var(--superficie);
   }
 }
 

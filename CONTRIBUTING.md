@@ -52,7 +52,7 @@ Para ver la página en tu computadora, sirve la carpeta del proyecto y abre <htt
 
 - `src/morlaco/fuentes/` tiene un módulo por fuente pública. Cada uno expone `obtener(descargar)` y separa la
   descarga del parseo, que son funciones puras probadas con ejemplos.
-- `web/` es la página: HTML, CSS y JavaScript sin compilación. La lógica sin DOM (`logica.js`, `calles.js`) tiene
+- `web/` es la portada que invita a la app, más datos abiertos y el cartel: HTML, CSS y JavaScript sin compilación. La lógica sin DOM (`logica.js`, `textos.js`) tiene
   pruebas en `tests/web/`.
 - `datos/` lo genera `morlaco actualizar`; no se edita a mano, salvo `datos/manual/`, que guarda lo que no
   está en datos abiertos (pasaje, cambios de líneas, cortes de agua, feriados), cada dato con su fuente.

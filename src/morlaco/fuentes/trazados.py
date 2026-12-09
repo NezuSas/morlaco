@@ -43,6 +43,33 @@ _COS = math.cos(math.radians(-2.9))
 
 IDE_WFS = "https://ide.cuenca.gob.ec/geoserver/ows"
 IDE_PAGINA = f"{IDE_WFS}?service=WFS&request=GetCapabilities"
+
+# Lo que el mapa todavía no puede dibujar y qué fuente falta para hacerlo. No se completa a
+# mano: unir por calles un tramo que solo se describe en palabras sería inventar el recorrido.
+# Se publica en lineas.geojson (metadata.trazados_pendientes) para que la web y la app lo digan.
+TRAZADOS_PENDIENTES: list[dict[str, object]] = [
+    {
+        "lineas": ["100"],
+        "que": "El trazado sí se dibuja (shapefile de 2022). Falta la lista de calles: el CSV de "
+        "recorridos de abril de 2026 del portal Cuenca en Datos no trae la línea 100.",
+        "falta": "El recorrido de la línea 100 en el portal Cuenca en Datos.",
+    },
+    {
+        "lineas": ["18"],
+        "que": "El alargue a Yunga está en el shapefile, pero queda a más de 3 km de la línea y no "
+        "se sabe por qué calles se une; no se dibuja.",
+        "falta": "El recorrido oficial del alargue a Yunga (EMOV o Dirección de Movilidad).",
+    },
+    {
+        "lineas": ["1", "5", "10", "13", "14", "23", "26"],
+        "que": "Las ampliaciones desde agosto y septiembre de 2026 (Llacao, Altiplano, Bibín y "
+        "Checa, Racar, hospital de El Valle, Cabullán, Tixán y Santa Rosa) solo se describen en "
+        "prensa; ni el portal ni la IDE tienen su geometría. Se avisan en texto "
+        "(datos/manual/transporte.json).",
+        "falta": "El trazado actualizado (shapefile, GeoJSON o GTFS) de la EMOV o de la "
+        "Dirección de Movilidad.",
+    },
+]
 # Líneas cuyo trazado de la IDE es más nuevo que el del shapefile (comparado el 2026-11-19).
 LINEAS_IDE = ("4", "27")
 # El índice de calles de Morlaco (OpenStreetMap), para unir los alargues sueltos a su línea.

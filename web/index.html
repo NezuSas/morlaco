@@ -1,504 +1,250 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-EC">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Morlaco: tu calle hoy en Cuenca</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cuenca hoy: la basura, los buses y los cortes de su calle</title>
     <meta
       name="description"
-      content="Cuándo pasa el recolector de basura, si hay cortes de luz programados y qué paradas de bus tienes cerca, en Cuenca, Ecuador."
+      content="Cuenca hoy es una app gratuita para Android: a qué hora pasa el camión de la basura, qué bus le sirve, los cortes de agua y luz y las farmacias de turno de Cuenca."
     />
     <meta name="color-scheme" content="light dark" />
-    <script>
-      // Si se abre con una calle ya elegida (enlace #lat,lon o la última consultada), no se
-      // muestra la portada mientras llegan los datos. app.js quita la clase; por si falla, se
-      // quita sola a los 8 segundos.
-      try {
-        if (/^#-?\d/.test(location.hash) || localStorage.getItem("morlaco:ultimo-punto")) {
-          document.documentElement.classList.add("abriendo-punto");
-          setTimeout(() => document.documentElement.classList.remove("abriendo-punto"), 8000);
-        }
-      } catch {}
-    </script>
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
-    <!-- Vista previa al compartir el enlace (WhatsApp, Facebook, X, Telegram). -->
+    <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://nezusas.github.io/morlaco/web/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_EC" />
-    <meta property="og:site_name" content="Morlaco" />
-    <meta property="og:title" content="¿Qué pasa hoy en tu calle? | Morlaco" />
+    <meta property="og:site_name" content="Cuenca hoy" />
+    <meta property="og:title" content="Cuenca hoy: lo que pasa hoy en su calle" />
     <meta
       property="og:description"
-      content="Cuándo pasa el recolector de basura, cortes de luz programados y paradas de bus cercanas en Cuenca, Ecuador. Datos abiertos."
+      content="La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta."
     />
     <meta property="og:url" content="https://nezusas.github.io/morlaco/web/" />
-    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/compartir.png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
-    <meta
-      property="og:image:alt"
-      content="Morlaco: «¿Qué pasa hoy en tu calle?» en un letrero de cerámica sobre un muro de azulejos azules, con las cúpulas de la Catedral Nueva de Cuenca."
-    />
+    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/portada/compartir.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="La app Cuenca hoy en un teléfono, con el horario del camión de la basura y la parada de bus." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="icono.svg" type="image/svg+xml" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="iconos/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="Morlaco" />
-    <!-- Las tipografías van en el propio sitio: cargan antes y no se pide nada a terceros. -->
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
-    <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin />
-    <link rel="preload" href="fuentes/alegreya.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fuentes/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css"
-      integrity="sha384-Nq6PQ+9vJPvw7U/VfDELyrWoGQMsy0gi6QShhaSrGzkpF5KkM40csg2leky+YMTd"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="estilos.css" />
-    <!-- El encabezado azul del modo claro, y el modo que la persona haya elegido con el botón. -->
-    <link rel="stylesheet" href="muro-claro.css" id="hoja-muro-claro" media="screen and (prefers-color-scheme: light)" />
-    <script src="tema.js"></script>
+    <link rel="icon" href="portada/icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="portada/icono-180.png" />
+    <link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="portada.css" />
   </head>
   <body>
     <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
-    <!-- Iconos de las secciones, reutilizados con <use>. -->
-    <svg width="0" height="0" class="oculto" aria-hidden="true">
-      <symbol id="i-funda" viewBox="0 0 24 24">
-        <path d="M6.5 9.5h11l-1.2 10.2a1.5 1.5 0 0 1-1.5 1.3H9.2a1.5 1.5 0 0 1-1.5-1.3z" />
-        <path d="M9 9.5c0-2.2 1.2-3.5 3-3.5s3 1.3 3 3.5M10.4 6.3 9.2 3.8M13.6 6.3l1.2-2.5" />
-      </symbol>
-      <symbol id="i-rayo" viewBox="0 0 24 24">
-        <path d="M13.5 2.5 5 13.5h6.2l-1 8 8.8-11h-6.3z" />
-      </symbol>
-      <symbol id="i-telefono" viewBox="0 0 24 24">
-        <path d="M7.2 3.5h2.6l1.4 4.2-2 1.6a12 12 0 0 0 5.5 5.5l1.6-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5.2 5.7a2 2 0 0 1 2-2.2z" />
-      </symbol>
-      <symbol id="i-cruz" viewBox="0 0 24 24">
-        <path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" />
-      </symbol>
-      <symbol id="i-bus" viewBox="0 0 24 24">
-        <rect x="4.5" y="3.5" width="15" height="14" rx="3" />
-        <path d="M4.5 11h15M8 20.5v-3M16 20.5v-3M8.5 14.5h.01M15.5 14.5h.01" />
-      </symbol>
-      <symbol id="i-gota" viewBox="0 0 24 24">
-        <path d="M12 3.5c3.2 4.1 6 7.6 6 10.9a6 6 0 0 1-12 0c0-3.3 2.8-6.8 6-10.9z" />
-      </symbol>
-      <symbol id="i-aire" viewBox="0 0 24 24">
-        <path d="M3 9h10.5a2.5 2.5 0 1 0-2.4-3.2M3 13h15a2.5 2.5 0 1 1-2.4 3.2M3 17h7.5a2 2 0 1 1-1.9 2.6" />
-      </symbol>
-      <symbol id="i-hoy" viewBox="0 0 24 24">
-        <path d="M4 11.5 12 4.5l8 7M6.5 9.8V19.5h11V9.8M10 19.5v-5h4v5" />
-      </symbol>
-      <symbol id="i-mas" viewBox="0 0 24 24">
-        <path style="stroke-width:3" d="M5.5 12h.01M12 12h.01M18.5 12h.01" />
-      </symbol>
-      <symbol id="i-borrar" viewBox="0 0 24 24">
-        <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />
-      </symbol>
-      <symbol id="i-ubicar" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="6.5" />
-        <circle cx="12" cy="12" r="2" />
-        <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" />
-      </symbol>
-    </svg>
 
-    <header class="barra">
-      <a class="marca" href="./" aria-label="Morlaco, inicio">
-        <img src="icono.svg" alt="" width="30" height="30" />
-        <span translate="no">Morlaco</span>
-      </a>
-      <div class="barra-acciones">
-        <button type="button" id="instalar" class="idioma" data-t="instalar" data-t-aria-label="instalarAria" hidden>Instalar</button>
-        <button type="button" id="idioma" class="idioma" lang="en" data-t="cambiarIdioma" data-t-aria-label="cambiarIdiomaAria">English</button>
-        <button type="button" id="letra" class="idioma boton-tema boton-letra" aria-label="Agrandar la letra" aria-pressed="false" hidden><span aria-hidden="true">A<span>a</span></span></button>
-        <button type="button" id="tema" class="idioma boton-tema" aria-label="Cambiar a modo oscuro" hidden>
-          <svg class="icono-luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
-          <svg class="icono-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
-        </button>
-        <a class="enlace-datos" href="https://github.com/NezuSas/morlaco" data-t="enlaceDatos">Datos abiertos y código</a>
-      </div>
-    </header>
-    <p id="sin-conexion" class="sin-conexion" role="status" data-t="sinConexion" hidden>Sin conexión. Estos son los últimos datos guardados en este dispositivo.</p>
-
-    <main class="disposicion">
-      <div class="columna">
-        <!-- En el celular, con una calle elegida, la columna es un panel sobre el mapa: esta asa
-             lo sube y lo baja (también se arrastra el panel entero). -->
-        <button type="button" class="hoja-asa" aria-expanded="false" data-t-aria-label="hojaSubir" aria-label="Ver más">
-          <span aria-hidden="true"></span>
-        </button>
-        <section id="contenido" class="consulta" aria-labelledby="titulo" tabindex="-1">
-          <div class="muro">
-          <!-- Las tres cúpulas de la Catedral Nueva de Cuenca: grandes en la portada y, con tu
-               calle elegida, más pequeñas sobre su nombre. -->
-          <svg class="cupulas" viewBox="55 0 210 100" aria-hidden="true" focusable="false">
-            <defs>
-              <g id="cupula">
-                <rect style="fill:var(--superficie);stroke:var(--tinta-suave);stroke-width:1.5" x="134" y="58" width="52" height="26" />
-                <path style="fill:none;stroke:var(--tinta-suave);stroke-width:1.5" d="M143 80v-9a3 3 0 0 1 6 0v9M157 80v-9a3 3 0 0 1 6 0v9M171 80v-9a3 3 0 0 1 6 0v9" />
-                <path style="fill:var(--cupula)" d="M128 60c0-22 14.5-36 32-36s32 14 32 36z" />
-                <path style="fill:none;stroke:var(--funda-celeste);stroke-width:2.2;stroke-linecap:round" d="M160 25v35M148.5 29c-4 7-6 17-6 31M171.5 29c4 7 6 17 6 31M137.5 40c-2.2 5-3.4 12-3.4 20M182.5 40c2.2 5 3.4 12 3.4 20" />
-                <rect style="fill:var(--cupula-hondo)" x="154" y="13" width="12" height="13" rx="2" />
-                <path style="fill:var(--cupula)" d="M153.5 14c0-5 3-8 6.5-8s6.5 3 6.5 8z" />
-                <path style="fill:none;stroke:var(--tinta-suave);stroke-width:1.6;stroke-linecap:round" d="M160 0v7M157 3h6" />
-              </g>
-            </defs>
-            <rect class="nave" x="62" y="68" width="196" height="16" />
-            <use href="#cupula" transform="translate(-30.8 26.2) scale(.68)" />
-            <use href="#cupula" transform="translate(133.2 26.2) scale(.68)" />
-            <use href="#cupula" />
-            <!-- El suelo sigue de lado a lado del muro: las cúpulas se paran sobre un horizonte. -->
-            <rect class="suelo" x="-3000" y="84" width="6000" height="2.5" />
+    <header class="portada">
+      <nav class="barra" aria-label="Cuenca hoy">
+        <a class="marca" href="./" aria-label="Cuenca hoy, inicio" data-t-aria-label="ptMarcaAria">
+          <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect width="24" height="24" rx="6" />
+            <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
           </svg>
-          <div class="portada">
-            <h1 id="titulo" data-t="portadaTitulo">¿Qué pasa hoy en tu calle?</h1>
-            <p class="entrada" data-t="portadaEntrada">Cuándo pasa el recolector, si hay cortes de luz o de agua, qué farmacias están de turno y qué bus te lleva a donde vas, en Cuenca.</p>
-          </div>
+          <span>Cuenca hoy</span>
+        </a>
+        <button type="button" id="idioma" class="idioma" lang="en" data-t="cambiarIdioma" data-t-aria-label="cambiarIdiomaAria" hidden>English</button>
+      </nav>
 
-          <form id="buscar" class="buscar" role="search">
-            <label for="direccion" data-t="etiquetaBusqueda">Tu esquina o un lugar conocido</label>
-            <div class="campo">
-              <input
-                id="direccion"
-                name="direccion"
-                type="search"
-                autocomplete="off"
-                role="combobox"
-                aria-autocomplete="list"
-                aria-expanded="false"
-                aria-controls="sug-direccion"
-                placeholder="Sucre y Borrero…"
-                required
+      <div class="portada-cuerpo">
+        <div class="portada-texto">
+          <h1 data-t="ptTitulo">Lo que pasa hoy en su calle</h1>
+          <p class="entrada" data-t="ptEntrada">
+            La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta.
+          </p>
+          <div class="acciones">
+            <p class="tienda">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
+              <span>
+                <b data-t="ptMuyPronto">Muy pronto en Google Play</b>
+                <small data-t="ptAndroid">Para teléfonos Android</small>
+              </span>
+            </p>
+            <button type="button" class="compartir" data-compartir hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+              <span data-t="ptCompartir">Contarle a un vecino</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="portada-telefonos">
+          <figure class="telefono telefono-atras">
+            <picture>
+              <source srcset="portada/noche-basura.webp" media="(prefers-color-scheme: dark)" />
+              <img src="portada/dia-basura.webp" width="540" height="1200" alt="" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+          <figure class="telefono telefono-frente">
+            <picture>
+              <source srcset="portada/noche-hoy.webp" media="(prefers-color-scheme: dark)" />
+              <img
+                src="portada/dia-hoy.webp"
+                width="540"
+                height="1200"
+                alt="La pantalla Hoy de la app: el camión de la basura, su parada de bus y la farmacia de turno."
+                data-t-alt="ptAltHoy"
+                fetchpriority="high"
               />
-              <button type="button" class="limpiar-campo" data-t-aria-label="borrarTexto" aria-label="Borrar lo escrito" hidden>
-                <svg class="icono" aria-hidden="true"><use href="#i-borrar" /></svg>
-              </button>
-              <button type="submit" data-t="buscar">Buscar</button>
-              <ul id="sug-direccion" class="sugerencias" role="listbox" hidden data-t-aria-label="sugerenciasCalles" aria-label="Calles sugeridas"></ul>
-            </div>
-            <div class="otras-formas">
-              <button type="button" id="ubicarme" class="ubicarme en-muro">
-                <svg class="icono" aria-hidden="true"><use href="#i-ubicar" /></svg>
-                <span data-t="ubicarme">Usar mi ubicación</span>
-              </button>
-              <span data-t="tocaMapa">o toca tu calle en el mapa.</span>
-            </div>
-            <div id="mis-lugares" class="mis-lugares" hidden>
-              <p id="t-mis-lugares" data-t="tusLugares">Tus lugares</p>
-              <ul aria-labelledby="t-mis-lugares"></ul>
-            </div>
-          </form>
-          <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
-
-          <!-- Tu calle: un encabezado con una línea dorada encima, sin recuadro. -->
-          <div id="tu-punto" class="tu-punto">
-            <div class="letrero">
-              <p class="tu-punto-etiqueta" data-t="tuPunto">Tu punto</p>
-              <p id="punto-nombre" class="punto-nombre" role="heading" aria-level="1" aria-live="polite"></p>
-            </div>
-            <p id="punto-zona" class="punto-zona"></p>
-            <!-- Lo primero que se quiere saber, arriba del todo (en el celular, antes del mapa). -->
-            <p id="punto-hoy" class="punto-hoy" hidden></p>
-            <!-- Los otros lugares guardados (Casa, Trabajo), para pasar a ellos con un toque. -->
-            <div id="otros-lugares" class="atajos" hidden></div>
-            <div class="punto-acciones">
-              <!-- A la vista, lo de todos los días; el resto, en "Más". -->
-              <button type="button" id="cambiar-punto" class="en-muro" data-t="cambiarPunto">Cambiar de lugar</button>
-              <button type="button" id="compartir" class="en-muro">
-                <span data-t="compartir" aria-live="polite">Compartir</span>
-              </button>
-              <details id="mas-acciones" class="mas-acciones">
-                <summary data-t="masAcciones">Más</summary>
-                <div class="mas-acciones-panel">
-                  <button type="button" id="whatsapp" class="en-muro">
-                    <span data-t="whatsappEnviar">Enviar por WhatsApp</span>
-                  </button>
-                  <div class="guardar-lugar" role="group" aria-labelledby="t-guardar-como">
-                    <span id="t-guardar-como" data-t="guardarComo">Guardar como</span>
-                    <button type="button" class="lugar-boton en-muro" data-lugar="casa" aria-pressed="false">
-                      <span data-t="lugarCasa">Casa</span>
-                    </button>
-                    <button type="button" class="lugar-boton en-muro" data-lugar="trabajo" aria-pressed="false">
-                      <span data-t="lugarTrabajo">Trabajo</span>
-                    </button>
-                  </div>
-                  <button type="button" id="borrar-punto" class="en-muro" data-t-aria-label="borrarPuntoAria" aria-label="Borrar esta dirección del dispositivo">
-                    <span data-t="borrarPunto">Borrar dirección</span>
-                  </button>
-                </div>
-              </details>
-            </div>
-          </div>
-          </div>
-
-          <div id="inicio" class="inicio">
-            <section id="buses-calle" class="buses-calle" aria-live="polite" hidden></section>
-            <div class="ejemplos">
-              <p id="t-ejemplos" data-t="pruebaCon">Prueba con</p>
-              <ul aria-labelledby="t-ejemplos">
-                <li><button type="button" class="ejemplo" data-busqueda="Sucre y Borrero">Sucre y Borrero</button></li>
-                <li><button type="button" class="ejemplo" data-busqueda="Av. Solano y 12 de Abril">Av. Solano y 12 de Abril</button></li>
-                <li><button type="button" class="ejemplo" data-busqueda="Parque Calderón">Parque Calderón</button></li>
-                <li><button type="button" class="ejemplo" data-busqueda="Mall del Río">Mall del Río</button></li>
-              </ul>
-            </div>
-            <!-- La ciudad hoy, antes de buscar nada: se llena con los mismos datos de la página. -->
-            <section id="hoy-cuenca" class="hoy-cuenca" aria-labelledby="t-hoy-cuenca" hidden>
-              <h2 id="t-hoy-cuenca" class="titulo-hoy" data-t="hoyEnCuenca">Hoy en Cuenca</h2>
-              <p id="hoy-fecha" class="hoy-fecha"></p>
-              <p id="hoy-recolector" class="hoy-frase"></p>
-              <p id="hoy-otros" class="hoy-frase"></p>
-              <div id="feriado-portada" hidden></div>
-            </section>
-          </div>
-
-          <div id="respuesta" class="respuesta" hidden>
-            <!-- Pestañas: cada una muestra solo su parte; el mapa sigue a la vista. -->
-            <nav class="secciones" role="tablist" aria-label="Secciones de la respuesta" data-t-aria-label="seccionesAria">
-              <a href="#s-resumen" role="tab" aria-controls="s-resumen" data-t="navResumen">Resumen</a>
-              <a href="#s-basura" role="tab" aria-controls="s-basura" class="servicio-basura" data-t="navBasura">Basura</a>
-              <!-- Luz y agua comparten pestaña: son la misma pregunta ("¿me cortan algo?"). -->
-              <a href="#s-cortes" role="tab" aria-controls="s-luz s-agua" class="servicio-luz" data-t="navCortes">Cortes</a>
-              <a href="#s-farmacias" role="tab" aria-controls="s-farmacias" class="servicio-farmacias" data-t="navFarmacias">Farmacias</a>
-              <a href="#s-buses" role="tab" aria-controls="s-buses" class="servicio-buses" data-t="navBuses">Buses</a>
-              <a href="#s-cerca" role="tab" aria-controls="s-cerca" class="servicio-cerca" data-t="navCerca">Cerca</a>
-              <a id="nav-aire" href="#s-aire" role="tab" aria-controls="s-aire" class="servicio-aire" data-t="navAire" hidden>Aire</a>
-              <!-- En el celular no caben todas: la flecha avisa que hay más y las desliza. -->
-              <button type="button" class="secciones-mas" tabindex="-1" aria-hidden="true" hidden></button>
-            </nav>
-
-            <section id="s-resumen" class="seccion-resumen" role="tabpanel" aria-labelledby="t-hoy">
-              <h2 id="t-hoy" class="titulo-hoy" data-t="hoyEnTuCalle">Hoy en tu calle</h2>
-              <!-- Lo de hoy en una frase: lo único que hace falta leer al abrir. -->
-              <p id="resumen-frase" class="resumen-frase" hidden></p>
-              <!-- La línea que la persona marcó como suya, con su próximo bus. -->
-              <div id="mi-linea" class="mi-linea" hidden></div>
-              <ul id="resumen" class="resumen"></ul>
-              <!-- Lo que cambia en el próximo día de descanso, si está a una semana o menos. -->
-              <div id="feriado-resumen" hidden></div>
-              <p id="resumen-nota" class="resumen-nota" hidden></p>
-              <details id="sobre-datos" class="sobre-datos">
-                <summary data-t="sobreTitulo">Sobre estos datos</summary>
-                <p data-t-html="sobreIntro">Morlaco lo hace y lo mantiene <a href="https://www.nezuecuador.com/">Nezu S.A.S.</a>, en Cuenca. Junta datos públicos de varias instituciones y no es un servicio oficial.</p>
-                <ul>
-                  <li data-t-html="sobreBasura">Las zonas y horarios de recolección salen del <a href="https://emac.gob.ec/mapa-zonas-de-recoleccion/">mapa de EMAC EP</a>. Si EMAC los cambia, el calendario se actualiza solo.</li>
-                  <li data-t-html="sobreLuz">Los cortes de luz son los programados que <a href="https://www.centrosur.gob.ec/suspensiones-programadas/">Centro Sur</a> publica en su web. Cuando deja de publicar, no hay forma de saber si hay cortes, y entonces conviene mirar sus redes sociales.</li>
-                  <li data-t-html="sobreFarmacias">Las farmacias de turno vienen de la lista mensual de <a href="https://www.controlsanitario.gob.ec/turnos-de-farmacias/">ARCSA</a> para Azuay, que a veces trae errores. La distancia se calcula con la dirección que publica ARCSA, así que es aproximada. Las demás farmacias (de día casi todas atienden) vienen de <a href="https://www.openstreetmap.org/">OpenStreetMap</a>: pueden faltar algunas y pocas tienen su horario.</li>
-                  <li data-t-html="sobreBuses">Los trazados de buses los publicó el municipio en 2022 y los horarios en 2025, en el portal <a href="https://cuencaendatos.cuenca.gob.ec">Cuenca en Datos</a>. Algunas líneas pueden haber cambiado desde entonces, así que manda el letrero del bus. Las paradas son las del registro municipal, que no tiene todas. Las distancias van en línea recta y los tiempos se estiman con la frecuencia del día, a 15 km/h en bus y 4,5 km/h a pie.</li>
-                  <li data-t-html="sobreTransporte">El pasaje y los cambios de líneas de 2026 salen de comunicados del municipio publicados en <a href="https://elmercurio.com.ec/cuenca/">El Mercurio</a>, revisados a mano por última vez el 10 de noviembre de 2026. Las estaciones del tranvía son las del <a href="https://tranvia.cuenca.gob.ec/">Tranvía de Cuenca</a>, con la frecuencia que anunció en octubre de 2025.</li>
-                  <li data-t-html="sobreAgua">ETAPA EP anuncia sus cortes de agua en redes sociales y no en su web. Morlaco los toma de las notas de El Mercurio que citan a ETAPA, y una persona las revisa antes.</li>
-                  <li data-t-html="sobreCerca">Las zonas WiFi, los mercados, los puntos para pilas y la Guardia Ciudadana vienen del portal <a href="https://cuencaendatos.cuenca.gob.ec">Cuenca en Datos</a>. Algunas coordenadas de la fuente están mal; se corrigen y, si no se puede, el punto no se muestra.</li>
-                  <li data-t-html="sobreAire">La calidad del aire es el índice de la <a href="https://caire.emov.gob.ec/">Red de Monitoreo de la EMOV EP</a>, que se pide a su web cada vez que abres la página. Se muestra la estación más cercana que mide partículas.</li>
-                  <li data-t-html="sobreCalles">Las calles, la BiciPública, las ciclovías y los puntos de carga son de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (© sus colaboradores, ODbL).</li>
-                </ul>
-              </details>
-            </section>
-
-            <section id="s-basura" role="tabpanel" class="basura" aria-labelledby="t-basura">
-              <h2 id="t-basura">
-                <span data-t="tituloBasura">Recolección de basura</span>
-              </h2>
-              <p id="basura-cuando" class="cuando"></p>
-              <p id="basura-falta" class="falta" hidden></p>
-              <div id="basura-recorrido"></div>
-              <ol id="semana" class="semana" aria-label="Días de recolección en tu zona" data-t-aria-label="semanaAria"></ol>
-              <ul id="semana-leyenda" class="semana-leyenda" aria-hidden="true"></ul>
-              <p id="basura-dias" class="solo-impresion"></p>
-              <p id="basura-fundas" class="fundas"></p>
-              <p id="basura-zona" class="detalle"></p>
-              <p id="basura-feriados" class="feriados" hidden></p>
-              <p id="feriados-calendario" class="detalle feriados-calendario"></p>
-              <details id="donde-llevar" class="donde-llevar" hidden>
-                <summary data-t="dondeLlevarTitulo">¿Dónde llevo lo que no va en las fundas?</summary>
-                <dl></dl>
-                <p class="detalle"></p>
-              </details>
-              <div id="calendario" class="calendario"></div>
-              <div class="imprimir">
-                <button type="button" id="imprimir" class="secundario">
-                  <span data-t="imprimir">Imprimir la hoja de tu zona</span>
-                </button>
-                <p class="detalle" data-t="imprimirNota">Con los días de recolección y las farmacias de turno, para la refrigeradora o la cartelera del edificio.</p>
-              </div>
-            </section>
-
-            <section id="s-luz" role="tabpanel" class="tarjeta-seccion servicio-luz" aria-labelledby="t-luz">
-              <h2 id="t-luz">
-                <span data-t="tituloLuz">Cortes de luz programados</span>
-              </h2>
-              <div id="luz-estado"></div>
-              <!-- Cortes de energía que anuncia la prensa citando a la Centro Sur (sin revisar). -->
-              <div id="luz-prensa" class="avisos-prensa" hidden></div>
-            </section>
-
-            <section id="s-agua" role="tabpanel" class="servicio-agua" aria-labelledby="t-agua">
-              <h2 id="t-agua">
-                <span data-t="tituloAgua">Cortes de agua</span>
-              </h2>
-              <div id="agua-estado"></div>
-              <div id="agua-calendario" class="calendario"></div>
-            </section>
-
-            <section id="s-farmacias" role="tabpanel" class="tarjeta-seccion servicio-farmacias farmacias" aria-labelledby="t-farmacias">
-              <h2 id="t-farmacias">
-                <span data-t="tituloFarmacias">Farmacias</span>
-              </h2>
-              <div id="farmacias-estado"></div>
-            </section>
-
-            <section id="s-buses" role="tabpanel" class="tarjeta-seccion servicio-buses buses" aria-labelledby="t-buses">
-              <h2 id="t-buses">
-                <span data-t="tituloBuses">Buses cerca de ti</span>
-              </h2>
-              <h3 class="subtitulo" data-t="subtituloRuta">¿Qué bus me lleva?</h3>
-              <form id="ruta" class="ruta" role="search">
-                <label for="destino" data-t="etiquetaDestino">¿A dónde vas? Escribe una esquina o un lugar</label>
-                <div class="campo">
-                  <input
-                    id="destino"
-                    name="destino"
-                    type="search"
-                    autocomplete="off"
-                    role="combobox" aria-autocomplete="list" aria-expanded="false"
-                    aria-controls="sug-destino"
-                    placeholder="Mall del Río…"
-                    required
-                  />
-                  <button type="button" class="limpiar-campo" data-t-aria-label="borrarDestino" aria-label="Borrar el destino" hidden>
-                    <svg class="icono" aria-hidden="true"><use href="#i-borrar" /></svg>
-                  </button>
-                  <button type="submit" data-t="buscarRuta">Buscar ruta</button>
-                  <ul id="sug-destino" class="sugerencias" role="listbox" hidden data-t-aria-label="sugerenciasCalles" aria-label="Calles sugeridas"></ul>
-                </div>
-                <!-- Los lugares guardados, como destino: la ruta de todos los días con un toque. -->
-                <div id="ir-lugares" class="atajos" hidden></div>
-                <p id="ruta-mensaje" class="mensaje" role="status" aria-live="polite"></p>
-                <button type="button" id="compartir-ruta" class="secundario compartir-ruta" hidden>
-                  <span data-t="compartirRuta">Compartir esta ruta</span>
-                </button>
-              </form>
-              <ol id="ruta-opciones" class="ruta-opciones"></ol>
-              <p id="ruta-nota" class="detalle" hidden data-t="rutaNota"></p>
-              <!-- Cierres de vías y desvíos que anuncia la prensa (sin revisar). -->
-              <div id="cierres-vias" class="avisos-prensa" hidden></div>
-              <h3 class="subtitulo" data-t="subtituloLineas">Líneas que pasan cerca</h3>
-              <ul id="lineas" class="lineas"></ul>
-              <p id="lineas-nota" class="detalle"></p>
-              <div id="tranvia" class="tranvia-bloque" hidden></div>
-              <h3 class="subtitulo" data-t="subtituloParadas">Paradas registradas más cerca</h3>
-              <p class="detalle paradas-nota" data-t="paradasMinutosNota">Con sus próximos buses. Los minutos son aproximados, según la frecuencia de cada línea.</p>
-              <ol id="paradas" class="paradas"></ol>
-              <h3 class="subtitulo" data-t="subtituloBici">BiciPública más cercana</h3>
-              <p id="bici" class="bici-cercana"></p>
-              <p id="bici-nota" class="detalle" data-t="bicicletaNota"></p>
-              <!-- El pasaje va al final: es de consulta, no de cada viaje (cada ruta ya dice el suyo). -->
-              <div id="pasaje" class="pasaje" hidden></div>
-            </section>
-
-            <section id="s-cerca" role="tabpanel" class="servicio-cerca" aria-labelledby="t-cerca">
-              <h2 id="t-cerca">
-                <span data-t="tituloCerca">Cerca de ti</span>
-              </h2>
-              <!-- Emergencias y salud: el 911, el hospital con emergencias y el centro de salud más cercanos. -->
-              <div id="salud" class="salud"></div>
-              <ul id="cerca-lista" class="cerca-lista"></ul>
-              <p id="cerca-nota" class="detalle"></p>
-              <!-- Todos los mercados municipales, del más cercano al más lejano. -->
-              <div id="mercados"></div>
-              <!-- Las páginas oficiales para trámites y pagos. -->
-              <div id="tramites"></div>
-            </section>
-
-            <section id="s-aire" role="tabpanel" class="servicio-aire aire" aria-labelledby="t-aire" hidden>
-              <h2 id="t-aire">
-                <span data-t="tituloAire">Calidad del aire</span>
-              </h2>
-              <div id="aire-estado"></div>
-            </section>
-
-          </div>
-
-        </section>
-
-        <p id="pie-impresion" class="solo-impresion pie-impresion"></p>
-
-        <footer class="pie">
-          <p>
-            <span data-t-html="pieFuentes">Datos de <a href="https://emac.gob.ec/mapa-zonas-de-recoleccion/">EMAC EP</a>,
-            <a href="https://www.centrosur.gob.ec/suspensiones-programadas/">Centro Sur</a> y el portal
-            <a href="https://cuencaendatos.cuenca.gob.ec">Cuenca en Datos</a> del GAD Municipal.
-            Calles: © colaboradores de
-            <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</span>
-            <span id="actualizado"></span>
-          </p>
-          <p data-t-html="pieColaborar">
-            ¿Un dato está mal o no encuentra tu esquina? Escríbenos a
-            <a data-aviso href="mailto:nezu.ec@nezuecuador.com">nezu.ec@nezuecuador.com</a> o, si tienes cuenta
-            de GitHub, <a href="https://github.com/NezuSas/morlaco/issues/new/choose">abre un aviso</a>. ¿Programas?
-            <a href="https://github.com/NezuSas/morlaco/blob/main/CONTRIBUTING.md">Colabora con Morlaco</a>.
-            Todos los datos son abiertos:
-            <a href="datos.html">úsalos en tu app o tu investigación</a>.
-          </p>
-          <p data-t-html="pieMas">
-            Sin abrir el mapa: <a href="info/">horario de la basura por zona, farmacias de turno y cortes de agua</a>.
-            ¿Quieres que tus vecinos lo usen? <a href="cartel.html">Imprime un cartel con el código QR</a>.
-          </p>
-          <details class="mas-detalles pie-privacidad">
-            <summary data-t="privacidadTitulo">Qué se envía a otros sitios</summary>
-          <p data-t="pieAviso">
-            Las calles se buscan en esta página; solo cuando buscas un lugar (como un parque o un centro comercial),
-            el texto se envía a OpenStreetMap (Nominatim) para ubicarlo. La calidad del aire se pide a la web
-            de la EMOV y el pronóstico de lluvia a Open-Meteo, sin enviarles tu ubicación.
-          </p>
-          </details>
-          <p class="autoria" data-t-html="pieAutoria">
-            Hecho en Cuenca por <a href="https://www.nezuecuador.com/">Nezu S.A.S.</a> Código y datos abiertos.
-          </p>
-        </footer>
+            </picture>
+          </figure>
+        </div>
       </div>
 
-      <section class="mapa-contenedor" aria-label="Mapa de tu calle: zonas, rutas y buses" data-t-aria-label="mapaAria">
-        <!-- Con el mapa ampliado en el celular: la calle elegida, que ahí no se ve en el encabezado. -->
-        <div class="mapa-barra">
-          <p id="mapa-lugar" class="mapa-lugar" aria-hidden="true"></p>
+      <svg class="horizonte" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="rio"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><g class="sol"><circle class="oro" cx="580" cy="46" r="12"/><path class="oro" d="M598 46L603 46"/><path class="oro" d="M592.7 58.7L596.3 62.3"/><path class="oro" d="M580 64L580 69"/><path class="oro" d="M567.3 58.7L563.7 62.3"/><path class="oro" d="M562 46L557 46"/><path class="oro" d="M567.3 33.3L563.7 29.7"/><path class="oro" d="M580 28L580 23"/><path class="oro" d="M592.7 33.3L596.3 29.7"/></g><path class="oro luna" d="M574 32a15 15 0 1 0 10 26a12 12 0 1 1-10-26z"/><rect class="pared" x="727" y="137.4" width="30" height="12.6"/><path class="carbon" d="M734.5 140.6V146.8"/><path class="carbon" d="M742 140.6V146.8"/><path class="carbon" d="M749.5 140.6V146.8"/><path class="cupula" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="carbon" d="M742 137.4V122.4"/><rect class="pared" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M742 116.7V110.4M740 112.5H744"/><rect class="pared" x="801" y="137.4" width="30" height="12.6"/><path class="carbon" d="M808.5 140.6V146.8"/><path class="carbon" d="M816 140.6V146.8"/><path class="carbon" d="M823.5 140.6V146.8"/><path class="cupula" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="carbon" d="M816 137.4V122.4"/><rect class="pared" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M816 116.7V110.4M814 112.5H818"/><rect class="pared" x="754" y="129" width="50" height="21"/><path class="carbon" d="M766.5 134.2V144.8"/><path class="carbon" d="M779 134.2V144.8"/><path class="carbon" d="M791.5 134.2V144.8"/><path class="cupula" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="carbon" d="M779 129V104"/><rect class="pared" x="774.5" y="94.5" width="9" height="9.5"/><path class="oro" d="M779 94.5V84M775.8 87.5H782.2"/><path class="carbon" d="M716 150H842"/><g class="rojo" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="rojo" d="M0 150H1200"/><g clip-path="url(#rio)"><path class="rojo ola ola-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="oro ola ola-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
+    </header>
+
+    <main id="contenido">
+      <section class="funciones" aria-labelledby="t-cada-dia">
+        <h2 id="t-cada-dia" class="titulo-seccion" data-t="ptCadaDia">Lo que le dice cada día</h2>
+
+        <article class="funcion">
+          <div class="funcion-texto">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M9.2 2.8 12 5.6l2.8-2.8M10 6.3h4" /><path d="M9.6 6.8h4.8c2.9 1.9 4.8 5.4 4.8 9 0 3-2.1 5.4-5 5.4h-4.4c-2.9 0-5-2.4-5-5.4 0-3.6 1.9-7.1 4.8-9z" /></svg>
+            </span>
+            <h3 data-t="ptBasuraTitulo">Nunca más olvide sacar la basura</h3>
+            <p data-t="ptBasuraTexto">
+              Qué días pasa el camión por su calle, a qué hora y qué bolsa sacar. Con la alarma, le llega un aviso una hora antes, aunque no tenga la app abierta.
+            </p>
+          </div>
+          <figure class="telefono">
+            <picture>
+              <source srcset="portada/noche-basura.webp" media="(prefers-color-scheme: dark)" />
+              <img src="portada/dia-basura.webp" width="540" height="1200" alt="La semana de la basura: qué días pasa el camión y qué bolsa sacar." data-t-alt="ptAltBasura" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+
+        <article class="funcion">
+          <div class="funcion-texto">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="3" width="15" height="15" rx="3" /><path d="M4.5 11h15M8 21v-3M16 21v-3M8 14.5h.01M16 14.5h.01" /></svg>
+            </span>
+            <h3 data-t="ptBusesTitulo">¿Qué bus me lleva?</h3>
+            <p data-t="ptBusesTexto">
+              Las líneas que pasan cerca de su parada, cada cuánto pasan y a qué hora sale el primero y el último. Escriba a dónde va y le dice cómo llegar, aunque sea con un cambio.
+            </p>
+            <p class="nota" data-t="ptBusesNota">Usa la frecuencia oficial de cada línea: no muestra los buses en vivo.</p>
+          </div>
+          <figure class="telefono">
+            <picture>
+              <source srcset="portada/noche-buses.webp" media="(prefers-color-scheme: dark)" />
+              <img src="portada/dia-buses.webp" width="540" height="1200" alt="Las líneas de bus cerca de su parada, con cada cuánto pasan." data-t-alt="ptAltBuses" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+
+        <article class="funcion">
+          <div class="funcion-texto">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5s-6 6.6-6 10.8a6 6 0 0 0 12 0c0-4.2-6-10.8-6-10.8z" /></svg>
+            </span>
+            <h3 data-t="ptAvisosTitulo">Los cortes de agua y luz, a tiempo</h3>
+            <p data-t="ptAvisosTexto">Los cortes de agua de ETAPA, los de luz de Centro Sur, los feriados y los cierres de vías de la semana en Cuenca.</p>
+          </div>
+          <figure class="telefono">
+            <picture>
+              <source srcset="portada/noche-avisos.webp" media="(prefers-color-scheme: dark)" />
+              <img src="portada/dia-avisos.webp" width="540" height="1200" alt="Los avisos de la semana: cortes, feriados y cierres." data-t-alt="ptAltAvisos" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+
+        <article class="funcion">
+          <div class="funcion-texto">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" /></svg>
+            </span>
+            <h3 data-t="ptMapaTitulo">La farmacia de turno más cercana</h3>
+            <p data-t="ptMapaTexto">
+              El mapa le muestra las farmacias de turno de hoy, los puntos de recarga de la tarjeta, la BiciPública, el WiFi gratis y los mercados cerca de su casa.
+            </p>
+          </div>
+          <figure class="telefono">
+            <picture>
+              <source srcset="portada/noche-farmacias.webp" media="(prefers-color-scheme: dark)" />
+              <img src="portada/dia-farmacias.webp" width="540" height="1200" alt="El mapa con las farmacias de turno cerca de su casa." data-t-alt="ptAltMapa" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+      </section>
+
+      <section class="widgets" aria-labelledby="t-widgets">
+        <div class="widgets-texto">
+          <h2 id="t-widgets" data-t="ptWidgetsTitulo">Sin abrir la app</h2>
+          <p data-t="ptWidgetsTexto">
+            Ponga un widget en la pantalla de inicio y vea de un vistazo la hora del camión, qué bolsa toca y los buses de su parada.
+          </p>
         </div>
-        <div id="mapa" class="mapa">
-          <!-- Mientras llegan MapLibre y las teselas (unos segundos con señal floja): se quita al cargar. -->
-          <p class="mapa-cargando" role="status" data-t="mapaCargando">Cargando el mapa…</p>
+        <picture class="widgets-imagen">
+          <source srcset="portada/noche-widgets.webp" media="(prefers-color-scheme: dark)" />
+          <img
+            src="portada/dia-widgets.webp"
+            width="750"
+            height="570"
+            alt="Dos widgets en la pantalla de inicio: la hora del camión, la bolsa que toca y los buses de su parada."
+            data-t-alt="ptAltWidgets"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </section>
+
+      <section class="confianza" aria-labelledby="t-confianza">
+        <h2 id="t-confianza" class="titulo-seccion" data-t="ptConfianzaTitulo">Simple, gratis y sin cuenta</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /><path d="M4 4l16 16" /></svg>
+            <h3 data-t="ptGratisTitulo">Gratis y sin cuenta</h3>
+            <p data-t="ptGratisTexto">No pide su nombre, su número ni su correo.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0" /><path d="M12 19.5h.01" /><path d="M3.5 3.5l17 17" /></svg>
+            <h3 data-t="ptSinInternetTitulo">Funciona sin internet</h3>
+            <p data-t="ptSinInternetTexto">Abre al instante con los últimos datos guardados.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2" /></svg>
+            <h3 data-t="ptPrivadoTitulo">Sus datos se quedan con usted</h3>
+            <p data-t="ptPrivadoTexto">Su dirección se guarda solo en su teléfono.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+            <h3 data-t="ptOficialTitulo">Datos oficiales</h3>
+            <p data-t="ptOficialTexto">De la EMAC, ETAPA, Centro Sur, ARCSA, la EMOV EP y los datos abiertos del Municipio, cada uno con su fuente.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="final" aria-labelledby="t-final">
+        <h2 id="t-final" data-t="ptFinalTitulo">Muy pronto en su teléfono</h2>
+        <p data-t="ptFinalTexto">Cuenca hoy está por llegar a Google Play. Mientras tanto, cuénteselo a sus vecinos.</p>
+        <div class="acciones">
+          <p class="tienda tienda-clara">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
+            <span>
+              <b data-t="ptMuyPronto">Muy pronto en Google Play</b>
+              <small data-t="ptAndroid">Para teléfonos Android</small>
+            </span>
+          </p>
+          <button type="button" class="compartir compartir-claro" data-compartir hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+            <span data-t="ptCompartir">Contarle a un vecino</span>
+          </button>
         </div>
-        <div class="leyenda" aria-hidden="true">
-          <span><i class="muestra lmv"></i><span data-t="leyendaLmv">Lunes, miércoles y viernes</span></span>
-          <span><i class="muestra mjs"></i><span data-t="leyendaMjs">Martes, jueves y sábado</span></span>
-        </div>
+        <p class="aviso-copiado" role="status" aria-live="polite"></p>
       </section>
     </main>
 
-    <!-- En el celular, con el panel sobre el mapa: las secciones en una barra fija abajo, al
-         alcance del pulgar, como en una app. Las tres menos usadas van en "Más". -->
-    <nav class="pestanas-abajo" aria-label="Secciones de la respuesta" data-t-aria-label="seccionesAria">
-      <a href="#s-resumen"><svg class="icono" aria-hidden="true"><use href="#i-hoy" /></svg><span data-t="navResumen">Resumen</span></a>
-      <a href="#s-basura"><svg class="icono" aria-hidden="true"><use href="#i-funda" /></svg><span data-t="navBasura">Basura</span></a>
-      <a href="#s-cortes"><svg class="icono" aria-hidden="true"><use href="#i-rayo" /></svg><span data-t="navCortes">Cortes</span></a>
-      <a href="#s-buses"><svg class="icono" aria-hidden="true"><use href="#i-bus" /></svg><span data-t="navBuses">Buses</span></a>
-      <button type="button" class="pestanas-mas-boton" aria-expanded="false" aria-controls="pestanas-mas">
-        <svg class="icono" aria-hidden="true"><use href="#i-mas" /></svg><span data-t="navMas">Más</span>
-      </button>
-      <div id="pestanas-mas" class="pestanas-mas" hidden>
-        <a href="#s-farmacias"><svg class="icono" aria-hidden="true"><use href="#i-cruz" /></svg><span data-t="navFarmacias">Farmacias</span></a>
-        <a href="#s-cerca"><svg class="icono" aria-hidden="true"><use href="#i-ubicar" /></svg><span data-t="navCerca">Cerca</span></a>
-        <a href="#s-aire" hidden><svg class="icono" aria-hidden="true"><use href="#i-aire" /></svg><span data-t="navAire">Aire</span></a>
-      </div>
-    </nav>
+    <footer class="pie">
+      <ul>
+        <li><a href="info/" data-t="ptHorariosZona">Horarios de la basura por zona</a></li>
+        <li><a href="datos.html" data-t="ptDatosAbiertos">Datos abiertos</a></li>
+        <li><a href="cartel.html" data-t="ptCartel">Cartel para imprimir</a></li>
+      </ul>
+      <p data-t="ptPieNota">Las capturas del mapa usan datos de © colaboradores de OpenStreetMap, con OpenFreeMap.</p>
+    </footer>
 
-    <!-- El mapa (MapLibre) llega en paralelo: la página no lo espera para mostrar las respuestas. -->
-    <script
-      id="maplibre"
-      src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"
-      integrity="sha384-GfxBM9x46BaAFxtCq39Fxir8fNZ4VDnwgfi6Kzi5/F1tAFsm0amuuV8kd+Pxzuf/"
-      crossorigin="anonymous"
-      async
-    ></script>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="portada.js"></script>
   </body>
 </html>

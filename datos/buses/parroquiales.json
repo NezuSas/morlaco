@@ -1,0 +1,2547 @@
+{
+  "metadata": {
+    "titulo": "Líneas de bus a las parroquias",
+    "fuente": "Consorcio SIR Cuenca (Movilízate) y Cámara de Transporte de Cuenca",
+    "pagina": "https://sircuenca.com/index.php/es/features/empresas-de-transporte",
+    "nota": "Lo que dicen como texto los PDF de cada línea, publicados entre agosto y octubre de 2024. El horario es el del primer y el último bus y solo está si el PDF lo trae. Las paradas van en orden y por su nombre: los PDF no dicen dónde queda cada una. Las líneas urbanas están en buses/rutas.json (Municipio).",
+    "pdf_descartados": [
+      {
+        "linea": "Nero",
+        "pdf": "https://sircuenca.com/Documents/Paradas/LINEA6.pdf",
+        "motivo": "el PDF de paradas es de la línea 6"
+      },
+      {
+        "linea": "Gruta",
+        "pdf": "https://sircuenca.com/Documents/Paradas/LINEATURI.pdf",
+        "motivo": "el mismo PDF de paradas está enlazado en varias líneas"
+      },
+      {
+        "linea": "Capulispamba",
+        "pdf": "https://sircuenca.com/Documents/Paradas/LINEATURI.pdf",
+        "motivo": "el mismo PDF de paradas está enlazado en varias líneas"
+      },
+      {
+        "linea": "Ucubamba",
+        "pdf": "https://sircuenca.com/Documents/Paradas/LINEATURI.pdf",
+        "motivo": "el mismo PDF de paradas está enlazado en varias líneas"
+      },
+      {
+        "linea": "Minas",
+        "pdf": "https://sircuenca.com/Documents/Paradas/LINEA27.pdf",
+        "motivo": "el PDF de paradas es de la línea 27"
+      }
+    ],
+    "pdf_no_disponibles": []
+  },
+  "lineas": [
+    {
+      "linea": "Baguanchi del Valle",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Terminal",
+          "Capilla",
+          "Las Canchas",
+          "Vía Baguanchi",
+          "Entrada al Despacho",
+          "Entrada Baguanchi del Valle",
+          "Escuela Catalina Guerrero",
+          "Barrio Emilio Sarmiento",
+          "Barrio el Aguacate",
+          "Colina de Monay",
+          "Camino Monay Paccha (8)",
+          "Camino Monay Paccha (9)",
+          "Hospital del IESS",
+          "Redondel Puente Monay",
+          "Monay Shopping",
+          "Ciudadela Retamas Bajas",
+          "Gran Aki",
+          "Gonzales Suárez y Paseo de los Cañaris",
+          "Río Aguarico",
+          "Sector Perezpata",
+          "González Suárez y Av. Guapondelig",
+          "Cementerio",
+          "Cementerio Municipal"
+        ],
+        "regreso": []
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LBDELV_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LBaguanchidelValle1.pdf"
+    },
+    {
+      "linea": "Buenos Aires",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Entrada a Buenos Aires",
+          "Gasfiteria y Electricidad",
+          "Karaoke",
+          "Y Buenos Aires",
+          "Pai",
+          "Cruce Camino Vecinal",
+          "Tienda Reina del Cisne",
+          "Terminal Buenos Aires"
+        ],
+        "regreso": [
+          "Tienda Reina del Cisne",
+          "Cruce Camino Vecinal",
+          "Pai",
+          "Y Buenos Aires",
+          "Karaoke",
+          "Gasfiteria y Electricidad",
+          "Ordóñez Lasso"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LBA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LBuenos_Aires.pdf"
+    },
+    {
+      "linea": "Capulispamba",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [
+        {
+          "recorrido": "Feria Libre – Capulispamba",
+          "horarios": {}
+        }
+      ],
+      "paradas": {
+        "ida": [],
+        "regreso": []
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCAPULISPAMBANEW1.pdf",
+      "pdf_paradas": null
+    },
+    {
+      "linea": "Cárcel",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Agua Santa",
+          "La Y1",
+          "Entrada a la Playa",
+          "La Quebrada",
+          "Vía a Gullanzhapa (1)",
+          "Colegio Turi",
+          "Pueblo de Turi",
+          "Galería Vega",
+          "Autopista y Redondel Turi",
+          "Mall del Río",
+          "Colegio Bilingue",
+          "Colegio la Salle",
+          "Redondel del Estadio",
+          "Banco del Pichincha"
+        ],
+        "regreso": [
+          "Centenario",
+          "Redondel del Estadio",
+          "Colegio la Salle",
+          "Colegio Bilingue",
+          "Av. 24 de Mayo",
+          "Autopista y Redondel Turi",
+          "Escalinata",
+          "Galería Vega",
+          "Pueblo de Turi",
+          "Colegio Turi",
+          "Vía a Gullanzhapa (1)",
+          "La Quebrada",
+          "Entrada a la Playa",
+          "La Y1"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCARCEL_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lcarcel.pdf"
+    },
+    {
+      "linea": "Carmen",
+      "empresa": "Turismo Baños",
+      "unidades_empresa": 42,
+      "sentidos": [
+        {
+          "recorrido": "El Carmen – María Auxiliadora",
+          "horarios": {}
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Pan de Azúcar",
+          "Ciudadela del Sindicato de Consejo Provincial",
+          "La Y",
+          "Taller Carlos Cherrez",
+          "Iglesia del Carmen",
+          "Minimarket Sueños Dorados",
+          "Tienda el Paso",
+          "Sede Social de la Empresa Servitaxi",
+          "Curva San Miguel",
+          "Talleres Jimbo",
+          "El Manantial del Cuero",
+          "Cruce del Carmen",
+          "Carpintería Guamán",
+          "Unidad de Policía Comunitaria",
+          "Ciudadela Santa Ana",
+          "Las Malvinas",
+          "Club de Recepciones",
+          "Entrada a Miraflores",
+          "Entrada a los Pinos",
+          "El Puente Jaime Roldós",
+          "Colegio Carlos Crespi",
+          "Entrada a las Peñas",
+          "Barrio la Serenata",
+          "Bodega Juan Eljuri",
+          "Entrada a Miraflores",
+          "Centro Educativo Pequeños Traviesos",
+          "Colegio Manuel J Calle",
+          "H de Verdeloma y Luis Cordero",
+          "General Torres"
+        ],
+        "regreso": [
+          "María Auxiliadora",
+          "Escuela Francisca Dávila",
+          "9 de Octubre",
+          "Vargas Machuca y Pio Bravo",
+          "Escuela España",
+          "Zona Militar",
+          "Colegio Manuel J Calle",
+          "Mariano Cueva y Américas",
+          "Entrada a Miraflores",
+          "Bodega Juan Eljuri",
+          "Barrio la Serenata",
+          "Entrada a las Peñas",
+          "Colegio Carlos Crespi",
+          "Puente Jaime Roldós",
+          "Entrada a los Pinos",
+          "Entrada a Miraflores",
+          "Club de Recepciones",
+          "Las Malvinas",
+          "Ciudadela Santa Ana",
+          "Unidad de Policía Comunitaria",
+          "Carpintería Guamán",
+          "Cruce del Carmen",
+          "El Manantial del Cuero",
+          "Talleres Jimbo",
+          "Curva San Miguel",
+          "Sede Social de la Empresa Servitaxi",
+          "Tienda el Paso",
+          "Minimarket Sueños Dorados",
+          "Iglesia del Carmen",
+          "Taller Carlos Cherrez",
+          "La Y",
+          "Ciudadela del Sindicato de Consejo Provincial",
+          "Pan de Azúcar"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCARMENNEW.pdf",
+      "pdf_paradas": "https://sircuenca.com/Documents/Paradas/LINEACARMEN.pdf"
+    },
+    {
+      "linea": "Challuabamba",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Parada Chaullabamba",
+          "Cruz Verde",
+          "Sector Chaullabamba",
+          "Junta Parroquial",
+          "Urbanización San Miguel",
+          "Camino Challuabamba 2",
+          "Camino Challuabamba 1",
+          "Puente Challuabamba",
+          "Entrada a Challuabamba",
+          "Fundación Marcelo Limaico",
+          "Entrada a Zhiquir",
+          "Merced",
+          "Capulispamba",
+          "Estación Servicios Vidal",
+          "Entrada a Llacao"
+        ],
+        "regreso": [
+          "Entrada a Llacao",
+          "Estación Servicios Vidal",
+          "Cerámica Rialto",
+          "Panamericana Norte 2",
+          "Entrada a Zhiquir",
+          "Fundación Marcelo Limaico",
+          "Entrada a Challuabamba",
+          "Puente Challuabamba",
+          "Camino Challuabamba 1",
+          "Camino Challuabamba 2",
+          "Barrio San Miguel",
+          "Junta Parroquial",
+          "Sector Chaullabamba",
+          "Cruz Verde",
+          "Parada Chaullabamba"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCHALLUABAMBA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lchaullabamba.pdf"
+    },
+    {
+      "linea": "Chaullayacu",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [
+        {
+          "recorrido": "Zhucay – Chaullayacu",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "05:55",
+              "ultimo_bus": "17:25"
+            },
+            "sabados": {
+              "primer_bus": "06:10",
+              "ultimo_bus": "18:40"
+            },
+            "domingos": {
+              "primer_bus": "08:15",
+              "ultimo_bus": "14:05"
+            }
+          }
+        },
+        {
+          "recorrido": "Chaullayacu – Zhucay",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "05:55",
+              "ultimo_bus": "17:25"
+            },
+            "sabados": {
+              "primer_bus": "06:10",
+              "ultimo_bus": "18:40"
+            },
+            "domingos": {
+              "primer_bus": "08:15",
+              "ultimo_bus": "14:05"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Zhucay",
+          "Castro",
+          "Puente Carrión",
+          "Los Maderos",
+          "Los Alamos",
+          "Atucloma",
+          "Zona Franca",
+          "La Curva",
+          "Cuatro Esquinas",
+          "Chaullayacu"
+        ],
+        "regreso": [
+          "Cuatro Esquinas",
+          "La Curva",
+          "Zona Franca",
+          "Atucloma",
+          "Los Alamos",
+          "Los Maderos",
+          "Puente Carrión",
+          "Castro",
+          "Zhucay"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCHAULLA.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LChaullayacu.pdf"
+    },
+    {
+      "linea": "Chorro",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Propartes",
+          "Mobil",
+          "Entrada a Chorro",
+          "Cabinas Telefonicas",
+          "Familia Ortiz",
+          "La Curva",
+          "Casa Techo Verde",
+          "Centro Parroquial",
+          "La Cancha",
+          "Entrada al Cementerio",
+          "La Y"
+        ],
+        "regreso": [
+          "Entrada al Cementerio",
+          "La Cancha",
+          "Centro Parroquial",
+          "Casa Techo Verde",
+          "La Curva",
+          "Familia Ortiz",
+          "Cabinas Telefonicas",
+          "Entrada a Chorro",
+          "Mobil",
+          "Propartes"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCHORRO_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LChorro.pdf"
+    },
+    {
+      "linea": "Cochas",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Iglesia San Miguel de Baguanchi de Paccha",
+          "Vía Cochas 1",
+          "Vía Cochas 2",
+          "Capilla de Cochas"
+        ],
+        "regreso": [
+          "Vía Cochas 2",
+          "Vía Cochas 1",
+          "Iglesia San Miguel de Baguanchi de Paccha"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCOCHAS_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LCochas.pdf"
+    },
+    {
+      "linea": "Corazón",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Cinco Esquinas",
+          "La Recta",
+          "La Tienda",
+          "Casas de Bloques",
+          "La Curva",
+          "Casa Amarilla",
+          "El Tanque de Agua",
+          "Tierra Colorada",
+          "La Y",
+          "Tienda Duchitanga",
+          "La Cancha",
+          "Muro de Piedra",
+          "Casa Techo Verde",
+          "Consejo de Gestion de Agua",
+          "Terminal"
+        ],
+        "regreso": [
+          "Consejo de Gestion de Agua",
+          "Casa Techo Verde",
+          "Muro de Piedra",
+          "La Cancha",
+          "Tienda Duchitanga",
+          "La Y",
+          "Tierra Colorada",
+          "El Tanque de Agua",
+          "Casa Amarilla",
+          "La Curva",
+          "Casas de Bloques",
+          "La Tienda",
+          "La Recta",
+          "Cinco Esquinas"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCORAZON_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LCorazon.pdf"
+    },
+    {
+      "linea": "Corpanche",
+      "empresa": "Uncometro",
+      "unidades_empresa": 55,
+      "sentidos": [
+        {
+          "recorrido": "Checa – Corpanche",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "05:55",
+              "ultimo_bus": "20:10"
+            },
+            "sabados": {
+              "primer_bus": "06:40",
+              "ultimo_bus": "14:20"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "La Y",
+          "Divino Niño Jesús",
+          "De la Cruz"
+        ],
+        "regreso": [
+          "Centro de Corpanche",
+          "De la Cruz",
+          "Divino Niño Jesús",
+          "Salida de Checa"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCor_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LCorpanche.pdf"
+    },
+    {
+      "linea": "Cruce del Carmen",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Entrada a Miraflores",
+          "Club de Recepciones",
+          "Las Malvinas",
+          "Ciudadela Santa Ana",
+          "Unidad de Policía Comunitaria",
+          "Carpintería Guamán",
+          "Cruce del Carmen"
+        ],
+        "regreso": [
+          "Carpintería Guamán",
+          "Unidad de Policía Comunitaria",
+          "Ciudadela Santa Ana",
+          "Las Malvinas",
+          "Club de Recepciones",
+          "Entrada a Miraflores"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LCRUCEDELCARMEN_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LCruceCarmen.pdf"
+    },
+    {
+      "linea": "Despacho",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Entrada al Despacho",
+          "La Curva 2",
+          "Control",
+          "Puente Santa Catalina",
+          "La Curva 1",
+          "El Despacho"
+        ],
+        "regreso": [
+          "La Curva 1",
+          "Puente Santa Catalina",
+          "Control",
+          "La Curva 2",
+          "Entrada al Despacho"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LDESPACHO_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Ldespacho.pdf"
+    },
+    {
+      "linea": "El Rocío",
+      "empresa": "Ricaurtesa",
+      "unidades_empresa": 50,
+      "sentidos": [
+        {
+          "recorrido": "El Rocío – Cementerio",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:20",
+              "ultimo_bus": "19:25"
+            },
+            "sabados": {
+              "primer_bus": "06:30",
+              "ultimo_bus": "14:25"
+            },
+            "domingos": {
+              "primer_bus": "08:30",
+              "ultimo_bus": "14:25"
+            }
+          }
+        },
+        {
+          "recorrido": "Cementerio – El Rocío",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:20",
+              "ultimo_bus": "18:30"
+            },
+            "sabados": {
+              "primer_bus": "07:30",
+              "ultimo_bus": "13:30"
+            },
+            "domingos": {
+              "primer_bus": "07:30",
+              "ultimo_bus": "13:30"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Cementerio Municipal",
+          "Turismo Oriental",
+          "Núñez de Bonilla",
+          "Terminal Terrestre",
+          "IECE",
+          "Aeropuerto",
+          "Embotelladora Azuaya",
+          "Bajada a Milchichig",
+          "Puente Milchichig",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Loma del Cuartel",
+          "El Ejecutivo",
+          "Barrio el Progreso",
+          "La Y",
+          "Cuatro Esquinas",
+          "Simón Bolívar",
+          "Juan Strobel",
+          "Parque Central",
+          "Mercado",
+          "Colegio Técnico Ricaurte",
+          "Escuela Estados Unidos",
+          "Plásticos Rival",
+          "Barrio Santa María",
+          "Entrada Santuario María Reina",
+          "Casa Verde",
+          "Loma de la Dolorosa",
+          "Dolorosa Capilla",
+          "Entrada Escuela Dolorosa",
+          "Cachaulo",
+          "Loma Blanca",
+          "Jesús del Gran Poder",
+          "Canal de Riego el Calvario",
+          "Entrada a la Caldera",
+          "Tinajaloma",
+          "Retamapungo",
+          "Entrada a Ochoa León",
+          "Capilla San José",
+          "Entrada a San José",
+          "Entrada a la Libertad",
+          "Entrada a María Auxiliadora",
+          "Capilla de Bibin",
+          "Curiquinga",
+          "Parcoloma",
+          "Casa Rota",
+          "La Y de Checa Santa Rosa",
+          "Cruz Verde",
+          "Barrio la Nube",
+          "La Y de Chaquilcay",
+          "Sector la Loma",
+          "Parada Final"
+        ],
+        "regreso": [
+          "Sector la Loma",
+          "La Y de Chaquilcay",
+          "Barrio la Nube",
+          "Cruz Verde",
+          "La Y de Checa Santa Rosa",
+          "Casa Rota",
+          "Parcoloma",
+          "Curiquinga",
+          "Capilla de Bibin",
+          "Entrada a María Auxiliadora",
+          "Entrada a la Libertad",
+          "Entrada a San José",
+          "Capilla San José",
+          "Entrada a Ochoa León",
+          "Retamapungo",
+          "Tinajaloma",
+          "Entrada a la Caldera",
+          "Canal de Riego el Calvario",
+          "Jesús del Gran Poder",
+          "Loma Blanca",
+          "Cachaulo",
+          "Entrada Escuela Dolorosa",
+          "Dolorosa Capilla",
+          "Loma de la Dolorosa",
+          "Casa Verde",
+          "Entrada Santuario María Reina",
+          "Barrio Santa María",
+          "Plásticos Rival",
+          "Escuela Estados Unidos",
+          "Colegio Técnico Ricaurte",
+          "Parque Central",
+          "Juan Strobel",
+          "Simón Bolívar",
+          "Cuatro Esquinas",
+          "La Y",
+          "Barrio el Progreso",
+          "El Ejecutivo",
+          "Loma del Cuartel",
+          "Cuartel",
+          "Llantera",
+          "Puente Fabián Alarcón",
+          "Puente Milchichig",
+          "Gil Ramírez Dávalos",
+          "Embotelladora Azuaya",
+          "Av. Gil Ramírez Dávalos y Elia Liut",
+          "Almacenes Juan Eljuri",
+          "Terminal Terrestre",
+          "El Rollo",
+          "Huayna Cápac y Vega Muñoz",
+          "Vega Muñoz y Manuel Vega",
+          "9 de Octubre"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/Ler_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lro1.pdf"
+    },
+    {
+      "linea": "Gruta",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [
+        {
+          "recorrido": "Gruta – Feria Libre",
+          "horarios": {}
+        },
+        {
+          "recorrido": "Feria Libre – Gruta",
+          "horarios": {}
+        }
+      ],
+      "paradas": {
+        "ida": [],
+        "regreso": []
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LGRUTANEW.pdf",
+      "pdf_paradas": null
+    },
+    {
+      "linea": "Gualalcay",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [
+        {
+          "recorrido": "Gualalcay – Feria Libre",
+          "horarios": {}
+        },
+        {
+          "recorrido": "Feria Libre – Gualalcay",
+          "horarios": {}
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Parada del Valle",
+          "Entrada a San Pedro",
+          "Entrada al Valle",
+          "Entrada a Gualalcay",
+          "Paraíso Alto",
+          "Los Ecucaliptos",
+          "Poloma",
+          "Entrada a Puca Cruz",
+          "Capilla Señor de la Agonia",
+          "Salida de Paredones",
+          "Quiillopungo",
+          "La Cruz",
+          "El Coco",
+          "Santa Martha",
+          "El Aguacate",
+          "Dispensador Seguro Social",
+          "Entrada a Paredones",
+          "Plaza Central de Gualacay",
+          "Parada Final"
+        ],
+        "regreso": [
+          "Plaza Central de Gualacay",
+          "Entrada a Paredones",
+          "Dispensador Seguro Social",
+          "El Aguacate",
+          "Santa Martha",
+          "El Coco",
+          "La Cruz",
+          "Quillopungo",
+          "Salida de Paredones",
+          "Capilla Señor de la Agonia",
+          "Entrada a Puca Cruz",
+          "Poloma",
+          "Los Ecucaliptos",
+          "Paraíso Alto",
+          "Entrada a Gualalcay",
+          "Entrada al Valle",
+          "Entrada a San Pedro",
+          "Parada del Valle"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LGUALALCAYNEW.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lgualalcay.pdf"
+    },
+    {
+      "linea": "Jantumpamba",
+      "empresa": "Uncometro",
+      "unidades_empresa": 55,
+      "sentidos": [
+        {
+          "recorrido": "Checa – Jantumpamba",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:45",
+              "ultimo_bus": "16:55"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "La Y",
+          "Entrada a Iglesia",
+          "3 de Mayo",
+          "San Miguel",
+          "Parada Final"
+        ],
+        "regreso": [
+          "San Miguel",
+          "3 de Mayo",
+          "Entrada a Iglesia",
+          "Salida de Checa"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LJan.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LJantumpamba.pdf"
+    },
+    {
+      "linea": "La Dolorosa",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Puente de Balzay",
+          "Entrada Ciudadela la Campiña",
+          "Río Amarillo",
+          "Salon de Recepciones los Pinos",
+          "Cruce a Camino Vecinal",
+          "Micro",
+          "Minimercado 3 de Mayo",
+          "Transportes Balzay S.a.",
+          "Abaceria el Surtido",
+          "Capilla",
+          "La Tienda",
+          "Escuela Ignacio Malo"
+        ],
+        "regreso": [
+          "La Tienda",
+          "Capilla",
+          "Abaceria el Surtido",
+          "Transportes Balzay S.a.",
+          "Minimercado 3 de Mayo",
+          "Micro",
+          "Cruce a Camino Vecinal",
+          "Salon de Recepciones los Pinos",
+          "Río Amarillo",
+          "Entrada Ciudadela la Campiña",
+          "Balzay Bajo",
+          "Puente de Balzay"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LDOLOROSA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LLadolorosa.pdf"
+    },
+    {
+      "linea": "La Raya",
+      "empresa": "Ricaurtesa",
+      "unidades_empresa": 50,
+      "sentidos": [
+        {
+          "recorrido": "La Raya – Chola Cuencana",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "07:15",
+              "ultimo_bus": "19:05"
+            },
+            "sabados": {
+              "primer_bus": "06:15",
+              "ultimo_bus": "14:30"
+            },
+            "domingos": {
+              "primer_bus": "06:15",
+              "ultimo_bus": "14:30"
+            }
+          }
+        },
+        {
+          "recorrido": "Chola Cuencana – La Raya",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:25",
+              "ultimo_bus": "19:45"
+            },
+            "sabados": {
+              "primer_bus": "07:05",
+              "ultimo_bus": "13:45"
+            },
+            "domingos": {
+              "primer_bus": "07:05",
+              "ultimo_bus": "13:45"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Chola Cuencana",
+          "Núñez de Bonilla",
+          "Terminal Terrestre",
+          "IECE",
+          "Aeropuerto",
+          "Embotelladora Azuaya",
+          "Bajada a Milchichig",
+          "Puente Milchichig",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Loma del Cuartel",
+          "El Ejecutivo",
+          "Barrio el Progreso",
+          "Cuatro Esquinas",
+          "Simón Bolívar",
+          "Juan Strobel",
+          "Parque Central",
+          "Mercado",
+          "Colegio Técnico Ricaurte",
+          "Vía Llacao",
+          "El Arenal de Ricaurte",
+          "La Loma Antes de la Curva",
+          "Lavadora San Carlos",
+          "La Quebrada",
+          "Entrada Flor del Camino",
+          "Las Villas",
+          "Pampa Zamora",
+          "Quinta Sánchez",
+          "Ascensor",
+          "La Y",
+          "La Playa",
+          "Entrada a San Pedro",
+          "Hacienda el Rosario",
+          "Entrada al Guabo",
+          "Balcón del Guabo",
+          "Los Nogales",
+          "Quebrada el Guabo",
+          "Camino Viejo del Inca",
+          "Cristo Rey",
+          "Darantejas",
+          "Entrada a San Vicente",
+          "Camino a San Vicente",
+          "Entrada al Cementerio",
+          "Rejapamba",
+          "Guavizhun",
+          "Entrada a Azhapud",
+          "Bloquera",
+          "La Raya"
+        ],
+        "regreso": [
+          "Bloquera",
+          "Entrada a Azhapud",
+          "Guavizhun",
+          "Rejapamba",
+          "Entrada al Cementerio",
+          "Camino a San Vicente",
+          "Entrada a San Vicente",
+          "Darantejas",
+          "Cristo Rey",
+          "Camino Viejo del Inca",
+          "Quebrada el Guabo",
+          "Los Nogales",
+          "Balcón del Guabo",
+          "Entrada al Guabo",
+          "Hacienda el Rosario",
+          "Entrada a San Pedro",
+          "La Playa",
+          "La Y",
+          "Ascensor",
+          "Quinta Sánchez",
+          "Pampa Zamora",
+          "Las Villas",
+          "Entrada Flor del Camino",
+          "La Quebrada",
+          "Lavadora San Carlos",
+          "La Loma Antes de la Curva",
+          "El Arenal de Ricaurte",
+          "Vía Llacao",
+          "Colegio Técnico Ricaurte",
+          "Parque Central",
+          "Juan Strobel",
+          "Simón Bolívar",
+          "Cuatro Esquinas",
+          "La Y",
+          "Barrio el Progreso",
+          "El Ejecutivo",
+          "Loma del Cuartel",
+          "Cuartel",
+          "Llantera",
+          "Puente Fabián Alarcón",
+          "Puente Milchichig",
+          "Av. Gil Ramírez Dávalos",
+          "Importadora Tomebamba",
+          "Embotelladora Azuaya",
+          "Aeropuerto",
+          "IECE",
+          "Terminal Terrestre",
+          "Núñez de Bonilla",
+          "Vega Muñoz y Manuel Vega",
+          "9 de Octubre"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/Llr_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lra.pdf"
+    },
+    {
+      "linea": "Llacao",
+      "empresa": "Ricaurtesa",
+      "unidades_empresa": 50,
+      "sentidos": [
+        {
+          "recorrido": "Llacao – Chola Cuencana",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:35",
+              "ultimo_bus": "18:40"
+            },
+            "sabados": {
+              "primer_bus": "06:50",
+              "ultimo_bus": "08:55"
+            }
+          }
+        },
+        {
+          "recorrido": "Chola Cuencana – Llacao",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:50",
+              "ultimo_bus": "19:10"
+            },
+            "sabados": {
+              "primer_bus": "07:30",
+              "ultimo_bus": "08:10"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Chola Cuencana",
+          "Núñez de Bonilla",
+          "Terminal Terrestre",
+          "IECE",
+          "Aeropuerto",
+          "Embotelladora Azuaya",
+          "Bajada a Milchichig",
+          "Puente Milchichig",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Loma del Cuartel",
+          "El Ejecutivo",
+          "Barrio el Progreso",
+          "Cuatro Esquinas",
+          "Simón Bolívar",
+          "Juan Strobel",
+          "Parque Central",
+          "Mercado",
+          "Colegio Técnico Ricaurte",
+          "Vía Llacao",
+          "El Arenal de Ricaurte",
+          "El Arenal",
+          "El Arenal Vulcanizadora",
+          "Bloquera la Dolorosa",
+          "Barrio San Antonio",
+          "Barrio los Valdez Casa de Madera",
+          "Río Sidcay",
+          "Entrada Bloquera",
+          "Barrio Lourdes",
+          "Entrada Rancho Sofía",
+          "Carpintería Don Angelito",
+          "Playa de Llacao Entrada al Colegio",
+          "Tanque de Agua Potable ETAPA",
+          "La Y Entrada Santa María y Llacao",
+          "El Cruzado",
+          "Casa Con Sagrado Corazón de Jesús",
+          "Parada Santa María"
+        ],
+        "regreso": [
+          "Casa Con Sagrado Corazón de Jesús",
+          "El Cruzado",
+          "La Y Entrada Santa María y Llacao",
+          "Tanque de Agua Potable ETAPA",
+          "Playa de Llacao Entrada al Colegio",
+          "Carpintería Don Angelito",
+          "Entrada Rancho Sofía",
+          "Depósito de Madera",
+          "Barrio Lourdes",
+          "Entrada Bloquera",
+          "Río Sidcay",
+          "Barrio los Valdez Casa de Madera",
+          "Barrio San Antonio",
+          "Bloquera la Dolorosa",
+          "El Arenal",
+          "El Arenal de Ricaurte",
+          "Vía Llacao",
+          "Colegio Técnico Ricaurte",
+          "Parque Central",
+          "Juan Strobel",
+          "Simón Bolívar",
+          "Cuatro Esquinas",
+          "La Y",
+          "Barrio el Progreso",
+          "El Ejecutivo",
+          "Loma del Cuartel",
+          "Cuartel",
+          "Llantera",
+          "Puente Fabián Alarcón",
+          "Puente Milchichig",
+          "Av. Gil Ramírez Dávalos",
+          "Importadora Tomebamba",
+          "Embotelladora Azuaya",
+          "Aeropuerto",
+          "IECE",
+          "Terminal Terrestre",
+          "Núñez de Bonilla",
+          "Vega Muñoz y Manuel Vega",
+          "9 de Octubre"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/Lll_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lll.pdf"
+    },
+    {
+      "linea": "Llacao",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Centro de Llacao",
+          "Barrio el Cisne",
+          "Vía Llacao 4",
+          "Puente Córdova",
+          "Dolorosa",
+          "Vía Llacao 3",
+          "Vía Llacao 2",
+          "Vía Llacao 1",
+          "Huayraloma",
+          "Quinta Tina Jarumi",
+          "Hidropaute",
+          "Entrada a Llacao",
+          "Cuartel Dávalos",
+          "Curtiembre",
+          "Bajada Guajibamba",
+          "Mal Paso",
+          "Virgen del Camino",
+          "Camino a Paccha",
+          "Jardines del Río",
+          "Ciudadela Mutualista Azuay",
+          "Bajada la Merced",
+          "Taller la Potencia",
+          "Hormiazuay",
+          "Escuela Cazadores de los Ríos",
+          "Cuartel Calderón",
+          "Ciudadela Kennedy",
+          "Cuartel",
+          "Llantera",
+          "SECAP",
+          "Gasolinera Sindicato de Choferes",
+          "Parque Jacaranda",
+          "Entrada a la Católica",
+          "Redondel de Miraflores",
+          "Av. Turuhuayco y Calle Vieja",
+          "Universidad Politécnica Salesiana",
+          "Aeropuerto",
+          "IECE",
+          "Terminal Terrestre",
+          "Núñez de Bonilla",
+          "9 de Octubre",
+          "Luis Cordero",
+          "María Auxiliadora",
+          "Escuela 3 de Noviembre",
+          "Miguel Heredia",
+          "Plaza del Arte",
+          "Américas",
+          "Av. de las Américas y Alfonso Andrade",
+          "Supermaxi",
+          "Del Batán"
+        ],
+        "regreso": [
+          "Del Batán",
+          "El Punto",
+          "Avenida de las Américas y Alfonso Andrade",
+          "Unidad Educativa Víctor Gerardo Aguilar",
+          "Parque Plaza del Arte",
+          "Gaspar Sangurima y Miguel Vélez",
+          "Sangurima y Tarqui",
+          "Marianitas",
+          "Luis Cordero",
+          "9 de Octubre",
+          "Hospital Católico",
+          "Estación Transferencia Terminal Terrestre",
+          "Universidad Politécnica Salesiana",
+          "Av. Turihuaico y Calle Vieja",
+          "Redondel de Miraflores",
+          "Entrada a la Católica",
+          "Parque Jacaranda",
+          "Redondel Parque Industrial",
+          "SECAP",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Ciudadela Kennedy",
+          "Cuartel Calderón",
+          "Cazadores de los Ríos",
+          "Hormiazuay",
+          "Taller la Potencia",
+          "Bajada la Merced",
+          "Ciudadela Mutualista Azuay",
+          "Jardines del Río",
+          "Entrada a Paccha",
+          "Virgen del Camino",
+          "Mal Paso",
+          "Bajada Guajibamba",
+          "Curtiembre",
+          "Cuartel Dávalos",
+          "Entrada a Llacao",
+          "Hidropaute",
+          "Quinta Tina Jarumi",
+          "Huayraloma",
+          "Vía Llacao 1",
+          "Vía Llacao 2",
+          "Vía Llacao 3",
+          "Dolorosa",
+          "Puente Córdova",
+          "Vía Llacao 4",
+          "Barrio el Cisne",
+          "Centro de Llacao"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LLACAO_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LLlacao.pdf"
+    },
+    {
+      "linea": "Llatcón",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Llacton Terminal",
+          "Llacton 3",
+          "Llacton 2",
+          "Vía Jadán 5",
+          "Vía Jadán 4",
+          "Vía Jadán 3",
+          "Vía Jadán 2",
+          "Vía Jadán 1",
+          "Panamericana Norte 5",
+          "Panamericana Norte 4",
+          "Panamericana Norte 3",
+          "Panamericana Norte 2",
+          "Panamericana Norte 1",
+          "Entrada a Zhiquir",
+          "Merced",
+          "Capulispamba",
+          "Estación Servicios Vidal",
+          "Entrada a Llacao",
+          "Cuartel Dávalos",
+          "Curtiembre",
+          "Bajada Guajibamba",
+          "Mal Paso",
+          "Virgen del Camino",
+          "Camino a Paccha",
+          "Jardines del Río",
+          "Ciudadela Mutualista Azuay",
+          "Bajada la Merced",
+          "Taller la Potencia",
+          "Hormiazuay",
+          "Escuela Cazadores de los Ríos",
+          "Cuartel Calderón",
+          "Ciudadela Kennedy",
+          "Cuartel",
+          "Llantera",
+          "SECAP",
+          "Gasolinera Sindicato de Choferes",
+          "Parque Jacaranda",
+          "Entrada a la Católica",
+          "Redondel de Miraflores",
+          "Av. Turuhuayco y Calle Vieja",
+          "Universidad Politécnica Salesiana",
+          "Aeropuerto",
+          "IECE",
+          "Terminal Terrestre",
+          "Núñez de Bonilla",
+          "Vega Muñoz y Manuel Vega",
+          "9 de Octubre",
+          "Luis Cordero",
+          "María Auxiliadora",
+          "Escuela 3 de Noviembre",
+          "Miguel Heredia",
+          "Plaza del Arte",
+          "Américas",
+          "Av. de las Américas y Alfonso Andrade",
+          "Supermaxi",
+          "Del Batán"
+        ],
+        "regreso": [
+          "Del Batán",
+          "El Punto",
+          "Avenida de las Américas y Alfonso Andrade",
+          "Unidad Educativa Víctor Gerardo Aguilar",
+          "Parque Plaza del Arte",
+          "Gaspar Sangurima y Miguel Vélez",
+          "Sangurima y Tarqui",
+          "Marianitas",
+          "Luis Cordero",
+          "9 de Octubre",
+          "Hospital Católico",
+          "Pasamanería",
+          "Estación Transferencia Terminal Terrestre",
+          "Universidad Politécnica Salesiana",
+          "Av. Turihuaico y Calle Vieja",
+          "Redondel de Miraflores",
+          "Entrada a la Católica",
+          "Parque Jacaranda",
+          "Redondel Parque Industrial",
+          "SECAP",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Ciudadela Kennedy",
+          "Cuartel Calderón",
+          "Cazadores de los Ríos",
+          "Hormiazuay",
+          "Taller la Potencia",
+          "Bajada la Merced",
+          "Ciudadela Mutualista Azuay",
+          "Entrada a Paccha",
+          "Virgen del Camino",
+          "Mal Paso",
+          "Bajada Guajibamba",
+          "Curtiembre",
+          "Cuartel Dávalos",
+          "Entrada a Llacao",
+          "Estación Servicios Vidal",
+          "Cerámica Rialto",
+          "Entrada a Zhiquir",
+          "Panamericana Norte 1",
+          "Panamericana Norte 2",
+          "Panamericana Norte 3",
+          "Panamericana Norte 4",
+          "Panamericana Norte 5",
+          "Vía Jadán 1",
+          "Vía a Jandan 2",
+          "Vía Jadán 3",
+          "Vía Jadán 4",
+          "Vía Jadán 5",
+          "Llacton 1",
+          "Llacton 2",
+          "Llacton 3",
+          "Llacton Terminal"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LLLATCON_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lllatcon.pdf"
+    },
+    {
+      "linea": "Marianza",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Terminal Lirio",
+          "Kilometro 10",
+          "Escuela los Laureles",
+          "Gruta",
+          "Marianza",
+          "Terminal Marianza"
+        ],
+        "regreso": [
+          "Marianza",
+          "Gruta",
+          "Escuela los Laureles",
+          "Kilometro 10",
+          "Terminal Lirio"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LMARIANZA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lmarianza.pdf"
+    },
+    {
+      "linea": "Minas",
+      "empresa": "Turismo Baños",
+      "unidades_empresa": 42,
+      "sentidos": [],
+      "paradas": {
+        "ida": [],
+        "regreso": []
+      },
+      "pdf_ruta": null,
+      "pdf_paradas": null
+    },
+    {
+      "linea": "Monay - Paccha",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Monay Baguanchi de Paccha",
+          "La Capilla Carmen de Baguanchi",
+          "Camino a Paccha (1)",
+          "Camino a Paccha (2)",
+          "Frente a Salon de Recepciones",
+          "Vía a Paccha",
+          "Pueblo de Paccha",
+          "Colegio César Vásquez"
+        ],
+        "regreso": [
+          "Pueblo de Paccha",
+          "Vía a Paccha",
+          "Frente a Salon de Recepciones",
+          "Camino a Paccha (2)",
+          "Camino a Paccha (1)",
+          "La Capilla Carmen de Baguanchi",
+          "Monay Buguanchi de Paccha"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LM-P_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LMonayPaccha.pdf"
+    },
+    {
+      "linea": "Nero",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [],
+      "paradas": {
+        "ida": [],
+        "regreso": []
+      },
+      "pdf_ruta": null,
+      "pdf_paradas": null
+    },
+    {
+      "linea": "Nulti",
+      "empresa": "Lancomtri",
+      "unidades_empresa": 64,
+      "sentidos": [
+        {
+          "recorrido": "Cementerio – Nulti",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:30",
+              "ultimo_bus": "19:40"
+            },
+            "sabados": {
+              "primer_bus": "07:00",
+              "ultimo_bus": "13:00"
+            }
+          }
+        },
+        {
+          "recorrido": "Nulti – Cementerio",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:00",
+              "ultimo_bus": "18:20"
+            },
+            "sabados": {
+              "primer_bus": "07:30",
+              "ultimo_bus": "14:00"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Cementerio Municipal",
+          "Turismo Oriental",
+          "Núñez de Bonilla",
+          "Terminal Terrestre",
+          "IECE",
+          "Aeropuerto",
+          "Embotelladora Azuaya",
+          "Bajada a Milchichig",
+          "Puente Milchichig",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Ciudadela Kennedy",
+          "Cuartel Calderón",
+          "Cazadores de los Ríos",
+          "Hormiazuay",
+          "Taller la Potencia",
+          "Bajada la Merced",
+          "Ciudadela Mutualista Azuay",
+          "Jardines del Río",
+          "Camino a Paccha",
+          "Ucubamba",
+          "Redondel de la Autopista",
+          "Feria de Carros",
+          "Escuela Manuel Ramón Vásquez",
+          "Verbo",
+          "Y de Autopista",
+          "Centro de Salud",
+          "Nulti"
+        ],
+        "regreso": [
+          "Centro de Salud",
+          "Y de Autopista",
+          "Verbo",
+          "Escuela Manuel Ramón Vásquez",
+          "Feria de Carros",
+          "Redondel de la Autopista",
+          "Ucubamba",
+          "Entrada a Paccha",
+          "Jardines del Río",
+          "Ciudadela Mutualista Azuay",
+          "Bajada la Merced",
+          "Taller la Potencia",
+          "Hormiazuay",
+          "Escuela Cazadores de los Ríos",
+          "Cuartel Calderón",
+          "Ciudadela Kennedy",
+          "Cuartel",
+          "Llantera",
+          "Puente Fabián Alarcón",
+          "Puente Milchichig",
+          "Gil Ramírez Dávalos",
+          "Embotelladora Azuaya",
+          "Av. Gil Ramírez Dávalos y Elia Liut",
+          "Almacenes Juan Eljuri",
+          "Terminal Terrestre",
+          "El Rollo",
+          "Huayna Cápac y Vega Muñoz",
+          "Vega Muñoz y Manuel Vega",
+          "9 de Octubre"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LNulti_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LNulti.pdf"
+    },
+    {
+      "linea": "Paccha",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Cementerio Municipal",
+          "Turismo Oriental",
+          "Núñez de Bonilla",
+          "Terminal Terrestre",
+          "IECE",
+          "Aeropuerto",
+          "Embotelladora Azuaya",
+          "Bajada a Milchichig",
+          "Puente Milchichig",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Ciudadela Kennedy",
+          "Cuartel Calderón",
+          "Cazadores de los Ríos",
+          "Hormiazuay",
+          "Taller la Potencia",
+          "Bajada la Merced",
+          "Ciudadela Mutualista Azuay",
+          "Jardines del Río",
+          "Camino a Paccha",
+          "Ucubamba",
+          "Polígono de Tiro",
+          "Entrada a Viola",
+          "Entrada a las Tes Esquinas",
+          "Entrada Sector los Naranjos",
+          "Fundación Solidaridad Trabajo",
+          "Centro Médico",
+          "Colegio César Vásquez",
+          "Pueblo de Paccha",
+          "Cementerio Paccha",
+          "Camino a Guaguazhumi 1",
+          "Camino a Guaguazhumi 2",
+          "Camino a Guaguazhumi 3",
+          "Camino a Guaguazhumi 4",
+          "Entrada al Arenal"
+        ],
+        "regreso": [
+          "Camino a Guaguazhumi 4",
+          "Camino a Guaguazhumi 3",
+          "Camino a Guaguazhumi 2",
+          "Camino a Guaguazhumi 1",
+          "Cementerio Paccha",
+          "Pueblo de Paccha",
+          "Vía a Paccha 1",
+          "Colegio César Vásquez",
+          "Centro Médico",
+          "Entrada Sector los Naranjos",
+          "Entrada a las Tes Esquinas",
+          "Entrada a Viola",
+          "Polígono de Tiro",
+          "Ucubamba",
+          "Entrada a Paccha",
+          "Jardines del Río",
+          "Ciudadela Mutualista Azuay",
+          "Bajada la Merced",
+          "Taller la Potencia",
+          "Hormiazuay",
+          "Escuela Cazadores de los Ríos",
+          "Cuartel Calderón",
+          "Ciudadela Kennedy",
+          "Cuartel",
+          "Llantera",
+          "Puente Fabián Alarcón",
+          "Puente Milchichig",
+          "Av. Gil Ramírez Dávalos",
+          "Importadora Tomebamba",
+          "Embotelladora Azuaya",
+          "Aeropuerto",
+          "IECE",
+          "Terminal Terrestre",
+          "Núñez de Bonilla",
+          "Vega Muñoz y Manuel Vega",
+          "9 de Octubre"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LPACCHA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LPaccha.pdf"
+    },
+    {
+      "linea": "Paccha",
+      "empresa": "Turismo Baños",
+      "unidades_empresa": 42,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Sector Cementerio",
+          "Y del Cementerio",
+          "Sonido Leus",
+          "Barrio Cochapamba",
+          "Entrada a Buena Esperanza",
+          "Mat Visa",
+          "Georghy Sonido",
+          "Parada de Paccha"
+        ],
+        "regreso": [
+          "Georghy Sonido",
+          "Mat Visa",
+          "Entrada a Buena Esperanza",
+          "Barrio Cochapamba",
+          "Sonido Leus",
+          "Y del Cementerio",
+          "Sector Cementerio"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LPACCHA1_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LPacchaB.pdf"
+    },
+    {
+      "linea": "Patapamba",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Cinco Esquinas",
+          "Botica",
+          "Punta Corral",
+          "Subida de Patapamba",
+          "La Cancha",
+          "Benavides",
+          "Parada Centro",
+          "Patapamba",
+          "Llegada Patapamba"
+        ],
+        "regreso": [
+          "Salida Patapamba",
+          "Patapamba",
+          "Parada Centro",
+          "Benavides",
+          "Subida de Patapamba",
+          "Punta Corral",
+          "Botica",
+          "Cinco Esquinas"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LPATAPAMBA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lpatapamba.pdf"
+    },
+    {
+      "linea": "Rayoloma",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Rocafuerte y José Joaquín de Olmedo",
+          "Estación de Servicios",
+          "González Suárez y Av. Guapondelig",
+          "Sector Perezpata",
+          "Gonzales Suárez y Paseo de los Cañaris",
+          "Gran Aki",
+          "Ciudadela Retamas Bajas",
+          "Monay Shopping",
+          "Redondel Puente Monay",
+          "Hospital del IESS",
+          "Entrada a Rayoloma",
+          "Rayoloma 1",
+          "Rayoloma 2",
+          "Rayoloma 3",
+          "Capilla Rayoloma",
+          "Rayoloma 4",
+          "Rayoloma 5",
+          "Rayoloma 6",
+          "Rayoloma 7",
+          "Terminal"
+        ],
+        "regreso": [
+          "Rayoloma 7",
+          "Rayoloma 6",
+          "Rayoloma 5",
+          "Rayoloma 4",
+          "Capilla Rayoloma",
+          "Rayoloma 3",
+          "Rayoloma 2",
+          "Rayoloma 1",
+          "Entrada a Rayoloma",
+          "Hospital del IESS",
+          "Redondel Puente Monay",
+          "Monay Shopping",
+          "Ciudadela Retamas Bajas",
+          "Gran Aki",
+          "Gonzales Suárez y Paseo de los Cañaris",
+          "Sector Perezpata",
+          "González Suárez y Av. Guapondelig",
+          "Cementerio",
+          "Rocafuerte y Huayna Cápac",
+          "Lamar y Manuel Vega",
+          "Mercado 9 de Octubre"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LRAYOLOMA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LRayoloma.pdf"
+    },
+    {
+      "linea": "Rosas Loma",
+      "empresa": "Turismo Baños",
+      "unidades_empresa": 42,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Iglesia de Tres Cruces",
+          "Loma de Tres Cruces (sra. Gloria Maza)",
+          "Barrio Rosas Loma",
+          "Tienda Don Lucho",
+          "Barrio Chico Patamarca",
+          "Y a Mayancela",
+          "Canchas la Curva",
+          "Escuela Carolina de Febres Cordero",
+          "Panaderia Pampas de Rosas",
+          "Terminal"
+        ],
+        "regreso": [
+          "Panaderia Pampas de Rosas",
+          "Escuela Carolina de Febres Cordero",
+          "Canchas la Curva",
+          "Y a Mayancela",
+          "Barrio Chico Patamarca",
+          "Tienda Don Lucho",
+          "Barrio Rosas Loma",
+          "Loma de Tres Cruces (sra. Gloria Maza)",
+          "Iglesia Tres Cruces"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LROSASLOMA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lrosasloma.pdf"
+    },
+    {
+      "linea": "Rumiloma",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Salida Rumiloma",
+          "El Poste",
+          "La Curva",
+          "Tierra Blanca",
+          "Casa Blanca",
+          "Quebrada",
+          "Puente",
+          "Cabinas",
+          "Iglesia Evanglica",
+          "La Y",
+          "Papeleria Vásquez",
+          "Escuela José R. Arízaga",
+          "Entrada a Carmen de Guzho",
+          "Entrada a Guzho",
+          "Entrada Carmen de Guzho",
+          "Control Sur",
+          "Av. Loja y Av. de las Américas",
+          "Av. Loja y Pedro de Alvarado",
+          "Av. Loja y Puerto de Palos",
+          "Diario el Tiempo",
+          "Av. Loja y Don Bosco",
+          "Iglesia de la Fátima",
+          "Parque el Recreo",
+          "Av. de las Américas",
+          "Puente Yanuncay",
+          "Parque el Dragón",
+          "CREA",
+          "Feria Libre",
+          "Av. Remigio Crespo y Edwin Sacoto",
+          "Totems",
+          "INNFA",
+          "Av. Loja y Remigio Crespo",
+          "Puente del Vado",
+          "Mercado 10 de Agosto",
+          "Calle Larga y Benigno Malo",
+          "Calle Larga y Hermano Miguel"
+        ],
+        "regreso": [
+          "Parque de la Madre",
+          "Puente del Centenario",
+          "Universidad de Cuenca",
+          "Puente del Vado",
+          "Batán",
+          "Remigio Crespo",
+          "Colegio Antonio Avila",
+          "Totems",
+          "Edwin Sacoto",
+          "Feria Libre",
+          "CREA",
+          "Parque el Dragón",
+          "Avenida Primero de Mayo",
+          "Cieza de León",
+          "Av. Loja y Pedro Calderón de la Barca",
+          "Av. Loja e Isabela Católica",
+          "Iglesia de la Fátima",
+          "Av. Loja y Don Bosco",
+          "Diario el Tiempo",
+          "Av. Loja y Puerto de Palos",
+          "Av. Loja y Pedro de Alvarado",
+          "Av. Loja y Av. Américas",
+          "Control Sur",
+          "Entrada Carmen de Guzho",
+          "Escuela José R. Arízaga",
+          "Papeleria Vásquez",
+          "La Y",
+          "Iglesia Evanglica",
+          "Cabinas",
+          "Puente",
+          "Quebrada",
+          "Casa Blanca",
+          "Tierra Blanca",
+          "La Curva",
+          "El Poste",
+          "La Iglesia"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LRUMILOMA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lrumiloma.pdf"
+    },
+    {
+      "linea": "San Antonio",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Chilcapamba",
+          "La Y de Chilcapamba",
+          "La Playa de Chilcapamba",
+          "Capilla San José",
+          "La Segunda y",
+          "El Bosque",
+          "La Y",
+          "El Capuli"
+        ],
+        "regreso": [
+          "Plaza Central de San Antonio de Gapal",
+          "Escuela Bertha Vinueza",
+          "Tienda Laurita",
+          "Cancha de Indoor",
+          "Pro Defensa Gapal",
+          "Loma de Arias",
+          "Control",
+          "Puente"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LSANANTONIO_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LSanAntonio.pdf"
+    },
+    {
+      "linea": "San Miguel",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Entrada a San Miguel",
+          "Muebles Gomez",
+          "Cruz Verde",
+          "Capilla",
+          "Reservorio de Agua",
+          "Esquina",
+          "Sala de Recepciones",
+          "Entrada a Camino Vecinal"
+        ],
+        "regreso": [
+          "Cancha",
+          "Cruce Mecánica Industrial",
+          "Curva Cerrada",
+          "La Loma",
+          "Casa de Ladrillo",
+          "Quinta San Miguel",
+          "Entrada a Iglesia",
+          "Capilla",
+          "Cruz Verde",
+          "Muebles Gomez",
+          "Entrada a San Miguel"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LSANMIGUEL_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LSanMiguel.pdf"
+    },
+    {
+      "linea": "San Pedro",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Parada del Valle",
+          "El Cementerio",
+          "La Curva",
+          "Santa Catalina",
+          "Control",
+          "Ferretería Tio Pepe",
+          "Entrada a Casa Comunal",
+          "Casa Blanca",
+          "Invernadero",
+          "Abaceria Dianita",
+          "El Control",
+          "Entrada a la Gruta",
+          "Parada Tierras Coloradas",
+          "Canchas",
+          "La Playa",
+          "Baguanchi"
+        ],
+        "regreso": [
+          "Terminal",
+          "La Playa",
+          "Canchas",
+          "Parada Tierras Coloradas",
+          "Entrada a la Gruta",
+          "El Control",
+          "Abaceria Dianita",
+          "Invernadero",
+          "Casa Blanca",
+          "Entrada a Casa Comunal",
+          "Ferretería Tio Pepe",
+          "Control",
+          "Santa Catalina",
+          "La Curva",
+          "El Cementerio",
+          "Parada del Valle"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LSANPEDRO_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LSanPedro.pdf"
+    },
+    {
+      "linea": "Santa Ana",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Santa Ana",
+          "La Y",
+          "Auquilula",
+          "Cancha Señor Álvarez",
+          "Cipreses",
+          "Tienda los Cipreses",
+          "Bosque",
+          "Entrada Cochan",
+          "Escuela el Salado",
+          "Entrada a Jardines del Valle",
+          "Junto a Bloquera",
+          "Parada de Cochapamba",
+          "Unidad de Policía Comunitaria"
+        ],
+        "regreso": [
+          "Parada de Cochapamba",
+          "Junto a Bloquera",
+          "Escuela el Salado",
+          "Entrada Cochan",
+          "Bosque",
+          "Rancho Santa Inés",
+          "Cipreses",
+          "Auquilula",
+          "La Y",
+          "Santa Ana"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LSANTAANA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LSantaAna.pdf"
+    },
+    {
+      "linea": "Santa Rosa",
+      "empresa": "Ricaurtesa",
+      "unidades_empresa": 50,
+      "sentidos": [
+        {
+          "recorrido": "Santa Rosa – Cementerio",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:00",
+              "ultimo_bus": "19:30"
+            },
+            "sabados": {
+              "primer_bus": "06:40",
+              "ultimo_bus": "15:45"
+            },
+            "domingos": {
+              "primer_bus": "06:15",
+              "ultimo_bus": "14:25"
+            }
+          }
+        },
+        {
+          "recorrido": "Cementerio – Santa Rosa",
+          "horarios": {
+            "lunes_viernes": {
+              "primer_bus": "06:35",
+              "ultimo_bus": "20:30"
+            },
+            "sabados": {
+              "primer_bus": "07:00",
+              "ultimo_bus": "17:00"
+            },
+            "domingos": {
+              "primer_bus": "07:30",
+              "ultimo_bus": "14:00"
+            }
+          }
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Cementerio Municipal",
+          "Turismo Oriental",
+          "Núñez de Bonilla",
+          "Terminal Terrestre",
+          "IECE",
+          "Aeropuerto",
+          "Embotelladora Azuaya",
+          "Bajada a Milchichig",
+          "Puente Milchichig",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Loma del Cuartel",
+          "El Ejecutivo",
+          "Barrio el Progreso",
+          "La Y",
+          "Cuatro Esquinas",
+          "Simón Bolívar",
+          "Juan Strobel",
+          "Parque Central",
+          "Mercado",
+          "Colegio Técnico Ricaurte",
+          "Escuela Estados Unidos",
+          "Plásticos Rival",
+          "Barrio Santa María",
+          "Entrada Santuario María Reina",
+          "Casa Verde",
+          "Loma de la Dolorosa",
+          "Dolorosa Capilla",
+          "Entrada Escuela Dolorosa",
+          "Cachaulo",
+          "Loma Blanca",
+          "Jesús del Gran Poder",
+          "Canal de Riego el Calvario",
+          "Entrada a la Caldera",
+          "Tinajaloma",
+          "Retamapungo",
+          "Entrada a Ochoa León",
+          "Capilla San José",
+          "Entrada a San José",
+          "Entrada a la Libertad",
+          "Entrada a María Auxiliadora",
+          "Capilla de Bibin",
+          "Curiquinga",
+          "Parcoloma",
+          "Casa Rota",
+          "La Y de Checa Santa Rosa",
+          "Cruz Verde",
+          "Barrio la Nube",
+          "La Y de Chaquilcay",
+          "Entrada a Guando Calle",
+          "Capilla San Vicente",
+          "Entrada Corazón de Jesús",
+          "Entrada Vía la Raya",
+          "Santa Rosa"
+        ],
+        "regreso": [
+          "Entrada Vía la Raya",
+          "Entrada Corazón de Jesús",
+          "Capilla San Vicente",
+          "Entrada a Guando Calle",
+          "La Y de Chaquilcay",
+          "Barrio la Nube",
+          "Cruz Verde",
+          "La Y de Checa Santa Rosa",
+          "Casa Rota",
+          "Parcoloma",
+          "Curiquinga",
+          "Capilla de Bibin",
+          "Entrada a María Auxiliadora",
+          "Entrada a la Libertad",
+          "Entrada a San José",
+          "Capilla San José",
+          "Entrada a Ochoa León",
+          "Retamapungo",
+          "Tinajaloma",
+          "Entrada a la Caldera",
+          "Canal de Riego el Calvario",
+          "Jesús del Gran Poder",
+          "Loma Blanca",
+          "Cachaulo",
+          "Entrada Escuela Dolorosa",
+          "Dolorosa Capilla",
+          "Loma de la Dolorosa",
+          "Casa Verde",
+          "Entrada Santuario María Reina",
+          "Barrio Santa María",
+          "Plásticos Rival",
+          "Vía 25 de Marzo",
+          "Lubricadora la Paz",
+          "Condominios Ricaurte",
+          "Técnico Sudamericano",
+          "Ferretería",
+          "Recinto Militar",
+          "Parmalat",
+          "Cartopel",
+          "Distribuidora",
+          "Coca Cola",
+          "SECAP",
+          "Puente Milchichig",
+          "Av. Gil Ramírez Dávalos",
+          "Importadora Tomebamba",
+          "Embotelladora Azuaya",
+          "Aeropuerto",
+          "IECE",
+          "Terminal Terrestre",
+          "Núñez de Bonilla",
+          "Vega Muñoz y Manuel Vega",
+          "9 de Octubre"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/Lsr_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LSR.pdf"
+    },
+    {
+      "linea": "Sidcay",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [
+        {
+          "recorrido": "El Guabo – Hospital Católico",
+          "horarios": {}
+        },
+        {
+          "recorrido": "Hospital Católico – El Guabo",
+          "horarios": {}
+        }
+      ],
+      "paradas": {
+        "ida": [
+          "Hospital Católico",
+          "Pasamanería",
+          "Estación Transferencia Terminal Terrestre",
+          "Aeropuerto",
+          "Embotelladora Azuaya",
+          "Graiman",
+          "Puente Milchichig",
+          "Puente Fabián Alarcón",
+          "Llantera",
+          "Cuartel",
+          "Loma del Cuartel",
+          "El Ejecutivo",
+          "Barrio el Progreso",
+          "Cuatro Esquinas",
+          "Simón Bolívar",
+          "Juan Strobel",
+          "Parque Central",
+          "Mercado",
+          "Colegio Técnico Ricaurte",
+          "Vía Llacao",
+          "El Arenal de Ricaurte",
+          "La Loma Antes de la Curva",
+          "Lavadora San Carlos",
+          "La Quebrada",
+          "Entrada Flor del Camino",
+          "Las Villas",
+          "Pampa Zamora",
+          "Quinta Sánchez",
+          "Ascensor",
+          "La Y",
+          "La Playa",
+          "Entrada a San Pedro",
+          "Hacienda el Rosario",
+          "Entrada al Guabo",
+          "El Guabo",
+          "Mosqueta",
+          "Río Sidcay",
+          "La Fuente",
+          "Entrada al Pueblo Viejo",
+          "Camino Vecinal",
+          "Junta Parroquial de Sidcay",
+          "Entrada a la Caldera",
+          "Escuela Miguel Prieto"
+        ],
+        "regreso": [
+          "Sidcay (el Pueblo)",
+          "Escuela Miguel Prieto",
+          "Entrada a la Caldera",
+          "Junta Parroquial de Sidcay",
+          "Camino Vecinal",
+          "Entrada al Pueblo Viejo",
+          "La Fuente",
+          "Río Sidcay",
+          "Mosqueta",
+          "El Guabo",
+          "Entrada al Guabo",
+          "Hacienda el Rosario",
+          "Entrada a San Pedro",
+          "La Playa",
+          "La Y",
+          "Ascensor",
+          "Quinta Sánchez",
+          "Pampa Zamora",
+          "Las Villas",
+          "Entrada Flor del Camino",
+          "La Quebrada",
+          "Lavadora San Carlos",
+          "La Loma Antes de la Curva",
+          "El Arenal de Ricaurte",
+          "Vía Llacao",
+          "Colegio Técnico Ricaurte",
+          "Parque Central",
+          "Juan Strobel",
+          "Simón Bolívar",
+          "Cuatro Esquinas",
+          "La Y",
+          "Barrio el Progreso",
+          "El Ejecutivo",
+          "Loma del Cuartel",
+          "Cuartel",
+          "Llantera",
+          "Puente Fabián Alarcón",
+          "Puente Milchichig",
+          "Av. Gil Ramírez Dávalos",
+          "Aeropuerto",
+          "IECE",
+          "Terminal Terrestre",
+          "Núñez de Bonilla",
+          "Vega Muñoz y Manuel Vega"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LSIDCAY_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LSidcay.pdf"
+    },
+    {
+      "linea": "Sigcho",
+      "empresa": "Turismo Baños",
+      "unidades_empresa": 42,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Las Cochas",
+          "Producciones Quinde",
+          "Gabinete de Belleza Unisex",
+          "Fátima"
+        ],
+        "regreso": [
+          "Gabinete de Belleza Unisex",
+          "Producciones Quinde",
+          "Las Cochas"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LSIGCHO_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lsigcho.pdf"
+    },
+    {
+      "linea": "Tarqui",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Estación Transferencia el Arenal Anden D",
+          "CREA",
+          "Parque el Dragón",
+          "Puente Yanuncay",
+          "Entrada a Misicata",
+          "Indurama",
+          "Estación de Servicios el Arenal",
+          "Coralcentro",
+          "Los Sauces",
+          "Propartes",
+          "Mobil",
+          "Desarrollo Agropecuario",
+          "Cementerio",
+          "Entrada a Nero",
+          "Cautivo",
+          "Castillo",
+          "La Pradera",
+          "Don Isaac",
+          "Zhucay",
+          "Castro",
+          "Puente Carrión",
+          "Los Maderos",
+          "Los Alamos",
+          "Atucloma",
+          "Rancho Alegre",
+          "Villa Dolorosa",
+          "Rosa de Oro",
+          "Entrada a Tarqui",
+          "Entrada al Centro de Tarqui",
+          "Entrada al Colegio",
+          "Barrio San José",
+          "Tierra Blanca",
+          "Salida de Rosa de Oro",
+          "Centro de Salud",
+          "Tailoma",
+          "Chilcachaparra",
+          "Morascalle",
+          "Guando Loma",
+          "Tanque de Agua",
+          "La Lecheria",
+          "Gullanzhapa Bajo",
+          "Falla Geológica",
+          "Entrada Parcoloma",
+          "El Verde"
+        ],
+        "regreso": [
+          "Falla Geológica",
+          "Gullanzhapa Bajo",
+          "La Lecheria",
+          "Tanque de Agua",
+          "Guando Loma",
+          "Morascalle",
+          "Chilcachaparra",
+          "Tailoma",
+          "Centro de Salud",
+          "Salida de Rosa de Oro",
+          "Tierra Blanca",
+          "Barrio San José",
+          "Entrada al Colegio",
+          "Entrada al Centro de Tarqui",
+          "Entrada a Tarqui",
+          "Rosa de Oro",
+          "Villa Dolorosa",
+          "Rancho Alegre",
+          "Atucloma",
+          "Los Alamos",
+          "Los Maderos",
+          "Puente Carrión",
+          "Castro",
+          "Zhucay",
+          "Don Isaac",
+          "La Pradera",
+          "Castillo",
+          "Cautivo",
+          "Entrada a Nero",
+          "Cementerio",
+          "Desarrollo Agropecuario",
+          "Mobil",
+          "Propartes",
+          "Control Sur",
+          "Los Sauces",
+          "Coralcentro",
+          "Estación Servicios Arenal",
+          "Indurama",
+          "Liceo",
+          "Puente Yanuncay",
+          "Parque el Dragón",
+          "CREA",
+          "Parque Juan Bautista Stiehle",
+          "Feria Libre",
+          "Av. Remigio Crespo y Edwin Sacoto",
+          "Totems",
+          "INNFA",
+          "Av. Loja y Remigio Crespo",
+          "Puente del Vado",
+          "Mercado 10 de Agosto"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LTARQUI_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Ltarqui.pdf"
+    },
+    {
+      "linea": "Trinidad",
+      "empresa": "Urbadiez",
+      "unidades_empresa": 39,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Cinco Esquinas",
+          "El Cementerio",
+          "Iglesia San Agustin",
+          "La Curva",
+          "Casa de Techo Rojo",
+          "El Puente",
+          "Terminal"
+        ],
+        "regreso": [
+          "El Puente",
+          "Casa de Techo Rojo",
+          "La Curva",
+          "Iglesia San Agustin",
+          "El Cementerio",
+          "Cinco Esquinas"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LTRINIDAD_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Ltrinidad.pdf"
+    },
+    {
+      "linea": "Turi",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "San Pedro",
+          "Entrada a Caserío",
+          "Vía San Pedro",
+          "Entrada a San Pedro",
+          "Vía a Gullanzhapa (4)",
+          "Mina de Lastre",
+          "Sector la Loma",
+          "Vía a Gullanzhapa (3)",
+          "Vía a Gullanzhapa (2)",
+          "La Quebrada",
+          "Vía a Gullanzhapa (1)",
+          "Colegio Turi",
+          "Pueblo de Turi",
+          "Galería Vega",
+          "Autopista y Redondel Turi",
+          "Mall del Río",
+          "Colegio Bilingue",
+          "Colegio la Salle",
+          "Redondel del Estadio",
+          "Banco del Pichincha"
+        ],
+        "regreso": [
+          "Centenario",
+          "Redondel del Estadio",
+          "Colegio la Salle",
+          "Colegio Bilingue",
+          "Av. 24 de Mayo",
+          "Autopista y Redondel Turi",
+          "Galería Vega",
+          "Pueblo de Turi",
+          "Colegio Turi",
+          "Vía a Gullanzhapa (1)",
+          "La Quebrada",
+          "Vía a Gullanzhapa (2)",
+          "Vía a Gullanzhapa (3)",
+          "Sector la Loma",
+          "Mina de Lastre",
+          "Vía a Gullanzhapa (4)",
+          "Entrada a San Pedro",
+          "Vía San Pedro",
+          "Entrada a Caserío"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LTURI_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/Lturi.pdf"
+    },
+    {
+      "linea": "Ucholoma",
+      "empresa": "Turismo Baños",
+      "unidades_empresa": 42,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Plaza de Baños",
+          "Alfonso Carrión Heredia",
+          "Cruz del Barrio Guadalupano",
+          "Familia Siguenza",
+          "Capilla",
+          "Y del Chorro",
+          "Y Narancay Alto",
+          "Tienda Carmita",
+          "Subida a Ucholoma",
+          "Gruta",
+          "Control",
+          "Parada Ucholoma"
+        ],
+        "regreso": [
+          "Control",
+          "Gruta",
+          "Subida a Ucholoma",
+          "Tienda Carmita",
+          "Y Narancay Alto",
+          "Y del Chorro",
+          "Capilla",
+          "Familia Siguenza",
+          "Escuela Alfonso Carrión Heredia",
+          "Plaza de Baños"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LUCHOLOMA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LUcholoma.pdf"
+    },
+    {
+      "linea": "Ucubamba",
+      "empresa": "Tomebamba",
+      "unidades_empresa": 123,
+      "sentidos": [],
+      "paradas": {
+        "ida": [],
+        "regreso": []
+      },
+      "pdf_ruta": null,
+      "pdf_paradas": null
+    },
+    {
+      "linea": "Victoria",
+      "empresa": "Cuencana",
+      "unidades_empresa": 102,
+      "sentidos": [],
+      "paradas": {
+        "ida": [
+          "Entrada al Centro del Valle",
+          "Entrada al Complejo Deportivo el Palais",
+          "Control",
+          "Victoria Baja",
+          "Las Canchas",
+          "Capilla",
+          "Los Sauces",
+          "La Entrada a San Miguel",
+          "Victoria Alta",
+          "Complejo Xavier Muñoz",
+          "Santa Martha"
+        ],
+        "regreso": [
+          "Complejo Xavier Muñoz",
+          "Victoria Alta",
+          "La Entrada a San Miguel",
+          "Los Sauces",
+          "Capilla",
+          "Las Canchas",
+          "Victoria Baja",
+          "Control",
+          "Entrada al Complejo Deportivo el Palais",
+          "Entrada al Centro del Valle"
+        ]
+      },
+      "pdf_ruta": "https://sircuenca.com/images/LVICTORIA_compressed.pdf",
+      "pdf_paradas": "https://sircuenca.com/images/Paradas/LVictoria.pdf"
+    }
+  ]
+}

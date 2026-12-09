@@ -9,6 +9,11 @@ reciente de cada conjunto de datos:
 - Paradas de transporte público: ubicación y coordenadas. En el CSV publicado las
   coordenadas vienen con puntos de miles ("-2.895.956" en vez de "-2.895956");
   aquí se corrigen y se descartan las que caen fuera de Cuenca.
+
+A esas paradas se suman las de la IDE del Municipio (capa `paradas_bus_total`, unas
+1.300) que no tienen ya una del portal a menos de 30 m: el portal deja sin paradas
+barrios enteros. La IDE no dice qué líneas paran en cada una (eso lo da la cercanía al
+recorrido) y es un extra: si no responde, se conservan las ya publicadas.
 """
 
 from __future__ import annotations
@@ -16,6 +21,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import re
 import sys
 from typing import Any
@@ -36,6 +42,15 @@ DIAS_SERVICIO = {
     "sabados": "SABADOS",
     "domingos": "DOMINGOS",
 }
+PARADAS_IDE = (
+    f"{trazados.IDE_WFS}?service=WFS&version=2.0.0&request=GetFeature"
+    "&typeNames=dahp_movilidad:paradas_bus_total&outputFormat=application/json&srsName=EPSG:4326"
+)
+PARADAS_PUBLICADAS = "https://nezusas.github.io/morlaco/datos/buses/paradas.geojson"
+# Las paradas de la IDE llevan su número (gid) más esto, para no chocar con las del portal.
+ID_IDE = 100_000
+# Una parada de la IDE a menos de esto de una del portal es la misma.
+MISMA_PARADA_M = 30
 # Rectángulo amplio alrededor del cantón Cuenca, para descartar coordenadas erróneas.
 LATITUD = (-3.25, -2.6)
 LONGITUD = (-79.45, -78.75)
@@ -160,11 +175,107 @@ def parsear_paradas(texto: str) -> tuple[dict[str, Any], int]:
                     "ubicacion": fila.get("UBICACION", ""),
                     "nombre": gtfs.nombre_parada(fila.get("UBICACION", "")),
                     "tiene_paleta": fila.get("PALETA", "").upper() == "SI",
+                    "fuente": "portal",
                 },
                 "geometry": {"type": "Point", "coordinates": [longitud, latitud]},
             }
         )
     return {"type": "FeatureCollection", "features": entidades}, descartadas
+
+
+def parsear_paradas_ide(contenido: bytes) -> list[dict[str, Any]]:
+    """Las paradas de la capa `paradas_bus_total` de la IDE, con el mismo formato que las
+    del portal y `fuente: "ide"`. Las que no tienen punto o caen fuera de Cuenca se omiten."""
+    datos = json.loads(contenido)
+    if not isinstance(datos, dict) or not isinstance(datos.get("features"), list):
+        raise ValueError("la IDE no devolvió paradas")
+    paradas = []
+    for f in datos["features"]:
+        propiedades = f.get("properties") or {}
+        geometria = f.get("geometry") or {}
+        puntos = geometria.get("coordinates") or []
+        if geometria.get("type") == "Point":
+            puntos = [puntos]
+        gid = propiedades.get("gid")
+        if not puntos or len(puntos[0]) < 2 or not isinstance(gid, int):
+            continue
+        longitud, latitud = (round(float(x), 7) for x in puntos[0][:2])
+        if not (LATITUD[0] <= latitud <= LATITUD[1] and LONGITUD[0] <= longitud <= LONGITUD[1]):
+            continue
+        ubicacion = limpiar(propiedades.get("descripcio") or "")
+        paradas.append(
+            {
+                "type": "Feature",
+                "properties": {
+                    "id": ID_IDE + gid,
+                    "ubicacion": ubicacion,
+                    "nombre": gtfs.nombre_parada(ubicacion),
+                    "fuente": "ide",
+                },
+                "geometry": {"type": "Point", "coordinates": [longitud, latitud]},
+            }
+        )
+    return paradas
+
+
+def _metros(a: list[float], b: list[float]) -> float:
+    dx = (a[0] - b[0]) * 111_320 * math.cos(math.radians(a[1]))
+    dy = (a[1] - b[1]) * 110_574
+    return math.hypot(dx, dy)
+
+
+def sumar_paradas_ide(
+    portal: list[dict[str, Any]], ide: list[dict[str, Any]]
+) -> tuple[list[dict[str, Any]], int]:
+    """Las del portal más las de la IDE que no tienen una del portal a menos de
+    MISMA_PARADA_M; y cuántas de la IDE se dejaron por repetidas."""
+    celda = 0.001  # unos 110 m
+    rejilla: dict[tuple[int, int], list[list[float]]] = {}
+    for p in portal:
+        punto = p["geometry"]["coordinates"]
+        clave = (int(punto[0] // celda), int(punto[1] // celda))
+        rejilla.setdefault(clave, []).append(punto)
+    sumadas = []
+    repetidas = 0
+    for p in ide:
+        punto = p["geometry"]["coordinates"]
+        cx, cy = int(punto[0] // celda), int(punto[1] // celda)
+        cerca = (
+            q
+            for x in (cx - 1, cx, cx + 1)
+            for y in (cy - 1, cy, cy + 1)
+            for q in rejilla.get((x, y), [])
+        )
+        if any(_metros(punto, q) < MISMA_PARADA_M for q in cerca):
+            repetidas += 1
+        else:
+            sumadas.append(p)
+    return portal + sumadas, repetidas
+
+
+def _paradas_ide(descargar: red.Descargador) -> list[dict[str, Any]] | None:
+    """Las paradas de la IDE, o None si no responde: entonces se usan las de la IDE ya
+    publicadas (o ninguna, si tampoco se pueden bajar). Un error en los datos sí se lanza."""
+    try:
+        if descargar is red.descargar:
+            return parsear_paradas_ide(red.descargar(PARADAS_IDE, timeout=60, intentos=2))
+        return parsear_paradas_ide(descargar(PARADAS_IDE))
+    except Exception as error:
+        if not red.es_error_de_red(error):
+            raise
+        print(
+            f"[aviso] buses: la IDE no responde ({error}); quedan sus paradas ya publicadas",
+            file=sys.stderr,
+        )
+        return None
+
+
+def _paradas_ide_publicadas(descargar: red.Descargador) -> list[dict[str, Any]]:
+    try:
+        publicadas = json.loads(descargar(PARADAS_PUBLICADAS))
+        return [f for f in publicadas["features"] if f["properties"].get("fuente") == "ide"]
+    except Exception:
+        return []
 
 
 def csv_mas_reciente(paquete: dict[str, Any]) -> dict[str, Any]:
@@ -266,6 +377,7 @@ def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
         lineas["features"] = trazados.reemplazar_lineas(lineas["features"], nuevas)
     if sin_ide:
         lineas["metadata"]["ide_sin_respuesta"] = sin_ide
+    lineas["metadata"]["trazados_pendientes"] = trazados.TRAZADOS_PENDIENTES
     # Los alargues que no tocan su línea se unen a ella por las calles (índice de Morlaco).
     # Sin el índice, se publican como vienen: la página no dibuja los que quedan sueltos.
     try:
@@ -284,6 +396,22 @@ def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
     recorridos = parsear_recorridos(texto_recorridos)
     paradas, descartadas = parsear_paradas(texto_paradas)
     meta_paradas["descartadas"] = descartadas
+    de_portal = len(paradas["features"])
+    ide = _paradas_ide(descargar)
+    if ide is None:
+        ide = _paradas_ide_publicadas(descargar)
+        meta_paradas["ide_sin_respuesta"] = True
+        # Las publicadas ya vienen sin repetidas; se vuelven a filtrar por si cambió el portal.
+    paradas["features"], repetidas = sumar_paradas_ide(paradas["features"], ide)
+    meta_paradas["ide"] = {
+        "capa": "dahp_movilidad:paradas_bus_total",
+        "pagina": trazados.IDE_PAGINA,
+        "sumadas": len(paradas["features"]) - de_portal,
+        "repetidas": repetidas,
+        "nota": "Paradas de la IDE del Municipio sin una del portal a menos de "
+        f"{MISMA_PARADA_M} m. "
+        "La IDE no dice qué líneas paran en cada una.",
+    }
     paradas = {"type": "FeatureCollection", "metadata": meta_paradas, **paradas}
 
     archivos_gtfs, resumen_gtfs = gtfs.construir(rutas, lineas["features"], paradas["features"])
@@ -303,6 +431,7 @@ def obtener(descargar: red.Descargador = red.descargar) -> Resultado:
             "lineas_con_recorrido": len(recorridos),
             "paradas": len(paradas["features"]),
             "paradas_descartadas": descartadas,
+            "paradas_ide": len(paradas["features"]) - de_portal,
             "gtfs": resumen_gtfs,
         },
     )

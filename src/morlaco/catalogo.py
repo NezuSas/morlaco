@@ -42,6 +42,7 @@ FORMATOS_EN = {
     "GeoJSON (puntos)": "GeoJSON (points)",
 }
 FUENTES_EN = {
+    "Consorcio SIR Cuenca (Movilízate) y Cámara de Transporte de Cuenca": "Consorcio SIR Cuenca (Movilízate) and the Cuenca Transport Chamber",
     "Comunicados del municipio publicados en El Mercurio": "City announcements published in El Mercurio",
     "EMAC EP, ETAPA EP y El Mercurio": "EMAC EP, ETAPA EP and El Mercurio",
     "Decretos y calendario oficial publicados en prensa": "Decrees and the official calendar, as published in the press",
@@ -189,6 +190,26 @@ EN: dict[str, dict[str, Any]] = {
             "horarios": "lunes_viernes, sabados, domingos: {inicio, fin, intervalo_min} or null",
         },
     },
+    "buses-turnos": {
+        "titulo": "First and last bus of each line",
+        "descripcion": "The SIR consortium and Transport Chamber table (announcement of October 1, 2025: night service ends around 8 p.m.), as published, and the last bus of each direction of the city's lines. Morlaco only uses it to cut the last bus in buses/rutas.json, never to extend it.",
+        "frecuencia": "daily (changes when the consortium publishes a new table)",
+        "campos": {
+            "lineas": "nombre, primer_bus [{desde, hora}], ultimo_bus [{desde, sale, hasta, llega}] and linea_municipio (null if not recognized)",
+            "rutas": "linea, sentido, ultimo_bus and exacto (false: the end was not recognized and it is the later of the two departures)",
+        },
+    },
+    "buses-parroquiales": {
+        "titulo": "Bus lines to the rural parishes",
+        "descripcion": "Lines to the parishes from the «Empresas de Transporte» page on sircuenca.com: their company, stops in order (by name, no coordinates) and the first and last bus only when the route PDF has them. PDFs that belong to another line are discarded.",
+        "frecuencia": "weekly",
+        "campos": {
+            "linea, empresa, unidades_empresa": "Line name and its company",
+            "sentidos": "[{recorrido, horarios: {lunes_viernes, sabados, domingos: {primer_bus, ultimo_bus}}}]",
+            "paradas": "{ida: [...], regreso: [...]}, names in order",
+            "pdf_ruta, pdf_paradas": "Link to each PDF (null if none)",
+        },
+    },
     "buses-recorridos": {
         "titulo": "Where each line goes",
         "descripcion": "The points each line passes, in order, outbound and return (April 2026).",
@@ -201,13 +222,14 @@ EN: dict[str, dict[str, Any]] = {
     },
     "buses-paradas": {
         "titulo": "Bus stops",
-        "descripcion": "Stops from the city's registry with corrected coordinates. Not every stop is included.",
+        "descripcion": "Stops from the city's open data portal, with corrected coordinates, plus those from the city's IDE (map server) that are not already within 30 m of one. The IDE does not say which lines stop at each.",
         "frecuencia": "weekly",
         "campos": {
             "id": "Stop identifier",
             "nombre": "Readable name",
             "ubicacion": "Address as published by the city",
-            "tiene_paleta": "Whether it has a stop sign",
+            "tiene_paleta": "Whether it has a stop sign (portal stops only)",
+            "fuente": "portal (Cuenca en Datos) or ide (the city's IDE)",
         },
     },
     "buses-gtfs": {
@@ -598,6 +620,48 @@ CONJUNTOS: list[dict[str, Any]] = [
         "licencia": CC_NC,
     },
     {
+        "id": "buses-turnos",
+        "archivo": "buses/turnos.json",
+        "formato": "JSON",
+        "tema": "transporte",
+        "titulo": "Primer y último bus de cada línea",
+        "descripcion": "La tabla del Consorcio SIR y la Cámara de Transporte (comunicado del 1 de "
+        "octubre de 2025: el servicio de noche termina hacia las 20:00), tal como viene, y el último "
+        "bus de cada sentido de las líneas del Municipio. Morlaco la usa solo para recortar el "
+        "último bus de buses/rutas.json, nunca para alargarlo.",
+        "campos": {
+            "lineas": "nombre, primer_bus [{desde, hora}], ultimo_bus [{desde, sale, hasta, llega}] "
+            "y linea_municipio (null si no se reconoce)",
+            "rutas": "linea, sentido, ultimo_bus y exacto (false: no se reconoció la punta y es la "
+            "salida más tarde de las dos)",
+        },
+        "fuente_morlaco": "turnos",
+        "frecuencia": "diaria (cambia cuando el Consorcio publica otra tabla)",
+        "fuente": "Consorcio SIR Cuenca (Movilízate) y Cámara de Transporte de Cuenca",
+        "licencia": PUBLICO,
+    },
+    {
+        "id": "buses-parroquiales",
+        "archivo": "buses/parroquiales.json",
+        "formato": "JSON",
+        "tema": "transporte",
+        "titulo": "Líneas de bus a las parroquias",
+        "descripcion": "Las líneas a las parroquias de la página «Empresas de Transporte» de "
+        "sircuenca.com: su empresa, las paradas en orden (por nombre, sin coordenadas) y el primer y "
+        "último bus solo si el PDF de la ruta lo trae. Los PDF que son de otra línea se descartan.",
+        "campos": {
+            "linea, empresa, unidades_empresa": "Nombre de la línea y su empresa",
+            "sentidos": "[{recorrido, horarios: {lunes_viernes, sabados, domingos: "
+            "{primer_bus, ultimo_bus}}}]",
+            "paradas": "{ida: [...], regreso: [...]}, nombres en orden",
+            "pdf_ruta, pdf_paradas": "Enlace a cada PDF (null si no hay)",
+        },
+        "fuente_morlaco": "parroquiales",
+        "frecuencia": "semanal",
+        "fuente": "Consorcio SIR Cuenca (Movilízate) y Cámara de Transporte de Cuenca",
+        "licencia": PUBLICO,
+    },
+    {
         "id": "buses-recorridos",
         "archivo": "buses/recorridos.json",
         "formato": "JSON",
@@ -620,16 +684,17 @@ CONJUNTOS: list[dict[str, Any]] = [
         "formato": "GeoJSON (puntos)",
         "tema": "transporte",
         "titulo": "Paradas de bus",
-        "descripcion": "Paradas del registro municipal con coordenadas corregidas. No incluye todas.",
+        "descripcion": "Paradas del portal Cuenca en Datos con coordenadas corregidas, más las de la IDE del Municipio que no tienen ya una a menos de 30 m. La IDE no dice qué líneas paran en cada una.",
         "campos": {
             "id": "Identificador de la parada",
             "nombre": "Nombre legible",
             "ubicacion": "Dirección tal como la publica el municipio",
-            "tiene_paleta": "Si tiene señal de parada",
+            "tiene_paleta": "Si tiene señal de parada (solo las del portal)",
+            "fuente": "portal (Cuenca en Datos) o ide (IDE del Municipio)",
         },
         "fuente_morlaco": "buses",
         "frecuencia": "semanal",
-        "fuente": "GAD Municipal de Cuenca, portal Cuenca en Datos",
+        "fuente": "GAD Municipal de Cuenca, portal Cuenca en Datos e IDE del Municipio",
         "licencia": CC_NC,
     },
     {

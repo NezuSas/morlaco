@@ -209,3 +209,18 @@ def test_nombre_parada_quita_calle_delante_de_avenida():
     assert gtfs.nombre_parada("CALLE SANGURIMA INTERSECCION LUIS CORDERO") == (
         "Calle Sangurima y Luis Cordero"
     )
+
+
+def test_dos_paradas_a_media_cuadra_quedan_en_una():
+    # P10 está en -79.012; esta otra, unos 33 m más allá sobre el mismo recorrido.
+    otra_esquina = {
+        "properties": {"id": 13, "ubicacion": "AV X Y CALLE ZETA, AL FRENTE"},
+        "geometry": {"coordinates": [-79.0117, -2.90004]},
+    }
+    archivos, _ = gtfs.construir(RUTAS, LINEAS, [*PARADAS, otra_esquina])
+    horarios = [h for h in tabla(archivos["stop_times.txt"]) if h["trip_id"] == "L7-ida-LV"]
+    assert [h["stop_id"] for h in horarios] == ["T-L7-trigales", "P10", "P12", "T-L7-mall-del-rio"]
+    # Cada viaje se queda con una de las dos (la que alcanza primero).
+    for viaje in {h["trip_id"] for h in tabla(archivos["stop_times.txt"])}:
+        paradas = [h["stop_id"] for h in tabla(archivos["stop_times.txt"]) if h["trip_id"] == viaje]
+        assert not {"P10", "P13"} <= set(paradas)
