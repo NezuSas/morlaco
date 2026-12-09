@@ -47,7 +47,7 @@ def test_paginas_por_zona_en_los_dos_idiomas(tmp_path):
     en = hechas["info/en/basura-zona-1.html"]
     assert "Mondays, Wednesdays and Fridays, 20:00 to midnight" in en
     assert "info/img/zona-1-en.png" in en
-    assert '<html lang="en">' in en and 'href="../../estilos.css"' in en
+    assert '<html lang="en">' in en and 'href="../../paginas.css"' in en
 
 
 def test_farmacias_del_turno_de_hoy_y_el_siguiente(tmp_path):

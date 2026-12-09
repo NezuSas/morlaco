@@ -9,7 +9,8 @@
       content="Datos abiertos de servicios públicos de Cuenca, Ecuador: basura, luz, agua, farmacias de turno, buses y calles, en JSON, GeoJSON, GTFS e iCalendar, actualizados cada día."
     />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#1d4489" />
+    <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:site_name" content="Morlaco" />
@@ -19,29 +20,24 @@
       content="Basura, luz, agua, farmacias, buses y calles de Cuenca en archivos abiertos, actualizados cada día."
     />
     <meta property="og:url" content="https://nezusas.github.io/morlaco/web/datos.html" />
-    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/compartir.png" />
-    <link rel="icon" href="icono.svg" type="image/svg+xml" />
-    <link rel="preload" href="fuentes/alegreya.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="fuentes/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="estilos.css" />
-    <!-- El encabezado azul del modo claro, y el modo que la persona haya elegido con el botón. -->
-    <link rel="stylesheet" href="muro-claro.css" id="hoja-muro-claro" media="screen and (prefers-color-scheme: light)" />
-    <script src="tema.js"></script>
+    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/portada/compartir.png" />
+    <link rel="icon" href="portada/icono.svg" type="image/svg+xml" />
+    <link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="paginas.css" />
   </head>
   <body class="pagina-datos">
     <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
     <header class="barra">
-      <a class="marca" href="./" aria-label="Morlaco, inicio">
-        <img src="icono.svg" alt="" width="30" height="30" />
-        <span>Morlaco</span>
+      <a class="marca" href="./" aria-label="Cuenca hoy, inicio">
+        <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="6" />
+          <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
+        </svg>
+        <span>Cuenca hoy</span>
       </a>
       <div class="barra-acciones">
         <button type="button" id="idioma" class="idioma" lang="en" data-t="cambiarIdioma" data-t-aria-label="cambiarIdiomaAria">English</button>
-        <button type="button" id="tema" class="idioma boton-tema" aria-label="Cambiar a modo oscuro" hidden>
-          <svg class="icono-luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" /></svg>
-          <svg class="icono-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
-        </button>
-        <a class="enlace-datos" href="./" data-t="dtVolver">Volver a la página</a>
+        <a class="enlace-datos" href="./" data-t="dtVolver">Conocer la app</a>
       </div>
     </header>
 

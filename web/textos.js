@@ -175,7 +175,7 @@ const TEXTOS = {
     fuente: "Fuente",
     // Página de datos abiertos (datos.html).
     dtTituloPagina: "Datos abiertos de Morlaco",
-    dtVolver: "Volver a la página",
+    dtVolver: "Conocer la app",
     dtTitulo: "Datos abiertos de Cuenca",
     dtEntrada:
       "Todo lo que muestra Morlaco está aquí en archivos abiertos: basura, luz, agua, farmacias de turno, buses y calles. Se actualizan solos cada día; más abajo está la licencia de cada uno.",
@@ -905,7 +905,7 @@ const TEXTOS = {
     fuente: "Source",
     // Open data page (datos.html).
     dtTituloPagina: "Morlaco open data",
-    dtVolver: "Back to the page",
+    dtVolver: "About the app",
     dtTitulo: "Open data for Cuenca",
     dtEntrada:
       "Everything Morlaco shows is here in open files: garbage, power, water, on-duty pharmacies, buses and streets. They update themselves every day; the license for each one is further down.",

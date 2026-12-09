@@ -33,7 +33,7 @@ DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", 
 T = {
     "es": {
         "inicio": "Abrir Morlaco",
-        "volver": "Busca tu calle en Morlaco",
+        "volver": "Conoce la app Cuenca hoy",
         "otro": "English",
         "y": "y",
         "medianoche": "medianoche",
@@ -44,7 +44,7 @@ T = {
         "zona_fundas": "Funda negra: restos de comida y todo lo que no se recicla. Funda celeste: papel, cartón, plásticos, latas y tetrapak, limpios y secos.",
         "zona_antes": "Deja las fundas antes de que empiece el horario.",
         "zona_calendario": "Recibe un aviso antes de cada recolección: suscríbete al calendario de la zona {zona}.",
-        "zona_saber": "¿No sabes en qué zona estás? Escribe tu esquina en Morlaco y te lo dice, junto con los cortes de luz y agua, las farmacias de turno y los buses de tu calle.",
+        "zona_saber": "¿No sabes en qué zona estás? La app Cuenca hoy te lo dice con tu calle, junto con los cortes de agua y luz, las farmacias de turno y los buses que pasan cerca.",
         "zona_otras": "Otras zonas",
         "faq_p": "¿A qué hora pasa la basura en la zona {zona} de Cuenca?",
         "far_titulo": "Farmacias de turno en Cuenca",
@@ -70,7 +70,7 @@ T = {
     },
     "en": {
         "inicio": "Open Morlaco",
-        "volver": "Find your street in Morlaco",
+        "volver": "Meet the Cuenca hoy app",
         "otro": "Español",
         "y": "and",
         "medianoche": "midnight",
@@ -81,7 +81,7 @@ T = {
         "zona_fundas": "Black bag: food scraps and anything that isn’t recycled. Light-blue bag: paper, cardboard, plastics, cans and Tetra Pak, clean and dry.",
         "zona_antes": "Put the bags out before the collection window starts.",
         "zona_calendario": "Get a reminder before every collection: subscribe to the zone {zona} calendar.",
-        "zona_saber": "Not sure which zone you’re in? Type your corner in Morlaco and it will tell you, along with power and water cuts, on-duty pharmacies and buses on your street.",
+        "zona_saber": "Not sure which zone you’re in? The Cuenca hoy app tells you from your street, along with water and power cuts, on-duty pharmacies and the buses nearby.",
         "zona_otras": "Other zones",
         "faq_p": "What time is garbage collected in zone {zona} of Cuenca?",
         "far_titulo": "On-duty pharmacies in Cuenca",
@@ -153,10 +153,10 @@ def _documento(
     descripcion: str,
     cuerpo: str,
     *,
-    imagen: str = "compartir.png",
+    imagen: str = "portada/compartir.png",
     datos_estructurados: dict[str, Any] | None = None,
 ) -> str:
-    """Una página completa con el estilo de Morlaco, su versión en el otro idioma y sus metadatos."""
+    """Una página completa con el estilo de Cuenca hoy, su versión en el otro idioma y sus metadatos."""
     raiz = "../" if idioma == "es" else "../../"
     otro = "en" if idioma == "es" else "es"
     url = WEB + _ruta(idioma, nombre)
@@ -178,7 +178,8 @@ def _documento(
     <link rel="alternate" hreflang="{idioma}" href="{url}" />
     <link rel="alternate" hreflang="{otro}" href="{url_otro}" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#1d4489" />
+    <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Morlaco" />
     <meta property="og:locale" content="{"es_EC" if idioma == "es" else "en_US"}" />
@@ -189,16 +190,17 @@ def _documento(
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="{raiz}icono.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="{raiz}estilos.css" />
-    <link rel="stylesheet" href="{raiz}muro-claro.css" id="hoja-muro-claro" media="screen and (prefers-color-scheme: light)" />
-    <script src="{raiz}tema.js"></script>{ld}
+    <link rel="icon" href="{raiz}portada/icono.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="{raiz}paginas.css" />{ld}
   </head>
   <body class="pagina-datos">
     <header class="barra">
-      <a class="marca" href="{raiz}" aria-label="Morlaco">
-        <img src="{raiz}icono.svg" alt="" width="30" height="30" />
-        <span>Morlaco</span>
+      <a class="marca" href="{raiz}" aria-label="Cuenca hoy">
+        <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="6" />
+          <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
+        </svg>
+        <span>Cuenca hoy</span>
       </a>
       <div class="barra-acciones">
         <a class="enlace-datos" href="{href_otro}" hreflang="{otro}" lang="{otro}">{_t(idioma, "otro")}</a>

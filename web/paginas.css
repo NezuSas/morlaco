@@ -1,0 +1,525 @@
+/* Datos abiertos y las páginas simples de web/info/, con el mismo diseño de la portada y de la app
+   Cuenca hoy: carmesí, amarillo, rosado y carbón, con la letra Atkinson Hyperlegible. Sigue el modo
+   claro u oscuro del teléfono. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("fuentes/atkinson.woff2") format("woff2");
+}
+
+:root {
+  --rojo: #c8102e;
+  --oro: #f2a900;
+  --fondo: #f5f6f8;
+  --hoja: #ffffff;
+  --rosa: #fcf0f2;
+  --tinta: #14161a;
+  --tinta2: #33373d;
+  --tinta3: #484d55;
+  --borde: #e5e7eb;
+  --acento: #c8102e; /* enlaces y botones: 5,9:1 sobre blanco */
+  --sobre-acento: #ffffff;
+  --chip: #fbe3e7;
+  --codigo: #f1f2f4;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #111317;
+    --hoja: #1e2229;
+    --rosa: #2e2427;
+    --tinta: #ffffff;
+    --tinta2: #e6e8eb;
+    --tinta3: #c9cdd3;
+    --borde: #2e3238;
+    --acento: #f2a900;
+    --sobre-acento: #111317;
+    --chip: #3a2c30;
+    --codigo: #2a2e35;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta2);
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--tinta);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--acento);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+strong {
+  color: var(--tinta);
+  font-weight: 800;
+}
+
+code,
+pre {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.875em;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--codigo);
+  color: var(--tinta);
+  overflow-wrap: anywhere;
+}
+
+a code {
+  color: inherit;
+}
+
+pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--codigo);
+  color: var(--tinta);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.saltar {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--tinta);
+  color: var(--fondo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.saltar:focus {
+  top: 12px;
+}
+
+/* ---------- Arriba: la barra y el título sobre el rosado, como en la portada ---------- */
+
+.barra,
+.muro {
+  background: var(--rosa);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 14px max(20px, calc((100% - 760px) / 2)) 0;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--tinta);
+  font-weight: 800;
+  font-size: 1.1875rem;
+  text-decoration: none;
+}
+
+.isotipo {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.isotipo rect {
+  fill: #c8102e;
+}
+
+.isotipo path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.barra-acciones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.idioma,
+.enlace-datos {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid color-mix(in srgb, var(--tinta) 18%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tinta);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.idioma:hover,
+.enlace-datos:hover {
+  background: color-mix(in srgb, var(--tinta) 6%, transparent);
+}
+
+.muro {
+  padding: 28px max(20px, calc((100% - 760px) / 2)) 36px;
+  border-bottom: 3px solid var(--rojo);
+  box-shadow: 0 3px 0 var(--oro);
+  margin-bottom: 3px;
+}
+
+.muro h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  max-width: 18ch;
+}
+
+.muro .entrada {
+  margin-top: 12px;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  color: var(--tinta2);
+}
+
+/* ---------- El contenido ---------- */
+
+.datos-contenido {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+.datos-contenido:focus {
+  outline: none;
+}
+
+.datos-contenido > section + section {
+  margin-top: 40px;
+}
+
+.datos-contenido section > * + * {
+  margin-top: 14px;
+}
+
+.datos-contenido h2 {
+  font-size: 1.5rem;
+}
+
+.detalle {
+  color: var(--tinta3);
+  font-size: 0.9375rem;
+}
+
+.datos-claves {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 18px 0 0;
+}
+
+.datos-claves dt {
+  color: var(--tinta);
+  font-weight: 800;
+}
+
+.datos-claves dd {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .datos-claves {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .datos-claves dd + dt {
+    margin-top: 12px;
+  }
+}
+
+/* Los temas del catálogo y cada archivo, en una hoja blanca. */
+.tema {
+  margin-top: 28px;
+}
+
+.tema h3 {
+  font-size: 1.25rem;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rojo);
+}
+
+.conjunto {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  background: var(--hoja);
+}
+
+.conjunto > * + * {
+  margin-top: 10px;
+}
+
+.conjunto h4 {
+  font-size: 1.0625rem;
+}
+
+.conjunto-ficha {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  font-size: 0.9375rem;
+}
+
+.conjunto-ficha dt {
+  color: var(--tinta3);
+}
+
+.conjunto-ficha dd {
+  margin: 0;
+}
+
+.conjunto-campos summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--tinta);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.conjunto-campos dl {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+}
+
+.conjunto-campos dd {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .conjunto {
+    padding: 16px;
+  }
+
+  .conjunto-campos dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .conjunto-campos dd + dt {
+    margin-top: 8px;
+  }
+}
+
+.datos-licencias {
+  padding-left: 1.2em;
+}
+
+.datos-licencias li + li {
+  margin-top: 8px;
+}
+
+.autoria {
+  color: var(--tinta3);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Páginas simples (web/info/) ---------- */
+
+.luz-resumen {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--chip);
+  color: var(--tinta);
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.lista-zonas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-zonas a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--hoja);
+  border: 1px solid var(--borde);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lista-zonas a:hover {
+  border-color: var(--acento);
+}
+
+.farmacias-lista,
+.cortes {
+  padding: 0;
+  list-style: none;
+}
+
+.farmacias-lista li,
+.cortes li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.farmacia-texto {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.farmacia-texto strong {
+  display: block;
+}
+
+.llamar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--tinta);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.horario {
+  display: block;
+  width: 100%;
+  color: var(--tinta);
+  font-weight: 800;
+}
+
+.frecuencia {
+  display: block;
+  width: 100%;
+  color: var(--tinta3);
+  font-size: 0.9375rem;
+}
+
+.aviso {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--chip);
+  color: var(--tinta);
+}
+
+.info-accion {
+  margin-top: 36px;
+}
+
+.boton-claro {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.boton-claro:hover {
+  filter: brightness(1.08);
+}
+
+.info-accion + .autoria {
+  margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

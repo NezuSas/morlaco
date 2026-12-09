@@ -342,24 +342,26 @@ guardaba la web vieja y se da de baja.
 **Idiomas.** Los textos de la web están en `web/textos.js`, en español e inglés. Lo que viene de las
 fuentes (nombres de calles, paradas y destinos) se queda como se dice en Cuenca.
 
-**Tipografías.** Atkinson Hyperlegible Next, la misma de la app, en la portada y el cartel; Alegreya y
-Alegreya Sans, de Huerta Tipográfica, en datos abiertos y en las páginas simples. Todas con licencia SIL OFL,
-en [`web/fuentes/`](web/fuentes/), así que la web no pide nada a servidores de terceros.
+**Colores y letra.** Toda la web usa el diseño de la app: carmesí `#c8102e`, amarillo `#f2a900`, rosado
+`#fcf0f2` y carbón, con la letra Atkinson Hyperlegible Next (licencia SIL OFL, en
+[`web/fuentes/`](web/fuentes/)), así que la web no pide nada a servidores de terceros. La portada tiene su
+hoja (`portada.css`); datos abiertos y las páginas simples comparten `paginas.css`. Las dos siguen el modo
+claro u oscuro del teléfono.
 
 **Páginas simples.** En [`web/info/`](web/info/) (y en inglés en `web/info/en/`) están el horario de la
 basura de cada zona, las farmacias de turno de la semana y los cortes de agua anunciados. Son HTML fijo, sin
 JavaScript, para que los buscadores las encuentren ("horario de basura zona 4 Cuenca"); cada zona tiene su
 imagen para compartir con el horario. Las escribe `morlaco actualizar` con los datos del día, junto con el
 mapa del sitio para buscadores ([`sitemap.xml`](sitemap.xml)). Si EMAC cambia el horario de una zona, hay que
-rehacer su imagen en `web/info/img/` (una prueba avisa si falta alguna).
+rehacer su imagen en `web/info/img/` con [`docs/compartir-zona.html`](docs/compartir-zona.html), que dice
+cómo (una prueba avisa si falta alguna).
 
 **El cartel.** El [cartel para imprimir](https://nezusas.github.io/morlaco/web/cartel.html) lleva el código
 QR de la portada. Se imprime en una hoja A4, en español o en inglés, y si se elige una zona dice también a
 qué hora pasa la basura (`cartel.html?zona=4`).
 
-**La tarjeta al compartir.** La imagen que sale en WhatsApp o en redes al compartir la portada es
-`web/portada/compartir.png`. La de las páginas simples (`web/compartir.png`) se genera desde
-[`docs/compartir.html`](docs/compartir.html); ahí mismo está cómo rehacerla.
+**La tarjeta al compartir.** La imagen que sale en WhatsApp o en redes al compartir la portada, datos
+abiertos y las páginas simples es `web/portada/compartir.png`; las de cada zona, las de `web/info/img/`.
 
 **Accesibilidad.** Contraste suficiente en claro y en oscuro, navegación con teclado, títulos en orden para
 lectores de pantalla, textos alternativos en las capturas y botones de buen tamaño.
@@ -481,14 +483,14 @@ web/
   logica.js           zonas y próxima recolección, para el cartel (sin DOM)
   textos.js           textos de la web en español e inglés
   sw.js               borra la copia que guardaba la web del mapa, para quien la tenía
-  tema.js, estilos.css, muro-claro.css  el estilo de datos, cartel e info
-  fuentes/            Atkinson Hyperlegible (portada), Alegreya y Alegreya Sans, con su licencia
+  paginas.css         el estilo de datos abiertos y de las páginas simples
+  fuentes/            Atkinson Hyperlegible, con su licencia
   info/               páginas simples para buscadores (las escribe paginas.py)
 tests/                pruebas de Python (pytest)
 tests/web/            pruebas de la web (node --test)
 docs/
   fuentes.md          dónde está cada dato y qué tan al día está
-  compartir.html      de dónde sale la tarjeta que se ve al compartir el enlace
+  compartir-zona.html de dónde salen las imágenes para compartir el horario de cada zona
 ```
 
 Para añadir una fuente: crea un módulo en `fuentes/` con una función `obtener(descargar) -> Resultado`,
