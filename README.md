@@ -25,7 +25,7 @@ Morlaco reúne en un solo lugar lo que hoy hay que buscar en seis sitios distint
 cuándo pasa el camión de la basura, si van a cortar el agua o la luz, qué farmacia está de turno, qué bus
 sirve y cómo está el aire. Tiene tres partes:
 
-- **La app Cuenca hoy**, para Android. Muy pronto en Google Play. Su código está en un repositorio aparte.
+- **La app Cuenca hoy**, para Android. Muy pronto en Google Play. Su código está en un repositorio aparte, privado; usa los datos de este.
 - **Los datos abiertos**, en [`datos/`](datos/): archivos que se actualizan solos cada día y que cualquiera
   puede usar.
 - **La web**, en [`web/`](web/): la portada que invita a usar la app, la página de datos abiertos, un cartel
@@ -165,7 +165,7 @@ bot, una app o un análisis.
 | [`datos/recoleccion/calendarios/zona-N.ics`](datos/recoleccion/calendarios/) | Un calendario por zona (iCalendar) con los días de recolección, el día de la funda celeste y un aviso una hora antes, para suscribirse desde Google Calendar, el iPhone u Outlook | Generado a partir de las zonas de EMAC EP |
 | [`datos/luz/suspensiones.json`](datos/luz/suspensiones.json) | Suspensiones programadas del servicio eléctrico: alimentador, dirección, hora de inicio y de fin, trabajo. En `otras_publicaciones`, los cronogramas sueltos recientes: fecha, provincias y si mencionan Cuenca | [Centro Sur, suspensiones programadas](https://www.centrosur.gob.ec/suspensiones-programadas/) y [programación de cortes](https://www.centrosur.gob.ec/intermedia-programacion/) |
 | [`datos/buses/rutas.json`](datos/buses/rutas.json) | Líneas de bus con compañía, origen, destino, horario e intervalo entre buses (lunes a viernes, sábados, domingos) | [Cuenca en Datos](https://cuencaendatos.cuenca.gob.ec/dataset/f15c8808-0d12-4f97-bfd4-3b2f85ea84d1) |
-| [`datos/buses/turnos.json`](datos/buses/turnos.json) | Primer y último bus de cada línea según la tabla del comunicado del 1 de octubre de 2025 (el servicio de noche termina hacia las 20:00). La app y la web la usan solo para recortar el último bus de `rutas.json` | [Consorcio SIR Cuenca](https://sircuenca.com/index.php/es/j-stuff/18-noticias) |
+| [`datos/buses/turnos.json`](datos/buses/turnos.json) | Primer y último bus de cada línea según la tabla del comunicado del 1 de octubre de 2025 (el servicio de noche termina hacia las 20:00). La app la usa solo para recortar el último bus de `rutas.json` | [Consorcio SIR Cuenca](https://sircuenca.com/index.php/es/j-stuff/18-noticias) |
 | [`datos/buses/parroquiales.json`](datos/buses/parroquiales.json) | Líneas a las parroquias: empresa, paradas en orden (por nombre) y primer y último bus cuando el PDF de la ruta lo trae | [Consorcio SIR Cuenca](https://sircuenca.com/index.php/es/features/empresas-de-transporte) |
 | [`datos/buses/recorridos.json`](datos/buses/recorridos.json) | Puntos por los que pasa cada línea, en orden, de ida y de retorno: en `sentidos`, tal como los publica el municipio; en `pasa_por`, con el nombre pulido para mostrarlos | [Cuenca en Datos](https://cuencaendatos.cuenca.gob.ec/dataset/4c727738-890e-445c-9b20-32df271db766) |
 | [`datos/buses/lineas.geojson`](datos/buses/lineas.geojson) | Recorrido de las 38 líneas de bus, los alimentadores y el tranvía en cada sentido, con sus alargues | [Cuenca en Datos](https://cuencaendatos.cuenca.gob.ec/dataset/f15c8808-0d12-4f97-bfd4-3b2f85ea84d1) |
@@ -174,7 +174,8 @@ bot, una app o un análisis.
 | [`datos/buses/tranvia.geojson`](datos/buses/tranvia.geojson) | Las 20 estaciones del tranvía, con un punto por andén y el sentido en que para en cada una | [Tranvía de Cuenca](https://tranvia.cuenca.gob.ec/) |
 | [`datos/manual/transporte.json`](datos/manual/transporte.json) | **Mantenido a mano**: pasaje del bus y del tranvía, cambios de líneas de 2026 (con fecha de caducidad) y frecuencia del tranvía, cada dato con su fuente | Comunicados del municipio publicados en [El Mercurio](https://elmercurio.com.ec/cuenca/) |
 | [`datos/ciudad/cerca.geojson`](datos/ciudad/cerca.geojson) | Zonas WiFi gratis, mercados (con horario), puntos para dejar pilas usadas y destacamentos de la Guardia Ciudadana (con teléfono), con las coordenadas corregidas | [Cuenca en Datos](https://cuencaendatos.cuenca.gob.ec) |
-| [`datos/agua/avisos.json`](datos/agua/avisos.json) | Notas de prensa de las últimas tres semanas que anuncian un corte de agua, **por confirmar**, con la fecha y el horario del corte cuando la nota los dice. La página muestra las que citan a ETAPA, marcadas como sin confirmar | [El Mercurio](https://elmercurio.com.ec/cuenca/) |
+| [`datos/ciudad/recargas.geojson`](datos/ciudad/recargas.geojson) | Locales donde se recarga la tarjeta del bus y del tranvía: solo el nombre y la ubicación (la fuente no trae dirección ni horario). Se tomó una vez; no se actualiza solo | [Consorcio SIR, mapa de puntos de recarga](https://sircuenca.com/) |
+| [`datos/agua/avisos.json`](datos/agua/avisos.json) | Notas de prensa de las últimas tres semanas que anuncian un corte de agua, **por confirmar**, con la fecha y el horario del corte cuando la nota los dice. La app muestra las que citan a ETAPA, marcadas «por confirmar» | [El Mercurio](https://elmercurio.com.ec/cuenca/) |
 | [`datos/manual/agua.json`](datos/manual/agua.json) | **Mantenido a mano**: cortes de agua confirmados (fecha, horario, sectores y la nota de prensa que cita a ETAPA) y las notas descartadas | El Mercurio, a partir de [`datos/agua/avisos.json`](datos/agua/avisos.json) |
 | [`datos/manual/basura.json`](datos/manual/basura.json) | **Mantenido a mano**: qué pasa con la recolección en feriados, qué va en la funda celeste y dónde llevar orgánicos, vidrio, escombros, pilas y objetos grandes, cada dato con su fuente | Páginas de [EMAC EP](https://emac.gob.ec) y [ETAPA EP](https://www.etapa.net.ec) y comunicados en prensa |
 | [`datos/manual/feriados.json`](datos/manual/feriados.json) | **Mantenido a mano**: los próximos días de descanso en Cuenca (feriados nacionales, el local de Cuenca y las suspensiones de jornada por decreto), ya en el día en que se descansa, cada uno con su fuente | Decretos y calendario oficial publicados en prensa |
@@ -228,8 +229,8 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   y lo que informa a la prensa antes de cada feriado. El aviso de feriados tiene fecha `hasta`. Lo que la
   fuente no dice (por ejemplo, un servicio para muebles viejos) se dice tal cual, sin completar.
 - **Próximos días de descanso (a mano).** [`datos/manual/feriados.json`](datos/manual/feriados.json) lista
-  cada día en que se descansa, ya trasladado según la Ley de Feriados, con su fuente. La página muestra el
-  próximo en la sección de basura cuando faltan tres semanas o menos, y la revisión diaria avisa un mes
+  cada día en que se descansa, ya trasladado según la Ley de Feriados, con su fuente. La app muestra el
+  próximo en Avisos cuando faltan tres semanas o menos, y la revisión diaria avisa un mes
   antes de que se acabe la lista. Los días de descanso por decreto se anuncian con solo dos o tres semanas:
   cada lunes, `morlaco actualizar feriados` busca en El Mercurio las notas que anuncian uno y las guarda en
   `datos/feriados/avisos.json` sin mostrarlas. La revisión diaria lista las publicadas desde la última
@@ -274,7 +275,7 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
 - **Farmacias de turno (ARCSA).** Se leen del PDF mensual de Azuay. La tabla tiene celdas combinadas y textos
   partidos que Morlaco reconstruye, y **errores de la propia fuente**: años mal escritos (que se corrigen),
   farmacias de otros cantones listadas como de Cuenca (se descartan las que nombran otro cantón) y teléfonos
-  de otras provincias o de relleno. La página pide **llamar antes de ir** y enlaza el PDF oficial. Las
+  de otras provincias o de relleno. Por eso conviene **llamar antes de ir**. Las
   direcciones de esquina se ubican con el índice de calles para ordenar por cercanía.
 - **Aire (EMOV).** No se guarda en `datos/`: el índice cambia cada hora, así que la app lo pide en vivo a
   la web de la [Red de Monitoreo de la EMOV EP](https://caire.emov.gob.ec/) (una API sin documentar, con CORS
@@ -370,20 +371,6 @@ cartel leen `datos/`) y abre <http://127.0.0.1:8765/web/>:
 .venv/Scripts/python -m http.server 8765 --bind 127.0.0.1
 ```
 
-### Cómo se calcula «¿Qué bus me lleva?»
-
-Con la calle elegida y un destino, la app busca, con los recorridos y las frecuencias del municipio:
-
-- **líneas directas**: pasan a menos de 500 m del origen y, más adelante en su recorrido (en el sentido
-  correcto), a menos de 500 m del destino;
-- **con un transbordo**, si no hay al menos dos directas: dos líneas cuyos recorridos se acercan a menos de
-  200 m;
-- **a pie**, si el destino está a menos de 1,5 km (se prefiere caminar si tarda casi lo mismo).
-
-El tiempo suma lo que se camina (4,5 km/h), lo que se va en bus (15 km/h) y la espera (media frecuencia de
-hoy). De cada línea se muestra una sola opción, la que deja más cerca. Las opciones con un bus que ya no pasa a esa hora quedan al final y lo dicen. El tranvía no tiene horario
-publicado: se remite a su web. Todo se calcula en el teléfono, en milisegundos. La app suma el tranvía por sus rieles.
-
 ## Uso
 
 Requiere Python 3.10 o superior.
@@ -399,8 +386,8 @@ Actualizar todos los datos (escribe en `datos/`):
 .venv/Scripts/python -m morlaco actualizar
 ```
 
-O solo algunas fuentes: `recoleccion`, `luz`, `buses`, `calles`, `movilidad`, `farmacias`, `tranvia`,
-`agua`, `cerca`.
+O solo algunas fuentes: `recoleccion`, `luz`, `buses`, `parroquiales`, `turnos`, `calles`, `movilidad`,
+`farmacias`, `tranvia`, `agua`, `cerca`, `feriados`.
 
 ```bash
 .venv/Scripts/python -m morlaco actualizar recoleccion buses
@@ -474,11 +461,14 @@ src/morlaco/
     emac.py           zonas de recolección (KML)
     centrosur.py      suspensiones de luz (PDF) y cronogramas sueltos (API de WordPress)
     buses.py          rutas, recorridos y paradas (API CKAN del portal municipal)
+    turnos.py         primer y último bus de cada línea (PDF del Consorcio SIR)
+    parroquiales.py   líneas a las parroquias, con sus paradas (PDF del Consorcio SIR)
     trazados.py       recorrido de las líneas (shapefile del municipio)
     movilidad.py      BiciPública, ciclovías y carga eléctrica (API Overpass)
     farmacias.py      farmacias de turno (PDF mensual de ARCSA)
     agua.py           avisos de cortes de agua en la prensa, por confirmar (API de El Mercurio)
     feriados.py       avisos de días de descanso en la prensa, por revisar (API de El Mercurio)
+    prensa.py         avisos de cierres de vías y cortes de luz en la prensa, sin revisar
     cerca.py          WiFi, mercados, pilas y Guardia Ciudadana (CSV del portal Cuenca en Datos)
     tranvia.py        estaciones del tranvía (API de su web)
     calles.py         índice de calles (API Overpass de OpenStreetMap)
@@ -515,7 +505,8 @@ regístrala en `FUENTES` de `cli.py` y añade sus pruebas.
 ## Quién lo hace
 
 Morlaco lo hace y lo mantiene [Nezu S.A.S.](https://www.nezuecuador.com/), una empresa de Cuenca, como aporte a
-la ciudad: el código y los datos son abiertos y cualquiera puede usarlos. No es un servicio oficial ni tiene
+la ciudad: los datos y el código que los prepara y publica (este repositorio) son abiertos y cualquiera
+puede usarlos. La app Cuenca hoy es gratuita. No es un servicio oficial ni tiene
 relación con las instituciones que publican los datos. Para escribirnos: <nezu.ec@nezuecuador.com>.
 
 ## Colaborar

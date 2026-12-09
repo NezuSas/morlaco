@@ -684,6 +684,33 @@
       }
     },
     {
+      "id": "recargas",
+      "archivo": "ciudad/recargas.geojson",
+      "formato": "GeoJSON (puntos)",
+      "tema": "transporte",
+      "titulo": "Puntos de recarga de la tarjeta del bus y del tranvía",
+      "descripcion": "Locales donde se recarga la tarjeta del bus y del tranvía, según el mapa del Consorcio SIR. Solo el nombre del local y su ubicación: la fuente no trae dirección ni horario. Los puntos fuera de Cuenca se descartan. Se tomó una vez; no se actualiza solo.",
+      "campos": {
+        "nombre": "Nombre del local, como lo escribe la fuente"
+      },
+      "fuente_morlaco": null,
+      "frecuencia": "no se actualiza (se tomó una vez)",
+      "fuente": "Consorcio SIR Cuenca (Movilízate), mapa de puntos de recarga",
+      "licencia": "Información pública de la institución; cita la fuente",
+      "url": "https://nezusas.github.io/morlaco/datos/ciudad/recargas.geojson",
+      "en": {
+        "titulo": "Bus and tram card top-up points",
+        "descripcion": "Shops where you can top up the bus and tram card, from the Consorcio SIR map. Only the shop name and its location: the source has no address or opening hours. Points outside Cuenca are dropped. Taken once; it is not updated automatically.",
+        "frecuencia": "not updated (taken once)",
+        "campos": {
+          "nombre": "Shop name, as the source writes it"
+        },
+        "formato": "GeoJSON (points)",
+        "fuente": "Consorcio SIR Cuenca (Movilízate), top-up points map",
+        "licencia": "Public information from the institution; cite the source"
+      }
+    },
+    {
       "id": "transporte-manual",
       "archivo": "manual/transporte.json",
       "formato": "JSON",
