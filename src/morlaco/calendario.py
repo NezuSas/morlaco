@@ -5,8 +5,8 @@ Calendar, el calendario del iPhone o Outlook. Como la suscripción se vuelve a
 leer cada cierto tiempo, si EMAC cambia los horarios, el calendario de cada
 persona se actualiza solo.
 
-Cada zona tiene dos eventos semanales: los días de funda negra y el día en que
-además va la funda celeste (reciclables). El contenido no depende de la fecha
+Cada zona tiene dos eventos semanales: los días de bolsa negra y el día en que
+además va la bolsa celeste (reciclables). El contenido no depende de la fecha
 en que se genera, así que el archivo solo cambia cuando cambian los horarios.
 """
 
@@ -76,7 +76,7 @@ def _lista(nombres: list[str]) -> str:
 
 
 def _evento(zona: dict[str, Any], dias: list[int], reciclaje: int | None) -> list[str]:
-    """Un evento semanal. Con `reciclaje` igual a sus días, es el de la funda celeste."""
+    """Un evento semanal. Con `reciclaje` igual a sus días, es el de la bolsa celeste."""
     numero = zona["zona"]
     con_reciclaje = reciclaje in dias
     primer_dia = LUNES_INICIAL + timedelta(days=min(dias) - 1)
@@ -85,35 +85,35 @@ def _evento(zona: dict[str, Any], dias: list[int], reciclaje: int | None) -> lis
 
     if con_reciclaje:
         clave = "reciclaje"
-        titulo = "♻️ Recolección: funda negra y celeste"
-        que_sacar = "Saca la funda negra y la funda celeste (reciclables)"
+        titulo = "♻️ Recolección: bolsa negra y celeste"
+        que_sacar = "Saque la bolsa negra y la bolsa celeste (reciclables)"
         lineas_fundas = [
-            f"🖤💙 Hoy saca la funda negra y la funda celeste (reciclables) antes de las {desde}."
+            f"🖤💙 Hoy saque la bolsa negra y la bolsa celeste (reciclables) antes de las {desde}."
         ]
         color = "skyblue"
     else:
         clave = "basura"
-        titulo = "🗑️ Recolección: funda negra"
-        que_sacar = "Saca la funda negra"
-        lineas_fundas = [f"🖤 Saca la funda negra antes de las {desde}."]
+        titulo = "🗑️ Recolección: bolsa negra"
+        que_sacar = "Saque la bolsa negra"
+        lineas_fundas = [f"🖤 Saque la bolsa negra antes de las {desde}."]
         if reciclaje:
             lineas_fundas.append(
-                f"💙 La funda celeste (reciclables) va el {NOMBRE_DIA[reciclaje]}."
+                f"💙 La bolsa celeste (reciclables) va el {NOMBRE_DIA[reciclaje]}."
             )
         color = "royalblue"
 
     descripcion = "\n".join(
         [
-            f"🕐 El recolector pasa entre las {desde} y {hasta_texto}.",
+            f"🕐 El camión de la basura pasa entre las {desde} y {hasta_texto}.",
             *lineas_fundas,
             f"📍 Zona {numero} de EMAC: {_lista(zona['dias'])}.",
             "",
             "🏛️ Cuenca es Patrimonio Cultural de la Humanidad: ayudemos a mantenerla limpia.",
-            f"Consulta tu calle en Morlaco: {PAGINA}",
+            f"Conozca la app Cuenca hoy: {PAGINA}",
             "Datos de EMAC EP. Morlaco no es un servicio oficial.",
         ]
     )
-    aviso = f"{que_sacar}: el recolector pasa desde las {desde}."
+    aviso = f"{que_sacar}: el camión pasa desde las {desde}."
     return [
         "BEGIN:VEVENT",
         f"UID:morlaco-zona-{numero}-{clave}@nezusas.github.io",
@@ -146,7 +146,7 @@ def calendario_zona(zona: dict[str, Any]) -> str:
     nombre = f"♻️ Cuenca limpia (zona {zona['zona']})"
     # Sin comas: algunas apps muestran tal cual la coma escapada de estos campos X-WR.
     resumen = (
-        "Días y horas en que pasa el recolector de EMAC EP por tu zona de Cuenca. "
+        "Días y horas en que pasa el camión de la basura de EMAC EP por su zona de Cuenca. "
         "Publicado por Morlaco."
     )
 
@@ -210,7 +210,7 @@ def _evento_agua(corte: dict[str, Any], uid: str) -> list[str]:
         f"Fuente: {fuente['nombre']}. {fuente.get('url', '')}".strip() if fuente else "",
         "ETAPA EP anuncia sus cortes en redes sociales y en su línea 188; Morlaco los toma "
         "de la prensa, así que puede haber cortes que no estén aquí.",
-        f"Consulta tu calle en Morlaco: {PAGINA}",
+        f"Conozca la app Cuenca hoy: {PAGINA}",
     ]
     descripcion = "\n".join([*filter(None, del_corte), "", *filter(None, de_donde)])
     return [
@@ -226,7 +226,7 @@ def _evento_agua(corte: dict[str, Any], uid: str) -> list[str]:
         "BEGIN:VALARM",
         "ACTION:DISPLAY",
         f"TRIGGER:-PT{AVISO_AGUA_HORAS}H",
-        f"DESCRIPTION:{escapar('Corte de agua programado en Cuenca: revisa si es en tu sector.')}",
+        f"DESCRIPTION:{escapar('Corte de agua programado en Cuenca: revise si es en su sector.')}",
         "END:VALARM",
         "END:VEVENT",
     ]
@@ -303,7 +303,7 @@ def calendario_feriados(feriados: dict[str, Any]) -> str:
                     f"Fuente: {fuente.get('nombre', '')} {fuente.get('url', '')}".strip()
                     if fuente
                     else "",
-                    f"Consulta tu calle en Morlaco: {PAGINA}",
+                    f"Conozca la app Cuenca hoy: {PAGINA}",
                 ],
             )
         )

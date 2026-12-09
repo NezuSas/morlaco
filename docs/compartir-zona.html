@@ -157,7 +157,7 @@
         const dias = lista(z.dias, "y");
         document.getElementById("titulo").textContent = `Basura en la zona ${numero}`;
         document.getElementById("cuando").textContent = `${dias[0].toUpperCase()}${dias.slice(1)}, de ${z.desde} a ${hora(z.hasta)}`;
-        document.getElementById("celeste").textContent = `La funda celeste va el ${z.dia_reciclaje}`;
+        document.getElementById("celeste").textContent = `La bolsa celeste va el ${z.dia_reciclaje}`;
       }
       await document.fonts.ready;
     </script>

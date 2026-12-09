@@ -43,9 +43,9 @@ def test_estructura_y_saltos_de_linea_crlf():
 def test_dos_eventos_funda_negra_y_dia_de_reciclaje():
     negra, celeste = eventos(calendario.calendario_zona(ZONA_4))
     assert negra["RRULE"] == "FREQ=WEEKLY;BYDAY=MO,FR"
-    assert negra["SUMMARY"] == "🗑️ Recolección: funda negra"
+    assert negra["SUMMARY"] == "🗑️ Recolección: bolsa negra"
     assert celeste["RRULE"] == "FREQ=WEEKLY;BYDAY=WE"
-    assert celeste["SUMMARY"] == "♻️ Recolección: funda negra y celeste"
+    assert celeste["SUMMARY"] == "♻️ Recolección: bolsa negra y celeste"
     assert negra["UID"] != celeste["UID"]
 
 
@@ -112,10 +112,10 @@ def test_descripcion_dice_que_sacar_y_cuando():
     negra, celeste = eventos(calendario.calendario_zona(ZONA_4))
     texto_negra = negra["DESCRIPTION"].replace("\\n", "\n").replace("\\,", ",")
     assert "entre las 20:00 y la medianoche" in texto_negra
-    assert "Saca la funda negra antes de las 20:00" in texto_negra
-    assert "La funda celeste (reciclables) va el miércoles" in texto_negra
+    assert "Saque la bolsa negra antes de las 20:00" in texto_negra
+    assert "La bolsa celeste (reciclables) va el miércoles" in texto_negra
     assert "Patrimonio Cultural de la Humanidad" in texto_negra
-    assert "funda celeste (reciclables) antes de las 20:00" in celeste["DESCRIPTION"]
+    assert "bolsa celeste (reciclables) antes de las 20:00" in celeste["DESCRIPTION"]
     assert negra["LOCATION"] == "Zona 4 de recolección\\, Cuenca\\, Ecuador"
 
 

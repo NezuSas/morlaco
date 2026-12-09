@@ -4,8 +4,8 @@ PRODID:-//Morlaco//Recoleccion de basura de Cuenca//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:♻️ Cuenca limpia (zona 6)
-X-WR-CALDESC:Días y horas en que pasa el recolector de EMAC EP por tu zona
-  de Cuenca. Publicado por Morlaco.
+X-WR-CALDESC:Días y horas en que pasa el camión de la basura de EMAC EP p
+ or su zona de Cuenca. Publicado por Morlaco.
 X-WR-TIMEZONE:America/Guayaquil
 REFRESH-INTERVAL;VALUE=DURATION:P1D
 X-PUBLISHED-TTL:P1D
@@ -26,13 +26,13 @@ DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Guayaquil:20260106T130000
 DTEND;TZID=America/Guayaquil:20260106T170000
 RRULE:FREQ=WEEKLY;BYDAY=TU,SA
-SUMMARY:🗑️ Recolección: funda negra
-DESCRIPTION:🕐 El recolector pasa entre las 13:00 y las 17:00.\n🖤 Saca
-  la funda negra antes de las 13:00.\n💙 La funda celeste (reciclables) v
- a el jueves.\n📍 Zona 6 de EMAC: martes\, jueves y sábado.\n\n🏛️ C
- uenca es Patrimonio Cultural de la Humanidad: ayudemos a mantenerla limpia
- .\nConsulta tu calle en Morlaco: https://nezusas.github.io/morlaco/web/\nD
- atos de EMAC EP. Morlaco no es un servicio oficial.
+SUMMARY:🗑️ Recolección: bolsa negra
+DESCRIPTION:🕐 El camión de la basura pasa entre las 13:00 y las 17:00.\
+ n🖤 Saque la bolsa negra antes de las 13:00.\n💙 La bolsa celeste (rec
+ iclables) va el jueves.\n📍 Zona 6 de EMAC: martes\, jueves y sábado.\n
+ \n🏛️ Cuenca es Patrimonio Cultural de la Humanidad: ayudemos a manten
+ erla limpia.\nConozca la app Cuenca hoy: https://nezusas.github.io/morlaco
+ /web/\nDatos de EMAC EP. Morlaco no es un servicio oficial.
 LOCATION:Zona 6 de recolección\, Cuenca\, Ecuador
 URL:https://nezusas.github.io/morlaco/web/
 COLOR:royalblue
@@ -40,7 +40,7 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT60M
-DESCRIPTION:Saca la funda negra: el recolector pasa desde las 13:00.
+DESCRIPTION:Saque la bolsa negra: el camión pasa desde las 13:00.
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -49,13 +49,13 @@ DTSTAMP:20260101T000000Z
 DTSTART;TZID=America/Guayaquil:20260108T130000
 DTEND;TZID=America/Guayaquil:20260108T170000
 RRULE:FREQ=WEEKLY;BYDAY=TH
-SUMMARY:♻️ Recolección: funda negra y celeste
-DESCRIPTION:🕐 El recolector pasa entre las 13:00 y las 17:00.\n🖤💙 
- Hoy saca la funda negra y la funda celeste (reciclables) antes de las 13:0
- 0.\n📍 Zona 6 de EMAC: martes\, jueves y sábado.\n\n🏛️ Cuenca es P
- atrimonio Cultural de la Humanidad: ayudemos a mantenerla limpia.\nConsult
- a tu calle en Morlaco: https://nezusas.github.io/morlaco/web/\nDatos de EM
- AC EP. Morlaco no es un servicio oficial.
+SUMMARY:♻️ Recolección: bolsa negra y celeste
+DESCRIPTION:🕐 El camión de la basura pasa entre las 13:00 y las 17:00.\
+ n🖤💙 Hoy saque la bolsa negra y la bolsa celeste (reciclables) antes 
+ de las 13:00.\n📍 Zona 6 de EMAC: martes\, jueves y sábado.\n\n🏛️ 
+ Cuenca es Patrimonio Cultural de la Humanidad: ayudemos a mantenerla limpi
+ a.\nConozca la app Cuenca hoy: https://nezusas.github.io/morlaco/web/\nDat
+ os de EMAC EP. Morlaco no es un servicio oficial.
 LOCATION:Zona 6 de recolección\, Cuenca\, Ecuador
 URL:https://nezusas.github.io/morlaco/web/
 COLOR:skyblue
@@ -63,8 +63,8 @@ TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
 TRIGGER:-PT60M
-DESCRIPTION:Saca la funda negra y la funda celeste (reciclables): el recole
- ctor pasa desde las 13:00.
+DESCRIPTION:Saque la bolsa negra y la bolsa celeste (reciclables): el cami
+ ón pasa desde las 13:00.
 END:VALARM
 END:VEVENT
 END:VCALENDAR

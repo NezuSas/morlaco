@@ -364,13 +364,13 @@ CONJUNTOS: list[dict[str, Any]] = [
         "formato": "GeoJSON (polígonos)",
         "tema": "basura",
         "titulo": "Zonas de recolección de basura",
-        "descripcion": "Las 8 zonas urbanas de EMAC EP con sus días, horario y día de la funda celeste.",
+        "descripcion": "Las 8 zonas urbanas de EMAC EP con sus días, horario y día de la bolsa celeste.",
         "campos": {
             "zona": "Número de zona (1 a 8)",
             "dias": "Días de recolección, en español",
             "dias_iso": "Los mismos días como número ISO (1 = lunes)",
             "desde / hasta": "Horario, HH:MM en hora de Cuenca (UTC-5); 24:00 es medianoche",
-            "dia_reciclaje": "Día de la funda celeste",
+            "dia_reciclaje": "Día de la bolsa celeste",
         },
         "fuente_morlaco": "recoleccion",
         "frecuencia": "diaria",
@@ -397,7 +397,7 @@ CONJUNTOS: list[dict[str, Any]] = [
         "formato": "JSON",
         "tema": "basura",
         "titulo": "Feriados y dónde llevar cada cosa",
-        "descripcion": "Qué pasa con la recolección en feriados, qué va en la funda celeste y dónde "
+        "descripcion": "Qué pasa con la recolección en feriados, qué va en la bolsa celeste y dónde "
         "llevar orgánicos, vidrio, escombros, pilas y objetos grandes. En español e inglés.",
         "campos": {
             "feriados": "Texto (es, en), vigencia (desde, hasta) y fuente",
@@ -449,7 +449,7 @@ CONJUNTOS: list[dict[str, Any]] = [
         "tema": "luz",
         "titulo": "Cortes de luz programados",
         "descripcion": "Los cortes que publica Centro Sur por día y los cronogramas sueltos recientes. "
-        "Revisa metadata.ultima_publicacion: en noviembre de 2026 Centro Sur no publicaba para Cuenca "
+        "Conviene revisar metadata.ultima_publicacion: en noviembre de 2026 Centro Sur no publicaba para Cuenca "
         "desde julio.",
         "campos": {
             "publicaciones[]": "pdf, fecha y cortes[] (alimentador, direccion, desde, hasta, trabajo)",
@@ -579,7 +579,7 @@ CONJUNTOS: list[dict[str, Any]] = [
         "tema": "salud",
         "titulo": "Farmacias de turno",
         "descripcion": "Farmacias abiertas las 24 horas en Cuenca, por semana. Cada turno va de las 06:00 "
-        "del día de inicio a las 06:00 del día final. La fuente tiene errores: llama antes de ir.",
+        "del día de inicio a las 06:00 del día final. La fuente tiene errores: conviene llamar antes de ir.",
         "campos": {
             "turnos[]": "inicio, fin y farmacias[] (nombre, direccion, telefono, tel para marcar)",
         },
@@ -811,7 +811,7 @@ CONJUNTOS: list[dict[str, Any]] = [
         "tema": "salud",
         "titulo": "Farmacias",
         "descripcion": "Todas las farmacias que OpenStreetMap tiene en Cuenca, no solo las de "
-        "turno: de día casi todas atienden. Pueden faltar algunas; llama antes de ir.",
+        "turno: de día casi todas atienden. Pueden faltar algunas; conviene llamar antes de ir.",
         "campos": {
             "nombre": "Nombre (null si OpenStreetMap no lo tiene)",
             "lat, lon": "Coordenadas del punto",

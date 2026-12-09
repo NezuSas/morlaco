@@ -198,7 +198,7 @@ const TEXTOS = {
     dtDatosTitulo: "Los datos",
     dtCargando: 'Cargando el catálogo… Si no aparece, está en <a href="../datos/indice.json">indice.json</a>.',
     dtSinCatalogo: 'No se pudo cargar el catálogo. Está en <a href="../datos/indice.json">indice.json</a>.',
-    dtTemas: { basura: "Basura", luz: "Luz", agua: "Agua", salud: "Farmacias", transporte: "Buses y tranvía", cerca: "Cerca de ti", ciudad: "Calles y movilidad", control: "Control" },
+    dtTemas: { basura: "Basura", luz: "Luz", agua: "Agua", salud: "Farmacias", transporte: "Buses y tranvía", cerca: "Lugares cercanos", ciudad: "Calles y movilidad", control: "Control" },
     dtFormato: "Formato",
     dtFrecuencia: "Se actualiza",
     dtLicencia: "Licencia",
@@ -208,23 +208,23 @@ const TEXTOS = {
     dtSeRevisaAMano: "Se revisa a mano.",
     dtEstabilidadTitulo: "Estabilidad",
     dtEstabilidad:
-      'Esta es la <strong>versión 1</strong> de los datos. Los campos que lista el catálogo no cambian de nombre ni de tipo, ni desaparecen, sin aviso. Se pueden añadir campos nuevos en cualquier momento, así que tu programa debe ignorar los que no conozca. Un cambio incompatible sube la versión y se anuncia en el <a href="https://github.com/NezuSas/morlaco#readme">README</a> al menos 30 días antes.',
+      'Esta es la <strong>versión 1</strong> de los datos. Los campos que lista el catálogo no cambian de nombre ni de tipo, ni desaparecen, sin aviso. Se pueden añadir campos nuevos en cualquier momento, así que un programa que los lea debe ignorar los que no conozca. Un cambio incompatible sube la versión y se anuncia en el <a href="https://github.com/NezuSas/morlaco#readme">README</a> al menos 30 días antes.',
     dtEstabilidadFuentes:
       "Los datos son tan buenos como sus fuentes: cada archivo dice de dónde sale en su <code>metadata</code>. Si una fuente deja de publicar, el archivo conserva lo último que publicó y <code>estado.json</code> lo indica.",
     dtLicenciasTitulo: "Licencias",
     dtLicenciaPortal:
-      "<strong>Datos del portal Cuenca en Datos</strong> (zonas de recolección, buses, paradas, GTFS): Creative Commons Atribución-NoComercial. Úsalos citando la fuente y sin fines comerciales.",
+      "<strong>Datos del portal Cuenca en Datos</strong> (zonas de recolección, buses, paradas, GTFS): Creative Commons Atribución-NoComercial. Se pueden usar citando la fuente y sin fines comerciales.",
     dtLicenciaOsm:
-      "<strong>Datos de OpenStreetMap</strong> (calles, BiciPública, ciclovías, carga eléctrica): ODbL. Cita «© colaboradores de OpenStreetMap».",
+      "<strong>Datos de OpenStreetMap</strong> (calles, BiciPública, ciclovías, carga eléctrica): ODbL. Hay que citar «© colaboradores de OpenStreetMap».",
     dtLicenciaPublica:
-      "<strong>Datos de Centro Sur, ARCSA, el tranvía y la prensa</strong>: información pública de cada institución o medio. Cita la fuente que indica cada archivo.",
+      "<strong>Datos de Centro Sur, ARCSA, el tranvía y la prensa</strong>: información pública de cada institución o medio. Hay que citar la fuente que indica cada archivo.",
     dtLicenciaMorlaco:
-      "<strong>Lo que Morlaco recopila a mano</strong> (pasaje, cambios de líneas, cortes de agua, feriados): Creative Commons Atribución 4.0. Cita «Morlaco».",
+      "<strong>Lo que Morlaco recopila a mano</strong> (pasaje, cambios de líneas, cortes de agua, feriados): Creative Commons Atribución 4.0. Hay que citar «Morlaco».",
     dtLicenciaCodigo: "El código de Morlaco es software libre con licencia MIT.",
     dtNoOficial: "Morlaco no es un servicio oficial ni tiene relación con las instituciones que publican los datos.",
-    dtContactoTitulo: "¿Construyes algo con estos datos?",
+    dtContactoTitulo: "¿Está construyendo algo con estos datos?",
     dtContacto:
-      'Cuéntanos en <a href="mailto:nezu.ec@nezuecuador.com">nezu.ec@nezuecuador.com</a> o en <a href="https://github.com/NezuSas/morlaco/issues/new/choose">GitHub</a>: nos ayuda a saber qué no puede cambiar y a avisarte antes. Si un dato está mal, avísanos igual.',
+      'Cuéntenos en <a href="mailto:nezu.ec@nezuecuador.com">nezu.ec@nezuecuador.com</a> o en <a href="https://github.com/NezuSas/morlaco/issues/new/choose">GitHub</a>: nos ayuda a saber qué no puede cambiar y a avisarle antes. Si un dato está mal, avísenos igual.',
     dtAutoria:
       'Hecho en Cuenca por <a href="https://www.nezuecuador.com/">Nezu S.A.S.</a> Código en <a href="https://github.com/NezuSas/morlaco">GitHub</a>.',
     navAire: "Aire",
