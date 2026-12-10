@@ -8,6 +8,7 @@ serve the same data (a few minutes behind at most).
 
 from __future__ import annotations
 
+import json
 import urllib.error
 from urllib.parse import urlencode
 
@@ -24,8 +25,12 @@ SERVERS = (
 )
 
 
-class IncompleteResponse(Exception):
-    """Overpass answered 200 but warns that the query did not finish (the data is cut short)."""
+class UnusableResponse(Exception):
+    """A server answered 200, but not with all the data."""
+
+
+class IncompleteResponse(UnusableResponse):
+    """Overpass warns that the query did not finish (the data is cut short)."""
 
 
 def _incomplete(content: bytes) -> bool:
@@ -35,8 +40,24 @@ def _incomplete(content: bytes) -> bool:
     return b'"remark"' in tail and b"runtime error" in tail
 
 
+def _is_json(content: bytes) -> bool:
+    # In December 2026 two mirrors answered 200 with an HTML error page.
+    try:
+        json.loads(content)
+    except ValueError:
+        return False
+    return True
+
+
+def _check(content: bytes, server: str) -> None:
+    if _incomplete(content):
+        raise IncompleteResponse(f"{server}: la consulta no terminó (runtime error)")
+    if not _is_json(content):
+        raise UnusableResponse(f"{server}: respondió con algo que no son datos")
+
+
 def _worth_another_server(error: BaseException) -> bool:
-    if isinstance(error, IncompleteResponse):
+    if isinstance(error, UnusableResponse):
         return True
     if isinstance(error, urllib.error.HTTPError) and error.code == 429:  # too many requests
         return True
@@ -59,8 +80,7 @@ def run_query(query: str, download: network.Downloader = network.download) -> by
                 content = network.download(url, attempts=2 if i == 0 else 1)
             else:
                 content = download(url)
-            if _incomplete(content):
-                raise IncompleteResponse(f"{server}: la consulta no terminó (runtime error)")
+            _check(content, server)
             return content
         except Exception as error:
             if not _worth_another_server(error):

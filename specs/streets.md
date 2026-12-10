@@ -22,5 +22,6 @@ una dirección sin depender de otro servicio.
 | OSM-02 | Si no responde, se prueba con el siguiente. | `test_the_next_server_is_used_when_the_main_one_does_not_answer` |
 | OSM-03 | Si avisa de demasiadas consultas, se prueba con el siguiente. | `test_too_many_requests_also_moves_on_to_the_next_server` |
 | OSM-04 | Una respuesta incompleta no se acepta. | `test_a_response_cut_short_by_a_timeout_is_rejected` |
+| OSM-07 | Si un servidor manda una página de error en vez de los datos, aunque la dé por buena, se prueba con el siguiente; si ninguno responde, el error dice qué servidor fue. | `test_an_error_page_sent_as_a_good_answer_moves_on_to_the_next_server`, `test_an_error_page_from_every_server_names_the_server` |
 | OSM-05 | Si ninguno responde, el error es el del principal y dice también qué respondió cada uno de los otros. | `test_the_main_server_error_is_raised_when_none_answers`, `test_a_mirror_http_error_also_shows_in_the_message` |
 | OSM-06 | Un error en la consulta misma se informa enseguida, sin probar otros servidores. | `test_a_query_error_is_not_hidden_by_another_server` |

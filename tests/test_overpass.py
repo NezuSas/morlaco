@@ -9,6 +9,7 @@ GOOD = json.dumps({"elements": [{"type": "node", "id": 1}]}).encode()
 TRUNCATED = json.dumps(
     {"elements": [], "remark": "runtime error: Query timed out after 26 seconds."}
 ).encode()
+ERROR_PAGE = b"<!DOCTYPE html><html><body>Error</body></html>"
 
 
 def server(url):
@@ -43,6 +44,27 @@ def test_a_response_cut_short_by_a_timeout_is_rejected():
     # Overpass answers 200 with a "runtime error": accepting it would erase the streets.
     responses = iter([TRUNCATED, GOOD])
     assert overpass.run_query("x", lambda url: next(responses)) == GOOD
+
+
+@pytest.mark.parametrize("bad", [ERROR_PAGE, b"", GOOD[:-5]])
+def test_an_error_page_sent_as_a_good_answer_moves_on_to_the_next_server(bad):
+    # In December 2026 two mirrors answered 200 with an HTML error page.
+    responses = iter([urllib.error.URLError("red inalcanzable"), bad, GOOD])
+
+    def fake(url):
+        response = next(responses)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    assert overpass.run_query("x", fake) == GOOD
+
+
+def test_an_error_page_from_every_server_names_the_server():
+    with pytest.raises(overpass.UnusableResponse) as caught:
+        overpass.run_query("x", lambda url: ERROR_PAGE)
+    for address in overpass.SERVERS:
+        assert address in str(caught.value)
 
 
 def test_too_many_requests_also_moves_on_to_the_next_server():
