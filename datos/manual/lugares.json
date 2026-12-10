@@ -1,10 +1,10 @@
 {
   "metadata": {
     "titulo": "Lugares conocidos de Cuenca",
-    "nota": "Se mantiene a mano. Los lugares que más se buscan y que no son una esquina (terminal, mercados, hospitales, universidades, parques), para sugerirlos al escribir en la página sin preguntar a Nominatim, que no admite autocompletar. Las coordenadas son de OpenStreetMap; cada lugar lleva su elemento (osm) para revisarlo.",
+    "nota": "Se mantiene a mano. Los lugares que más se buscan y que no son una esquina (terminal, mercados, hospitales, colegios, oficinas públicas, parques), para sugerirlos al escribir en la página sin preguntar a Nominatim, que no admite autocompletar. Las coordenadas son de OpenStreetMap; cada lugar lleva su elemento (osm) para revisarlo.",
     "fuente": "https://www.openstreetmap.org",
     "licencia": "ODbL 1.0, © colaboradores de OpenStreetMap",
-    "revisado": "2026-11-20"
+    "revisado": "2026-12-10"
   },
   "lugares": [
     {
@@ -162,6 +162,312 @@
       "lat": -2.923024,
       "lon": -79.039205,
       "osm": "node/12641906203"
+    },
+    {
+      "nombre": "SOLCA, Instituto del Cáncer",
+      "lat": -2.913009,
+      "lon": -78.992287,
+      "osm": "way/61041853"
+    },
+    {
+      "nombre": "Municipio de Cuenca",
+      "lat": -2.898177,
+      "lon": -79.004584,
+      "osm": "way/567060344"
+    },
+    {
+      "nombre": "Prefectura del Azuay",
+      "lat": -2.89778,
+      "lon": -79.000319,
+      "osm": "way/553287519"
+    },
+    {
+      "nombre": "Gobernación del Azuay",
+      "lat": -2.896787,
+      "lon": -79.00402,
+      "osm": "way/552625880"
+    },
+    {
+      "nombre": "Registro Civil",
+      "lat": -2.889405,
+      "lon": -79.002221,
+      "osm": "way/1306662035"
+    },
+    {
+      "nombre": "Registro Civil El Batán",
+      "lat": -2.905041,
+      "lon": -79.027029,
+      "osm": "way/286996608"
+    },
+    {
+      "nombre": "Registro de la Propiedad",
+      "lat": -2.910229,
+      "lon": -79.019013,
+      "osm": "way/726170737"
+    },
+    {
+      "nombre": "Agencia Nacional de Tránsito (ANT)",
+      "lat": -2.904727,
+      "lon": -79.027902,
+      "osm": "node/9896243917"
+    },
+    {
+      "nombre": "EMOV Mayancela",
+      "lat": -2.860835,
+      "lon": -78.98661,
+      "osm": "way/378358075"
+    },
+    {
+      "nombre": "IESS, Seguridad Social",
+      "lat": -2.896637,
+      "lon": -79.001989,
+      "osm": "way/691488695"
+    },
+    {
+      "nombre": "Corte Provincial de Justicia",
+      "lat": -2.898343,
+      "lon": -79.003907,
+      "osm": "way/1081357982"
+    },
+    {
+      "nombre": "Coral Centro",
+      "lat": -2.916827,
+      "lon": -79.037829,
+      "osm": "way/107415173"
+    },
+    {
+      "nombre": "Coral Shopping El Batán",
+      "lat": -2.897131,
+      "lon": -79.021874,
+      "osm": "node/9217382117"
+    },
+    {
+      "nombre": "Centro Comercial El Vergel",
+      "lat": -2.907018,
+      "lon": -79.004155,
+      "osm": "way/53836024"
+    },
+    {
+      "nombre": "Centro Comercial Plaza de las Américas",
+      "lat": -2.8899,
+      "lon": -79.02415,
+      "osm": "way/54831536"
+    },
+    {
+      "nombre": "Centro Comercial Racar Plaza",
+      "lat": -2.866346,
+      "lon": -79.038575,
+      "osm": "way/728916672"
+    },
+    {
+      "nombre": "Supermaxi Las Américas",
+      "lat": -2.889667,
+      "lon": -79.024255,
+      "osm": "node/690205085"
+    },
+    {
+      "nombre": "Supermaxi Miraflores",
+      "lat": -2.887455,
+      "lon": -78.988152,
+      "osm": "node/1763785738"
+    },
+    {
+      "nombre": "Supermaxi El Vergel",
+      "lat": -2.907013,
+      "lon": -79.004083,
+      "osm": "node/2481836696"
+    },
+    {
+      "nombre": "Supermaxi Don Bosco",
+      "lat": -2.913651,
+      "lon": -79.028616,
+      "osm": "way/732606918"
+    },
+    {
+      "nombre": "Megamaxi (Wayra Plaza)",
+      "lat": -2.913176,
+      "lon": -78.989167,
+      "osm": "node/11601604095"
+    },
+    {
+      "nombre": "Gran Akí",
+      "lat": -2.898679,
+      "lon": -78.981259,
+      "osm": "way/109122245"
+    },
+    {
+      "nombre": "Universidad Católica de Cuenca",
+      "lat": -2.892527,
+      "lon": -79.001883,
+      "osm": "way/1097245362"
+    },
+    {
+      "nombre": "Universidad Técnica Particular de Loja (UTPL)",
+      "lat": -2.892251,
+      "lon": -79.019431,
+      "osm": "way/756783882"
+    },
+    {
+      "nombre": "Colegio Benigno Malo",
+      "lat": -2.903371,
+      "lon": -79.007522,
+      "osm": "way/287959107"
+    },
+    {
+      "nombre": "Colegio Manuela Garaicoa de Calderón",
+      "lat": -2.911622,
+      "lon": -78.985406,
+      "osm": "way/144175318"
+    },
+    {
+      "nombre": "Colegio Herlinda Toral",
+      "lat": -2.893803,
+      "lon": -78.985056,
+      "osm": "way/49588997"
+    },
+    {
+      "nombre": "Colegio Técnico Daniel Córdova Toral",
+      "lat": -2.913668,
+      "lon": -78.993636,
+      "osm": "way/61041852"
+    },
+    {
+      "nombre": "Colegio César Dávila Andrade",
+      "lat": -2.905612,
+      "lon": -78.988553,
+      "osm": "way/297832904"
+    },
+    {
+      "nombre": "Colegio Octavio Cordero Palacios",
+      "lat": -2.894921,
+      "lon": -79.005685,
+      "osm": "way/389946936"
+    },
+    {
+      "nombre": "Colegio Fray Vicente Solano",
+      "lat": -2.91167,
+      "lon": -79.025324,
+      "osm": "way/751430867"
+    },
+    {
+      "nombre": "Colegio Técnico Salesiano",
+      "lat": -2.916578,
+      "lon": -79.015524,
+      "osm": "way/240448153"
+    },
+    {
+      "nombre": "Colegio Borja",
+      "lat": -2.922682,
+      "lon": -79.049593,
+      "osm": "way/74354397"
+    },
+    {
+      "nombre": "Colegio La Asunción",
+      "lat": -2.925319,
+      "lon": -79.050815,
+      "osm": "node/8643609818"
+    },
+    {
+      "nombre": "Colegio Sagrados Corazones",
+      "lat": -2.894432,
+      "lon": -79.015237,
+      "osm": "way/256907286"
+    },
+    {
+      "nombre": "Colegio Hermano Miguel La Salle",
+      "lat": -2.910758,
+      "lon": -79.007167,
+      "osm": "way/48860949"
+    },
+    {
+      "nombre": "Colegio Rosa de Jesús Cordero (Catalinas)",
+      "lat": -2.860504,
+      "lon": -78.95927,
+      "osm": "way/691536155"
+    },
+    {
+      "nombre": "Colegio Alemán Stiehle",
+      "lat": -2.921286,
+      "lon": -78.943977,
+      "osm": "way/1504762198"
+    },
+    {
+      "nombre": "Coliseo Jefferson Pérez",
+      "lat": -2.894037,
+      "lon": -79.020423,
+      "osm": "way/98882448"
+    },
+    {
+      "nombre": "Parque La Libertad",
+      "lat": -2.886948,
+      "lon": -79.007322,
+      "osm": "way/550763355"
+    },
+    {
+      "nombre": "Parque Inclusivo",
+      "lat": -2.920849,
+      "lon": -79.030287,
+      "osm": "way/274985662"
+    },
+    {
+      "nombre": "Parque Miraflores",
+      "lat": -2.884259,
+      "lon": -78.993464,
+      "osm": "way/539256325"
+    },
+    {
+      "nombre": "Teatro Sucre",
+      "lat": -2.898591,
+      "lon": -79.00375,
+      "osm": "way/1081357981"
+    },
+    {
+      "nombre": "Teatro Carlos Cueva Tamariz",
+      "lat": -2.900831,
+      "lon": -79.008512,
+      "osm": "node/2564799750"
+    },
+    {
+      "nombre": "Casa de la Cultura",
+      "lat": -2.898686,
+      "lon": -79.003978,
+      "osm": "way/398524488"
+    },
+    {
+      "nombre": "Museo de Arte Moderno",
+      "lat": -2.896357,
+      "lon": -79.011436,
+      "osm": "way/48864708"
+    },
+    {
+      "nombre": "Biblioteca Municipal Daniel Córdova Toral",
+      "lat": -2.898187,
+      "lon": -79.004949,
+      "osm": "node/3893578929"
+    },
+    {
+      "nombre": "Zoológico Amaru",
+      "lat": -2.89658,
+      "lon": -78.954485,
+      "osm": "way/177336202"
+    },
+    {
+      "nombre": "Quinta Bolívar",
+      "lat": -2.915238,
+      "lon": -78.993307,
+      "osm": "way/629695747"
+    },
+    {
+      "nombre": "Cementerio Municipal",
+      "lat": -2.897311,
+      "lon": -78.991191,
+      "osm": "way/48553748"
+    },
+    {
+      "nombre": "Camposanto Santa Ana",
+      "lat": -2.906314,
+      "lon": -78.975415,
+      "osm": "way/65134261"
     }
   ]
 }
