@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-10T01:43:05+00:00",
+    "actualizado": "2026-12-10T04:17:39+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -15,7 +15,7 @@
   },
   "buses": {
     "ok": true,
-    "actualizado": "2026-12-10T01:40:50+00:00",
+    "actualizado": "2026-12-10T04:15:59+00:00",
     "archivos": [
       "buses/lineas.geojson",
       "buses/paradas.geojson",
@@ -43,7 +43,7 @@
   },
   "calles": {
     "ok": true,
-    "actualizado": "2026-12-10T01:41:50+00:00",
+    "actualizado": "2026-12-10T04:16:46+00:00",
     "archivos": [
       "calles/calles.geojson",
       "ciudad/barrios.json",
@@ -60,7 +60,7 @@
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-12-10T01:43:19+00:00",
+    "actualizado": "2026-12-10T04:17:50+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -74,7 +74,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-10T01:42:00+00:00",
+    "actualizado": "2026-12-10T04:17:06+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -86,7 +86,7 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-12-10T01:43:23+00:00",
+    "actualizado": "2026-12-10T04:17:51+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
@@ -96,7 +96,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-12-10T01:35:01+00:00",
+    "actualizado": "2026-12-10T04:10:24+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -110,8 +110,8 @@
     }
   },
   "movilidad": {
-    "ok": false,
-    "actualizado": "2026-12-07T22:15:31+00:00",
+    "ok": true,
+    "actualizado": "2026-12-10T04:17:01+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
       "movilidad/carga.geojson",
@@ -121,13 +121,11 @@
       "bicicletas": 21,
       "carga": 12,
       "ciclovias": 174
-    },
-    "ultimo_intento": "2026-12-10T01:43:23+00:00",
-    "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    }
   },
   "parroquiales": {
     "ok": true,
-    "actualizado": "2026-12-10T01:41:09+00:00",
+    "actualizado": "2026-12-10T04:16:32+00:00",
     "archivos": [
       "buses/parroquiales.json"
     ],
@@ -139,7 +137,7 @@
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-10T01:34:38+00:00",
+    "actualizado": "2026-12-10T04:10:05+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -168,7 +166,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-10T01:42:34+00:00",
+    "actualizado": "2026-12-10T04:17:32+00:00",
     "archivos": [
       "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"
@@ -180,7 +178,7 @@
   },
   "turnos": {
     "ok": true,
-    "actualizado": "2026-12-10T01:41:10+00:00",
+    "actualizado": "2026-12-10T04:16:33+00:00",
     "archivos": [
       "buses/turnos.json"
     ],
