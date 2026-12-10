@@ -15,7 +15,7 @@
   },
   "buses": {
     "ok": true,
-    "actualizado": "2026-12-07T22:13:57+00:00",
+    "actualizado": "2026-12-10T00:23:29+00:00",
     "archivos": [
       "buses/lineas.geojson",
       "buses/paradas.geojson",
@@ -28,15 +28,16 @@
       "rutas": 76,
       "lineas": 38,
       "lineas_con_recorrido": 37,
-      "paradas": 382,
+      "paradas": 1540,
       "paradas_descartadas": 1,
+      "paradas_ide": 1158,
       "gtfs": {
         "rutas": 38,
         "viajes": 220,
-        "paradas": 420,
-        "paradas_registradas": 331,
+        "paradas": 1071,
+        "paradas_registradas": 982,
         "sin_trazado": [],
-        "version": "03e9658dfe36"
+        "version": "fb1f049e59db"
       }
     }
   },

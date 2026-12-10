@@ -9,9 +9,34 @@
     "licencia": "Creative Commons Non-Commercial (Cualquiera)",
     "nota": "Trazado publicado por el municipio en septiembre de 2022; algunas líneas han cambiado desde entonces. Las líneas 4 y 27 se toman de la IDE del Municipio, que coincide con el recorrido de 2026. Simplificado con 4 m de tolerancia.",
     "ide": "https://ide.cuenca.gob.ec/geoserver/ows?service=WFS&request=GetCapabilities",
-    "ide_sin_respuesta": [
-      "4",
-      "27"
+    "trazados_pendientes": [
+      {
+        "lineas": [
+          "100"
+        ],
+        "que": "El trazado sí se dibuja (shapefile de 2022). Falta la lista de calles: el CSV de recorridos de abril de 2026 del portal Cuenca en Datos no trae la línea 100.",
+        "falta": "El recorrido de la línea 100 en el portal Cuenca en Datos."
+      },
+      {
+        "lineas": [
+          "18"
+        ],
+        "que": "El alargue a Yunga está en el shapefile, pero queda a más de 3 km de la línea y no se sabe por qué calles se une; no se dibuja.",
+        "falta": "El recorrido oficial del alargue a Yunga (EMOV o Dirección de Movilidad)."
+      },
+      {
+        "lineas": [
+          "1",
+          "5",
+          "10",
+          "13",
+          "14",
+          "23",
+          "26"
+        ],
+        "que": "Las ampliaciones desde agosto y septiembre de 2026 (Llacao, Altiplano, Bibín y Checa, Racar, hospital de El Valle, Cabullán, Tixán y Santa Rosa) solo se describen en prensa; ni el portal ni la IDE tienen su geometría. Se avisan en texto (datos/manual/transporte.json).",
+        "falta": "El trazado actualizado (shapefile, GeoJSON o GTFS) de la EMOV o de la Dirección de Movilidad."
+      }
     ],
     "alargues_unidos_por_calles": [
       "8 ida Dolorosa (2060 m)",
