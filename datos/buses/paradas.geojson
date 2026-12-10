@@ -8,11 +8,12 @@
     "archivo": "GADCuenca_ParadasTransporte_2025Abril.csv",
     "licencia": "Creative Commons Non-Commercial (Cualquiera)",
     "descartadas": 1,
+    "ide_sin_respuesta": true,
     "ide": {
       "capa": "dahp_movilidad:paradas_bus_total",
       "pagina": "https://ide.cuenca.gob.ec/geoserver/ows?service=WFS&request=GetCapabilities",
       "sumadas": 1158,
-      "repetidas": 145,
+      "repetidas": 0,
       "nota": "Paradas de la IDE del Municipio sin una del portal a menos de 30 m. La IDE no dice qué líneas paran en cada una."
     }
   },
