@@ -7,31 +7,29 @@
     <meta name="description" content="Un cartel con código QR para la puerta de su edificio, su tienda o su barrio: invita a usar la app Cuenca Hoy y, si quiere, trae el horario de la basura de su zona." />
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#fcf0f2" />
-    <link rel="icon" href="portada/icono.svg" type="image/svg+xml" />
-    <link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
     <style>
       @font-face {
         font-family: "Atkinson Hyperlegible Next";
         font-weight: 200 800;
         font-display: swap;
-        src: url("fuentes/atkinson.woff2") format("woff2");
+        src: url("fonts/atkinson.woff2") format("woff2");
       }
 
-      /* Los colores de la app Cuenca Hoy. La cabecera va en rosado claro y no en rojo lleno, para
-         que el cartel no gaste tanta tinta al imprimirse. */
+      /* The colors of the Cuenca Hoy app. The header is light pink rather than solid red, so the
+         poster does not waste ink when printed. */
       :root {
-        --rojo: #c8102e;
-        --oro: #f2a900;
-        --rosa: #fcf0f2;
-        --fondo: #f5f6f8;
-        --tinta: #14161a;
-        --tinta2: #33373d;
-        --tinta3: #484d55;
-        --borde: #e5e7eb;
-        --carbon: #1e2229;
-        --cupula: #9cc3e6;
-        --celeste: #8cc8e8;
-        --letra: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+        --red: #c8102e;
+        --gold: #f2a900;
+        --pink: #fcf0f2;
+        --background: #f5f6f8;
+        --ink: #14161a;
+        --ink-2: #33373d;
+        --ink-3: #484d55;
+        --charcoal: #1e2229;
+        --dome: #9cc3e6;
+        --font: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
       }
 
       * {
@@ -40,16 +38,16 @@
       }
 
       body {
-        background: var(--fondo);
-        color: var(--tinta);
-        font: 500 1.0625rem/1.5 var(--letra);
+        background: var(--background);
+        color: var(--ink);
+        font: 500 1.0625rem/1.5 var(--font);
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
 
-      /* ---------- Controles (solo en pantalla) ---------- */
+      /* ---------- Controls (on screen only) ---------- */
 
-      .controles {
+      .controls {
         max-width: 210mm;
         margin: 0 auto;
         padding: 1.25rem 16px 1rem;
@@ -57,8 +55,8 @@
         gap: 0.75rem;
       }
 
-      .controles a {
-        color: var(--rojo);
+      .controls a {
+        color: var(--red);
         font-weight: 700;
         min-height: 44px;
         display: inline-flex;
@@ -66,52 +64,52 @@
         justify-self: start;
       }
 
-      .controles p {
-        color: var(--tinta2);
+      .controls p {
+        color: var(--ink-2);
       }
 
-      .controles-fila {
+      .controls-row {
         display: flex;
         flex-wrap: wrap;
         align-items: end;
         gap: 0.75rem;
       }
 
-      .controles label {
+      .controls label {
         display: grid;
         gap: 0.2rem;
         font-weight: 700;
       }
 
-      .controles select,
-      .controles button {
+      .controls select,
+      .controls button {
         font: inherit;
         min-height: 2.75rem;
         padding: 0.35rem 0.9rem;
         border-radius: 12px;
-        border: 1.5px solid var(--rojo);
+        border: 1.5px solid var(--red);
         background: #fff;
-        color: var(--rojo);
+        color: var(--red);
       }
 
-      .controles button {
+      .controls button {
         font-weight: 700;
         cursor: pointer;
       }
 
-      .controles button.principal {
-        background: var(--rojo);
+      .controls button.primary {
+        background: var(--red);
         color: #fff;
       }
 
-      .controles :focus-visible {
-        outline: 3px solid var(--oro);
+      .controls :focus-visible {
+        outline: 3px solid var(--gold);
         outline-offset: 2px;
       }
 
-      /* ---------- La hoja ---------- */
+      /* ---------- The sheet ---------- */
 
-      .hoja {
+      .sheet {
         width: 210mm;
         height: 297mm;
         margin: 0 auto 2rem;
@@ -122,28 +120,28 @@
         overflow: hidden;
       }
 
-      .cabecera {
+      .poster-header {
         padding: 12mm 18mm 0;
-        background: var(--rosa);
+        background: var(--pink);
       }
 
-      .marca {
+      .brand {
         display: flex;
         align-items: center;
         gap: 4mm;
-        font: 800 9mm/1 var(--letra);
+        font: 800 9mm/1 var(--font);
       }
 
-      .isotipo {
+      .logo-mark {
         width: 13mm;
         height: 13mm;
       }
 
-      .isotipo rect {
-        fill: var(--rojo);
+      .logo-mark rect {
+        fill: var(--red);
       }
 
-      .isotipo path {
+      .logo-mark path {
         fill: none;
         stroke: #fff;
         stroke-width: 2;
@@ -151,15 +149,15 @@
         stroke-linejoin: round;
       }
 
-      .pregunta {
+      .headline {
         margin-top: 7mm;
-        font: 800 19mm/0.98 var(--letra);
+        font: 800 19mm/0.98 var(--font);
         letter-spacing: -0.035em;
         text-wrap: balance;
       }
 
-      /* El Puente Roto, las cúpulas de la Catedral y el Tomebamba, como en la app. */
-      .horizonte {
+      /* The Puente Roto, the Cathedral domes and the Tomebamba river, as in the app. */
+      .skyline {
         display: block;
         width: calc(100% + 36mm);
         height: 36mm;
@@ -170,40 +168,40 @@
         stroke-linejoin: round;
       }
 
-      .horizonte * {
+      .skyline * {
         vector-effect: non-scaling-stroke;
       }
 
-      .horizonte .rojo,
-      .horizonte .rojo path {
-        stroke: var(--rojo);
+      .skyline .red,
+      .skyline .red path {
+        stroke: var(--red);
       }
 
-      .horizonte .oro {
-        stroke: var(--oro);
+      .skyline .gold {
+        stroke: var(--gold);
       }
 
-      .horizonte .carbon {
-        stroke: var(--carbon);
+      .skyline .charcoal {
+        stroke: var(--charcoal);
       }
 
-      .horizonte .pared {
+      .skyline .wall {
         fill: #fff;
-        stroke: var(--carbon);
+        stroke: var(--charcoal);
       }
 
-      .horizonte .cupula {
-        fill: var(--cupula);
-        stroke: var(--carbon);
+      .skyline .dome {
+        fill: var(--dome);
+        stroke: var(--charcoal);
       }
 
-      /* El sol no cabe en la franja recortada; en el cartel se queda solo la ciudad. */
-      .horizonte .luna,
-      .horizonte .sol {
+      /* The sun does not fit in the cropped strip; the poster keeps only the city. */
+      .skyline .moon,
+      .skyline .sun {
         display: none;
       }
 
-      .centro {
+      .poster-body {
         display: grid;
         justify-items: center;
         align-content: start;
@@ -211,49 +209,49 @@
         padding: 8mm 18mm 0;
       }
 
-      /* El código, en una tarjeta blanca con borde rojo, como las tarjetas de la app. */
-      .tarjeta-qr {
+      /* The code, on a white card with a red border, like the cards of the app. */
+      .qr-card {
         display: grid;
         grid-template-columns: 62mm 1fr;
         align-items: center;
         gap: 9mm;
         width: 100%;
         padding: 7mm 9mm 7mm 7mm;
-        border: 0.8mm solid var(--rojo);
+        border: 0.8mm solid var(--red);
         border-radius: 7mm;
         background: #fff;
       }
 
-      .tarjeta-qr svg {
+      .qr-card svg {
         width: 62mm;
         height: 62mm;
         display: block;
       }
 
-      .escanea {
-        font: 800 9mm/1.05 var(--letra);
+      .scan {
+        font: 800 9mm/1.05 var(--font);
         letter-spacing: -0.02em;
-        color: var(--tinta);
+        color: var(--ink);
         text-wrap: balance;
       }
 
-      .escanea small {
+      .scan small {
         display: block;
         margin-top: 4mm;
-        font: 500 5mm/1.3 var(--letra);
+        font: 500 5mm/1.3 var(--font);
         letter-spacing: 0;
-        color: var(--tinta2);
+        color: var(--ink-2);
       }
 
-      .que-hay {
+      .whats-inside {
         width: 100%;
         font-size: 5.6mm;
         line-height: 1.35;
-        color: var(--tinta2);
+        color: var(--ink-2);
         text-wrap: pretty;
       }
 
-      .zona {
+      .zone {
         width: 100%;
         display: grid;
         grid-template-columns: auto 1fr;
@@ -261,67 +259,67 @@
         align-items: center;
         padding: 5mm 6mm;
         border-radius: 5mm;
-        background: var(--fondo);
+        background: var(--background);
         font-size: 5.2mm;
         line-height: 1.3;
-        color: var(--tinta2);
+        color: var(--ink-2);
       }
 
-      .zona[hidden] {
+      .zone[hidden] {
         display: none;
       }
 
-      .bolsas {
+      .bags {
         display: flex;
         gap: 1mm;
         grid-row: span 2;
       }
 
-      .bolsas svg {
+      .bags svg {
         width: 12mm;
         height: 12mm;
-        stroke: var(--tinta);
+        stroke: var(--ink);
         stroke-width: 1.6;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
 
-      .zona strong {
-        font: 800 7mm/1.1 var(--letra);
-        color: var(--tinta);
+      .zone strong {
+        font: 800 7mm/1.1 var(--font);
+        color: var(--ink);
       }
 
-      .otro-idioma {
+      .other-language {
         width: 100%;
-        font: 700 5.2mm/1.3 var(--letra);
-        color: var(--rojo);
+        font: 700 5.2mm/1.3 var(--font);
+        color: var(--red);
       }
 
-      .pie {
+      .footer {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
         gap: 8mm;
         padding: 7mm 18mm 10mm;
         font-size: 4mm;
-        color: var(--tinta3);
+        color: var(--ink-3);
       }
 
-      .pie b {
+      .footer b {
         font-size: 5mm;
-        color: var(--tinta);
+        color: var(--ink);
         white-space: nowrap;
       }
 
-      /* En el teléfono, la hoja se ve entera y a escala. */
+      /* On phones, the sheet is shown whole and to scale. */
       @media screen and (max-width: 820px) {
-        .marco {
+        .frame {
           width: 100%;
           overflow: hidden;
         }
 
-        .hoja {
-          zoom: var(--escala, 0.45);
+        .sheet {
+          zoom: var(--scale, 0.45);
         }
       }
 
@@ -335,11 +333,11 @@
           background: #fff;
         }
 
-        .controles {
+        .controls {
           display: none;
         }
 
-        .hoja {
+        .sheet {
           margin: 0;
           box-shadow: none;
           zoom: 1;
@@ -348,69 +346,72 @@
     </style>
   </head>
   <body>
-    <div class="controles">
-      <a href="./" data-t="cartelVolver">Volver a la página</a>
-      <p data-t="cartelAyuda">Para la puerta de su edificio, su tienda o la casa comunal. Si elige su zona, el cartel dice también a qué hora pasa el camión de la basura.</p>
-      <div class="controles-fila">
+    <div class="controls">
+      <a href="./" data-t="posterBack">Volver a la página</a>
+      <p data-t="posterHelp">Para la puerta de su edificio, su tienda o la casa comunal. Si elige su zona, el cartel dice también a qué hora pasa el camión de la basura.</p>
+      <div class="controls-row">
         <label>
-          <span data-t="cartelZonaEtiqueta">Horario de la basura</span>
-          <select id="zona">
-            <option value="" data-t="cartelSinZona">Sin horario</option>
+          <span data-t="posterZoneLabel">Horario de la basura</span>
+          <select id="zone">
+            <option value="" data-t="posterNoZone">Sin horario</option>
           </select>
         </label>
-        <button type="button" id="idioma" lang="en">English</button>
-        <button type="button" id="imprimir" class="principal" data-t="cartelImprimir">Imprimir</button>
+        <button type="button" id="language" lang="en" data-t="switchLanguage" data-t-aria-label="switchLanguageLabel">English</button>
+        <button type="button" id="print" class="primary" data-t="posterPrint">Imprimir</button>
       </div>
     </div>
 
-    <div class="marco">
-      <article class="hoja" aria-label="Cartel">
-        <header class="cabecera">
-          <div class="marca">
-            <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <div class="frame">
+      <article class="sheet" aria-label="Cartel">
+        <header class="poster-header">
+          <div class="brand">
+            <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <rect width="24" height="24" rx="6" />
               <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
             </svg>
             <span>Cuenca Hoy</span>
           </div>
-          <h1 class="pregunta" data-t="cartelPregunta">Lo que pasa hoy en su calle</h1>
-          <svg class="horizonte" viewBox="300 64 700 136" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="rio"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><g class="sol"><circle class="oro" cx="580" cy="46" r="12"/><path class="oro" d="M598 46L603 46"/><path class="oro" d="M592.7 58.7L596.3 62.3"/><path class="oro" d="M580 64L580 69"/><path class="oro" d="M567.3 58.7L563.7 62.3"/><path class="oro" d="M562 46L557 46"/><path class="oro" d="M567.3 33.3L563.7 29.7"/><path class="oro" d="M580 28L580 23"/><path class="oro" d="M592.7 33.3L596.3 29.7"/></g><path class="oro luna" d="M574 32a15 15 0 1 0 10 26a12 12 0 1 1-10-26z"/><rect class="pared" x="727" y="137.4" width="30" height="12.6"/><path class="carbon" d="M734.5 140.6V146.8"/><path class="carbon" d="M742 140.6V146.8"/><path class="carbon" d="M749.5 140.6V146.8"/><path class="cupula" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="carbon" d="M742 137.4V122.4"/><rect class="pared" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M742 116.7V110.4M740 112.5H744"/><rect class="pared" x="801" y="137.4" width="30" height="12.6"/><path class="carbon" d="M808.5 140.6V146.8"/><path class="carbon" d="M816 140.6V146.8"/><path class="carbon" d="M823.5 140.6V146.8"/><path class="cupula" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="carbon" d="M816 137.4V122.4"/><rect class="pared" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M816 116.7V110.4M814 112.5H818"/><rect class="pared" x="754" y="129" width="50" height="21"/><path class="carbon" d="M766.5 134.2V144.8"/><path class="carbon" d="M779 134.2V144.8"/><path class="carbon" d="M791.5 134.2V144.8"/><path class="cupula" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="carbon" d="M779 129V104"/><rect class="pared" x="774.5" y="94.5" width="9" height="9.5"/><path class="oro" d="M779 94.5V84M775.8 87.5H782.2"/><path class="carbon" d="M716 150H842"/><g class="rojo" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="rojo" d="M0 150H1200"/><g clip-path="url(#rio)"><path class="rojo ola ola-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="oro ola ola-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
+          <h1 class="headline" data-t="posterHeadline">Lo que pasa hoy en su calle</h1>
+          <svg class="skyline" viewBox="300 64 700 136" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="river"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><g class="sun"><circle class="gold" cx="580" cy="46" r="12"/><path class="gold" d="M598 46L603 46"/><path class="gold" d="M592.7 58.7L596.3 62.3"/><path class="gold" d="M580 64L580 69"/><path class="gold" d="M567.3 58.7L563.7 62.3"/><path class="gold" d="M562 46L557 46"/><path class="gold" d="M567.3 33.3L563.7 29.7"/><path class="gold" d="M580 28L580 23"/><path class="gold" d="M592.7 33.3L596.3 29.7"/></g><path class="gold moon" d="M574 32a15 15 0 1 0 10 26a12 12 0 1 1-10-26z"/><rect class="wall" x="727" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M734.5 140.6V146.8"/><path class="charcoal" d="M742 140.6V146.8"/><path class="charcoal" d="M749.5 140.6V146.8"/><path class="dome" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="charcoal" d="M742 137.4V122.4"/><rect class="wall" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M742 116.7V110.4M740 112.5H744"/><rect class="wall" x="801" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M808.5 140.6V146.8"/><path class="charcoal" d="M816 140.6V146.8"/><path class="charcoal" d="M823.5 140.6V146.8"/><path class="dome" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="charcoal" d="M816 137.4V122.4"/><rect class="wall" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M816 116.7V110.4M814 112.5H818"/><rect class="wall" x="754" y="129" width="50" height="21"/><path class="charcoal" d="M766.5 134.2V144.8"/><path class="charcoal" d="M779 134.2V144.8"/><path class="charcoal" d="M791.5 134.2V144.8"/><path class="dome" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="charcoal" d="M779 129V104"/><rect class="wall" x="774.5" y="94.5" width="9" height="9.5"/><path class="gold" d="M779 94.5V84M775.8 87.5H782.2"/><path class="charcoal" d="M716 150H842"/><g class="red" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="red" d="M0 150H1200"/><g clip-path="url(#river)"><path class="red wave wave-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="gold wave wave-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
         </header>
 
-        <div class="centro">
-          <div class="tarjeta-qr">
-            <!-- Código QR hacia https://nezusas.github.io/morlaco/web/ (versión 3, corrección M). -->
+        <div class="poster-body">
+          <div class="qr-card">
+            <!-- QR code to https://nezusas.github.io/morlaco/web/ (version 3, M correction). -->
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="https://nezusas.github.io/morlaco/web/">
               <rect width="37" height="37" fill="#ffffff" />
               <path fill="#14161a" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM24 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM16 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM28 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM9 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM29 15h1v1h-1zM31 15h1v1h-1zM4 16h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM27 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM7 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM19 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM25 18h1v1h-1zM29 18h1v1h-1zM30 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM21 20h1v1h-1zM24 20h1v1h-1zM27 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM4 21h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM21 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM24 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h1v1h-1zM9 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM16 23h1v1h-1zM17 23h1v1h-1zM26 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM10 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM21 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM32 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM13 26h1v1h-1zM16 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM30 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM31 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM24 29h1v1h-1zM25 29h1v1h-1zM29 29h1v1h-1zM30 29h1v1h-1zM31 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM19 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM26 30h1v1h-1zM27 30h1v1h-1zM28 30h1v1h-1zM29 30h1v1h-1zM30 30h1v1h-1zM31 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM19 31h1v1h-1zM20 31h1v1h-1zM22 31h1v1h-1zM24 31h1v1h-1zM26 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM13 32h1v1h-1zM16 32h1v1h-1zM21 32h1v1h-1zM23 32h1v1h-1zM25 32h1v1h-1zM26 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1z" />
             </svg>
-            <p class="escanea">
-              <span data-t="cartelEscanea">Escanee el código con la cámara del teléfono</span>
-              <small data-t="cartelEsquina">y conozca la app Cuenca Hoy, muy pronto en Google Play. Es gratis y no pide cuenta.</small>
+            <p class="scan">
+              <span data-t="posterScan">Escanee el código con la cámara del teléfono</span>
+              <small data-t="posterScanDetail">y conozca la app Cuenca Hoy, muy pronto en Google Play. Es gratis y no pide cuenta.</small>
             </p>
           </div>
 
-          <p class="que-hay" data-t="cartelQueHay">A qué hora pasa el camión de la basura, qué bus le sirve, los cortes de agua y luz y las farmacias de turno de Cuenca, en su teléfono.</p>
+          <p class="whats-inside" data-t="posterWhatsInside">A qué hora pasa el camión de la basura, qué bus le sirve, los cortes de agua y luz y las farmacias de turno de Cuenca, en su teléfono.</p>
 
-          <div class="zona" id="zona-cartel" hidden>
-            <span class="bolsas" aria-hidden="true">
+          <div class="zone" id="poster-zone" hidden>
+            <span class="bags" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path fill="#24272c" d="M9.6 6.8h4.8c2.9 1.9 4.8 5.4 4.8 9 0 3-2.1 5.4-5 5.4h-4.4c-2.9 0-5-2.4-5-5.4 0-3.6 1.9-7.1 4.8-9z" /><path fill="none" d="M9.2 2.8 12 5.6l2.8-2.8M10 6.3h4" /></svg>
               <svg viewBox="0 0 24 24"><path fill="#8cc8e8" d="M9.6 6.8h4.8c2.9 1.9 4.8 5.4 4.8 9 0 3-2.1 5.4-5 5.4h-4.4c-2.9 0-5-2.4-5-5.4 0-3.6 1.9-7.1 4.8-9z" /><path fill="none" d="M9.2 2.8 12 5.6l2.8-2.8M10 6.3h4" /></svg>
             </span>
-            <strong id="zona-titulo"></strong>
-            <span id="zona-texto"></span>
+            <strong id="zone-title"></strong>
+            <span id="zone-text"></span>
           </div>
 
-          <p class="otro-idioma" id="otro-idioma" lang="en">Also in English: what’s happening on your street today in Cuenca.</p>
+          <p class="other-language" id="other-language" lang="en">Also in English: what’s happening on your street today in Cuenca.</p>
         </div>
 
-        <footer class="pie">
-          <span data-t="cartelPie">Usa datos públicos de Cuenca y no es un servicio oficial. Hecho en Cuenca por Nezu S.A.S.</span>
+        <footer class="footer">
+          <span data-t="posterFooter">Usa datos públicos de Cuenca y no es un servicio oficial. Hecho en Cuenca por Nezu S.A.S.</span>
           <b>nezusas.github.io/morlaco/web</b>
         </footer>
       </article>
     </div>
 
-    <script type="module" src="cartel.js"></script>
+    <script type="module">
+      import { PosterPage } from "./js/poster-page.js";
+      PosterPage.start();
+    </script>
   </body>
 </html>

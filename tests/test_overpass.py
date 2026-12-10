@@ -3,98 +3,98 @@ import urllib.error
 
 import pytest
 
-from morlaco.fuentes import overpass
+from morlaco.sources import overpass
 
-BUENA = json.dumps({"elements": [{"type": "node", "id": 1}]}).encode()
-CORTADA = json.dumps(
+GOOD = json.dumps({"elements": [{"type": "node", "id": 1}]}).encode()
+TRUNCATED = json.dumps(
     {"elements": [], "remark": "runtime error: Query timed out after 26 seconds."}
 ).encode()
 
 
-def servidor(url):
-    return next(s for s in overpass.SERVIDORES if url.startswith(s))
+def server(url):
+    return next(s for s in overpass.SERVERS if url.startswith(s))
 
 
-def test_si_el_principal_responde_no_se_prueban_los_espejos():
-    pedidas = []
+def test_mirrors_are_not_tried_when_the_main_server_answers():
+    requested = []
 
-    def falso(url):
-        pedidas.append(servidor(url))
-        return BUENA
+    def fake(url):
+        requested.append(server(url))
+        return GOOD
 
-    assert overpass.consultar("[out:json];node(1);out;", falso) == BUENA
-    assert pedidas == [overpass.SERVIDORES[0]]
+    assert overpass.run_query("[out:json];node(1);out;", fake) == GOOD
+    assert requested == [overpass.SERVERS[0]]
 
 
-def test_si_el_principal_no_responde_se_usa_el_siguiente():
-    pedidas = []
+def test_the_next_server_is_used_when_the_main_one_does_not_answer():
+    requested = []
 
-    def falso(url):
-        pedidas.append(servidor(url))
-        if len(pedidas) == 1:
+    def fake(url):
+        requested.append(server(url))
+        if len(requested) == 1:
             raise urllib.error.URLError(OSError(101, "Network is unreachable"))
-        return BUENA
+        return GOOD
 
-    assert overpass.consultar("x", falso) == BUENA
-    assert pedidas == list(overpass.SERVIDORES[:2])
-
-
-def test_una_respuesta_cortada_por_tiempo_no_vale():
-    # Overpass responde 200 con un "runtime error": tomarla borraría las calles.
-    respuestas = iter([CORTADA, BUENA])
-    assert overpass.consultar("x", lambda url: next(respuestas)) == BUENA
+    assert overpass.run_query("x", fake) == GOOD
+    assert requested == list(overpass.SERVERS[:2])
 
 
-def test_demasiadas_consultas_tambien_pasa_al_siguiente():
-    respuestas = iter([urllib.error.HTTPError("u", 429, "Too Many Requests", None, None), BUENA])
-
-    def falso(url):
-        r = next(respuestas)
-        if isinstance(r, Exception):
-            raise r
-        return r
-
-    assert overpass.consultar("x", falso) == BUENA
+def test_a_response_cut_short_by_a_timeout_is_rejected():
+    # Overpass answers 200 with a "runtime error": accepting it would erase the streets.
+    responses = iter([TRUNCATED, GOOD])
+    assert overpass.run_query("x", lambda url: next(responses)) == GOOD
 
 
-def test_si_ninguno_responde_se_lanza_el_error_del_principal():
-    errores = [urllib.error.URLError(f"falla {i}") for i in range(len(overpass.SERVIDORES))]
-    llamadas = iter(errores)
+def test_too_many_requests_also_moves_on_to_the_next_server():
+    responses = iter([urllib.error.HTTPError("u", 429, "Too Many Requests", None, None), GOOD])
 
-    def falso(url):
-        raise next(llamadas)
+    def fake(url):
+        response = next(responses)
+        if isinstance(response, Exception):
+            raise response
+        return response
 
-    with pytest.raises(urllib.error.URLError) as atrapado:
-        overpass.consultar("x", falso)
-    # Del mismo tipo que el del principal, que va primero, y con lo que dijo cada espejo.
-    assert atrapado.value.__cause__ is errores[0]
-    mensaje = str(atrapado.value)
-    assert mensaje.index("falla 0") < mensaje.index("espejos")
-    for i in range(1, len(overpass.SERVIDORES)):
-        assert f"falla {i}" in mensaje
+    assert overpass.run_query("x", fake) == GOOD
 
 
-def test_un_espejo_con_http_error_tambien_sale_en_el_mensaje():
-    espejo = urllib.error.HTTPError("u", 504, "Gateway Time-out", None, None)
-    llamadas = iter([urllib.error.URLError("red inalcanzable")] + [espejo] * 3)
+def test_the_main_server_error_is_raised_when_none_answers():
+    errors = [urllib.error.URLError(f"falla {i}") for i in range(len(overpass.SERVERS))]
+    calls = iter(errors)
 
-    def falso(url):
-        raise next(llamadas)
+    def fake(url):
+        raise next(calls)
 
-    with pytest.raises(urllib.error.URLError) as atrapado:
-        overpass.consultar("x", falso)
-    assert "red inalcanzable" in str(atrapado.value)
-    assert "HTTP 504 Gateway Time-out" in str(atrapado.value)
+    with pytest.raises(urllib.error.URLError) as caught:
+        overpass.run_query("x", fake)
+    # Same type as the main server's, which goes first, plus what each mirror said.
+    assert caught.value.__cause__ is errors[0]
+    message = str(caught.value)
+    assert message.index("falla 0") < message.index("espejos")
+    for i in range(1, len(overpass.SERVERS)):
+        assert f"falla {i}" in message
 
 
-def test_un_error_de_la_consulta_no_se_disimula_con_otro_servidor():
-    # Un 400 es culpa de la consulta: todos los servidores dirían lo mismo.
-    pedidas = []
+def test_a_mirror_http_error_also_shows_in_the_message():
+    mirror = urllib.error.HTTPError("u", 504, "Gateway Time-out", None, None)
+    calls = iter([urllib.error.URLError("red inalcanzable")] + [mirror] * 3)
 
-    def falso(url):
-        pedidas.append(url)
+    def fake(url):
+        raise next(calls)
+
+    with pytest.raises(urllib.error.URLError) as caught:
+        overpass.run_query("x", fake)
+    assert "red inalcanzable" in str(caught.value)
+    assert "HTTP 504 Gateway Time-out" in str(caught.value)
+
+
+def test_a_query_error_is_not_hidden_by_another_server():
+    # A 400 is the query's fault: every server would say the same.
+    requested = []
+
+    def fake(url):
+        requested.append(url)
         raise urllib.error.HTTPError(url, 400, "Bad Request", None, None)
 
     with pytest.raises(urllib.error.HTTPError):
-        overpass.consultar("x", falso)
-    assert len(pedidas) == 1
+        overpass.run_query("x", fake)
+    assert len(requested) == 1

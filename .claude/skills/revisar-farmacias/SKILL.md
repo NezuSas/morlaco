@@ -26,7 +26,7 @@ persona.
    `git worktree add -b datos/farmacias-AAAA-MM-DD ../morlaco-farmacias origin/main`
    y entra en esa carpeta.
 
-2. **Lista lo pendiente:** `python .claude/skills/revisar-farmacias/cambios.py datos`.
+2. **Lista lo pendiente:** `python .claude/skills/revisar-farmacias/pharmacy_changes.py datos`.
    La primera línea trae `revisado` y `detenidas`; cada línea siguiente es una farmacia con
    su tipo (`nuevas`, `quitadas`, `cambiadas`), el enlace a su historial y las etiquetas que
    cambiaron en su última versión. Si no sale ninguna farmacia y no hay `detenidas` sin

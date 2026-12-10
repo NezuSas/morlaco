@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="web/portada/icono.svg" alt="" width="72" height="72"><br>
+  <img src="web/images/icon.svg" alt="" width="72" height="72"><br>
   Morlaco
 </h1>
 
@@ -14,10 +14,10 @@
 
 <table>
   <tr>
-    <td width="25%"><img src="web/portada/dia-hoy.webp" alt="La pantalla Hoy de Cuenca Hoy: cuándo pasa el camión de la basura, su parada de bus con las líneas que pasan y la farmacia de turno más cercana"></td>
-    <td width="25%"><img src="web/portada/dia-basura.webp" alt="La semana de la basura: qué días pasa el camión y qué bolsa sacar cada día"></td>
-    <td width="25%"><img src="web/portada/dia-buses.webp" alt="Las líneas de bus cerca de su parada, con cada cuánto pasan y su primer y último bus"></td>
-    <td width="25%"><img src="web/portada/noche-avisos.webp" alt="Los avisos de la semana en modo oscuro: cortes, feriados y cierres de vías"></td>
+    <td width="25%"><img src="web/images/day-today.webp" alt="La pantalla Hoy de Cuenca Hoy: cuándo pasa el camión de la basura, su parada de bus con las líneas que pasan y la farmacia de turno más cercana"></td>
+    <td width="25%"><img src="web/images/day-garbage.webp" alt="La semana de la basura: qué días pasa el camión y qué bolsa sacar cada día"></td>
+    <td width="25%"><img src="web/images/day-buses.webp" alt="Las líneas de bus cerca de su parada, con cada cuánto pasan y su primer y último bus"></td>
+    <td width="25%"><img src="web/images/night-notices.webp" alt="Los avisos de la semana en modo oscuro: cortes, feriados y cierres de vías"></td>
   </tr>
 </table>
 
@@ -99,7 +99,7 @@ oficial de cada línea.
   los cortes de agua y los feriados (los `.ics` de `datos/`).
 
 Hasta diciembre de 2026 la web era un mapa con la respuesta para cada calle. Ese trabajo pasó a la app y la
-web quedó como portada; a quien tenía guardada la web vieja, su copia se borra sola.
+web quedó como portada.
 
 ## Privacidad
 
@@ -133,7 +133,7 @@ Todo sale de **fuentes oficiales y públicas** y, cuando una institución solo l
 | Calles, ciclovías, BiciPública | OpenStreetMap | Se revisa cada lunes |
 
 El mapa completo de dónde está cada dato, qué tan al día está y qué no tiene fuente vive en
-[`docs/fuentes.md`](docs/fuentes.md). Los detalles y los errores conocidos de cada fuente están más abajo, en
+[`docs/sources.md`](docs/sources.md). Los detalles y los errores conocidos de cada fuente están más abajo, en
 [Lo que hay que saber de cada fuente](#lo-que-hay-que-saber-de-cada-fuente).
 
 ## In English
@@ -196,7 +196,7 @@ otra página web (el servidor envía `Access-Control-Allow-Origin: *`). La pági
 **Estabilidad (versión 1).** Los campos que lista el catálogo no cambian de nombre ni de tipo, ni desaparecen,
 sin aviso; se pueden añadir campos nuevos, así que un programa debe ignorar los que no conozca. Un cambio
 incompatible sube `version` en `indice.json` y se anuncia aquí al menos 30 días antes. El catálogo sale de
-[`src/morlaco/catalogo.py`](src/morlaco/catalogo.py) y una prueba comprueba que describa todo lo que se publica.
+[`src/morlaco/catalog.py`](src/morlaco/catalog.py) y una prueba comprueba que describa todo lo que se publica.
 
 ### Ejemplo: una zona de recolección
 
@@ -217,7 +217,7 @@ Parque Calderón está en la zona 4.
 
 ### Lo que hay que saber de cada fuente
 
-En [`docs/fuentes.md`](docs/fuentes.md) está el mapa completo: para cada servicio, dónde se publica hoy, qué
+En [`docs/sources.md`](docs/sources.md) está el mapa completo: para cada servicio, dónde se publica hoy, qué
 tan al día está, si se puede leer automáticamente y qué no tiene fuente.
 
 - **Recolección (EMAC).** Viene del mapa de Google que EMAC publica en su web. Según EMAC, la funda
@@ -232,7 +232,7 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   cada día en que se descansa, ya trasladado según la Ley de Feriados, con su fuente. La app muestra el
   próximo en Avisos cuando faltan tres semanas o menos, y la revisión diaria avisa un mes
   antes de que se acabe la lista. Los días de descanso por decreto se anuncian con solo dos o tres semanas:
-  cada lunes, `morlaco actualizar feriados` busca en El Mercurio las notas que anuncian uno y las guarda en
+  cada lunes, `morlaco update feriados` busca en El Mercurio las notas que anuncian uno y las guarda en
   `datos/feriados/avisos.json` sin mostrarlas. La revisión diaria lista las publicadas desde la última
   revisión de la lista hasta que una persona añade el día, con la nota como fuente, o pone el enlace en
   `descartados`.
@@ -263,9 +263,9 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
 - **Calles (OpenStreetMap).** Se descargan con la API Overpass todas las vías con nombre de la ciudad, se
   agrupan por nombre y se simplifica su trazado con 4 m de tolerancia. Overpass a veces está saturado o no
   responde a los servidores de GitHub: si el principal (overpass-api.de) falla, se prueba con sus espejos
-  públicos en orden (`src/morlaco/fuentes/overpass.py`), y una respuesta cortada por tiempo no se toma por
+  públicos en orden (`src/morlaco/sources/overpass.py`), y una respuesta cortada por tiempo no se toma por
   buena. Si todos fallan, se quedan los datos anteriores y basta con volver a correr
-  `morlaco actualizar calles`.
+  `morlaco update calles`.
 - **BiciPública, ciclovías y carga eléctrica (OpenStreetMap).** El portal municipal también las publica, pero sus
   versiones actuales vienen en archivos RAR (que necesitan un programa aparte) y los puntos de carga solo como
   enlace a un mapa externo. OpenStreetMap las tiene en un formato abierto y al día. Su consulta a Overpass
@@ -290,7 +290,7 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
   ubican por su esquina con el índice de calles, y lo que no cae en Cuenca se descarta y se cuenta en
   `metadata.fuentes.<tipo>.descartados`.
 - **Cortes de agua (ETAPA y prensa).** ETAPA los anuncia en redes sociales; su web no publica nada desde
-  febrero de 2025. El Mercurio sí publica cada aviso. Cada día, `morlaco actualizar agua` busca en su API las
+  febrero de 2025. El Mercurio sí publica cada aviso. Cada día, `morlaco update agua` busca en su API las
   notas cuyo título anuncia un corte de agua en Cuenca y las guarda en `datos/agua/avisos.json`, con el día
   y el horario del corte cuando la nota los dice. Las que citan a ETAPA **se muestran enseguida, marcadas
   "por confirmar"** y con el enlace a la nota: ETAPA suele anunciar por la tarde un corte para la mañana
@@ -307,7 +307,7 @@ tan al día está, si se puede leer automáticamente y qué no tiene fuente.
 [GTFS](https://gtfs.org/es/), el formato estándar de horarios que usan las apps de transporte, con las 38 líneas
 de bus urbano de Cuenca. Pasa el [validador oficial de MobilityData](https://gtfs-validator.mobilitydata.org/)
 sin errores ni avisos, y el workflow lo vuelve a pasar cada día (versión 8.0.1). Además, la revisión diaria hace
-sus propias comprobaciones ([`revisar_gtfs.py`](src/morlaco/revisar_gtfs.py)): que no falte ningún archivo,
+sus propias comprobaciones ([`review_gtfs.py`](src/morlaco/review_gtfs.py)): que no falte ningún archivo,
 que cada referencia lleve a algo que existe, que las paradas avancen en orden y caigan en Cuenca, y que el
 calendario no esté por vencer. Cualquier error o aviso del validador sale en «Datos por revisar».
 
@@ -331,29 +331,28 @@ transporte: este archivo puede servir de base para proponérselo a la EMOV o al 
 En [`web/`](web/) está la web, publicada en <https://nezusas.github.io/morlaco/web/>. Es HTML, CSS y
 JavaScript sin dependencias que instalar ni paso de compilación.
 
-**La portada** (`index.html`, `portada.css`, `portada.js`). Las capturas de la app están en
-[`web/portada/`](web/portada/), de día y de noche (`dia-hoy.webp`, `noche-hoy.webp`…), y en inglés en
-`web/portada/en/` con el mismo nombre: la página elige la de noche si el teléfono está en modo oscuro, y la
+**La portada** (`index.html`, `css/home.css`, `js/home-page.js`). Las capturas de la app están en
+[`web/images/`](web/images/), de día y de noche (`day-today.webp`, `night-today.webp`…), y en inglés en
+`web/images/en/` con el mismo nombre: la página elige la de noche si el teléfono está en modo oscuro, y la
 carpeta según el idioma. Si la app cambia, hay que rehacer las capturas en los dos idiomas (una prueba avisa
 si falta alguna). El dibujo de la ciudad (el Puente Roto, las cúpulas de la Catedral y el Tomebamba) va
-dentro del HTML y respeta a quien pide reducir el movimiento. `sw.js` ya no guarda nada: borra la copia que
-guardaba la web vieja y se da de baja.
+dentro del HTML y respeta a quien pide reducir el movimiento.
 
-**Idiomas.** Los textos de la web están en `web/textos.js`, en español e inglés. Lo que viene de las
+**Idiomas.** Los textos de la web están en `web/js/texts.js`, en español e inglés. Lo que viene de las
 fuentes (nombres de calles, paradas y destinos) se queda como se dice en Cuenca.
 
 **Colores y letra.** Toda la web usa el diseño de la app: carmesí `#c8102e`, amarillo `#f2a900`, rosado
 `#fcf0f2` y carbón, con la letra Atkinson Hyperlegible Next (licencia SIL OFL, en
-[`web/fuentes/`](web/fuentes/)), así que la web no pide nada a servidores de terceros. La portada tiene su
-hoja (`portada.css`); datos abiertos y las páginas simples comparten `paginas.css`. Las dos siguen el modo
+[`web/fonts/`](web/fonts/)), así que la web no pide nada a servidores de terceros. La portada tiene su
+hoja (`css/home.css`); datos abiertos y las páginas simples comparten `css/pages.css`. Las dos siguen el modo
 claro u oscuro del teléfono.
 
 **Páginas simples.** En [`web/info/`](web/info/) (y en inglés en `web/info/en/`) están el horario de la
 basura de cada zona, las farmacias de turno de la semana y los cortes de agua anunciados. Son HTML fijo, sin
 JavaScript, para que los buscadores las encuentren ("horario de basura zona 4 Cuenca"); cada zona tiene su
-imagen para compartir con el horario. Las escribe `morlaco actualizar` con los datos del día, junto con el
+imagen para compartir con el horario. Las escribe `morlaco update` con los datos del día, junto con el
 mapa del sitio para buscadores ([`sitemap.xml`](sitemap.xml)). Si EMAC cambia el horario de una zona, hay que
-rehacer su imagen en `web/info/img/` con [`docs/compartir-zona.html`](docs/compartir-zona.html), que dice
+rehacer su imagen en `web/info/img/` con [`docs/share-zone.html`](docs/share-zone.html), que dice
 cómo (una prueba avisa si falta alguna).
 
 **El cartel.** El [cartel para imprimir](https://nezusas.github.io/morlaco/web/cartel.html) lleva el código
@@ -361,8 +360,8 @@ QR de la portada. Se imprime en una hoja A4, en español o en inglés, y si se e
 qué hora pasa la basura (`cartel.html?zona=4`).
 
 **La tarjeta al compartir.** La imagen que sale en WhatsApp o en redes al compartir la portada, datos
-abiertos y las páginas simples es `web/portada/compartir.png`, hecha con `docs/compartir-portada.html` (usa la
-captura `dia-hoy.webp`: si cambia, hay que rehacerla); las de cada zona, las de `web/info/img/`.
+abiertos y las páginas simples es `web/images/share.png`, hecha con `docs/share-home.html` (usa la
+captura `day-today.webp`: si cambia, hay que rehacerla); las de cada zona, las de `web/info/img/`.
 
 **Accesibilidad.** Contraste suficiente en claro y en oscuro, navegación con teclado, títulos en orden para
 lectores de pantalla, textos alternativos en las capturas y botones de buen tamaño.
@@ -386,14 +385,14 @@ python -m venv .venv
 Actualizar todos los datos (escribe en `datos/`):
 
 ```bash
-.venv/Scripts/python -m morlaco actualizar
+.venv/Scripts/python -m morlaco update
 ```
 
 O solo algunas fuentes: `recoleccion`, `luz`, `buses`, `parroquiales`, `turnos`, `calles`, `movilidad`,
 `farmacias`, `tranvia`, `agua`, `cerca`, `feriados`.
 
 ```bash
-.venv/Scripts/python -m morlaco actualizar recoleccion buses
+.venv/Scripts/python -m morlaco update recoleccion buses
 ```
 
 Si una fuente falla, las demás se actualizan igual, el comando termina con código 1 y el error queda en
@@ -402,7 +401,7 @@ fecha de generación, así que solo cambian cuando cambia la fuente.
 
 ### Actualización automática
 
-El workflow [`actualizar-datos.yml`](.github/workflows/actualizar-datos.yml) lo hace solo en GitHub:
+El workflow [`update-data.yml`](.github/workflows/update-data.yml) lo hace solo en GitHub:
 
 - **Todos los días de madrugada** (03:17 de Cuenca) revisa las fuentes que cambian seguido: `recoleccion`, `luz`,
   `farmacias`, `tranvia` y `agua`.
@@ -414,11 +413,11 @@ El workflow [`actualizar-datos.yml`](.github/workflows/actualizar-datos.yml) lo 
 - Antes de publicar pasa todas las pruebas con los datos nuevos. Si alguna falla, no publica nada.
 - Con los datos nuevos rehace las páginas simples de `web/info/` y el mapa del sitio.
 - Publica en `main` solo si algún archivo de datos cambió o si una fuente empezó a fallar o se recuperó. Eso lo
-  decide `morlaco cambios`.
+  decide `morlaco changes`.
 - Si una fuente falla, publica el resto y la ejecución queda en rojo, así que GitHub avisa por correo.
 - Si la prensa anuncia un corte de agua nuevo, abre un aviso en GitHub (etiqueta `corte-agua`) para que una
   persona lo revise; GitHub también lo manda por correo.
-- **Revisa lo que se queda viejo** con `morlaco revisar` y lo pone en un único aviso, "Datos por revisar"
+- **Revisa lo que se queda viejo** con `morlaco review` y lo pone en un único aviso, "Datos por revisar"
   (etiqueta `revisar-datos`), que se actualiza cada día y se cierra solo cuando todo está al día:
   - las farmacias de turno publicadas se acaban en menos de 7 días;
   - un cambio de línea o el aviso de feriados vence en menos de 14 días;
@@ -439,64 +438,73 @@ node --test "tests/web/*.test.mjs"
 ```
 
 Las pruebas no usan la red: el parseo de cada fuente son funciones puras que se prueban con ejemplos (el PDF
-de Centro Sur de `tests/fixtures` es uno real). En la web pasa lo mismo: `web/logica.js` y `web/textos.js` no
-tocan la página ni la red, y sus pruebas corren con Node 20 o superior. Las de la portada revisan, además,
+de Centro Sur de `tests/fixtures` es uno real). En la web pasa lo mismo: `web/js/texts.js` no
+toca la página ni la red, y sus pruebas corren con Node 20 o superior. Las de la portada revisan, además,
 que cada archivo que pide exista y que cada captura esté de día, de noche y en los dos idiomas.
 
 La app tiene su propio repositorio, privado. Para compilarla se clona dentro de esta carpeta como `android/`
 (este repositorio la ignora), porque al compilar copia los archivos de `datos/`.
 
 ```
+specs/                qué debe hacer cada parte y qué prueba lo comprueba
 src/morlaco/
-  red.py              descargas HTTP con reintentos (lo único que toca la red)
-  comun.py            texto, horas, días y meses
-  salida.py           escritura de JSON, GeoJSON y texto
-  calendario.py       calendarios .ics de recolección por zona
+  cli.py              los comandos "morlaco update", "changes", "water-notices" y "review"
+  updater.py          corre las fuentes, escribe sus archivos y anota en estado.json cómo le fue a cada una
+  changes.py          decide si hay algo que publicar tras actualizar
+  catalog.py          el catálogo de los datos (datos/indice.json) y su política de estabilidad
+  calendars.py        calendarios .ics: basura por zona, cortes de agua y feriados
+  pages.py            las páginas simples para buscadores (web/info/) y el mapa del sitio
+  page_language.py    los textos de esas páginas, en español e inglés
+  review_report.py    lo que se queda viejo: farmacias que se acaban, avisos que vencen, fuentes que fallan
+  pharmacy_watch.py   vigila los cambios de farmacias en OpenStreetMap antes de publicarlos
   gtfs.py             feed GTFS de los buses (rutas, frecuencias, paradas y recorridos)
+  review_gtfs.py      comprobaciones propias del feed GTFS
+  network.py          descargas HTTP con reintentos (lo único que toca la red)
+  output.py           lectura y escritura de JSON, GeoJSON y texto
+  common.py           texto, horas, días y meses
   geo.py              conversión de UTM a latitud y longitud
-  cli.py              comandos "morlaco actualizar", "morlaco cambios" y "morlaco revisar"
-  cambios.py          decide si hay algo que publicar tras actualizar
-  catalogo.py         el catálogo de los datos (datos/indice.json) y su política de estabilidad
-  paginas.py          las páginas simples para buscadores (web/info/) y el mapa del sitio
-  revision.py         lo que se queda viejo: farmacias que se acaban, avisos que vencen, fuentes que fallan
-  revisar_gtfs.py     comprobaciones propias del feed GTFS
-  fuentes/
+  sources/
+    base.py           lo que cumple toda fuente (la clase Source)
+    registry.py       la lista de todas las fuentes
     emac.py           zonas de recolección (KML)
     centrosur.py      suspensiones de luz (PDF) y cronogramas sueltos (API de WordPress)
     buses.py          rutas, recorridos y paradas (API CKAN del portal municipal)
-    turnos.py         primer y último bus de cada línea (PDF del Consorcio SIR)
-    parroquiales.py   líneas a las parroquias, con sus paradas (PDF del Consorcio SIR)
-    trazados.py       recorrido de las líneas (shapefile del municipio)
-    movilidad.py      BiciPública, ciclovías y carga eléctrica (API Overpass)
-    farmacias.py      farmacias de turno (PDF mensual de ARCSA)
-    agua.py           avisos de cortes de agua en la prensa, por confirmar (API de El Mercurio)
-    feriados.py       avisos de días de descanso en la prensa, por revisar (API de El Mercurio)
-    prensa.py         avisos de cierres de vías y cortes de luz en la prensa, sin revisar
-    cerca.py          WiFi, mercados, pilas y Guardia Ciudadana (CSV del portal Cuenca en Datos)
-    tranvia.py        estaciones del tranvía (API de su web)
-    calles.py         índice de calles (API Overpass de OpenStreetMap)
+    duties.py         primer y último bus de cada línea (PDF del Consorcio SIR)
+    rural_buses.py    líneas a las parroquias, con sus paradas (PDF del Consorcio SIR)
+    route_shapes.py   recorrido de las líneas (shapefile del municipio)
+    mobility.py       BiciPública, ciclovías y carga eléctrica (API Overpass)
+    pharmacies.py     farmacias de turno (PDF mensual de ARCSA)
+    el_mercurio.py    búsqueda de notas de prensa (API de El Mercurio)
+    water.py          avisos de cortes de agua en la prensa, por confirmar
+    holidays.py       avisos de días de descanso en la prensa, por revisar
+    press.py          avisos de cierres de vías y cortes de luz en la prensa, sin revisar
+    nearby.py         WiFi, mercados, pilas y Guardia Ciudadana (CSV del portal Cuenca en Datos)
+    tram.py           estaciones del tranvía (API de su web)
+    streets.py        índice de calles (API Overpass de OpenStreetMap)
     overpass.py       consultas a Overpass con servidores de respaldo
+    pdf.py            lectura de los PDF
 web/
-  index.html, portada.css, portada.js  la portada: invita a usar la app Cuenca Hoy
-  portada/            capturas de la app (de día y de noche), ícono e imagen para compartir
-  datos.html, datos.js  la página "Datos abiertos", hecha a partir del catálogo
-  cartel.html, cartel.js  el cartel con código QR para imprimir
-  logica.js           zonas y próxima recolección, para el cartel (sin DOM)
-  textos.js           textos de la web en español e inglés
-  sw.js               borra la copia que guardaba la web del mapa, para quien la tenía
-  paginas.css         el estilo de datos abiertos y de las páginas simples
-  fuentes/            Atkinson Hyperlegible, con su licencia
-  info/               páginas simples para buscadores (las escribe paginas.py)
+  index.html          la portada: invita a usar la app Cuenca Hoy
+  datos.html          la página "Datos abiertos", hecha a partir del catálogo
+  cartel.html         el cartel con código QR para imprimir
+  js/                 lo que hace cada página y los textos en español e inglés (texts.js)
+  css/                el estilo de la portada (home.css) y el de las demás páginas (pages.css)
+  images/             capturas de la app (de día y de noche), ícono e imagen para compartir
+  fonts/              Atkinson Hyperlegible, con su licencia
+  info/               páginas simples para buscadores (las escribe pages.py)
 tests/                pruebas de Python (pytest)
 tests/web/            pruebas de la web (node --test)
 docs/
-  fuentes.md          dónde está cada dato y qué tan al día está
-  compartir-zona.html de dónde salen las imágenes para compartir el horario de cada zona
-  compartir-portada.html de dónde sale la imagen para compartir la portada (web/portada/compartir.png)
+  sources.md          dónde está cada dato y qué tan al día está
+  share-zone.html     de dónde salen las imágenes para compartir el horario de cada zona
+  share-home.html     de dónde sale la imagen para compartir la portada (web/images/share.png)
 ```
 
-Para añadir una fuente: crea un módulo en `fuentes/` con una función `obtener(descargar) -> Resultado`,
-regístrala en `FUENTES` de `cli.py` y añade sus pruebas.
+Antes de programar se escribe qué debe hacer el cambio en [`specs/`](specs/): primero el requisito, después la
+prueba y al final el código, que va en inglés.
+
+Para añadir una fuente: escribe su especificación, crea en `sources/` una clase que herede de `Source`, añádela
+a `registry.py` y escribe sus pruebas.
 
 ## Próximos pasos
 

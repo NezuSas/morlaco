@@ -1,8 +1,8 @@
 # Morlaco
 
 Página pública y gratuita para Cuenca: basura, cortes de luz y agua, farmacias de turno,
-buses, calidad del aire, por calle. CLI en Python (`src/morlaco`, una fuente por archivo en
-`src/morlaco/fuentes/`) que escribe `datos/`, y una web estática (`web/`: la portada que invita a la app, datos abiertos, cartel) en
+buses, calidad del aire, por calle. CLI en Python (`src/morlaco`, una clase por fuente en
+`src/morlaco/sources/`) que escribe `datos/`, y una web estática (`web/`: la portada que invita a la app, datos abiertos, cartel) en
 GitHub Pages. El README explica cada fuente.
 
 La app Android «Cuenca Hoy» está en el repositorio privado `NezuSas/cuenca-hoy`, clonado dentro
@@ -18,7 +18,15 @@ node --test "tests/web/*.test.mjs"
 ```
 
 En un worktree, si `morlaco` está instalado desde otra carpeta: `PYTHONPATH=src python -m pytest -q`.
-Las pruebas no tocan la red. Para bajar una fuente de verdad: `morlaco actualizar <fuente>`.
+Las pruebas no tocan la red. Para bajar una fuente de verdad: `morlaco update <fuente>`.
+
+## Reglas de código
+
+- **Primero la especificación.** Lo que debe hacer cada parte está en `specs/` (reglas y formato en
+  `specs/README.md`): se cambia el requisito, luego su prueba y al final el código.
+- **El código va en inglés** (archivos, clases, funciones, variables, comentarios, pruebas), orientado a
+  objetos y SOLID. En español queda lo que lee la gente y el contrato público: `datos/`, las claves de
+  `estado.json` y las direcciones de las páginas.
 
 ## Reglas de datos
 
@@ -31,7 +39,7 @@ Las pruebas no tocan la red. Para bajar una fuente de verdad: `morlaco actualiza
   esa es la aprobación y el cambio va directo a `main`, sin PR. Lo que corre solo (las skills
   `corte-de-agua` y `revisar-farmacias`, la revisión diaria) abre un PR para que una persona lo
   revise. Nunca escribir claves.
-- GitHub Actions (`.github/workflows/actualizar-datos.yml`) actualiza los datos solo, abre un
+- GitHub Actions (`.github/workflows/update-data.yml`) actualiza los datos solo, abre un
   issue `corte-agua` por cada nota de corte de agua y mantiene el issue `revisar-datos`.
   Se queda así.
 - Español simple en commits, PR e issues. Commits solo como NezuSas, sin líneas de atribución.

@@ -1,9 +1,9 @@
 import pytest
 
-from morlaco.fuentes import emac
+from morlaco.sources import emac
 
-# Imita la estructura real del KML de EMAC: zonas con nombre y descripción, y una
-# zona (la 5) que trae nombre y frecuencia solo en los datos extendidos.
+# Mimics the real structure of EMAC's KML: zones with name and description, and one zone (5)
+# whose name and frequency are only in the extended data.
 KML = """<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Zonas de Recolección</name>
 <Folder><name>Zona1</name>
@@ -32,8 +32,8 @@ KML = """<?xml version="1.0" encoding="UTF-8"?>
 </Document></kml>""".encode()
 
 
-def test_parsear_frecuencia_lunes_miercoles_viernes():
-    assert emac.parsear_frecuencia("Lunes - Miércoles - Viernes HORARIO: 08h00 a 12h00") == {
+def test_parse_frequency_monday_wednesday_friday():
+    assert emac.parse_frequency("Lunes - Miércoles - Viernes HORARIO: 08h00 a 12h00") == {
         "dias": ["lunes", "miércoles", "viernes"],
         "dias_iso": [1, 3, 5],
         "desde": "08:00",
@@ -42,52 +42,52 @@ def test_parsear_frecuencia_lunes_miercoles_viernes():
     }
 
 
-def test_parsear_frecuencia_sin_tildes_y_reciclaje_jueves():
-    frecuencia = emac.parsear_frecuencia("martes - jueves - sabado horario: 8h00 a 12h00")
-    assert frecuencia["dias_iso"] == [2, 4, 6]
-    assert frecuencia["desde"] == "08:00"
-    assert frecuencia["dia_reciclaje"] == "jueves"
+def test_parse_frequency_without_accents_and_thursday_recycling():
+    frequency = emac.parse_frequency("martes - jueves - sabado horario: 8h00 a 12h00")
+    assert frequency["dias_iso"] == [2, 4, 6]
+    assert frequency["desde"] == "08:00"
+    assert frequency["dia_reciclaje"] == "jueves"
 
 
-@pytest.mark.parametrize("texto", ["Lunes y viernes", "HORARIO: 08h00 a 12h00"])
-def test_parsear_frecuencia_incompleta_falla(texto):
+@pytest.mark.parametrize("text", ["Lunes y viernes", "HORARIO: 08h00 a 12h00"])
+def test_parse_frequency_fails_if_incomplete(text):
     with pytest.raises(ValueError):
-        emac.parsear_frecuencia(texto)
+        emac.parse_frequency(text)
 
 
-def test_parsear_kml_lee_zonas_ordenadas_con_su_horario():
-    zonas = emac.parsear_kml(KML)
-    assert zonas["type"] == "FeatureCollection"
-    assert [z["properties"]["zona"] for z in zonas["features"]] == [1, 5]
+def test_parse_kml_reads_sorted_zones_with_their_schedule():
+    zones = emac.parse_kml(KML)
+    assert zones["type"] == "FeatureCollection"
+    assert [z["properties"]["zona"] for z in zones["features"]] == [1, 5]
 
-    zona5 = zonas["features"][1]["properties"]
-    assert zona5["nombre"] == "Zona 5"
-    assert zona5["dias"] == ["martes", "jueves", "sábado"]
-    assert (zona5["desde"], zona5["hasta"]) == ("20:00", "24:00")
-
-
-def test_parsear_kml_geometria_con_hueco_y_anillos_cerrados():
-    zona1, zona5 = emac.parsear_kml(KML)["features"]
-    assert zona1["geometry"]["type"] == "Polygon"
-    exterior, hueco = zona1["geometry"]["coordinates"]
-    assert exterior[0] == [-79.01, -2.9]
-    assert hueco[0] == hueco[-1]  # el anillo interior venía abierto y se cierra
-    assert zona5["geometry"]["coordinates"][0][0] == zona5["geometry"]["coordinates"][0][-1]
+    zone5 = zones["features"][1]["properties"]
+    assert zone5["nombre"] == "Zona 5"
+    assert zone5["dias"] == ["martes", "jueves", "sábado"]
+    assert (zone5["desde"], zone5["hasta"]) == ("20:00", "24:00")
 
 
-def test_obtener_usa_el_kml_publico():
-    pedidas = []
+def test_parse_kml_geometry_with_hole_and_closed_rings():
+    zone1, zone5 = emac.parse_kml(KML)["features"]
+    assert zone1["geometry"]["type"] == "Polygon"
+    outer, hole = zone1["geometry"]["coordinates"]
+    assert outer[0] == [-79.01, -2.9]
+    assert hole[0] == hole[-1]  # the inner ring came open and gets closed
+    assert zone5["geometry"]["coordinates"][0][0] == zone5["geometry"]["coordinates"][0][-1]
 
-    def falso(url):
-        pedidas.append(url)
+
+def test_fetch_uses_the_public_kml():
+    requested = []
+
+    def fake(url):
+        requested.append(url)
         return KML
 
-    resultado = emac.obtener(falso)
-    assert pedidas == [emac.KML_URL]
-    assert resultado.resumen == {"zonas": 2, "numeros": [1, 5], "calendarios": 2}
-    assert list(resultado.archivos) == [
+    result = emac.GarbageSource(fake).fetch()
+    assert requested == [emac.KML_URL]
+    assert result.summary == {"zonas": 2, "numeros": [1, 5], "calendarios": 2}
+    assert list(result.files) == [
         "recoleccion/zonas.geojson",
         "recoleccion/calendarios/zona-1.ics",
         "recoleccion/calendarios/zona-5.ics",
     ]
-    assert resultado.archivos["recoleccion/calendarios/zona-5.ics"].startswith("BEGIN:VCALENDAR")
+    assert result.files["recoleccion/calendarios/zona-5.ics"].startswith("BEGIN:VCALENDAR")

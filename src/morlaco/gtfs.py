@@ -1,20 +1,20 @@
-"""Feed GTFS de los buses urbanos de Cuenca, a partir de los datos del municipio.
+"""GTFS feed of Cuenca's urban buses, built from the city's data.
 
-GTFS es el formato estándar de horarios de transporte público que usan las apps
-de transporte. Este feed es de frecuencias ("cada 9 minutos de 05:50 a 21:15"),
-porque es lo que publica el municipio: no hay horarios exactos por parada.
+GTFS is the standard public transport schedule format used by transit apps. This is a
+frequency-based feed ("every 9 minutes from 05:50 to 21:15"), because that is what the city
+publishes: there are no exact times per stop.
 
-Cómo se arma, con lo que hay:
+How it is put together, with what there is:
 
-- Rutas, sentidos, horarios y frecuencias: CSV de rutas del portal (2025).
-- Recorrido (shapes.txt): shapefile de rutas del portal (septiembre de 2022).
-- Paradas: las terminales de cada recorrido más las paradas registradas por el
-  municipio que quedan a menos de 25 m del recorrido, en orden.
-- Tiempos entre paradas: estimados con una velocidad media de 15 km/h, porque el
-  municipio no publica tiempos de viaje.
+- Routes, directions, schedules and frequencies: the portal's routes CSV (2025).
+- Path (shapes.txt): the portal's routes shapefile (September 2022).
+- Stops: the terminals of each path plus the stops registered by the city within 25 m of the
+  path, in order.
+- Times between stops: estimated at an average speed of 15 km/h, because the city does not
+  publish travel times.
 
-El tranvía, los alimentadores y los alargues no tienen horarios publicados en
-el CSV, así que no entran en el feed.
+The tram, the feeder lines and the line extensions have no schedule in the CSV, so they are
+not in the feed.
 """
 
 from __future__ import annotations
@@ -25,438 +25,457 @@ import io
 import math
 import re
 import zipfile
-from typing import Any
+from typing import Any, NamedTuple
 
-from morlaco.comun import limpiar, sin_tildes
-from morlaco.fuentes.trazados import nombre_propio
+from morlaco.common import clean, proper_name, strip_accents
 
-PAGINA = "https://nezusas.github.io/morlaco/web/"
-REPORTES = "https://github.com/NezuSas/morlaco/issues/new/choose"
-URL_AGENCIA = "https://www.emov.gob.ec/"
-ZONA_HORARIA = "America/Guayaquil"
-# Vigencia del feed. Se revisa cada año (las apps descartan feeds vencidos).
-INICIO = "20260101"
-FIN = "20271231"
-VELOCIDAD_KMH = 15
-DISTANCIA_PARADA_M = 25
-# Menos que esto entre dos paradas seguidas de un recorrido y son la misma.
-MINIMO_ENTRE_PARADAS_M = 60
-SERVICIOS = {
+PAGE = "https://nezusas.github.io/morlaco/web/"
+REPORTS = "https://github.com/NezuSas/morlaco/issues/new/choose"
+AGENCY_URL = "https://www.emov.gob.ec/"
+TIME_ZONE = "America/Guayaquil"
+# Validity of the feed. Reviewed every year (apps discard expired feeds).
+START = "20260101"
+END = "20271231"
+SPEED_KMH = 15
+STOP_DISTANCE_M = 25
+# Closer than this, two consecutive stops of a path are the same one.
+MIN_STOP_GAP_M = 60
+# A registered stop closer than this to the end of a path is already its terminal.
+_TERMINAL_MARGIN_M = 30
+# Terminals of the same name closer than this are the same stop.
+_SAME_TERMINAL_M = 150
+SERVICES = {
     "lunes_viernes": ("LV", (1, 1, 1, 1, 1, 0, 0)),
     "sabados": ("SA", (0, 0, 0, 0, 0, 1, 0)),
     "domingos": ("DO", (0, 0, 0, 0, 0, 0, 1)),
 }
-_METROS_POR_GRADO = 111_320
-_COS_CUENCA = math.cos(math.radians(-2.9))
+COMPANY_ACRONYMS = {"SIT"}
+# The header of each file of the feed.
+HEADERS = {
+    "agency.txt": "agency_id agency_name agency_url agency_timezone agency_lang",
+    "routes.txt": "route_id agency_id route_short_name route_long_name route_type route_url",
+    "trips.txt": "route_id service_id trip_id trip_headsign direction_id shape_id",
+    "stops.txt": "stop_id stop_name stop_lat stop_lon",
+    "stop_times.txt": "trip_id arrival_time departure_time stop_id stop_sequence "
+    "shape_dist_traveled",
+    "frequencies.txt": "trip_id start_time end_time headway_secs exact_times",
+    "shapes.txt": "shape_id shape_pt_lat shape_pt_lon shape_pt_sequence shape_dist_traveled",
+    "calendar.txt": "service_id monday tuesday wednesday thursday friday saturday sunday "
+    "start_date end_date",
+    "feed_info.txt": "feed_publisher_name feed_publisher_url feed_lang feed_start_date "
+    "feed_end_date feed_version feed_contact_url",
+}
+_OPPOSITE = {"ida": "retorno", "retorno": "ida"}
+_METERS_PER_DEGREE = 111_320
+_CUENCA_COS = math.cos(math.radians(-2.9))
 
 
-def _a_metros(lon: float, lat: float) -> tuple[float, float]:
-    return lon * _METROS_POR_GRADO * _COS_CUENCA, lat * _METROS_POR_GRADO
+def _to_meters(lon: float, lat: float) -> tuple[float, float]:
+    return lon * _METERS_PER_DEGREE * _CUENCA_COS, lat * _METERS_PER_DEGREE
 
 
-def _distancia(a: tuple[float, float], b: tuple[float, float]) -> float:
+def _distance(a: tuple[float, float], b: tuple[float, float]) -> float:
     return math.hypot(a[0] - b[0], a[1] - b[1])
 
 
-def recorrido_acumulado(puntos: list[list[float]]) -> list[float]:
-    """Metros recorridos hasta cada punto de la línea."""
-    acumulado = [0.0]
-    metros = [_a_metros(lon, lat) for lon, lat in puntos]
-    for anterior, actual in zip(metros, metros[1:], strict=False):
-        acumulado.append(acumulado[-1] + _distancia(anterior, actual))
-    return acumulado
+def cumulative_path(points: list[list[float]]) -> list[float]:
+    """Metres travelled up to each point of the line."""
+    accumulated = [0.0]
+    meters = [_to_meters(lon, lat) for lon, lat in points]
+    for previous, current in zip(meters, meters[1:], strict=False):
+        accumulated.append(accumulated[-1] + _distance(previous, current))
+    return accumulated
 
 
-def proyectar(
-    punto: list[float], linea: list[list[float]], acumulado: list[float]
+def project(
+    point: list[float], line: list[list[float]], accumulated: list[float]
 ) -> tuple[float, float]:
-    """(metros desde el inicio de la línea, distancia a la línea) del punto más cercano."""
-    p = _a_metros(*punto)
-    mejor = (math.inf, 0.0)
-    metros = [_a_metros(lon, lat) for lon, lat in linea]
-    for i in range(1, len(metros)):
-        a, b = metros[i - 1], metros[i]
+    """(metres from the start of the line, distance to the line) of the closest point."""
+    p = _to_meters(*point)
+    best = (math.inf, 0.0)
+    meters = [_to_meters(lon, lat) for lon, lat in line]
+    for i in range(1, len(meters)):
+        a, b = meters[i - 1], meters[i]
         dx, dy = b[0] - a[0], b[1] - a[1]
-        largo2 = dx * dx + dy * dy
+        length_squared = dx * dx + dy * dy
         t = (
             0.0
-            if largo2 == 0
-            else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / largo2))
+            if length_squared == 0
+            else max(0.0, min(1.0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / length_squared))
         )
         q = (a[0] + t * dx, a[1] + t * dy)
-        distancia = _distancia(p, q)
-        if distancia < mejor[0]:
-            mejor = (distancia, acumulado[i - 1] + t * (acumulado[i] - acumulado[i - 1]))
-    return mejor[1], mejor[0]
+        distance = _distance(p, q)
+        if distance < best[0]:
+            best = (distance, accumulated[i - 1] + t * (accumulated[i] - accumulated[i - 1]))
+    return best[1], best[0]
 
 
-def hora_gtfs(segundos: float) -> str:
-    segundos = round(segundos)
-    return f"{segundos // 3600:02d}:{segundos % 3600 // 60:02d}:{segundos % 60:02d}"
+def gtfs_time(seconds: float) -> str:
+    seconds = round(seconds)
+    return f"{seconds // 3600:02d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
 
 
-def _segundos(hhmm: str) -> int:
-    horas, minutos = (int(x) for x in hhmm.split(":")[:2])
-    return horas * 3600 + minutos * 60
+def _seconds(hhmm: str) -> int:
+    hours, minutes = (int(x) for x in hhmm.split(":")[:2])
+    return hours * 3600 + minutes * 60
 
 
-def _clave(texto: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", sin_tildes(texto.lower())).strip("-")
+def _slug(text: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", strip_accents(text.lower())).strip("-")
 
 
-def nombre_parada(ubicacion: str) -> str:
+def stop_name(location: str) -> str:
     """'CALLE SANGURIMA INTERSECCION LUIS CORDERO' -> 'Calle Sangurima y Luis Cordero'.
 
-    "CALLE AV. REMIGIO CRESPO" se queda en "Av. Remigio Crespo"."""
-    texto = re.sub(r"\s+INTERSECCI[OÓ]N\s+", " y ", limpiar(ubicacion), flags=re.IGNORECASE)
-    texto = re.sub(r"\bCALLE\s+(?=AV\b|AVENIDA\b)", "", texto, flags=re.IGNORECASE)
-    return nombre_propio(texto)
+    "CALLE AV. REMIGIO CRESPO" stays as "Av. Remigio Crespo"."""
+    text = re.sub(r"\s+INTERSECCI[OÓ]N\s+", " y ", clean(location), flags=re.IGNORECASE)
+    text = re.sub(r"\bCALLE\s+(?=AV\b|AVENIDA\b)", "", text, flags=re.IGNORECASE)
+    return proper_name(text)
 
 
-def _parecido(a: str, b: str) -> int:
-    return len(set(_clave(a).split("-")) & set(_clave(b).split("-")))
+def _similarity(a: str, b: str) -> int:
+    """How many words two names share."""
+    return len(set(_slug(a).split("-")) & set(_slug(b).split("-")))
 
 
-def elegir_trazados(
-    lineas: list[dict[str, Any]], rutas: list[dict[str, Any]]
+def choose_shapes(
+    lines: list[dict[str, Any]], routes: list[dict[str, Any]]
 ) -> dict[tuple[str, str], dict]:
-    """El trazado de cada (línea, sentido). Si una línea tiene dos trazados con el mismo
-    sentido (pasa con la 11B), el que mejor coincide con el destino de ida pasa a ser la ida."""
-    por_linea: dict[str, list[dict]] = {}
-    for f in lineas:
+    """The shape of each (line, direction).
+
+    If a line has two shapes with the same direction (it happens with the 11B), the one that
+    best matches the missing direction's destination takes that direction."""
+    by_line: dict[str, list[dict]] = {}
+    for f in lines:
         if f["properties"]["tipo"] == "linea":
-            por_linea.setdefault(f["properties"]["linea"], []).append(f)
-    elegidos: dict[tuple[str, str], dict] = {}
-    for linea, formas in por_linea.items():
-        for f in formas:
-            elegidos.setdefault((linea, f["properties"]["sentido"]), f)
-        sobrantes = [f for f in formas if f not in elegidos.values()]
-        falta = next((s for s in ("ida", "retorno") if (linea, s) not in elegidos), None)
-        if sobrantes and falta:
-            destino = next(
-                (r["destino"] for r in rutas if r["linea"] == linea and r["sentido"] == falta), ""
-            )
-            candidatos = [*sobrantes, elegidos[(linea, "retorno" if falta == "ida" else "ida")]]
-            mejor = max(candidatos, key=lambda f: _parecido(f["properties"]["hacia"], destino))
-            otro_sentido = "retorno" if falta == "ida" else "ida"
-            if mejor is elegidos[(linea, otro_sentido)]:
-                elegidos[(linea, otro_sentido)] = sobrantes[0]
-            elegidos[(linea, falta)] = mejor
-        if (linea, "ida") in elegidos and (linea, "retorno") in elegidos:
-            _ordenar_por_destino(linea, elegidos, rutas)
-    return elegidos
+            by_line.setdefault(f["properties"]["linea"], []).append(f)
+    chosen: dict[tuple[str, str], dict] = {}
+    for line, shapes in by_line.items():
+        line_routes = [r for r in routes if r["linea"] == line]
+        for direction, shape in _shapes_of_line(shapes, line_routes).items():
+            chosen[(line, direction)] = shape
+    return chosen
 
 
-def _ordenar_por_destino(
-    linea: str, elegidos: dict[tuple[str, str], dict], rutas: list[dict[str, Any]]
-) -> None:
-    """El CSV de horarios y el shapefile no siempre llaman "ida" al mismo sentido (pasa con
-    la 10, la 13, la 13B y la 27). Cada horario va con el trazado que termina en su destino
-    y empieza donde nace su origen; si encajan mejor cruzados, se intercambian."""
-    filas = {r["sentido"]: r for r in rutas if r["linea"] == linea}
-    hacia = {s: elegidos[(linea, s)]["properties"]["hacia"] for s in ("ida", "retorno")}
-    otro = {"ida": "retorno", "retorno": "ida"}
+def _shapes_of_line(shapes: list[dict], routes: list[dict[str, Any]]) -> dict[str, dict]:
+    """The shape of each direction of one line."""
+    chosen: dict[str, dict] = {}
+    for f in shapes:
+        chosen.setdefault(f["properties"]["sentido"], f)
+    leftovers = [f for f in shapes if f not in chosen.values()]
+    missing = next((s for s in _OPPOSITE if s not in chosen), None)
+    if leftovers and missing:
+        destination = next((r["destino"] for r in routes if r["sentido"] == missing), "")
+        opposite = _OPPOSITE[missing]
+        best = max(
+            [*leftovers, chosen[opposite]],
+            key=lambda f: _similarity(f["properties"]["hacia"], destination),
+        )
+        if best is chosen[opposite]:
+            chosen[opposite] = leftovers[0]
+        chosen[missing] = best
+    if all(s in chosen for s in _OPPOSITE) and _are_crossed(chosen, routes):
+        chosen["ida"], chosen["retorno"] = chosen["retorno"], chosen["ida"]
+    return chosen
 
-    def encaje(cruzado: bool) -> int:
+
+def _are_crossed(chosen: dict[str, dict], routes: list[dict[str, Any]]) -> bool:
+    """Whether the schedule CSV and the shapefile swap the names of the two directions.
+
+    It happens with the 10, 13, 13B and 27. Each schedule belongs with the shape that ends at
+    its destination and starts where it originates."""
+    rows = {r["sentido"]: r for r in routes}
+    toward = {s: chosen[s]["properties"]["hacia"] for s in _OPPOSITE}
+
+    def fit(crossed: bool) -> int:
         total = 0
-        for sentido, fila in filas.items():
-            forma = otro[sentido] if cruzado else sentido
-            total += _parecido(hacia[forma], fila.get("destino") or "")
-            total += _parecido(hacia[otro[forma]], fila.get("origen") or "")
+        for direction, row in rows.items():
+            shape = _OPPOSITE[direction] if crossed else direction
+            total += _similarity(toward[shape], row.get("destino") or "")
+            total += _similarity(toward[_OPPOSITE[shape]], row.get("origen") or "")
         return total
 
-    if encaje(cruzado=True) > encaje(cruzado=False):
-        elegidos[(linea, "ida")], elegidos[(linea, "retorno")] = (
-            elegidos[(linea, "retorno")],
-            elegidos[(linea, "ida")],
-        )
+    return fit(crossed=True) > fit(crossed=False)
 
 
-def _linea_principal(geometria: dict[str, Any]) -> list[list[float]]:
-    if geometria["type"] == "LineString":
-        return geometria["coordinates"]
-    return max(geometria["coordinates"], key=len)
+def _main_line(geometry: dict[str, Any]) -> list[list[float]]:
+    if geometry["type"] == "LineString":
+        return geometry["coordinates"]
+    return max(geometry["coordinates"], key=len)
 
 
-def _terminal(
-    paradas: dict[str, list[Any]], ruta_id: str, nombre: str, punto: list[float]
-) -> list[Any]:
-    """La parada de una terminal. La llegada de un sentido y la salida del otro comparten
-    parada solo si están a menos de 150 m; si no, son paradas distintas con el mismo nombre."""
-    base = f"T-{ruta_id}-{_clave(nombre)}"
-    for n in range(1, 10):
-        parada_id = base if n == 1 else f"{base}-{n}"
-        existente = paradas.get(parada_id)
-        if existente is None:
-            return [parada_id, f"Terminal {nombre_propio(nombre)}", punto[1], punto[0]]
-        cerca = (
-            _distancia(_a_metros(punto[0], punto[1]), _a_metros(existente[3], existente[2])) < 150
-        )
-        if cerca:
-            return existente
-    raise ValueError(f"Demasiadas terminales distintas llamadas {nombre!r} en {ruta_id}")
+def company_name(text: str) -> str:
+    """'TURISMO BANIOS' -> 'Turismo Baños' (in the data, ñ is written 'NI').
+
+    Known acronyms stay in capitals."""
+    if clean(text).upper() in COMPANY_ACRONYMS:
+        return clean(text).upper()
+    return re.sub(r"Banios\b", "Baños", proper_name(text))
 
 
-SIGLAS_EMPRESA = {"SIT"}
-
-
-def nombre_empresa(texto: str) -> str:
-    """'TURISMO BANIOS' -> 'Turismo Baños' (en los datos la ñ viene escrita como 'NI').
-    Las siglas conocidas se dejan en mayúsculas."""
-    if limpiar(texto).upper() in SIGLAS_EMPRESA:
-        return limpiar(texto).upper()
-    return re.sub(r"Banios\b", "Baños", nombre_propio(texto))
-
-
-def extremos(
-    linea: str, sentido: str, fila: dict[str, Any], trazados: dict[tuple[str, str], dict]
+def endpoints(
+    line: str, direction: str, row: dict[str, Any], route_shapes: dict[tuple[str, str], dict]
 ) -> tuple[str, str]:
-    """Origen y destino de un sentido. Algunas filas del CSV vienen sin origen o sin destino;
-    entonces se toman del trazado: su destino, o el destino del otro sentido."""
+    """Origin and destination of a direction.
 
-    def hacia(s: str) -> str:
-        forma = trazados.get((linea, s))
-        return forma["properties"]["hacia"] if forma else ""
+    Some CSV rows lack one of them; it is then taken from the shape: its destination, or the
+    destination of the other direction."""
 
-    otro = "retorno" if sentido == "ida" else "ida"
-    return fila["origen"] or hacia(otro) or "Inicio", fila["destino"] or hacia(sentido) or "Final"
+    def toward(s: str) -> str:
+        shape = route_shapes.get((line, s))
+        return shape["properties"]["hacia"] if shape else ""
 
-
-def _csv(encabezado: list[str], filas: list[list[Any]]) -> str:
-    salida = io.StringIO()
-    escritor = csv.writer(salida, lineterminator="\n")
-    escritor.writerow(encabezado)
-    escritor.writerows(filas)
-    return salida.getvalue()
+    opposite = "retorno" if direction == "ida" else "ida"
+    origin = row["origen"] or toward(opposite) or "Inicio"
+    destination = row["destino"] or toward(direction) or "Final"
+    return origin, destination
 
 
-def construir(
-    rutas: list[dict[str, Any]], lineas: list[dict[str, Any]], paradas: list[dict[str, Any]]
-) -> tuple[dict[str, str], dict[str, Any]]:
-    """Los archivos del feed (nombre -> contenido CSV) y un resumen."""
-    trazados = elegir_trazados(lineas, rutas)
-    agencias: dict[str, str] = {}
-    rutas_gtfs, viajes, frecuencias, formas, horarios_parada = [], [], [], [], []
-    paradas_gtfs: dict[str, list[Any]] = {}
-    servicios_usados: set[str] = set()
-    sin_trazado: list[str] = []
+def _line_order(line: str) -> tuple[int, str]:
+    match = re.match(r"\d+", line)
+    return (int(match.group()) if match else 10**6, line)
 
-    def numero(linea: str) -> tuple[int, str]:
-        coincide = re.match(r"\d+", linea)
-        return (int(coincide.group()) if coincide else 10**6, linea)
 
-    for linea in sorted({r["linea"] for r in rutas}, key=numero):
-        filas = {r["sentido"]: r for r in rutas if r["linea"] == linea}
-        if not any((linea, s) in trazados for s in filas):
-            sin_trazado.append(linea)
-            continue
+def _csv(file: str, rows: list[list[Any]]) -> str:
+    output = io.StringIO()
+    writer = csv.writer(output, lineterminator="\n")
+    writer.writerow(HEADERS[file].split())
+    writer.writerows(rows)
+    return output.getvalue()
 
-        sentido_ida = "ida" if "ida" in filas else next(iter(filas))
-        ida = filas[sentido_ida]
-        origen_ida, destino_ida = extremos(linea, sentido_ida, ida, trazados)
-        agencia = _clave(ida["compania"]) or "sin-empresa"
-        agencias[agencia] = nombre_empresa(ida["compania"]) if ida["compania"] else "Sin empresa"
-        ruta_id = f"L{linea}"
-        rutas_gtfs.append(
-            [
-                ruta_id,
-                agencia,
-                linea,
-                f"{nombre_propio(origen_ida)} - {nombre_propio(destino_ida)}",
-                3,
-                PAGINA,
-            ]
+
+class _StopOnPath(NamedTuple):
+    """A stop and how far along the path it is."""
+
+    meters: float
+    stop_id: str
+    row: list[Any]
+
+
+class GtfsFeedBuilder:
+    """Builds one feed from the routes (schedules), the line shapes and the registered stops."""
+
+    def __init__(
+        self,
+        routes: list[dict[str, Any]],
+        lines: list[dict[str, Any]],
+        stops: list[dict[str, Any]],
+    ) -> None:
+        self._routes = routes
+        self._registered_stops = stops
+        self._line_shapes = choose_shapes(lines, routes)
+        self._agencies: dict[str, str] = {}
+        self._route_rows: list[list[Any]] = []
+        self._trip_rows: list[list[Any]] = []
+        self._frequency_rows: list[list[Any]] = []
+        self._shape_rows: list[list[Any]] = []
+        self._stop_time_rows: list[list[Any]] = []
+        self._stops: dict[str, list[Any]] = {}
+        self._used_services: set[str] = set()
+        self._lines_without_shape: list[str] = []
+        for line in sorted({r["linea"] for r in routes}, key=_line_order):
+            self._add_line(line)
+
+    def files(self) -> dict[str, str]:
+        """The files of the feed (name -> CSV content)."""
+        files = {
+            "agency.txt": _csv(
+                "agency.txt",
+                [[k, v, AGENCY_URL, TIME_ZONE, "es"] for k, v in sorted(self._agencies.items())],
+            ),
+            "routes.txt": _csv("routes.txt", self._route_rows),
+            "trips.txt": _csv("trips.txt", self._trip_rows),
+            "stops.txt": _csv("stops.txt", [self._stops[k] for k in sorted(self._stops)]),
+            "stop_times.txt": _csv("stop_times.txt", self._stop_time_rows),
+            "frequencies.txt": _csv("frequencies.txt", self._frequency_rows),
+            "shapes.txt": _csv("shapes.txt", self._shape_rows),
+            "calendar.txt": _csv("calendar.txt", self._calendar_rows()),
+        }
+        version = self._version(files)
+        files["feed_info.txt"] = _csv(
+            "feed_info.txt", [["Morlaco", PAGE, "es", START, END, version, REPORTS]]
         )
-        for sentido, fila in filas.items():
-            forma = trazados.get((linea, sentido))
-            if not forma:
+        return files
+
+    def summary(self, files: dict[str, str]) -> dict[str, Any]:
+        """What the feed has, for estado.json."""
+        return {
+            "rutas": len(self._route_rows),
+            "viajes": len(self._trip_rows),
+            "paradas": len(self._stops),
+            "paradas_registradas": sum(1 for k in self._stops if k.startswith("P")),
+            "sin_trazado": self._lines_without_shape,
+            "version": self._version(files),
+        }
+
+    @staticmethod
+    def _version(files: dict[str, str]) -> str:
+        """A fingerprint of the data: every file but feed_info.txt, which carries it."""
+        content = "".join(files[name] for name in sorted(files) if name != "feed_info.txt")
+        return hashlib.sha256(content.encode()).hexdigest()[:12]
+
+    def _calendar_rows(self) -> list[list[Any]]:
+        return [
+            [service, *days, START, END]
+            for service, days in SERVICES.values()
+            if service in self._used_services
+        ]
+
+    def _add_line(self, line: str) -> None:
+        rows = {r["sentido"]: r for r in self._routes if r["linea"] == line}
+        if not any((line, direction) in self._line_shapes for direction in rows):
+            self._lines_without_shape.append(line)
+            return
+        self._add_route(line, rows)
+        for direction, row in rows.items():
+            self._add_direction(line, direction, row)
+
+    def _add_route(self, line: str, rows: dict[str, dict[str, Any]]) -> None:
+        direction = "ida" if "ida" in rows else next(iter(rows))
+        outbound = rows[direction]
+        origin, destination = endpoints(line, direction, outbound, self._line_shapes)
+        company = outbound["compania"]
+        agency_id = _slug(company) or "sin-empresa"
+        self._agencies[agency_id] = company_name(company) if company else "Sin empresa"
+        long_name = f"{proper_name(origin)} - {proper_name(destination)}"
+        self._route_rows.append([f"L{line}", agency_id, line, long_name, 3, PAGE])
+
+    def _add_direction(self, line: str, direction: str, row: dict[str, Any]) -> None:
+        shape = self._line_shapes.get((line, direction))
+        if not shape:
+            return
+        points = _main_line(shape["geometry"])
+        accumulated = cumulative_path(points)
+        shape_id = f"L{line}-{direction}"
+        self._shape_rows += [
+            [shape_id, lat, lon, i, round(meters, 1)]
+            for i, ((lon, lat), meters) in enumerate(zip(points, accumulated, strict=True), 1)
+        ]
+        ends = endpoints(line, direction, row, self._line_shapes)
+        path_stops = self._stops_on_path(f"L{line}", points, accumulated, ends)
+        for stop in path_stops:
+            self._stops.setdefault(stop.stop_id, stop.row)
+        for day, (service, _) in SERVICES.items():
+            schedule = row["horarios"].get(day) or {}
+            if all(schedule.get(key) for key in ("inicio", "fin", "intervalo_min")):
+                self._add_trip(line, direction, service, proper_name(ends[1]), schedule, path_stops)
+
+    def _stops_on_path(
+        self,
+        route_id: str,
+        points: list[list[float]],
+        accumulated: list[float],
+        ends: tuple[str, str],
+    ) -> list[_StopOnPath]:
+        """Departure terminal, nearby registered stops and arrival terminal, in order."""
+        origin, destination = ends
+        total = accumulated[-1]
+        terminals = [
+            self._terminal(route_id, origin, points[0], 0.0),
+            self._terminal(route_id, destination, points[-1], total),
+        ]
+        candidates = [*terminals, *self._registered_on_path(points, accumulated)]
+        candidates.sort(key=lambda c: c.meters)
+        return self._without_crowding(candidates, {t.stop_id for t in terminals})
+
+    def _terminal(self, route_id: str, name: str, point: list[float], meters: float) -> _StopOnPath:
+        """The stop of a terminal.
+
+        One direction's arrival and the other's departure share a stop only if they are close;
+        otherwise they are different stops with the same name."""
+        lon, lat = point[0], point[1]
+        base = f"T-{route_id}-{_slug(name)}"
+        for n in range(1, 10):
+            stop_id = base if n == 1 else f"{base}-{n}"
+            existing = self._stops.get(stop_id)
+            if existing is None:
+                row = [stop_id, f"Terminal {proper_name(name)}", lat, lon]
+                return _StopOnPath(meters, stop_id, row)
+            gap = _distance(_to_meters(lon, lat), _to_meters(existing[3], existing[2]))
+            if gap < _SAME_TERMINAL_M:
+                return _StopOnPath(meters, stop_id, existing)
+        raise ValueError(f"Demasiadas terminales distintas llamadas {name!r} en {route_id}")
+
+    def _registered_on_path(
+        self, points: list[list[float]], accumulated: list[float]
+    ) -> list[_StopOnPath]:
+        """The stops registered by the city that are next to the path."""
+        last = accumulated[-1] - _TERMINAL_MARGIN_M
+        nearby = []
+        for stop in self._registered_stops:
+            lon, lat = stop["geometry"]["coordinates"]
+            meters, distance = project([lon, lat], points, accumulated)
+            if distance <= STOP_DISTANCE_M and _TERMINAL_MARGIN_M < meters < last:
+                stop_id = f"P{stop['properties']['id']}"
+                name = stop_name(stop["properties"]["ubicacion"])
+                nearby.append(_StopOnPath(meters, stop_id, [stop_id, name, lat, lon]))
+        return nearby
+
+    @staticmethod
+    def _without_crowding(candidates: list[_StopOnPath], terminals: set[str]) -> list[_StopOnPath]:
+        """Each stop once and with strictly increasing distances (already rounded).
+
+        Two stops closer than MIN_STOP_GAP_M (both sides of a corner) become one: the bus does
+        not stop twice within half a block. Terminals always stay."""
+        seen: set[str] = set()
+        kept: list[_StopOnPath] = []
+        for candidate in candidates:
+            stop = candidate._replace(meters=round(candidate.meters, 1))
+            if stop.stop_id in seen or (kept and stop.meters <= kept[-1].meters):
                 continue
-            puntos = _linea_principal(forma["geometry"])
-            origen, destino = extremos(linea, sentido, fila, trazados)
-            acumulado = recorrido_acumulado(puntos)
-            forma_id = f"{ruta_id}-{sentido}"
-            formas += [
-                [forma_id, lat, lon, i + 1, round(d, 1)]
-                for i, ((lon, lat), d) in enumerate(zip(puntos, acumulado, strict=True))
-            ]
-
-            # Paradas: terminal de salida, paradas registradas cercanas, terminal de llegada.
-            total = acumulado[-1]
-            candidatas: list[tuple[float, str, list[Any]]] = []
-            for extremo, metros, nombre in (
-                (puntos[0], 0.0, origen),
-                (puntos[-1], total, destino),
-            ):
-                parada = _terminal(paradas_gtfs, ruta_id, nombre, extremo)
-                candidatas.append((metros, parada[0], parada))
-            terminales = {c[1] for c in candidatas}
-            for p in paradas:
-                lon, lat = p["geometry"]["coordinates"]
-                metros, distancia = proyectar([lon, lat], puntos, acumulado)
-                if distancia <= DISTANCIA_PARADA_M and 30 < metros < total - 30:
-                    parada_id = f"P{p['properties']['id']}"
-                    nombre = nombre_parada(p["properties"]["ubicacion"])
-                    candidatas.append((metros, parada_id, [parada_id, nombre, lat, lon]))
-            candidatas.sort(key=lambda c: c[0])
-            # Cada parada una vez y con distancias estrictamente crecientes (ya redondeadas).
-            # Dos paradas a menos de MINIMO_ENTRE_PARADAS_M (las de los dos lados de una
-            # esquina) quedan en una: el bus no para dos veces en media cuadra. Las
-            # terminales se quedan siempre.
-            vistas: set[str] = set()
-            ordenadas: list[tuple[float, str, list[Any]]] = []
-            for metros, parada_id, fila_parada in candidatas:
-                metros = round(metros, 1)
-                if parada_id in vistas or (ordenadas and metros <= ordenadas[-1][0]):
+            if kept and stop.meters - kept[-1].meters < MIN_STOP_GAP_M:
+                if stop.stop_id not in terminals:
                     continue
-                cerca = ordenadas and metros - ordenadas[-1][0] < MINIMO_ENTRE_PARADAS_M
-                if cerca and parada_id not in terminales:
-                    continue
-                if cerca and ordenadas[-1][1] not in terminales:
-                    vistas.discard(ordenadas.pop()[1])
-                vistas.add(parada_id)
-                ordenadas.append((metros, parada_id, fila_parada))
-            for _, parada_id, fila_parada in ordenadas:
-                paradas_gtfs.setdefault(parada_id, fila_parada)
-            ordenadas = [(m, i) for m, i, _ in ordenadas]
+                if kept[-1].stop_id not in terminals:
+                    seen.discard(kept.pop().stop_id)
+            seen.add(stop.stop_id)
+            kept.append(stop)
+        return kept
 
-            direccion = 0 if sentido == "ida" else 1
-            for dia, (servicio, _) in SERVICIOS.items():
-                horario = fila["horarios"].get(dia)
-                if (
-                    not horario
-                    or not horario.get("inicio")
-                    or not horario.get("fin")
-                    or not horario.get("intervalo_min")
-                ):
-                    continue
-                servicios_usados.add(servicio)
-                viaje_id = f"{ruta_id}-{sentido}-{servicio}"
-                viajes.append(
-                    [
-                        ruta_id,
-                        servicio,
-                        viaje_id,
-                        nombre_propio(destino),
-                        direccion,
-                        forma_id,
-                    ]
-                )
-                inicio = _segundos(horario["inicio"])
-                fin = _segundos(horario["fin"])
-                if fin <= inicio:
-                    fin += 24 * 3600
-                frecuencias.append(
-                    [viaje_id, hora_gtfs(inicio), hora_gtfs(fin), horario["intervalo_min"] * 60, 0]
-                )
-                velocidad = VELOCIDAD_KMH * 1000 / 3600
-                for orden, (metros, parada_id) in enumerate(ordenadas, 1):
-                    hora = hora_gtfs(inicio + metros / velocidad)
-                    horarios_parada.append(
-                        [viaje_id, hora, hora, parada_id, orden, round(metros, 1)]
-                    )
+    def _add_trip(
+        self,
+        line: str,
+        direction: str,
+        service: str,
+        headsign: str,
+        schedule: dict[str, Any],
+        path_stops: list[_StopOnPath],
+    ) -> None:
+        self._used_services.add(service)
+        route_id, shape_id = f"L{line}", f"L{line}-{direction}"
+        trip_id = f"{shape_id}-{service}"
+        direction_id = 0 if direction == "ida" else 1
+        self._trip_rows.append([route_id, service, trip_id, headsign, direction_id, shape_id])
 
-    archivos = {
-        "agency.txt": _csv(
-            ["agency_id", "agency_name", "agency_url", "agency_timezone", "agency_lang"],
-            [[k, v, URL_AGENCIA, ZONA_HORARIA, "es"] for k, v in sorted(agencias.items())],
-        ),
-        "routes.txt": _csv(
-            [
-                "route_id",
-                "agency_id",
-                "route_short_name",
-                "route_long_name",
-                "route_type",
-                "route_url",
-            ],
-            rutas_gtfs,
-        ),
-        "trips.txt": _csv(
-            ["route_id", "service_id", "trip_id", "trip_headsign", "direction_id", "shape_id"],
-            viajes,
-        ),
-        "stops.txt": _csv(
-            ["stop_id", "stop_name", "stop_lat", "stop_lon"],
-            [paradas_gtfs[k] for k in sorted(paradas_gtfs)],
-        ),
-        "stop_times.txt": _csv(
-            [
-                "trip_id",
-                "arrival_time",
-                "departure_time",
-                "stop_id",
-                "stop_sequence",
-                "shape_dist_traveled",
-            ],
-            horarios_parada,
-        ),
-        "frequencies.txt": _csv(
-            ["trip_id", "start_time", "end_time", "headway_secs", "exact_times"], frecuencias
-        ),
-        "shapes.txt": _csv(
-            [
-                "shape_id",
-                "shape_pt_lat",
-                "shape_pt_lon",
-                "shape_pt_sequence",
-                "shape_dist_traveled",
-            ],
-            formas,
-        ),
-        "calendar.txt": _csv(
-            [
-                "service_id",
-                "monday",
-                "tuesday",
-                "wednesday",
-                "thursday",
-                "friday",
-                "saturday",
-                "sunday",
-                "start_date",
-                "end_date",
-            ],
-            [
-                [sid, *dias, INICIO, FIN]
-                for sid, dias in SERVICIOS.values()
-                if sid in servicios_usados
-            ],
-        ),
-    }
-    huella = hashlib.sha256("".join(archivos[k] for k in sorted(archivos)).encode()).hexdigest()[
-        :12
-    ]
-    archivos["feed_info.txt"] = _csv(
-        [
-            "feed_publisher_name",
-            "feed_publisher_url",
-            "feed_lang",
-            "feed_start_date",
-            "feed_end_date",
-            "feed_version",
-            "feed_contact_url",
-        ],
-        [["Morlaco", PAGINA, "es", INICIO, FIN, huella, REPORTES]],
-    )
-    resumen = {
-        "rutas": len(rutas_gtfs),
-        "viajes": len(viajes),
-        "paradas": len(paradas_gtfs),
-        "paradas_registradas": sum(1 for k in paradas_gtfs if k.startswith("P")),
-        "sin_trazado": sin_trazado,
-        "version": huella,
-    }
-    return archivos, resumen
+        begin, end = _seconds(schedule["inicio"]), _seconds(schedule["fin"])
+        if end <= begin:  # it ends after midnight
+            end += 24 * 3600
+        headway = schedule["intervalo_min"] * 60
+        self._frequency_rows.append([trip_id, gtfs_time(begin), gtfs_time(end), headway, 0])
+
+        meters_per_second = SPEED_KMH * 1000 / 3600
+        for order, (meters, stop_id, _) in enumerate(path_stops, 1):
+            clock = gtfs_time(begin + meters / meters_per_second)
+            self._stop_time_rows.append([trip_id, clock, clock, stop_id, order, round(meters, 1)])
 
 
-def a_zip(archivos: dict[str, str]) -> bytes:
-    """Empaqueta el feed. El ZIP solo cambia si cambian los datos: cada entrada lleva una fecha
-    fija y dice que se creó en Unix (si no, en Windows quedaría distinto que en GitHub)."""
-    salida = io.BytesIO()
-    with zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED) as archivo:
-        for nombre in sorted(archivos):
-            info = zipfile.ZipInfo(nombre, date_time=(2026, 1, 1, 0, 0, 0))
+def build(
+    routes: list[dict[str, Any]], lines: list[dict[str, Any]], stops: list[dict[str, Any]]
+) -> tuple[dict[str, str], dict[str, Any]]:
+    """The files of the feed (name -> CSV content) and a summary."""
+    builder = GtfsFeedBuilder(routes, lines, stops)
+    files = builder.files()
+    return files, builder.summary(files)
+
+
+def to_zip(files: dict[str, str]) -> bytes:
+    """Packs the feed. The ZIP only changes if the data does: every entry has a fixed date and
+    says it was created on Unix (otherwise Windows and GitHub would differ)."""
+    output = io.BytesIO()
+    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as file:
+        for name in sorted(files):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
             info.create_system = 3  # Unix
-            archivo.writestr(info, archivos[nombre].encode("utf-8"))
-    return salida.getvalue()
+            file.writestr(info, files[name].encode("utf-8"))
+    return output.getvalue()

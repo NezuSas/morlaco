@@ -1,19 +1,19 @@
-"""Conversión de coordenadas UTM (WGS 84) a latitud y longitud.
+"""Conversion from UTM coordinates (WGS 84) to longitude and latitude.
 
-Algunos datos del municipio vienen en UTM zona 17 Sur (EPSG:32717). Esta es la
-fórmula estándar inversa de Transverse Mercator (serie de Krüger, la misma que
-usan las bibliotecas SIG), con precisión de milímetros en la zona de Cuenca.
+Some of the city's data comes in UTM zone 17 South (EPSG:32717). This is the standard
+inverse Transverse Mercator formula (the Krüger series, the same one GIS libraries use),
+accurate to the millimetre around Cuenca.
 """
 
 from __future__ import annotations
 
 import math
 
-_A = 6_378_137.0  # semieje mayor de WGS 84
+_A = 6_378_137.0  # WGS 84 semi-major axis
 _F = 1 / 298.257223563
 _K0 = 0.9996
 _E0 = 500_000.0
-_N0_SUR = 10_000_000.0
+_N0_SOUTH = 10_000_000.0
 
 _N = _F / (2 - _F)
 _A_RECT = _A / (1 + _N) * (1 + _N**2 / 4 + _N**4 / 64)
@@ -29,12 +29,12 @@ _DELTA = (
 )
 
 
-def utm_a_geograficas(
-    este: float, norte: float, zona: int = 17, sur: bool = True
+def utm_to_geographic(
+    easting: float, northing: float, zone: int = 17, south: bool = True
 ) -> tuple[float, float]:
-    """(este, norte) en metros -> (longitud, latitud) en grados."""
-    xi = (norte - (_N0_SUR if sur else 0.0)) / (_K0 * _A_RECT)
-    eta = (este - _E0) / (_K0 * _A_RECT)
+    """(easting, northing) in metres -> (longitude, latitude) in degrees."""
+    xi = (northing - (_N0_SOUTH if south else 0.0)) / (_K0 * _A_RECT)
+    eta = (easting - _E0) / (_K0 * _A_RECT)
     xi_p = xi - sum(
         b * math.sin(2 * j * xi) * math.cosh(2 * j * eta) for j, b in enumerate(_BETA, 1)
     )
@@ -42,7 +42,7 @@ def utm_a_geograficas(
         b * math.cos(2 * j * xi) * math.sinh(2 * j * eta) for j, b in enumerate(_BETA, 1)
     )
     chi = math.asin(math.sin(xi_p) / math.cosh(eta_p))
-    latitud = chi + sum(d * math.sin(2 * j * chi) for j, d in enumerate(_DELTA, 1))
-    meridiano = math.radians(zona * 6 - 183)
-    longitud = meridiano + math.atan2(math.sinh(eta_p), math.cos(xi_p))
-    return math.degrees(longitud), math.degrees(latitud)
+    latitude = chi + sum(d * math.sin(2 * j * chi) for j, d in enumerate(_DELTA, 1))
+    meridian = math.radians(zone * 6 - 183)
+    longitude = meridian + math.atan2(math.sinh(eta_p), math.cos(xi_p))
+    return math.degrees(longitude), math.degrees(latitude)

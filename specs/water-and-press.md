@@ -1,0 +1,37 @@
+# Agua y avisos de prensa
+
+Encontrar en El Mercurio los avisos que nadie publica como datos abiertos: cortes de agua, cierres de vías, cortes de luz
+y días de descanso por decreto. Son avisos sin revisar: siempre llevan el enlace a la nota.
+
+Código: `sources/el_mercurio.py`, `sources/water.py` (`WaterNoticesSource`), `sources/press.py` (`PressNoticesReader`) y
+`sources/holidays.py` (`HolidayNoticesSource`). Pruebas: `tests/test_water.py`, `tests/test_press.py` y
+`tests/test_holidays.py`.
+
+## Cortes de agua
+
+| Código | Requisito | Prueba |
+|---|---|---|
+| WAT-01 | Una nota es un aviso si su título habla de un corte de agua y la nota es de Cuenca o de ETAPA; las de otros cantones no cuentan. | `test_recognizes_water_cut_notices_by_headline` |
+| WAT-02 | Los avisos salen del más nuevo al más viejo y dicen si citan a ETAPA. | `test_parse_notes_keeps_only_notices_newest_first` |
+| WAT-03 | Se hacen varias búsquedas de las tres últimas semanas y cada nota sale una sola vez. | `test_fetch_merges_the_searches_without_repeats` |
+| WAT-04 | De la nota se leen el día y el horario. Lo que no se puede leer queda vacío: no se adivina. | `test_read_schedule_reads_the_day_and_hours_of_the_article` |
+| WAT-05 | Una fecha pasada o a más de dos semanas de la nota no se toma como la del corte. | `test_read_schedule_reads_the_day_and_hours_of_the_article` |
+| WAT-06 | Un aviso está pendiente hasta que una persona lo copia como corte o lo descarta. | `test_pending_leaves_out_confirmed_and_discarded` |
+| WAT-07 | «Por confirmar» solo se muestran los pendientes que citan a ETAPA y no han pasado; sin fecha, duran dos días. | `test_unconfirmed_keeps_only_pending_current_etapa_notices` |
+
+## Cierres de vías y cortes de luz en la prensa
+
+| Código | Requisito | Prueba |
+|---|---|---|
+| PRE-01 | Un título que anuncia un cierre de vías o un desvío en Cuenca es un aviso; los de otras ciudades, no. | `test_recognizes_road_closures_by_headline` |
+| PRE-02 | Un título que anuncia cortes de luz que tocan a Cuenca o al Azuay es un aviso; si los desmiente, no. | `test_recognizes_power_cuts_by_headline` |
+| PRE-03 | Cada tema va a su archivo, sin notas repetidas, y dice si cita a la EMOV o a la Centro Sur. | `test_read_stores_closures_and_power_cuts_without_repeats` |
+| PRE-04 | Si un tema falla, el otro y el agua se publican igual. | `test_a_failing_topic_stops_neither_the_other_nor_the_water` |
+
+## Días de descanso por decreto
+
+| Código | Requisito | Prueba |
+|---|---|---|
+| HOL-01 | Es un aviso el título que anuncia un día de descanso, un feriado decretado o un traslado; no los de turismo o servicios. | `test_recognizes_day_off_notices_by_headline`, `test_parse_notes_keeps_the_notices` |
+| HOL-02 | Está pendiente lo publicado desde la última revisión que no es fuente de ningún día ni está descartado. | `test_pending_neither_reviewed_nor_discarded` |
+| HOL-03 | Se buscan los últimos 30 días y cada nota sale una sola vez. | `test_fetch_merges_the_searches_without_repeats` |

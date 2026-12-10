@@ -35,7 +35,7 @@ pruebas en verde y un comentario en el issue. **Nunca unes a `main`**: lo aprueb
    pasos 3 y 4 solo para mostrar lo que saldría, sin escribir nada).
 
 3. **Lee la nota entera** (el resumen del issue viene cortado):
-   `python .claude/skills/corte-de-agua/leer_nota.py <url>`.
+   `python .claude/skills/corte-de-agua/read_article.py <url>`.
    Si no es de El Mercurio o el script falla, lee la página con el navegador o `web-fetch`.
    Saca: fecha del corte, hora de inicio y de fin, sectores, motivo, y si cita a ETAPA.
 

@@ -49,17 +49,19 @@ Para ver la página en tu computadora, sirve la carpeta del proyecto y abre <htt
 
 ### Cómo está hecho
 
-- `src/morlaco/fuentes/` tiene un módulo por fuente pública. Cada uno expone `obtener(descargar)` y separa la
-  descarga del parseo, que son funciones puras probadas con ejemplos.
-- `web/` es la portada que invita a la app, más datos abiertos y el cartel: HTML, CSS y JavaScript sin compilación. La lógica sin DOM (`logica.js`, `textos.js`) tiene
+- `specs/` dice qué debe hacer cada parte y qué prueba lo comprueba. Empieza por ahí: primero el requisito,
+  después la prueba y al final el código. [`specs/README.md`](specs/README.md) tiene las reglas.
+- `src/morlaco/sources/` tiene una clase por fuente pública, que hereda de `Source` y separa la descarga de la
+  lectura, hecha con funciones puras probadas con ejemplos.
+- `web/` es la portada que invita a la app, más datos abiertos y el cartel: HTML, CSS y JavaScript sin compilación. Los textos, sin DOM (`web/js/texts.js`), tienen
   pruebas en `tests/web/`.
-- `datos/` lo genera `morlaco actualizar`; no se edita a mano, salvo `datos/manual/`, que guarda lo que no
+- `datos/` lo genera `morlaco update`; no se edita a mano, salvo `datos/manual/`, que guarda lo que no
   está en datos abiertos (pasaje, cambios de líneas, cortes de agua, feriados), cada dato con su fuente.
-- `docs/fuentes.md` dice dónde está hoy cada dato de Cuenca. Si encuentras una fuente mejor, añádela ahí.
+- `docs/sources.md` dice dónde está hoy cada dato de Cuenca. Si encuentras una fuente mejor, añádela ahí.
 
 ### Buenas primeras tareas
 
-- **Revisar o mejorar las traducciones** de `web/textos.js` (español e inglés), o añadir otro idioma: cada texto
+- **Revisar o mejorar las traducciones** de `web/js/texts.js` (español e inglés), o añadir otro idioma: cada texto
   tiene su clave y las pruebas avisan si falta alguna.
 - **Mejorar OpenStreetMap en Cuenca**: si falta una ciclovía, una estación de BiciPública o un punto de carga,
   añádelo en [openstreetmap.org](https://www.openstreetmap.org) y Morlaco lo recogerá en la siguiente
@@ -71,7 +73,8 @@ Para ver la página en tu computadora, sirve la carpeta del proyecto y abre <htt
 
 - Textos de la interfaz en español claro, en segunda persona y sin tecnicismos ("Saca la funda negra", no
   "Depositar residuos").
-- Nombres de variables y funciones en español, como el resto del código.
+- El código, en inglés: nombres, comentarios y pruebas. Los datos, las páginas y los documentos, en español.
+- Clases con una sola tarea, que reciben lo que necesitan (la red, el reloj, el disco) por su constructor.
 - Cada cambio, con sus pruebas.
 
 ## Licencias

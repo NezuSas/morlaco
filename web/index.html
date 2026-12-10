@@ -21,68 +21,68 @@
       content="La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta."
     />
     <meta property="og:url" content="https://nezusas.github.io/morlaco/web/" />
-    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/portada/compartir.png" />
+    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/images/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="La app Cuenca Hoy en un teléfono, con el horario del camión de la basura y la parada de bus." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="portada/icono.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="portada/icono-180.png" />
-    <link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="portada.css" />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/icon-180.png" />
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/home.css" />
   </head>
   <body>
-    <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
+    <a class="skip-link" href="#content" data-t="skipToContent">Saltar al contenido</a>
 
-    <header class="portada">
-      <nav class="barra" aria-label="Cuenca Hoy">
-        <a class="marca" href="./" aria-label="Cuenca Hoy, inicio" data-t-aria-label="ptMarcaAria">
-          <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <header class="hero">
+      <nav class="topbar" aria-label="Cuenca Hoy">
+        <a class="brand" href="./" aria-label="Cuenca Hoy, inicio" data-t-aria-label="homeBrandLabel">
+          <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <rect width="24" height="24" rx="6" />
             <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
           </svg>
           <span>Cuenca Hoy</span>
         </a>
-        <button type="button" id="idioma" class="idioma" lang="en" data-t="cambiarIdioma" data-t-aria-label="cambiarIdiomaAria" hidden>English</button>
+        <button type="button" id="language" class="language" lang="en" data-t="switchLanguage" data-t-aria-label="switchLanguageLabel" hidden>English</button>
       </nav>
 
-      <div class="portada-cuerpo">
-        <div class="portada-texto">
-          <h1 data-t="ptTitulo">Lo que pasa hoy en su calle</h1>
-          <p class="entrada" data-t="ptEntrada">
+      <div class="hero-body">
+        <div class="hero-text">
+          <h1 data-t="homeTitle">Lo que pasa hoy en su calle</h1>
+          <p class="lead" data-t="homeLead">
             La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta.
           </p>
-          <div class="acciones">
-            <p class="tienda">
+          <div class="actions">
+            <p class="store">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
               <span>
-                <b data-t="ptMuyPronto">Muy pronto en Google Play</b>
-                <small data-t="ptAndroid">Para teléfonos Android</small>
+                <b data-t="homeComingSoon">Muy pronto en Google Play</b>
+                <small data-t="homeAndroid">Para teléfonos Android</small>
               </span>
             </p>
-            <button type="button" class="compartir" data-compartir hidden>
+            <button type="button" class="share" data-share hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
-              <span data-t="ptCompartir">Contarle a un vecino</span>
+              <span data-t="homeShare">Contarle a un vecino</span>
             </button>
           </div>
         </div>
 
-        <div class="portada-telefonos">
-          <figure class="telefono telefono-atras">
+        <div class="hero-phones">
+          <figure class="phone phone-back">
             <picture>
-              <source srcset="portada/noche-basura.webp" media="(prefers-color-scheme: dark)" />
-              <img src="portada/dia-basura.webp" width="540" height="1200" alt="" loading="lazy" decoding="async" />
+              <source srcset="images/night-garbage.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/day-garbage.webp" width="540" height="1200" alt="" loading="lazy" decoding="async" />
             </picture>
           </figure>
-          <figure class="telefono telefono-frente">
+          <figure class="phone phone-front">
             <picture>
-              <source srcset="portada/noche-hoy.webp" media="(prefers-color-scheme: dark)" />
+              <source srcset="images/night-today.webp" media="(prefers-color-scheme: dark)" />
               <img
-                src="portada/dia-hoy.webp"
+                src="images/day-today.webp"
                 width="540"
                 height="1200"
                 alt="La pantalla Hoy de la app: el camión de la basura, su parada de bus y la farmacia de turno."
-                data-t-alt="ptAltHoy"
+                data-t-alt="homeTodayAlt"
                 fetchpriority="high"
               />
             </picture>
@@ -90,161 +90,164 @@
         </div>
       </div>
 
-      <svg class="horizonte" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="rio"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><g class="sol"><circle class="oro" cx="580" cy="46" r="12"/><path class="oro" d="M598 46L603 46"/><path class="oro" d="M592.7 58.7L596.3 62.3"/><path class="oro" d="M580 64L580 69"/><path class="oro" d="M567.3 58.7L563.7 62.3"/><path class="oro" d="M562 46L557 46"/><path class="oro" d="M567.3 33.3L563.7 29.7"/><path class="oro" d="M580 28L580 23"/><path class="oro" d="M592.7 33.3L596.3 29.7"/></g><path class="oro luna" d="M574 32a15 15 0 1 0 10 26a12 12 0 1 1-10-26z"/><rect class="pared" x="727" y="137.4" width="30" height="12.6"/><path class="carbon" d="M734.5 140.6V146.8"/><path class="carbon" d="M742 140.6V146.8"/><path class="carbon" d="M749.5 140.6V146.8"/><path class="cupula" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="carbon" d="M742 137.4V122.4"/><rect class="pared" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M742 116.7V110.4M740 112.5H744"/><rect class="pared" x="801" y="137.4" width="30" height="12.6"/><path class="carbon" d="M808.5 140.6V146.8"/><path class="carbon" d="M816 140.6V146.8"/><path class="carbon" d="M823.5 140.6V146.8"/><path class="cupula" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="carbon" d="M816 137.4V122.4"/><rect class="pared" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="oro" d="M816 116.7V110.4M814 112.5H818"/><rect class="pared" x="754" y="129" width="50" height="21"/><path class="carbon" d="M766.5 134.2V144.8"/><path class="carbon" d="M779 134.2V144.8"/><path class="carbon" d="M791.5 134.2V144.8"/><path class="cupula" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="carbon" d="M779 129V104"/><rect class="pared" x="774.5" y="94.5" width="9" height="9.5"/><path class="oro" d="M779 94.5V84M775.8 87.5H782.2"/><path class="carbon" d="M716 150H842"/><g class="rojo" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="rojo" d="M0 150H1200"/><g clip-path="url(#rio)"><path class="rojo ola ola-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="oro ola ola-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
+      <svg class="skyline" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="river"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><g class="sun"><circle class="gold" cx="580" cy="46" r="12"/><path class="gold" d="M598 46L603 46"/><path class="gold" d="M592.7 58.7L596.3 62.3"/><path class="gold" d="M580 64L580 69"/><path class="gold" d="M567.3 58.7L563.7 62.3"/><path class="gold" d="M562 46L557 46"/><path class="gold" d="M567.3 33.3L563.7 29.7"/><path class="gold" d="M580 28L580 23"/><path class="gold" d="M592.7 33.3L596.3 29.7"/></g><path class="gold moon" d="M574 32a15 15 0 1 0 10 26a12 12 0 1 1-10-26z"/><rect class="wall" x="727" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M734.5 140.6V146.8"/><path class="charcoal" d="M742 140.6V146.8"/><path class="charcoal" d="M749.5 140.6V146.8"/><path class="dome" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="charcoal" d="M742 137.4V122.4"/><rect class="wall" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M742 116.7V110.4M740 112.5H744"/><rect class="wall" x="801" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M808.5 140.6V146.8"/><path class="charcoal" d="M816 140.6V146.8"/><path class="charcoal" d="M823.5 140.6V146.8"/><path class="dome" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="charcoal" d="M816 137.4V122.4"/><rect class="wall" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M816 116.7V110.4M814 112.5H818"/><rect class="wall" x="754" y="129" width="50" height="21"/><path class="charcoal" d="M766.5 134.2V144.8"/><path class="charcoal" d="M779 134.2V144.8"/><path class="charcoal" d="M791.5 134.2V144.8"/><path class="dome" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="charcoal" d="M779 129V104"/><rect class="wall" x="774.5" y="94.5" width="9" height="9.5"/><path class="gold" d="M779 94.5V84M775.8 87.5H782.2"/><path class="charcoal" d="M716 150H842"/><g class="red" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="red" d="M0 150H1200"/><g clip-path="url(#river)"><path class="red wave wave-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="gold wave wave-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
     </header>
 
-    <main id="contenido">
-      <section class="funciones" aria-labelledby="t-cada-dia">
-        <h2 id="t-cada-dia" class="titulo-seccion" data-t="ptCadaDia">Lo que le dice cada día</h2>
+    <main id="content">
+      <section class="features" aria-labelledby="t-every-day">
+        <h2 id="t-every-day" class="section-title" data-t="homeEveryDay">Lo que le dice cada día</h2>
 
-        <article class="funcion">
-          <div class="funcion-texto">
+        <article class="feature">
+          <div class="feature-text">
             <span class="chip" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M9.2 2.8 12 5.6l2.8-2.8M10 6.3h4" /><path d="M9.6 6.8h4.8c2.9 1.9 4.8 5.4 4.8 9 0 3-2.1 5.4-5 5.4h-4.4c-2.9 0-5-2.4-5-5.4 0-3.6 1.9-7.1 4.8-9z" /></svg>
             </span>
-            <h3 data-t="ptBasuraTitulo">Nunca más olvide sacar la basura</h3>
-            <p data-t="ptBasuraTexto">
+            <h3 data-t="homeGarbageTitle">Nunca más olvide sacar la basura</h3>
+            <p data-t="homeGarbageText">
               Qué días pasa el camión por su calle, a qué hora y qué bolsa sacar. Con la alarma, le llega un aviso una hora antes, aunque no tenga la app abierta.
             </p>
           </div>
-          <figure class="telefono">
+          <figure class="phone">
             <picture>
-              <source srcset="portada/noche-basura.webp" media="(prefers-color-scheme: dark)" />
-              <img src="portada/dia-basura.webp" width="540" height="1200" alt="La semana de la basura: qué días pasa el camión y qué bolsa sacar." data-t-alt="ptAltBasura" loading="lazy" decoding="async" />
+              <source srcset="images/night-garbage.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/day-garbage.webp" width="540" height="1200" alt="La semana de la basura: qué días pasa el camión y qué bolsa sacar." data-t-alt="homeGarbageAlt" loading="lazy" decoding="async" />
             </picture>
           </figure>
         </article>
 
-        <article class="funcion">
-          <div class="funcion-texto">
+        <article class="feature">
+          <div class="feature-text">
             <span class="chip" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="3" width="15" height="15" rx="3" /><path d="M4.5 11h15M8 21v-3M16 21v-3M8 14.5h.01M16 14.5h.01" /></svg>
             </span>
-            <h3 data-t="ptBusesTitulo">¿Qué bus me lleva?</h3>
-            <p data-t="ptBusesTexto">
+            <h3 data-t="homeBusesTitle">¿Qué bus me lleva?</h3>
+            <p data-t="homeBusesText">
               Las líneas que pasan cerca de su parada, cada cuánto pasan y a qué hora sale el primero y el último. Escriba a dónde va y le dice cómo llegar, aunque sea con un cambio.
             </p>
-            <p class="nota" data-t="ptBusesNota">Usa la frecuencia oficial de cada línea: no muestra los buses en vivo.</p>
+            <p class="note" data-t="homeBusesNote">Usa la frecuencia oficial de cada línea: no muestra los buses en vivo.</p>
           </div>
-          <figure class="telefono">
+          <figure class="phone">
             <picture>
-              <source srcset="portada/noche-buses.webp" media="(prefers-color-scheme: dark)" />
-              <img src="portada/dia-buses.webp" width="540" height="1200" alt="Las líneas de bus cerca de su parada, con cada cuánto pasan." data-t-alt="ptAltBuses" loading="lazy" decoding="async" />
+              <source srcset="images/night-buses.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/day-buses.webp" width="540" height="1200" alt="Las líneas de bus cerca de su parada, con cada cuánto pasan." data-t-alt="homeBusesAlt" loading="lazy" decoding="async" />
             </picture>
           </figure>
         </article>
 
-        <article class="funcion">
-          <div class="funcion-texto">
+        <article class="feature">
+          <div class="feature-text">
             <span class="chip" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5s-6 6.6-6 10.8a6 6 0 0 0 12 0c0-4.2-6-10.8-6-10.8z" /></svg>
             </span>
-            <h3 data-t="ptAvisosTitulo">Los cortes de agua y luz, a tiempo</h3>
-            <p data-t="ptAvisosTexto">Los cortes de agua de ETAPA, los de luz de Centro Sur, los feriados y los cierres de vías de la semana en Cuenca.</p>
+            <h3 data-t="homeNoticesTitle">Los cortes de agua y luz, a tiempo</h3>
+            <p data-t="homeNoticesText">Los cortes de agua de ETAPA, los de luz de Centro Sur, los feriados y los cierres de vías de la semana en Cuenca.</p>
           </div>
-          <figure class="telefono">
+          <figure class="phone">
             <picture>
-              <source srcset="portada/noche-avisos.webp" media="(prefers-color-scheme: dark)" />
-              <img src="portada/dia-avisos.webp" width="540" height="1200" alt="Los avisos de la semana: cortes, feriados y cierres." data-t-alt="ptAltAvisos" loading="lazy" decoding="async" />
+              <source srcset="images/night-notices.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/day-notices.webp" width="540" height="1200" alt="Los avisos de la semana: cortes, feriados y cierres." data-t-alt="homeNoticesAlt" loading="lazy" decoding="async" />
             </picture>
           </figure>
         </article>
 
-        <article class="funcion">
-          <div class="funcion-texto">
+        <article class="feature">
+          <div class="feature-text">
             <span class="chip" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" /></svg>
             </span>
-            <h3 data-t="ptMapaTitulo">La farmacia de turno más cercana</h3>
-            <p data-t="ptMapaTexto">
+            <h3 data-t="homeMapTitle">La farmacia de turno más cercana</h3>
+            <p data-t="homeMapText">
               El mapa le muestra las farmacias de turno de hoy, los puntos de recarga de la tarjeta, la BiciPública, el WiFi gratis y los mercados cerca de su casa.
             </p>
           </div>
-          <figure class="telefono">
+          <figure class="phone">
             <picture>
-              <source srcset="portada/noche-farmacias.webp" media="(prefers-color-scheme: dark)" />
-              <img src="portada/dia-farmacias.webp" width="540" height="1200" alt="El mapa con las farmacias de turno cerca de su casa." data-t-alt="ptAltMapa" loading="lazy" decoding="async" />
+              <source srcset="images/night-pharmacies.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/day-pharmacies.webp" width="540" height="1200" alt="El mapa con las farmacias de turno cerca de su casa." data-t-alt="homeMapAlt" loading="lazy" decoding="async" />
             </picture>
           </figure>
         </article>
       </section>
 
       <section class="widgets" aria-labelledby="t-widgets">
-        <div class="widgets-texto">
-          <h2 id="t-widgets" data-t="ptWidgetsTitulo">Sin abrir la app</h2>
-          <p data-t="ptWidgetsTexto">
+        <div class="widgets-text">
+          <h2 id="t-widgets" data-t="homeWidgetsTitle">Sin abrir la app</h2>
+          <p data-t="homeWidgetsText">
             Ponga un widget en la pantalla de inicio y vea de un vistazo la hora del camión, qué bolsa toca y los buses de su parada.
           </p>
         </div>
-        <picture class="widgets-imagen">
-          <source srcset="portada/noche-widgets.webp" media="(prefers-color-scheme: dark)" />
+        <picture class="widgets-image">
+          <source srcset="images/night-widgets.webp" media="(prefers-color-scheme: dark)" />
           <img
-            src="portada/dia-widgets.webp"
+            src="images/day-widgets.webp"
             width="750"
             height="570"
             alt="Dos widgets en la pantalla de inicio: la hora del camión, la bolsa que toca y los buses de su parada."
-            data-t-alt="ptAltWidgets"
+            data-t-alt="homeWidgetsAlt"
             loading="lazy"
             decoding="async"
           />
         </picture>
       </section>
 
-      <section class="confianza" aria-labelledby="t-confianza">
-        <h2 id="t-confianza" class="titulo-seccion" data-t="ptConfianzaTitulo">Simple, gratis y sin cuenta</h2>
+      <section class="trust" aria-labelledby="t-trust">
+        <h2 id="t-trust" class="section-title" data-t="homeTrustTitle">Simple, gratis y sin cuenta</h2>
         <ul>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /><path d="M4 4l16 16" /></svg>
-            <h3 data-t="ptGratisTitulo">Gratis y sin cuenta</h3>
-            <p data-t="ptGratisTexto">No pide su nombre, su número ni su correo.</p>
+            <h3 data-t="homeFreeTitle">Gratis y sin cuenta</h3>
+            <p data-t="homeFreeText">No pide su nombre, su número ni su correo.</p>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0" /><path d="M12 19.5h.01" /><path d="M3.5 3.5l17 17" /></svg>
-            <h3 data-t="ptSinInternetTitulo">Funciona sin internet</h3>
-            <p data-t="ptSinInternetTexto">Abre al instante con los últimos datos guardados.</p>
+            <h3 data-t="homeOfflineTitle">Funciona sin internet</h3>
+            <p data-t="homeOfflineText">Abre al instante con los últimos datos guardados.</p>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2" /></svg>
-            <h3 data-t="ptPrivadoTitulo">Sus datos se quedan con usted</h3>
-            <p data-t="ptPrivadoTexto">Su dirección se guarda solo en su teléfono.</p>
+            <h3 data-t="homePrivateTitle">Sus datos se quedan con usted</h3>
+            <p data-t="homePrivateText">Su dirección se guarda solo en su teléfono.</p>
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
-            <h3 data-t="ptOficialTitulo">Datos oficiales</h3>
-            <p data-t="ptOficialTexto">De la EMAC, ETAPA, Centro Sur, ARCSA, la EMOV EP y los datos abiertos del Municipio, cada uno con su fuente.</p>
+            <h3 data-t="homeOfficialTitle">Datos oficiales</h3>
+            <p data-t="homeOfficialText">De la EMAC, ETAPA, Centro Sur, ARCSA, la EMOV EP y los datos abiertos del Municipio, cada uno con su fuente.</p>
           </li>
         </ul>
       </section>
 
-      <section class="final" aria-labelledby="t-final">
-        <h2 id="t-final" data-t="ptFinalTitulo">Muy pronto en su teléfono</h2>
-        <p data-t="ptFinalTexto">Cuenca Hoy está por llegar a Google Play. Mientras tanto, cuénteselo a sus vecinos.</p>
-        <div class="acciones">
-          <p class="tienda tienda-clara">
+      <section class="closing" aria-labelledby="t-closing">
+        <h2 id="t-closing" data-t="homeClosingTitle">Muy pronto en su teléfono</h2>
+        <p data-t="homeClosingText">Cuenca Hoy está por llegar a Google Play. Mientras tanto, cuénteselo a sus vecinos.</p>
+        <div class="actions">
+          <p class="store store-light">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
             <span>
-              <b data-t="ptMuyPronto">Muy pronto en Google Play</b>
-              <small data-t="ptAndroid">Para teléfonos Android</small>
+              <b data-t="homeComingSoon">Muy pronto en Google Play</b>
+              <small data-t="homeAndroid">Para teléfonos Android</small>
             </span>
           </p>
-          <button type="button" class="compartir compartir-claro" data-compartir hidden>
+          <button type="button" class="share share-light" data-share hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
-            <span data-t="ptCompartir">Contarle a un vecino</span>
+            <span data-t="homeShare">Contarle a un vecino</span>
           </button>
         </div>
-        <p class="aviso-copiado" role="status" aria-live="polite"></p>
+        <p class="copied-notice" role="status" aria-live="polite"></p>
       </section>
     </main>
 
-    <footer class="pie">
+    <footer class="footer">
       <ul>
-        <li><a href="info/" data-t="ptHorariosZona">Horarios de la basura por zona</a></li>
-        <li><a href="datos.html" data-t="ptDatosAbiertos">Datos abiertos</a></li>
-        <li><a href="cartel.html" data-t="ptCartel">Cartel para imprimir</a></li>
+        <li><a href="info/" data-t="homeZoneSchedules">Horarios de la basura por zona</a></li>
+        <li><a href="datos.html" data-t="homeOpenData">Datos abiertos</a></li>
+        <li><a href="cartel.html" data-t="homePoster">Cartel para imprimir</a></li>
       </ul>
-      <p data-t="ptPieNota">Las capturas del mapa usan datos de © colaboradores de OpenStreetMap, con OpenFreeMap.</p>
+      <p data-t="homeFooterNote">Las capturas del mapa usan datos de © colaboradores de OpenStreetMap, con OpenFreeMap.</p>
     </footer>
 
-    <script type="module" src="portada.js"></script>
+    <script type="module">
+      import { HomePage } from "./js/home-page.js";
+      HomePage.start();
+    </script>
   </body>
 </html>

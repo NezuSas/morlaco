@@ -1,4 +1,4 @@
-"""Comprueba los datos que se mantienen a mano (datos/manual/), para no publicar un error."""
+"""Checks the hand-kept data (datos/manual/), so that no mistake is published."""
 
 import json
 from datetime import date
@@ -10,123 +10,125 @@ MANUAL = Path(__file__).parent.parent / "datos" / "manual"
 
 
 @pytest.fixture(scope="module")
-def transporte():
+def transport():
     return json.loads((MANUAL / "transporte.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")
-def basura():
+def garbage():
     return json.loads((MANUAL / "basura.json").read_text(encoding="utf-8"))
 
 
-def _fecha(texto):
-    return date.fromisoformat(texto)
+def _date(text):
+    return date.fromisoformat(text)
 
 
-def test_cortes_de_agua_completos_y_con_fuente():
-    datos = json.loads((MANUAL / "agua.json").read_text(encoding="utf-8"))
-    assert isinstance(datos["cortes"], list) and isinstance(datos["descartados"], list)
-    for corte in datos["cortes"]:
-        _fecha(corte["fecha"])
-        assert corte["desde"] < corte["hasta"] or corte["hasta"] in ("24:00", "00:00")
-        for idioma in ("es", "en"):
-            assert corte[idioma]["sectores"].strip()
-        assert corte["fuente"]["nombre"] and corte["fuente"]["url"].startswith("https://")
-    for descartado in datos["descartados"]:
-        assert descartado["enlace"].startswith("https://") and descartado["motivo"].strip()
+def test_water_cuts_are_complete_and_have_a_source():
+    data = json.loads((MANUAL / "agua.json").read_text(encoding="utf-8"))
+    assert isinstance(data["cortes"], list) and isinstance(data["descartados"], list)
+    for outage in data["cortes"]:
+        _date(outage["fecha"])
+        assert outage["desde"] < outage["hasta"] or outage["hasta"] in ("24:00", "00:00")
+        for language in ("es", "en"):
+            assert outage[language]["sectores"].strip()
+        assert outage["fuente"]["nombre"] and outage["fuente"]["url"].startswith("https://")
+    for discarded in data["descartados"]:
+        assert discarded["enlace"].startswith("https://") and discarded["motivo"].strip()
 
 
-def test_basura_feriados_con_fuente_y_caducidad(basura):
-    feriados = basura["feriados"]
-    assert feriados["es"].strip() and feriados["en"].strip()
+def test_garbage_holidays_have_a_source_and_an_expiry_date(garbage):
+    holidays = garbage["feriados"]
+    assert holidays["es"].strip() and holidays["en"].strip()
     assert (
-        _fecha(feriados["desde"])
-        <= _fecha(basura["metadata"]["revisado"])
-        <= _fecha(feriados["hasta"])
+        _date(holidays["desde"])
+        <= _date(garbage["metadata"]["revisado"])
+        <= _date(holidays["hasta"])
     )
-    assert feriados["fuente"]["url"].startswith("https://")
+    assert holidays["fuente"]["url"].startswith("https://")
 
 
-def test_basura_donde_llevar_completo_en_los_dos_idiomas(basura):
-    ids = [d["id"] for d in basura["donde_llevar"]]
+def test_garbage_drop_off_places_are_complete_in_both_languages(garbage):
+    ids = [d["id"] for d in garbage["donde_llevar"]]
     assert ids and len(ids) == len(set(ids))
-    for destino in basura["donde_llevar"]:
-        for idioma in ("es", "en"):
-            assert destino[idioma]["que"].strip() and destino[idioma]["donde"].strip()
-        assert destino["fuente"]["nombre"] and destino["fuente"]["url"].startswith("https://")
-    assert basura["funda_celeste"]["materiales"]
-    assert basura["contacto"]["linea"] == "139"
+    for destination in garbage["donde_llevar"]:
+        for language in ("es", "en"):
+            assert destination[language]["que"].strip() and destination[language]["donde"].strip()
+        assert destination["fuente"]["nombre"] and destination["fuente"]["url"].startswith(
+            "https://"
+        )
+    assert garbage["funda_celeste"]["materiales"]
+    assert garbage["contacto"]["linea"] == "139"
 
 
-def test_feriados_completos_ordenados_y_con_fuente():
-    datos = json.loads((MANUAL / "feriados.json").read_text(encoding="utf-8"))
-    fechas = [dia["fecha"] for dia in datos["dias"]]
-    assert fechas and fechas == sorted(set(fechas)), "fechas en orden y sin repetir"
-    for dia in datos["dias"]:
-        _fecha(dia["fecha"])
-        assert dia["tipo"] in ("nacional", "local", "suspension")
-        assert dia["es"].strip() and dia["en"].strip()
-        assert dia["fuente"]["nombre"] and dia["fuente"]["url"].startswith("https://")
-        # Lo que anunciaron las instituciones para ese día, si se anotó: en los dos idiomas y
-        # con su fuente (una lista vacía dice que se buscó y no hubo anuncios).
-        if "servicios" in dia:
-            servicios = dia["servicios"]
-            for anuncio in servicios["lista"]:
-                assert anuncio["es"].strip() and anuncio["en"].strip()
-            if servicios["lista"]:
-                assert servicios["fuente"]["nombre"]
-                assert servicios["fuente"]["url"].startswith("https://")
-    _fecha(datos["metadata"]["revisado"])
-    for nota in datos.get("descartados", []):
-        assert nota["enlace"].startswith("https://")
+def test_holidays_are_complete_sorted_and_have_a_source():
+    data = json.loads((MANUAL / "feriados.json").read_text(encoding="utf-8"))
+    dates = [day["fecha"] for day in data["dias"]]
+    assert dates and dates == sorted(set(dates)), "dates in order and not repeated"
+    for day in data["dias"]:
+        _date(day["fecha"])
+        assert day["tipo"] in ("nacional", "local", "suspension")
+        assert day["es"].strip() and day["en"].strip()
+        assert day["fuente"]["nombre"] and day["fuente"]["url"].startswith("https://")
+        # What the institutions announced for that day, if noted: in both languages and with
+        # its source (an empty list says that someone looked and there was nothing).
+        if "servicios" in day:
+            services = day["servicios"]
+            for announcement in services["lista"]:
+                assert announcement["es"].strip() and announcement["en"].strip()
+            if services["lista"]:
+                assert services["fuente"]["nombre"]
+                assert services["fuente"]["url"].startswith("https://")
+    _date(data["metadata"]["revisado"])
+    for note in data.get("descartados", []):
+        assert note["enlace"].startswith("https://")
 
 
-def test_tarifas_con_fuente_y_valores_razonables(transporte):
-    bus, tranvia = transporte["tarifas"]["bus"], transporte["tarifas"]["tranvia"]
+def test_fares_have_a_source_and_sensible_values(transport):
+    bus, tram = transport["tarifas"]["bus"], transport["tarifas"]["tranvia"]
     assert 0 < bus["personalizada_preferencial"] < bus["personalizada"] < bus["sin_subsidio"] < 1
-    assert 0 < tranvia["normal"] < 1 and 0 < tranvia["descuento_preferencial"] < 1
-    for tarifa in (bus, tranvia):
-        assert tarifa["fuente"].startswith("https://")
+    assert 0 < tram["normal"] < 1 and 0 < tram["descuento_preferencial"] < 1
+    for fare in (bus, tram):
+        assert fare["fuente"].startswith("https://")
 
 
-def test_avisos_completos_en_los_dos_idiomas(transporte):
-    assert transporte["avisos"]
-    for aviso in transporte["avisos"]:
-        assert aviso["lineas"] and all(isinstance(linea, str) for linea in aviso["lineas"])
-        assert _fecha(aviso["desde"]) <= _fecha(aviso["hasta"])
-        assert aviso["es"].strip() and aviso["en"].strip()
-        assert aviso["fuente"].startswith("https://")
+def test_line_notices_are_complete_in_both_languages(transport):
+    assert transport["avisos"]
+    for notice in transport["avisos"]:
+        assert notice["lineas"] and all(isinstance(line, str) for line in notice["lineas"])
+        assert _date(notice["desde"]) <= _date(notice["hasta"])
+        assert notice["es"].strip() and notice["en"].strip()
+        assert notice["fuente"].startswith("https://")
 
 
-def test_avisos_de_lineas_que_existen():
-    rutas = Path(__file__).parent.parent / "datos" / "buses" / "rutas.json"
-    if not rutas.exists():
-        pytest.skip("falta datos/buses/rutas.json (morlaco actualizar buses)")
-    lineas = {r["linea"] for r in json.loads(rutas.read_text(encoding="utf-8"))["rutas"]}
-    transporte = json.loads((MANUAL / "transporte.json").read_text(encoding="utf-8"))
-    for aviso in transporte["avisos"]:
-        assert set(aviso["lineas"]) <= lineas, aviso["lineas"]
+def test_line_notices_name_existing_lines():
+    routes = Path(__file__).parent.parent / "datos" / "buses" / "rutas.json"
+    if not routes.exists():
+        pytest.skip("datos/buses/rutas.json is missing (morlaco update buses)")
+    lines = {r["linea"] for r in json.loads(routes.read_text(encoding="utf-8"))["rutas"]}
+    transport = json.loads((MANUAL / "transporte.json").read_text(encoding="utf-8"))
+    for notice in transport["avisos"]:
+        assert set(notice["lineas"]) <= lines, notice["lineas"]
 
 
-def test_frecuencia_del_tranvia(transporte):
-    frecuencia = transporte["tranvia"]["frecuencia_min"]
-    assert 0 < frecuencia["lunes_viernes"] <= frecuencia["fin_de_semana"] <= 60
-    assert transporte["tranvia"]["fuente"].startswith("https://")
+def test_tram_frequency(transport):
+    frequency = transport["tranvia"]["frecuencia_min"]
+    assert 0 < frequency["lunes_viernes"] <= frequency["fin_de_semana"] <= 60
+    assert transport["tranvia"]["fuente"].startswith("https://")
 
 
-def test_basura_regla_rural_en_los_dos_idiomas_con_fuente(basura):
-    rural = basura["rural"]
+def test_garbage_rural_rule_in_both_languages_with_a_source(garbage):
+    rural = garbage["rural"]
     assert "08:00" in rural["es"] and "08:00" in rural["en"]
     assert rural["fuente"]["url"].startswith("https://emac.gob.ec/")
 
 
-def test_lugares_conocidos_en_cuenca_y_con_su_elemento_de_osm():
-    datos = json.loads((MANUAL / "lugares.json").read_text(encoding="utf-8"))
-    assert datos["metadata"]["fuente"] and datos["metadata"]["licencia"]
-    lugares = datos["lugares"]
-    assert len(lugares) >= 10
-    nombres = [lugar["nombre"] for lugar in lugares]
-    assert len(nombres) == len(set(nombres)), "hay nombres repetidos"
-    for lugar in lugares:
-        assert -3.0 < lugar["lat"] < -2.8 and -79.1 < lugar["lon"] < -78.9, lugar["nombre"]
-        assert lugar["osm"].split("/")[0] in {"node", "way", "relation"}, lugar["nombre"]
+def test_known_places_are_in_cuenca_and_have_their_osm_element():
+    data = json.loads((MANUAL / "lugares.json").read_text(encoding="utf-8"))
+    assert data["metadata"]["fuente"] and data["metadata"]["licencia"]
+    places = data["lugares"]
+    assert len(places) >= 10
+    names = [place["nombre"] for place in places]
+    assert len(names) == len(set(names)), "there are repeated names"
+    for place in places:
+        assert -3.0 < place["lat"] < -2.8 and -79.1 < place["lon"] < -78.9, place["nombre"]
+        assert place["osm"].split("/")[0] in {"node", "way", "relation"}, place["nombre"]

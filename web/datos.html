@@ -20,118 +20,121 @@
       content="Basura, luz, agua, farmacias, buses y calles de Cuenca en archivos abiertos, actualizados cada día."
     />
     <meta property="og:url" content="https://nezusas.github.io/morlaco/web/datos.html" />
-    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/portada/compartir.png" />
-    <link rel="icon" href="portada/icono.svg" type="image/svg+xml" />
-    <link rel="preload" href="fuentes/atkinson.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="paginas.css" />
+    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/images/share.png" />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/pages.css" />
   </head>
-  <body class="pagina-datos">
-    <a class="saltar" href="#contenido" data-t="saltar">Saltar al contenido</a>
-    <header class="barra">
-      <a class="marca" href="./" aria-label="Cuenca Hoy, inicio">
-        <svg class="isotipo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  <body>
+    <a class="skip-link" href="#content" data-t="skipToContent">Saltar al contenido</a>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Cuenca Hoy, inicio">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect width="24" height="24" rx="6" />
           <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
         </svg>
         <span>Cuenca Hoy</span>
       </a>
-      <div class="barra-acciones">
-        <button type="button" id="idioma" class="idioma" lang="en" data-t="cambiarIdioma" data-t-aria-label="cambiarIdiomaAria">English</button>
-        <a class="enlace-datos" href="./" data-t="dtVolver">Conocer la app</a>
+      <div class="topbar-actions">
+        <button type="button" id="language" class="language" lang="en" data-t="switchLanguage" data-t-aria-label="switchLanguageLabel">English</button>
+        <a class="topbar-link" href="./" data-t="dataBack">Conocer la app</a>
       </div>
     </header>
 
-    <div class="muro muro-datos">
-      <h1 data-t="dtTitulo">Datos abiertos de Cuenca</h1>
-      <p class="entrada" data-t="dtEntrada">
+    <div class="banner">
+      <h1 data-t="dataTitle">Datos abiertos de Cuenca</h1>
+      <p class="lead" data-t="dataLead">
         Todo lo que muestra Morlaco está aquí en archivos abiertos: basura, luz, agua, farmacias de turno,
         buses y calles. Se actualizan solos cada día y cualquiera puede usarlos en su app, su bot, su mapa o
         su investigación.
       </p>
     </div>
 
-    <main id="contenido" class="datos-contenido" tabindex="-1">
-      <section aria-labelledby="t-usar">
-        <h2 id="t-usar" data-t="dtUsarTitulo">Cómo usarlos</h2>
-        <p data-t-html="dtUsar">
+    <main id="content" class="content" tabindex="-1">
+      <section aria-labelledby="t-use">
+        <h2 id="t-use" data-t="dataUseTitle">Cómo usarlos</h2>
+        <p data-t-html="dataUse">
           Son archivos estáticos en direcciones fijas, sin claves ni registro. Se pueden leer desde cualquier
           programa y también desde otra página web: el servidor lo permite (<abbr title="Cross-Origin Resource Sharing">CORS</abbr> abierto).
         </p>
-        <dl class="datos-claves">
-          <dt data-t="dtBase">Dirección base</dt>
+        <dl class="key-facts">
+          <dt data-t="dataBaseUrl">Dirección base</dt>
           <dd><code>https://nezusas.github.io/morlaco/datos/</code></dd>
-          <dt data-t="dtCatalogo">Catálogo</dt>
-          <dd data-t-html="dtCatalogoTexto"><a href="../datos/indice.json"><code>indice.json</code></a>: la lista de todos los archivos, con sus campos, su frecuencia y su licencia.</dd>
-          <dt data-t="dtActualizacion">Última actualización</dt>
-          <dd data-t-html="dtActualizacionTexto"><a href="../datos/estado.json"><code>estado.json</code></a>: cuándo se actualizó cada fuente y si falló.</dd>
-          <dt data-t="dtHoras">Horas</dt>
-          <dd data-t-html="dtHorasTexto">Las horas sin zona son de Cuenca (UTC-5, sin horario de verano). Las de <code>estado.json</code> van en UTC.</dd>
-          <dt data-t="dtIdiomas">Idiomas</dt>
-          <dd data-t-html="dtIdiomasTexto">Los nombres de campos van en español. Los textos para personas traen versión en inglés donde existe (<code>es</code> y <code>en</code>), y el catálogo describe cada archivo en los dos idiomas.</dd>
+          <dt data-t="dataCatalog">Catálogo</dt>
+          <dd data-t-html="dataCatalogText"><a href="../datos/indice.json"><code>indice.json</code></a>: la lista de todos los archivos, con sus campos, su frecuencia y su licencia.</dd>
+          <dt data-t="dataStatus">Última actualización</dt>
+          <dd data-t-html="dataStatusText"><a href="../datos/estado.json"><code>estado.json</code></a>: cuándo se actualizó cada fuente y si falló.</dd>
+          <dt data-t="dataTimes">Horas</dt>
+          <dd data-t-html="dataTimesText">Las horas sin zona son de Cuenca (UTC-5, sin horario de verano). Las de <code>estado.json</code> van en UTC.</dd>
+          <dt data-t="dataLanguages">Idiomas</dt>
+          <dd data-t-html="dataLanguagesText">Los nombres de campos van en español. Los textos para personas traen versión en inglés donde existe (<code>es</code> y <code>en</code>), y el catálogo describe cada archivo en los dos idiomas.</dd>
         </dl>
-        <p data-t="dtEjemploJs">Por ejemplo, los días de recolección de cada zona, desde JavaScript:</p>
+        <p data-t="dataJsExample">Por ejemplo, los días de recolección de cada zona, desde JavaScript:</p>
         <pre><code>const zonas = await fetch("https://nezusas.github.io/morlaco/datos/recoleccion/zonas.geojson")
   .then((r) =&gt; r.json());
 for (const zona of zonas.features) {
   const { zona: numero, dias, desde, hasta } = zona.properties;
   console.log(`Zona ${numero}: ${dias.join(", ")}, de ${desde} a ${hasta}`);
 }</code></pre>
-        <p data-t="dtEjemploCurl">O desde la terminal:</p>
+        <p data-t="dataCurlExample">O desde la terminal:</p>
         <pre><code>curl -s https://nezusas.github.io/morlaco/datos/farmacias/turnos.json</code></pre>
       </section>
 
-      <section aria-labelledby="t-datos">
-        <h2 id="t-datos" data-t="dtDatosTitulo">Los datos</h2>
-        <p id="datos-cargando" class="detalle" data-t-html="dtCargando">
+      <section aria-labelledby="t-data">
+        <h2 id="t-data" data-t="dataListTitle">Los datos</h2>
+        <p id="catalog-loading" class="detail" data-t-html="dataLoading">
           Cargando el catálogo… Si no aparece, está en <a href="../datos/indice.json">indice.json</a>.
         </p>
-        <div id="datos-lista"></div>
+        <div id="catalog-list"></div>
       </section>
 
-      <section aria-labelledby="t-estabilidad">
-        <h2 id="t-estabilidad" data-t="dtEstabilidadTitulo">Estabilidad</h2>
-        <p data-t-html="dtEstabilidad">
+      <section aria-labelledby="t-stability">
+        <h2 id="t-stability" data-t="dataStabilityTitle">Estabilidad</h2>
+        <p data-t-html="dataStability">
           Esta es la <strong>versión 1</strong> de los datos. Los campos que lista el catálogo no cambian de
           nombre ni de tipo, ni desaparecen, sin aviso. Se pueden añadir campos nuevos en cualquier momento,
           así que un programa que los lea debe ignorar los que no conozca. Un cambio incompatible sube la versión y se
           anuncia en el <a href="https://github.com/NezuSas/morlaco#readme">README</a> al menos 30 días
           antes.
         </p>
-        <p data-t-html="dtEstabilidadFuentes">
+        <p data-t-html="dataStabilitySources">
           Los datos son tan buenos como sus fuentes: cada archivo dice de dónde sale en su
           <code>metadata</code>. Si una fuente deja de publicar, el archivo conserva lo último que publicó y
           <code>estado.json</code> lo indica.
         </p>
       </section>
 
-      <section aria-labelledby="t-licencias">
-        <h2 id="t-licencias" data-t="dtLicenciasTitulo">Licencias</h2>
-        <ul class="datos-licencias">
-          <li data-t-html="dtLicenciaPortal"><strong>Datos del portal Cuenca en Datos</strong> (zonas de recolección, buses, paradas, GTFS): Creative Commons Atribución-NoComercial. Se pueden usar citando la fuente y sin fines comerciales.</li>
-          <li data-t-html="dtLicenciaOsm"><strong>Datos de OpenStreetMap</strong> (calles, BiciPública, ciclovías, carga eléctrica): ODbL. Hay que citar «© colaboradores de OpenStreetMap».</li>
-          <li data-t-html="dtLicenciaPublica"><strong>Datos de Centro Sur, ARCSA, el tranvía y la prensa</strong>: información pública de cada institución o medio. Hay que citar la fuente que indica cada archivo.</li>
-          <li data-t-html="dtLicenciaMorlaco"><strong>Lo que Morlaco recopila a mano</strong> (pasaje, cambios de líneas, cortes de agua, feriados): Creative Commons Atribución 4.0. Hay que citar «Morlaco».</li>
-          <li data-t="dtLicenciaCodigo">El código de Morlaco es software libre con licencia MIT.</li>
+      <section aria-labelledby="t-licenses">
+        <h2 id="t-licenses" data-t="dataLicensesTitle">Licencias</h2>
+        <ul class="licenses">
+          <li data-t-html="dataLicensePortal"><strong>Datos del portal Cuenca en Datos</strong> (zonas de recolección, buses, paradas, GTFS): Creative Commons Atribución-NoComercial. Se pueden usar citando la fuente y sin fines comerciales.</li>
+          <li data-t-html="dataLicenseOsm"><strong>Datos de OpenStreetMap</strong> (calles, BiciPública, ciclovías, carga eléctrica): ODbL. Hay que citar «© colaboradores de OpenStreetMap».</li>
+          <li data-t-html="dataLicensePublic"><strong>Datos de Centro Sur, ARCSA, el tranvía y la prensa</strong>: información pública de cada institución o medio. Hay que citar la fuente que indica cada archivo.</li>
+          <li data-t-html="dataLicenseMorlaco"><strong>Lo que Morlaco recopila a mano</strong> (pasaje, cambios de líneas, cortes de agua, feriados): Creative Commons Atribución 4.0. Hay que citar «Morlaco».</li>
+          <li data-t="dataLicenseCode">El código de Morlaco es software libre con licencia MIT.</li>
         </ul>
-        <p class="detalle" data-t="dtNoOficial">
+        <p class="detail" data-t="dataUnofficial">
           Morlaco no es un servicio oficial ni tiene relación con las instituciones que publican los datos.
         </p>
       </section>
 
-      <section aria-labelledby="t-contacto">
-        <h2 id="t-contacto" data-t="dtContactoTitulo">¿Está construyendo algo con estos datos?</h2>
-        <p data-t-html="dtContacto">
+      <section aria-labelledby="t-contact">
+        <h2 id="t-contact" data-t="dataContactTitle">¿Está construyendo algo con estos datos?</h2>
+        <p data-t-html="dataContact">
           Cuéntenos en <a href="mailto:nezu.ec@nezuecuador.com">nezu.ec@nezuecuador.com</a> o en
           <a href="https://github.com/NezuSas/morlaco/issues/new/choose">GitHub</a>: nos ayuda a saber qué
           no puede cambiar y a avisarle antes. Si un dato está mal, avísenos igual.
         </p>
-        <p class="autoria" data-t-html="dtAutoria">
+        <p class="credits" data-t-html="dataCredits">
           Hecho en Cuenca por <a href="https://www.nezuecuador.com/">Nezu S.A.S.</a>
           Código en <a href="https://github.com/NezuSas/morlaco">GitHub</a>.
         </p>
       </section>
     </main>
 
-    <script type="module" src="datos.js"></script>
+    <script type="module">
+      import { OpenDataPage } from "./js/open-data-page.js";
+      OpenDataPage.start();
+    </script>
   </body>
 </html>

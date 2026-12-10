@@ -1,0 +1,26 @@
+# Calles
+
+Publica las calles, los barrios, los centros de salud y las farmacias de Cuenca que tiene OpenStreetMap, para buscar
+una dirección sin depender de otro servicio.
+
+## Calles y lugares
+
+| Código | Requisito | Prueba |
+|---|---|---|
+| STR-01 | El trazado se simplifica con 4 m de tolerancia: se quitan los puntos casi alineados y se conservan las esquinas. | `test_simplify_removes_nearly_aligned_points` |
+| STR-02 | Cada calle sale una vez, con todos sus tramos, sus otros nombres y su tipo más importante; las gradas y los senderos no salen. | `test_parse_overpass_groups_by_name_and_filters` |
+| STR-03 | Con una sola consulta se escriben calles, barrios, salud y farmacias. | `test_fetch_queries_overpass_inside_cuenca` |
+| STR-04 | Cada barrio, parroquia o urbanización es un punto dentro de la ciudad; si dos se llaman igual, queda el más importante. | `test_parse_neighborhoods_takes_places_parishes_and_developments` |
+| STR-05 | Los hospitales con emergencias, los centros de salud y los demás hospitales se distinguen; lo que no es atención general no sale. | `test_parse_health_classifies_and_drops_what_is_not_general_care` |
+| STR-06 | Salen todas las farmacias de la ciudad, sin repetir la misma. | `test_parse_pharmacies_takes_all_without_repeating_any` |
+
+## Consultas a OpenStreetMap (Overpass)
+
+| Código | Requisito | Prueba |
+|---|---|---|
+| OSM-01 | Si el servidor principal responde, no se usa ningún otro. | `test_mirrors_are_not_tried_when_the_main_server_answers` |
+| OSM-02 | Si no responde, se prueba con el siguiente. | `test_the_next_server_is_used_when_the_main_one_does_not_answer` |
+| OSM-03 | Si avisa de demasiadas consultas, se prueba con el siguiente. | `test_too_many_requests_also_moves_on_to_the_next_server` |
+| OSM-04 | Una respuesta incompleta no se acepta. | `test_a_response_cut_short_by_a_timeout_is_rejected` |
+| OSM-05 | Si ninguno responde, el error es el del principal y dice también qué respondió cada uno de los otros. | `test_the_main_server_error_is_raised_when_none_answers`, `test_a_mirror_http_error_also_shows_in_the_message` |
+| OSM-06 | Un error en la consulta misma se informa enseguida, sin probar otros servidores. | `test_a_query_error_is_not_hidden_by_another_server` |

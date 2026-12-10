@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Imagen para compartir el horario de una zona</title>
+    <!--
+      The image shown when the page of a zone is shared (web/info/img/zona-N.png and zona-N-en.png),
+      1280 × 640, in the colors of Cuenca Hoy. It reads the schedule from datos/recoleccion/zonas.geojson,
+      so serve the project folder (README, «Cómo está hecha la web») and capture it:
+        msedge --headless --hide-scrollbars --window-size=1280,640 --virtual-time-budget=4000
+          --screenshot=web/info/img/zona-4.png "http://127.0.0.1:8765/docs/share-zone.html?zona=4&lang=es"
+      With lang=en it comes out in English (zona-4-en.png).
+    -->
+    <style>
+      @font-face {
+        font-family: "Atkinson Hyperlegible Next";
+        src: url("../web/fonts/atkinson.woff2") format("woff2");
+        font-weight: 200 800;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1280px;
+        height: 640px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: #fcf0f2;
+        color: #14161a;
+        font-family: "Atkinson Hyperlegible Next", sans-serif;
+      }
+      .brand {
+        position: absolute;
+        left: 72px;
+        top: 64px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        font-size: 34px;
+        font-weight: 800;
+      }
+      .brand svg {
+        width: 58px;
+        height: 58px;
+      }
+      .brand rect {
+        fill: #c8102e;
+      }
+      .brand path,
+      .bag path {
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .brand path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+      }
+      h1 {
+        position: absolute;
+        left: 72px;
+        top: 168px;
+        margin: 0;
+        font-size: 104px;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        font-weight: 800;
+      }
+      .when {
+        position: absolute;
+        left: 72px;
+        top: 300px;
+        margin: 0;
+        max-width: 1140px;
+        font-size: 40px;
+        line-height: 1.25;
+        font-weight: 600;
+        color: #33373d;
+      }
+      .recycling {
+        position: absolute;
+        left: 72px;
+        top: 432px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0;
+        padding: 12px 24px 12px 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        font-size: 30px;
+        font-weight: 700;
+      }
+      .bag {
+        width: 44px;
+        height: 44px;
+      }
+      .site {
+        position: absolute;
+        right: 72px;
+        top: 76px;
+        margin: 0;
+        font-size: 26px;
+        font-weight: 700;
+        color: #c8102e;
+      }
+      .river {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 34px;
+        height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="6" />
+        <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
+      </svg>
+      <span>Cuenca Hoy</span>
+    </div>
+    <p class="site">nezusas.github.io/morlaco/web</p>
+    <h1 id="title"></h1>
+    <p class="when" id="when"></p>
+    <p class="recycling">
+      <svg class="bag" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 3.5h6l-1.2 3h-3.6zM10.2 6.5C6.5 8 4.5 12 4.5 15.5c0 3 2.5 5 7.5 5s7.5-2 7.5-5c0-3.5-2-7.5-5.7-9z" fill="#8ccbea" stroke="#14161a" stroke-width="1.6" />
+      </svg>
+      <span id="recycling"></span>
+    </p>
+    <svg class="river" viewBox="0 0 1280 40" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 8H1280" stroke="#c8102e" stroke-width="3" />
+      <path d="M0 26q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#f2a900" stroke-width="3" />
+    </svg>
+    <script type="module">
+      const params = new URLSearchParams(location.search);
+      const number = Number(params.get("zona") ?? 1);
+      const english = params.get("lang") === "en";
+      const ENGLISH_DAYS = { lunes: "Monday", martes: "Tuesday", "miércoles": "Wednesday", jueves: "Thursday", viernes: "Friday", "sábado": "Saturday", domingo: "Sunday" };
+
+      const join = (items, and) => (items.length > 1 ? `${items.slice(0, -1).join(", ")} ${and} ${items.at(-1)}` : items[0]);
+      const time = (hour) => (hour === "24:00" ? (english ? "midnight" : "medianoche") : hour);
+      const write = (id, text) => (document.getElementById(id).textContent = text);
+
+      document.documentElement.lang = english ? "en" : "es";
+      const zones = await (await fetch("../datos/recoleccion/zonas.geojson")).json();
+      const zone = zones.features.map((feature) => feature.properties).find((properties) => properties.zona === number);
+      if (english) {
+        write("title", `Garbage pickup, zone ${number}`);
+        write("when", `${join(zone.dias.map((day) => `${ENGLISH_DAYS[day]}s`), "and")}, ${zone.desde} to ${time(zone.hasta)}`);
+        write("recycling", `Light-blue recycling bag: ${ENGLISH_DAYS[zone.dia_reciclaje]}`);
+      } else {
+        const days = join(zone.dias, "y");
+        write("title", `Basura en la zona ${number}`);
+        write("when", `${days[0].toUpperCase()}${days.slice(1)}, de ${zone.desde} a ${time(zone.hasta)}`);
+        write("recycling", `La bolsa celeste va el ${zone.dia_reciclaje}`);
+      }
+      await document.fonts.ready;
+    </script>
+  </body>
+</html>

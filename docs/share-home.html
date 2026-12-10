@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Imagen para compartir la portada</title>
+    <!--
+      The image shown when the home page, open data and the simple pages are shared
+      (web/images/share.png), 1200 × 630, in the colors of Cuenca Hoy. It uses the screenshot
+      web/images/day-today.webp, so make it again when that screenshot changes. Serve the project
+      folder (README, «Cómo está hecha la web») and capture it:
+        msedge --headless --hide-scrollbars --window-size=1200,630 --virtual-time-budget=4000
+          --screenshot=web/images/share.png "http://127.0.0.1:8765/docs/share-home.html"
+    -->
+    <style>
+      @font-face {
+        font-family: "Atkinson Hyperlegible Next";
+        src: url("../web/fonts/atkinson.woff2") format("woff2");
+        font-weight: 200 800;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: #fcf0f2;
+        color: #14161a;
+        font-family: "Atkinson Hyperlegible Next", sans-serif;
+      }
+      .brand {
+        position: absolute;
+        left: 72px;
+        top: 70px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 26px;
+        font-weight: 800;
+      }
+      .brand svg {
+        width: 48px;
+        height: 48px;
+      }
+      .brand rect {
+        fill: #c8102e;
+      }
+      .brand path {
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      h1 {
+        position: absolute;
+        left: 72px;
+        top: 158px;
+        margin: 0;
+        font-size: 84px;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+      }
+      .lead {
+        position: absolute;
+        left: 72px;
+        top: 344px;
+        width: 620px;
+        margin: 0;
+        font-size: 27px;
+        line-height: 1.45;
+        color: #33373d;
+      }
+      .skyline {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 1200px;
+        height: 200px;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .red,
+      .red path {
+        stroke: #c8102e;
+      }
+      .gold {
+        stroke: #f2a900;
+      }
+      .charcoal {
+        stroke: #1e2229;
+      }
+      .wall {
+        fill: #ffffff;
+        stroke: #1e2229;
+      }
+      .dome {
+        fill: #9cc3e6;
+        stroke: #1e2229;
+      }
+      .phone {
+        position: absolute;
+        left: 836px;
+        top: 48px;
+        width: 268px;
+        height: 640px;
+        padding: 9px;
+        border-radius: 40px;
+        background: #14161a;
+      }
+      .phone img {
+        display: block;
+        width: 100%;
+        border-radius: 31px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect width="24" height="24" rx="6" />
+        <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
+      </svg>
+      <span>Cuenca Hoy</span>
+    </div>
+    <h1>Lo que pasa<br />hoy en su calle</h1>
+    <p class="lead">La basura, los buses, los cortes y las farmacias de turno de Cuenca, en una app gratuita.</p>
+    <svg class="skyline" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><clipPath id="river"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><rect class="wall" x="727" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M734.5 140.6V146.8"/><path class="charcoal" d="M742 140.6V146.8"/><path class="charcoal" d="M749.5 140.6V146.8"/><path class="dome" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="charcoal" d="M742 137.4V122.4"/><rect class="wall" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M742 116.7V110.4M740 112.5H744"/><rect class="wall" x="801" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M808.5 140.6V146.8"/><path class="charcoal" d="M816 140.6V146.8"/><path class="charcoal" d="M823.5 140.6V146.8"/><path class="dome" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="charcoal" d="M816 137.4V122.4"/><rect class="wall" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M816 116.7V110.4M814 112.5H818"/><rect class="wall" x="754" y="129" width="50" height="21"/><path class="charcoal" d="M766.5 134.2V144.8"/><path class="charcoal" d="M779 134.2V144.8"/><path class="charcoal" d="M791.5 134.2V144.8"/><path class="dome" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="charcoal" d="M779 129V104"/><rect class="wall" x="774.5" y="94.5" width="9" height="9.5"/><path class="gold" d="M779 94.5V84M775.8 87.5H782.2"/><path class="charcoal" d="M716 150H842"/><g class="red" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="red" d="M0 150H1200"/><g clip-path="url(#river)"><path class="red wave wave-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="gold wave wave-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
+    <div class="phone"><img src="../web/images/day-today.webp" alt="" /></div>
+  </body>
+</html>

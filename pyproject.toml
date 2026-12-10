@@ -10,12 +10,12 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
-# PyMuPDF 2 extrae el texto de las tablas de otra forma (Centro Sur, ARCSA) y pyshp 3 es una serie nueva sin probar:
-# se fija la serie probada para que la actualización automática lea igual que en local.
+# PyMuPDF 2 reads the text of tables in another way (Centro Sur, ARCSA) and pyshp 3 is a new, untested series:
+# the tested series is pinned so that the automatic update reads the same as on our computers.
 dependencies = ["pymupdf>=1.24,<2", "pyshp>=2.3,<3"]
 
 [project.optional-dependencies]
-# pytest 9.2 falla al arrancar en Python 3.10.0; se fija la serie 8.
+# pytest 9.2 fails to start on Python 3.10.0; series 8 is pinned.
 dev = ["pytest>=8,<9", "ruff>=0.5"]
 
 [project.scripts]
@@ -36,11 +36,12 @@ target-version = "py310"
 select = ["E", "F", "W", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
-# Filas de ejemplo copiadas de las tablas de ARCSA: se dejan en una línea para que se lean como la tabla.
-"tests/test_farmacias.py" = ["E501"]
-# El catálogo es texto para personas: cada descripción va en su línea, como se lee.
-"src/morlaco/catalogo.py" = ["E501"]
-# Los textos de las páginas para buscadores, cada uno en su línea.
-"src/morlaco/paginas.py" = ["E501"]
-# Filas de ejemplo copiadas de los CSV del portal, en una línea como en el archivo.
-"tests/test_cerca.py" = ["E501"]
+# Sample rows copied from the ARCSA tables: kept on one line so they read like the table.
+"tests/test_pharmacies.py" = ["E501"]
+# The catalogue is text for people: each description on its own line, as it reads.
+"src/morlaco/catalog.py" = ["E501"]
+# The texts and the HTML of the pages for search engines, each on its own line.
+"src/morlaco/page_language.py" = ["E501"]
+"src/morlaco/pages.py" = ["E501"]
+# Sample rows copied from the portal CSVs, on one line as in the file.
+"tests/test_nearby.py" = ["E501"]

@@ -1,0 +1,525 @@
+/* Open data and the simple pages of web/info/, with the same design as the home page and the
+   Cuenca Hoy app: crimson, yellow, pink and charcoal, with the Atkinson Hyperlegible typeface.
+   Follows the phone's light or dark mode. */
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/atkinson.woff2") format("woff2");
+}
+
+:root {
+  --red: #c8102e;
+  --gold: #f2a900;
+  --background: #f5f6f8;
+  --surface: #ffffff;
+  --pink: #fcf0f2;
+  --ink: #14161a;
+  --ink-2: #33373d;
+  --ink-3: #484d55;
+  --border: #e5e7eb;
+  --accent: #c8102e; /* links and buttons: 5.9:1 on white */
+  --on-accent: #ffffff;
+  --chip: #fbe3e7;
+  --code: #f1f2f4;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #111317;
+    --surface: #1e2229;
+    --pink: #2e2427;
+    --ink: #ffffff;
+    --ink-2: #e6e8eb;
+    --ink-3: #c9cdd3;
+    --border: #2e3238;
+    --accent: #f2a900;
+    --on-accent: #111317;
+    --chip: #3a2c30;
+    --code: #2a2e35;
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink-2);
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 800;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+code,
+pre {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.875em;
+}
+
+code {
+  padding: 0.1em 0.35em;
+  border-radius: 6px;
+  background: var(--code);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+a code {
+  color: inherit;
+}
+
+pre {
+  margin: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--code);
+  color: var(--ink);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+  overflow-wrap: normal;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 10;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--background);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Top: the bar and the title on pink, as on the home page ---------- */
+
+.topbar,
+.banner {
+  background: var(--pink);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 14px max(20px, calc((100% - 760px) / 2)) 0;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 1.1875rem;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.logo-mark rect {
+  fill: #c8102e;
+}
+
+.logo-mark path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.language,
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid color-mix(in srgb, var(--ink) 18%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.language:hover,
+.topbar-link:hover {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.banner {
+  padding: 28px max(20px, calc((100% - 760px) / 2)) 36px;
+  border-bottom: 3px solid var(--red);
+  box-shadow: 0 3px 0 var(--gold);
+  margin-bottom: 3px;
+}
+
+.banner h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  max-width: 18ch;
+}
+
+.banner .lead {
+  margin-top: 12px;
+  max-width: 60ch;
+  font-size: 1.125rem;
+  color: var(--ink-2);
+}
+
+/* ---------- The content ---------- */
+
+.content {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px 20px 56px;
+}
+
+.content:focus {
+  outline: none;
+}
+
+.content > section + section {
+  margin-top: 40px;
+}
+
+.content section > * + * {
+  margin-top: 14px;
+}
+
+.content h2 {
+  font-size: 1.5rem;
+}
+
+.detail {
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+}
+
+.key-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+  gap: 10px 16px;
+  margin: 18px 0 0;
+}
+
+.key-facts dt {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.key-facts dd {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .key-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .key-facts dd + dt {
+    margin-top: 12px;
+  }
+}
+
+/* The topics of the catalog and each file, on a white card. */
+.topic {
+  margin-top: 28px;
+}
+
+.topic h3 {
+  font-size: 1.25rem;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--red);
+}
+
+.dataset {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.dataset > * + * {
+  margin-top: 10px;
+}
+
+.dataset h4 {
+  font-size: 1.0625rem;
+}
+
+.dataset-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 4px 14px;
+  font-size: 0.9375rem;
+}
+
+.dataset-facts dt {
+  color: var(--ink-3);
+}
+
+.dataset-facts dd {
+  margin: 0;
+}
+
+.dataset-fields summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dataset-fields dl {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 6px 14px;
+  margin: 4px 0 0;
+  font-size: 0.9375rem;
+}
+
+.dataset-fields dd {
+  margin: 0;
+}
+
+@media (max-width: 520px) {
+  .dataset {
+    padding: 16px;
+  }
+
+  .dataset-fields dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .dataset-fields dd + dt {
+    margin-top: 8px;
+  }
+}
+
+.licenses {
+  padding-left: 1.2em;
+}
+
+.licenses li + li {
+  margin-top: 8px;
+}
+
+.credits {
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Simple pages (web/info/) ---------- */
+
+.summary {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 1.1875rem;
+  font-weight: 800;
+}
+
+.zone-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.zone-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.zone-list a:hover {
+  border-color: var(--accent);
+}
+
+.pharmacy-list,
+.outages {
+  padding: 0;
+  list-style: none;
+}
+
+.pharmacy-list li,
+.outages li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pharmacy-text {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.pharmacy-text strong {
+  display: block;
+}
+
+.call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.schedule {
+  display: block;
+  width: 100%;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.frequency {
+  display: block;
+  width: 100%;
+  color: var(--ink-3);
+  font-size: 0.9375rem;
+}
+
+.notice {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--chip);
+  color: var(--ink);
+}
+
+.info-action {
+  margin-top: 36px;
+}
+
+.action-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.action-button:hover {
+  filter: brightness(1.08);
+}
+
+.info-action + .credits {
+  margin-top: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

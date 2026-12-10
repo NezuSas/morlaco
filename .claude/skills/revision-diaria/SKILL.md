@@ -42,7 +42,7 @@ todos sus datos (`--title`, `--body` o `--body-file`), y `git push` va con
 
 ## 2. Fuentes caídas
 
-1. `python .claude/skills/revision-diaria/fuentes_caidas.py - 3` (lee `datos/estado.json`
+1. `python .claude/skills/revision-diaria/stale_sources.py - 3` (lee `datos/estado.json`
    de `origin/main`). Cada línea es una fuente sin un dato bueno desde hace más de 3 días,
    con su error.
 2. Si sale alguna, avisa en el issue abierto con etiqueta `revisar-datos`
