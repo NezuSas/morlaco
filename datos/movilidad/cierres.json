@@ -4,8 +4,8 @@
     "fuente": "El Mercurio (Cuenca)",
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "datos": "https://elmercurio.com.ec/wp-json/wp/v2/posts",
-    "desde": "2026-11-19",
-    "nota": "Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la página las muestra con su título y su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar."
+    "desde": "2026-11-20",
+    "nota": "Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la página las muestra con su título y su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y fecha_fin, el último."
   },
   "avisos": [
     {
@@ -35,8 +35,9 @@
       "resumen": "La Dirección General de Gestión de Movilidad anunció cierres viales para este fin de semana por tres eventos. Los dos del sábado 5 de diciembre serán cierres parciales en las calles del Centro Histórico de Cuenca. Mientras que, el del domingo 6 de diciembre será un cierre total en las rutas de la carrera de…",
       "menciona_emov": true,
       "fecha": "2026-12-05",
-      "desde": "09:00",
-      "hasta": "12:00"
+      "desde": null,
+      "hasta": null,
+      "fecha_fin": "2026-12-06"
     }
   ]
 }
