@@ -308,6 +308,15 @@ EN: dict[str, dict[str, Any]] = {
             "lat, lon": "Coordinates of the point",
         },
     },
+    "parroquias": {
+        "titulo": "Parish outlines",
+        "descripcion": "The outline of Cuenca's 15 urban and 21 rural parishes, to tell which one a house belongs to. Drawn by the OpenStreetMap community: not the legal boundary.",
+        "frecuencia": "weekly",
+        "campos": {
+            "nombre": "Name of the parish",
+            "tipo": "urbana (urban) or rural",
+        },
+    },
     "calles": {
         "titulo": "Named streets",
         "descripcion": "About 2,800 streets in Cuenca with their simplified path and alternative names.",
@@ -838,6 +847,23 @@ DATASET_CATALOG: list[dict[str, Any]] = [
             "lat, lon": "Coordenadas del punto",
         },
         "fuente_morlaco": "calles",
+        "frecuencia": "semanal",
+        "fuente": "OpenStreetMap",
+        "licencia": ODBL,
+    },
+    {
+        "id": "parroquias",
+        "archivo": "ciudad/parroquias.geojson",
+        "formato": "GeoJSON (polígonos)",
+        "tema": "ciudad",
+        "titulo": "Contornos de las parroquias",
+        "descripcion": "El contorno de las 15 parroquias urbanas y las 21 rurales de Cuenca, para saber a cuál "
+        "pertenece una casa. Lo dibuja la comunidad de OpenStreetMap: no es el límite legal.",
+        "campos": {
+            "nombre": "Nombre de la parroquia",
+            "tipo": "urbana o rural",
+        },
+        "fuente_morlaco": "parroquias",
         "frecuencia": "semanal",
         "fuente": "OpenStreetMap",
         "licencia": ODBL,

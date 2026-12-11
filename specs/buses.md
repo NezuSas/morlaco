@@ -47,3 +47,4 @@ Código: `sources/buses.py` (`BusesSource`), `sources/rural_buses.py` (`RuralBus
 | DUT-05 | El último bus de un sentido es el que sale de su punta; si no se reconoce, la hora más tarde, marcada como no exacta. | `test_the_last_bus_is_the_one_from_each_direction_terminal` |
 | DUT-06 | Se publican la tabla y el último bus de cada sentido reconocido. | `test_fetch_stores_the_table_and_the_last_bus_of_each_direction` |
 | DUT-07 | Si falta el botón o la tabla viene vacía, la fuente falla. | `test_fails_loudly_without_button_or_lines` |
+| DUT-08 | Si la punta de salida tiene otro nombre, el sentido se reconoce por adónde va el bus, por las primeras y últimas paradas del recorrido o porque el otro sentido ya se sabe. Si dos salidas calzan, no se adivina. | `test_the_direction_is_known_by_where_the_bus_is_headed`, `test_the_direction_is_known_by_the_ends_of_the_published_path`, `test_a_terminal_with_another_name_in_the_table` |

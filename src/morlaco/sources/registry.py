@@ -11,6 +11,7 @@ from morlaco.sources.emac import GarbageSource
 from morlaco.sources.holidays import HolidayNoticesSource
 from morlaco.sources.mobility import MobilitySource
 from morlaco.sources.nearby import NearbyPlacesSource
+from morlaco.sources.parishes import ParishesSource
 from morlaco.sources.pharmacies import DutyPharmaciesSource
 from morlaco.sources.rural_buses import RuralBusesSource
 from morlaco.sources.streets import StreetsSource
@@ -31,6 +32,7 @@ SOURCE_CLASSES: tuple[type[Source], ...] = (
     WaterNoticesSource,
     NearbyPlacesSource,
     HolidayNoticesSource,
+    ParishesSource,
 )
 
 SOURCE_KEYS: tuple[str, ...] = tuple(source.key for source in SOURCE_CLASSES)

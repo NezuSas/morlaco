@@ -1061,14 +1061,14 @@
     {
       "linea": "2",
       "sentido": "ida",
-      "ultimo_bus": "19:22",
-      "exacto": false
+      "ultimo_bus": "19:07",
+      "exacto": true
     },
     {
       "linea": "2",
       "sentido": "retorno",
       "ultimo_bus": "19:22",
-      "exacto": false
+      "exacto": true
     },
     {
       "linea": "3",
@@ -1085,14 +1085,14 @@
     {
       "linea": "4",
       "sentido": "ida",
-      "ultimo_bus": "19:47",
-      "exacto": false
+      "ultimo_bus": "19:09",
+      "exacto": true
     },
     {
       "linea": "4",
       "sentido": "retorno",
       "ultimo_bus": "19:47",
-      "exacto": false
+      "exacto": true
     },
     {
       "linea": "5",
@@ -1241,14 +1241,14 @@
     {
       "linea": "17",
       "sentido": "ida",
-      "ultimo_bus": "19:27",
-      "exacto": false
+      "ultimo_bus": "18:51",
+      "exacto": true
     },
     {
       "linea": "17",
       "sentido": "retorno",
       "ultimo_bus": "19:27",
-      "exacto": false
+      "exacto": true
     },
     {
       "linea": "18",
@@ -1278,19 +1278,19 @@
       "linea": "20",
       "sentido": "ida",
       "ultimo_bus": "19:11",
-      "exacto": false
+      "exacto": true
     },
     {
       "linea": "20",
       "sentido": "retorno",
-      "ultimo_bus": "19:11",
-      "exacto": false
+      "ultimo_bus": "19:09",
+      "exacto": true
     },
     {
       "linea": "21",
       "sentido": "ida",
-      "ultimo_bus": "19:20",
-      "exacto": false
+      "ultimo_bus": "17:55",
+      "exacto": true
     },
     {
       "linea": "21",
@@ -1301,14 +1301,14 @@
     {
       "linea": "22",
       "sentido": "ida",
-      "ultimo_bus": "19:27",
-      "exacto": false
+      "ultimo_bus": "19:17",
+      "exacto": true
     },
     {
       "linea": "22",
       "sentido": "retorno",
       "ultimo_bus": "19:27",
-      "exacto": false
+      "exacto": true
     },
     {
       "linea": "23",
@@ -1326,13 +1326,13 @@
       "linea": "24",
       "sentido": "ida",
       "ultimo_bus": "19:10",
-      "exacto": false
+      "exacto": true
     },
     {
       "linea": "24",
       "sentido": "retorno",
-      "ultimo_bus": "19:10",
-      "exacto": false
+      "ultimo_bus": "19:06",
+      "exacto": true
     },
     {
       "linea": "25",
@@ -1385,8 +1385,8 @@
     {
       "linea": "29",
       "sentido": "ida",
-      "ultimo_bus": "19:25",
-      "exacto": false
+      "ultimo_bus": "18:25",
+      "exacto": true
     },
     {
       "linea": "29",

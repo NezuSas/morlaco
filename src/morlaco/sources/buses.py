@@ -391,6 +391,7 @@ class BusesSource(Source):
             if not responded:
                 without_ide.append(line)
             features = route_shapes.replace_lines(features, shapes)
+        features, corrected = route_shapes.correct_shapes(features)
         features, joined = self._join_extensions(features)
         metadata = {
             **package_metadata(routes_package, zip_resource),
@@ -403,6 +404,8 @@ class BusesSource(Source):
         if without_ide:
             metadata["ide_sin_respuesta"] = without_ide
         metadata["trazados_pendientes"] = route_shapes.PENDING_SHAPES
+        if corrected:
+            metadata["trazados_corregidos"] = corrected
         if joined:
             metadata["alargues_unidos_por_calles"] = joined
         return {"type": "FeatureCollection", "metadata": metadata, "features": features}

@@ -37,6 +37,6 @@ def test_every_source_is_registered_under_its_public_key():
     sources = registry.create_sources()
     assert list(sources) == [
         "recoleccion", "luz", "buses", "parroquiales", "turnos", "calles", "movilidad",
-        "farmacias", "tranvia", "agua", "cerca", "feriados",
+        "farmacias", "tranvia", "agua", "cerca", "feriados", "parroquias",
     ]  # fmt: skip
     assert all(isinstance(source, Source) for source in sources.values())

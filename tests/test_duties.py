@@ -169,14 +169,60 @@ def test_matches_by_number_by_terminals_and_by_name():
 
 def test_the_last_bus_is_the_one_from_each_direction_terminal():
     _, (line,) = duties.read_table(_table(L7))
-    assert duties.last_by_direction(line, ROUTES[0]) == ("19:15", True)
-    assert duties.last_by_direction(line, ROUTES[1]) == ("19:08", True)
+    shifts = duties.DirectionShifts(line)
+    assert shifts.last_buses(ROUTES[:2]) == [("19:15", True), ("19:08", True)]
     # Without origin, by the destination: it leaves from the other terminal.
     without_origin = _route("7", "ida", "", "MALL DEL RIO")
-    assert duties.last_by_direction(line, without_origin) == ("19:15", True)
-    # If no terminal matches (the city's line 4 goes to other ones), the later time.
+    assert shifts.last_buses([without_origin]) == [("19:15", True)]
+    # If no terminal matches, the later time.
+    elsewhere = [_route("7", "ida", "BIBIN", "TIXAN"), _route("7", "retorno", "TIXAN", "BIBIN")]
+    assert shifts.last_buses(elsewhere) == [("19:15", False), ("19:15", False)]
+
+
+def _last_shifts(*shifts):
+    keys = ("desde", "sale", "hasta")
+    return {"ultimo_bus": [dict(zip(keys, shift, strict=True)) for shift in shifts]}
+
+
+def _both(line, terminal_a, terminal_b):
+    return [_route(line, "ida", terminal_a, terminal_b),
+            _route(line, "retorno", terminal_b, terminal_a)]  # fmt: skip
+
+
+def test_the_direction_is_known_by_where_the_bus_is_headed():
+    # The 24's last bus to Miraflores leaves from Cochapamba, which is not a terminal.
+    line = _last_shifts(
+        ("Cruce del Carmen", "19:06", "Auquilula"), ("Cochapamba", "19:10", "Miraflores")
+    )
+    last = duties.DirectionShifts(line).last_buses(_both("24", "AUQUILULA", "MIRAFLORES"))
+    assert last == [("19:10", True), ("19:06", True)]
+
+
+def test_the_direction_is_known_by_the_ends_of_the_published_path():
+    line = _last_shifts(
+        ("Totoracocha", "19:07", "Eloy Alfaro"), ("Eloy Alfaro", "19:22", "Totoracocha")
+    )
+    routes = _both("2", "PARQUE ALTIPLANO", "MISICATA ALTO")
+    middle = [f"PARADA {n}" for n in range(8)]
+    # The return path names neither end: it gets the shift that is left.
+    paths = {"ida": ["COMPLEJO DEPORTIVO TOTORACOCHA", *middle, "CDLA.ELOY ALFARO"],
+             "retorno": ["TERMINAL", *middle, "GUAPONDELIG"]}  # fmt: skip
+    last = duties.DirectionShifts(line, paths).last_buses(routes)
+    assert last == [("19:07", True), ("19:22", True)]
+    # A stop in the middle of the path is no clue.
+    paths = {"ida": [*middle, "TOTORACOCHA", *middle]}
+    last = duties.DirectionShifts(line, paths).last_buses(routes)
+    assert last == [("19:22", False), ("19:22", False)]
+    # Nor is one that both shifts match.
+    paths = {"ida": ["TOTORACOCHA", "ELOY ALFARO"]}
+    last = duties.DirectionShifts(line, paths).last_buses(routes)
+    assert last == [("19:22", False), ("19:22", False)]
+
+
+def test_a_terminal_with_another_name_in_the_table():
     _, (four,) = duties.read_table(_table(L4))
-    assert duties.last_by_direction(four, ROUTES[12]) == ("19:47", False)
+    last = duties.DirectionShifts(four).last_buses(ROUTES[-2:])
+    assert last == [("19:09", True), ("19:47", True)]
 
 
 def test_fetch_stores_the_table_and_the_last_bus_of_each_direction():
@@ -185,6 +231,7 @@ def test_fetch_stores_the_table_and_the_last_bus_of_each_direction():
         duties.NEWS: page,
         "https://sircuenca.com/images/Comunicados/T.pdf": _table(L7, NULTI, L4),
         duties.PUBLISHED_ROUTES: json.dumps({"rutas": ROUTES}).encode(),
+        duties.PUBLISHED_PATHS: json.dumps({"recorridos": []}).encode(),
     }
     result = duties.BusDutiesSource(files.__getitem__).fetch()
     data = result.files[duties.FILE]
@@ -197,9 +244,9 @@ def test_fetch_stores_the_table_and_the_last_bus_of_each_direction():
     assert by_direction[("7", "retorno")]["ultimo_bus"] == "19:08"
     assert by_direction[("34", "ida")]["ultimo_bus"] == "17:50"
     assert by_direction[("4", "ida")] == {
-        "linea": "4", "sentido": "ida", "ultimo_bus": "19:47", "exacto": False,
+        "linea": "4", "sentido": "ida", "ultimo_bus": "19:09", "exacto": True,
     }  # fmt: skip
-    assert result.summary == {"lineas": 3, "emparejadas": 3, "sentidos": 6, "sin_punta": 2}
+    assert result.summary == {"lineas": 3, "emparejadas": 3, "sentidos": 6, "sin_punta": 0}
 
 
 def test_fails_loudly_without_button_or_lines():

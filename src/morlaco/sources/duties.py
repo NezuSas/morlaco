@@ -13,8 +13,11 @@ This source reads the table as it comes and matches it with the city's lines:
 - rural ones, by their name among the city's terminals («Nulti» with the 34) or by sharing both
   terminals («Turi SP», San Pedro – Centenario, with the 11B).
 
-For each of the city's directions it stores the time of the last bus leaving its terminal. If the
-terminal is not recognized, it stores the later of the two and flags it (exacto: false). The app
+For each of the city's directions it stores the time of the last bus leaving its terminal. The
+table often calls a terminal by another name («Salesianos», «Eloy Alfaro»), so where the bus is
+headed and the first and last stops of the published path (recorridos.json) are looked at too. If
+the direction is still not recognized, it stores the later of the two and flags it (exacto:
+false). The app
 and the website never extend a timetable with this: they only shorten it.
 """
 
@@ -35,6 +38,7 @@ from morlaco.sources.pdf import open_pdf
 BASE = "https://sircuenca.com"
 NEWS = f"{BASE}/index.php/es/j-stuff/18-noticias"
 PUBLISHED_ROUTES = "https://nezusas.github.io/morlaco/datos/buses/rutas.json"
+PUBLISHED_PATHS = "https://nezusas.github.io/morlaco/datos/buses/recorridos.json"
 FILE = "buses/turnos.json"
 
 _BUTTON = re.compile(r'<a\s[^>]*href="(?P<pdf>[^"]+\.pdf)"[^>]*>\s*HORARIOS?\s*</a>', re.I)
@@ -42,6 +46,11 @@ _PLACE_AND_TIME = re.compile(r"^(?P<place>.*?)[:\s]+(?P<time>\d{1,2}:\d{2})\s*$"
 _FILLER_WORDS = {
     "DE", "DEL", "LA", "EL", "LOS", "LAS", "Y", "C", "M", "T", "P", "CC", "SAN", "STA",
 }  # fmt: skip
+# How many stops at each end of a path can give their name to its terminal.
+_END_STOPS = 5
+# What the table calls a terminal when it shares no word with the city's name for it. Both places
+# are at the end of line 4 in Narancay (OpenStreetMap ways 595936557 and 681235884).
+_OTHER_NAMES = {"PLATAFORMA DE NARANCAY": ("Super Akí", "P. Itinerante")}
 
 
 def table_link(page: bytes) -> str | None:
@@ -172,18 +181,60 @@ class LineMatcher:
         return sum(any(same_place(t, o) for o in own) for t in self._terminals[city_line])
 
 
-def last_by_direction(line: dict[str, Any], route: dict[str, Any]) -> tuple[str | None, bool]:
-    """When the last bus leaves this direction's terminal, and whether it was recognized."""
-    departures = [shift for shift in line["ultimo_bus"] if shift.get("sale")]
-    if not departures:
-        return None, False
-    for departure in departures:
-        if same_place(departure["desde"], route.get("origen")):
-            return departure["sale"], True
-    others = [d for d in departures if not same_place(d["desde"], route.get("destino"))]
-    if route.get("destino") and len(others) == 1 < len(departures):
-        return others[0]["sale"], True
-    return max(d["sale"] for d in departures), False
+Shift = dict[str, str]
+
+
+def _only(shifts: list[Shift]) -> Shift | None:
+    return shifts[0] if len(shifts) == 1 else None
+
+
+def _is_any(place: str | None, names: list[str]) -> bool:
+    return any(same_place(place, name) for name in names)
+
+
+class DirectionShifts:
+    """Finds which last shift of a line of the table is the one of each of the city's directions."""
+
+    def __init__(self, line: dict[str, Any], paths: dict[str, list[str]] | None = None) -> None:
+        """`paths` has the stops of each direction of the line ("sentidos" in recorridos.json)."""
+        self._shifts = [shift for shift in line["ultimo_bus"] if shift.get("sale")]
+        self._paths = paths or {}
+
+    def last_buses(self, routes: list[dict[str, Any]]) -> list[tuple[str | None, bool]]:
+        """For each direction of the line, when its last bus leaves and whether it is certain."""
+        found = [self._of(route) for route in routes]
+        if len(routes) == len(self._shifts) == 2:
+            for this, other in ((0, 1), (1, 0)):
+                # One direction is known, so the other shift is the other direction's.
+                if found[this] is None and found[other] is not None:
+                    found[this] = _only([s for s in self._shifts if s is not found[other]])
+        latest = max((s["sale"] for s in self._shifts), default=None)
+        return [(shift["sale"], True) if shift else (latest, False) for shift in found]
+
+    def _of(self, route: dict[str, Any]) -> Shift | None:
+        """The shift of one direction, from the surest clue to the least; None if none is."""
+        origins = self._names(route.get("origen"))
+        destinations = self._names(route.get("destino"))
+        for shift in self._shifts:
+            if _is_any(shift["desde"], origins):
+                return shift
+        others = [s for s in self._shifts if not _is_any(s["desde"], destinations)]
+        if destinations and len(others) == 1 < len(self._shifts):
+            return others[0]
+        headed_there = [s for s in self._shifts if _is_any(s.get("hasta"), destinations)]
+        return _only(headed_there) or self._by_path(route.get("sentido") or "")
+
+    @staticmethod
+    def _names(terminal: str | None) -> list[str]:
+        return [terminal, *_OTHER_NAMES.get(terminal, ())] if terminal else []
+
+    def _by_path(self, direction: str) -> Shift | None:
+        """The only shift that leaves from the path's first stops or arrives at its last ones."""
+        stops = self._paths.get(direction, [])
+        start, end = stops[:_END_STOPS], stops[-_END_STOPS:]
+        return _only(
+            [s for s in self._shifts if _is_any(s["desde"], start) or _is_any(s.get("hasta"), end)]
+        )
 
 
 class BusDutiesSource(Source):
@@ -200,7 +251,8 @@ class BusDutiesSource(Source):
             raise ValueError("el PDF de horarios no trae ninguna línea")
         routes = json.loads(self._download(PUBLISHED_ROUTES))["rutas"]
         pairs = LineMatcher(routes).match(lines)
-        directions = self._directions(lines, routes, pairs)
+        paths = json.loads(self._download(PUBLISHED_PATHS))["recorridos"]
+        directions = self._directions(lines, routes, pairs, paths)
         data = {
             "metadata": {
                 "titulo": "Primer y último bus de cada línea",
@@ -229,24 +281,32 @@ class BusDutiesSource(Source):
 
     @staticmethod
     def _directions(
-        lines: list[dict[str, Any]], routes: list[dict[str, Any]], pairs: dict[str, str]
+        lines: list[dict[str, Any]],
+        routes: list[dict[str, Any]],
+        pairs: dict[str, str],
+        paths: list[dict[str, Any]],
     ) -> list[dict[str, Any]]:
         """The last bus of each of the city's directions whose line was matched."""
         by_name = {line["nombre"]: line for line in lines}
         by_city_line = {city_line: by_name[name] for name, city_line in pairs.items()}
-        directions = []
+        stops = {str(path["linea"]): path["sentidos"] for path in paths}
+        by_route: dict[str, list[dict[str, Any]]] = {}
         for route in routes:
-            line = by_city_line.get(str(route["linea"]))
+            by_route.setdefault(str(route["linea"]), []).append(route)
+        directions = []
+        for city_line, own_routes in by_route.items():
+            line = by_city_line.get(city_line)
             if not line:
                 continue
-            last_bus, exact = last_by_direction(line, route)
-            if last_bus:
-                directions.append(
-                    {
-                        "linea": str(route["linea"]),
-                        "sentido": route.get("sentido"),
-                        "ultimo_bus": last_bus,
-                        "exacto": exact,
-                    }
-                )
+            last_buses = DirectionShifts(line, stops.get(city_line)).last_buses(own_routes)
+            for route, (last_bus, exact) in zip(own_routes, last_buses, strict=True):
+                if last_bus:
+                    directions.append(
+                        {
+                            "linea": city_line,
+                            "sentido": route.get("sentido"),
+                            "ultimo_bus": last_bus,
+                            "exacto": exact,
+                        }
+                    )
         return directions

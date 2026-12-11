@@ -22,6 +22,7 @@ import json
 import math
 import re
 import zipfile
+from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlencode
 
@@ -265,6 +266,82 @@ def replace_lines(
     ]
     replacements = [f for f in new_features if f["properties"]["linea"] in directions]
     return sort_features([*remaining, *replacements])
+
+
+# ---------- Shapes the source has mislabeled ----------
+
+# A shape that ends this close to a place ends there.
+_SAME_END_M = 500
+
+
+@dataclass(frozen=True)
+class ShapeCorrection:
+    """A mistake in the 2022 shapefile: a shape whose name and drawing contradict each other.
+
+    It applies only while the source still has that name on a drawing that ends in that place: if
+    the city fixes either of them, the correction stops applying by itself."""
+
+    line: str
+    labeled: str  # the destination the source gives
+    ends_at: tuple[float, float]  # where the drawing really ends (lon, lat)
+    toward: str  # the right destination...
+    direction: str  # ...and the direction it has in rutas.json
+    reverse: bool = False  # the name is right and it is the drawing that is backwards
+
+    def matches(self, feature: dict[str, Any]) -> bool:
+        p = feature["properties"]
+        if (p["tipo"], p["linea"], p["hacia"]) != ("linea", self.line, self.labeled):
+            return False
+        end = _points(feature["geometry"])[-1]
+        return _meters(end, list(self.ends_at)) <= _SAME_END_M
+
+    def apply(self, feature: dict[str, Any]) -> dict[str, Any]:
+        properties = {
+            **feature["properties"], "hacia": self.toward, "sentido": self.direction,
+        }  # fmt: skip
+        geometry = feature["geometry"]
+        return {
+            **feature,
+            "properties": properties,
+            "geometry": _reversed(geometry) if self.reverse else geometry,
+        }
+
+
+def _reversed(geometry: dict[str, Any]) -> dict[str, Any]:
+    coordinates = geometry["coordinates"]
+    if geometry["type"] == "LineString":
+        return {**geometry, "coordinates": coordinates[::-1]}
+    return {**geometry, "coordinates": [part[::-1] for part in coordinates[::-1]]}
+
+
+SHAPE_CORRECTIONS = [
+    # 16 and 22: each drawing has the other one's name (the one «hacia Racar» ends at the Hospital
+    # del Río).
+    ShapeCorrection("16", "Hospital del Río", (-79.03625, -2.85471), "Racar", "retorno"),
+    ShapeCorrection("16", "Racar", (-78.96082, -2.89239), "Hospital del Río", "ida"),
+    ShapeCorrection(
+        "22", "Universidad del Azuay", (-79.05766, -2.91808), "Ricardo Durán", "retorno"
+    ),
+    ShapeCorrection("22", "Ricardo Durán", (-78.99992, -2.91787), "Universidad del Azuay", "ida"),
+    # 11B: the one to Centenario is drawn from Centenario to San Pedro, and both say "retorno".
+    ShapeCorrection("11B", "Centenario", (-78.99838, -2.94478), "Centenario", "ida", reverse=True),
+    # 31 and 33: the names are swapped. The 31 ends at the Santa María neighbourhood of Llacao (the
+    # city's stop 101204) and the 33 at La Raya, 5 km north (OpenStreetMap way 362066171); that is
+    # also what the city's timetables and Consorcio SIR's table say.
+    ShapeCorrection("31", "La Raya", (-78.95098, -2.83318), "Llacao", "retorno"),
+    ShapeCorrection("33", "Llacao", (-78.94627, -2.79313), "La Raya", "retorno"),
+]
+
+
+def correct_shapes(features: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], list[str]]:
+    """The features with the known mistakes fixed, and the list of those fixed."""
+    output, corrected = [], []
+    for feature in features:
+        correction = next((c for c in SHAPE_CORRECTIONS if c.matches(feature)), None)
+        output.append(correction.apply(feature) if correction else feature)
+        if correction:
+            corrected.append(f"{correction.line} {correction.direction} {correction.toward}")
+    return sort_features(output), corrected
 
 
 # ---------- Loose extensions: joining them to their line along the streets ----------

@@ -14,6 +14,7 @@ Publica por dónde pasan las líneas de bus y el tranvía.
 | TRA-06 | Un trazado más nuevo de la IDE reemplaza la ida y el retorno de su línea, nunca uno solo; los alargues se quedan. | `test_parse_ide_and_replace_the_line` |
 | TRA-07 | Un alargue separado de su línea se une por las calles, sin cambiar de calle si no hace falta. | `test_join_extensions_stays_on_the_same_street` |
 | TRA-08 | Un alargue ya unido no se toca, y uno demasiado lejos (más de 3 km) no se une. | `test_join_extensions_leaves_joined_ones_and_invents_no_long_stretch` |
+| TRA-09 | Los trazados que la fuente publica con el nombre de otro sentido o dibujados al revés (16, 22, 11B, 31 y 33) se corrigen, y los datos dicen cuáles; si la fuente se arregla, la corrección deja de aplicarse. | `test_correct_shapes_fixes_the_known_mistakes`, `test_a_correction_stops_applying_when_the_source_is_fixed` |
 
 ## Tranvía
 

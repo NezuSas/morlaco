@@ -236,6 +236,7 @@ Reglas para usarla en Morlaco:
 | [Open-Meteo](https://open-meteo.com/) | Probabilidad de lluvia por horas | La pide la página en vivo, siempre para el centro de Cuenca (no se guarda en `datos/`) |
 | Páginas oficiales de cada entidad | Enlaces para trámites, pagos y reclamos | A mano, en `datos/manual/tramites.json` |
 | [OpenStreetMap, vía Overpass](https://overpass-api.de/) | Hospitales y centros de salud | Automática, con `calles` (semanal): `datos/ciudad/salud.json` |
+| [OpenStreetMap, vía Overpass](https://overpass-api.de/) | Contornos de las 15 parroquias urbanas y las 21 rurales | Automática, con la fuente `parroquias` (semanal): `datos/ciudad/parroquias.geojson`. Los contornos de Hermano Miguel y Machángara no tienen nombre en OpenStreetMap: son los dos que sobran, y dentro caen Las Orquídeas y Challuabamba |
 
 No se encontró una fuente abierta con los días de feria de cada mercado, los horarios de las oficinas
 municipales, los puntos de recarga de las tarjetas del bus y del tranvía ni la disponibilidad en vivo de la

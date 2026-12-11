@@ -180,6 +180,7 @@ bot, una app o un análisis.
 | [`datos/manual/basura.json`](datos/manual/basura.json) | **Mantenido a mano**: qué pasa con la recolección en feriados, qué va en la funda celeste y dónde llevar orgánicos, vidrio, escombros, pilas y objetos grandes, cada dato con su fuente | Páginas de [EMAC EP](https://emac.gob.ec) y [ETAPA EP](https://www.etapa.net.ec) y comunicados en prensa |
 | [`datos/manual/feriados.json`](datos/manual/feriados.json) | **Mantenido a mano**: los próximos días de descanso en Cuenca (feriados nacionales, el local de Cuenca y las suspensiones de jornada por decreto), ya en el día en que se descansa, cada uno con su fuente | Decretos y calendario oficial publicados en prensa |
 | [`datos/feriados/avisos.json`](datos/feriados/avisos.json) | Notas de prensa de los últimos 30 días que anuncian un día de descanso, un feriado decretado o un traslado, **por revisar** (la app no las muestra) | [El Mercurio](https://elmercurio.com.ec/) |
+| [`datos/ciudad/parroquias.geojson`](datos/ciudad/parroquias.geojson) | El contorno de las 15 parroquias urbanas y las 21 rurales, para saber a cuál pertenece una casa. No es el límite legal | [OpenStreetMap](https://www.openstreetmap.org/) |
 | [`datos/calles/calles.geojson`](datos/calles/calles.geojson) | Las calles de Cuenca con nombre (unas 2.800), con su trazado simplificado y sus nombres alternativos, para buscar direcciones e intersecciones | [OpenStreetMap](https://www.openstreetmap.org) |
 | [`datos/farmacias/turnos.json`](datos/farmacias/turnos.json) | Farmacias de turno de Cuenca por semana (de 06:00 a 06:00), con dirección legible y teléfono para llamar | [ARCSA, turnos de farmacias](https://www.controlsanitario.gob.ec/turnos-de-farmacias/) |
 | [`datos/movilidad/`](datos/movilidad/) | Estaciones de BiciPública (BiciCuenca) con su capacidad, ciclovías (separadas o carriles pintados) y puntos de carga para autos eléctricos (públicos, para clientes o privados) | [OpenStreetMap](https://www.openstreetmap.org) |
@@ -389,7 +390,7 @@ Actualizar todos los datos (escribe en `datos/`):
 ```
 
 O solo algunas fuentes: `recoleccion`, `luz`, `buses`, `parroquiales`, `turnos`, `calles`, `movilidad`,
-`farmacias`, `tranvia`, `agua`, `cerca`, `feriados`.
+`farmacias`, `tranvia`, `agua`, `cerca`, `feriados`, `parroquias`.
 
 ```bash
 .venv/Scripts/python -m morlaco update recoleccion buses
@@ -481,6 +482,7 @@ src/morlaco/
     nearby.py         WiFi, mercados, pilas y Guardia Ciudadana (CSV del portal Cuenca en Datos)
     tram.py           estaciones del tranvía (API de su web)
     streets.py        índice de calles (API Overpass de OpenStreetMap)
+    parishes.py       contornos de las parroquias (API Overpass)
     overpass.py       consultas a Overpass con servidores de respaldo
     pdf.py            lectura de los PDF
 web/

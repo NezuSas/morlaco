@@ -270,3 +270,53 @@ def test_join_extensions_leaves_joined_ones_and_invents_no_long_stretch():
     features, joined = route_shapes.join_extensions([_LINE, touching, far], streets)
     assert joined == []
     assert features[1] is touching and features[2] is far
+
+
+def _line_feature(line, toward, direction, *points):
+    return {
+        "type": "Feature",
+        "properties": {"linea": line, "tipo": "linea", "hacia": toward, "sentido": direction},
+        "geometry": {"type": "LineString", "coordinates": [list(p) for p in points]},
+    }
+
+
+HOSPITAL, RACAR = (-78.96082, -2.89239), (-79.03625, -2.85471)
+CENTENARIO, SAN_PEDRO = (-79.00643, -2.90265), (-78.99838, -2.94478)
+
+
+def test_correct_shapes_fixes_the_known_mistakes():
+    features, corrected = route_shapes.correct_shapes(
+        [
+            _line_feature("16", "Hospital del Río", "ida", HOSPITAL, RACAR),
+            _line_feature("16", "Racar", "retorno", RACAR, HOSPITAL),
+            _line_feature("11B", "Centenario", "retorno", CENTENARIO, SAN_PEDRO),
+            _line_feature("31", "La Raya", "retorno", (-78.99324, -2.89665), (-78.95098, -2.83318)),
+        ]
+    )
+    found = {
+        (f["properties"]["linea"], f["properties"]["sentido"]): (
+            f["properties"]["hacia"],
+            tuple(f["geometry"]["coordinates"][-1]),
+        )
+        for f in features
+    }
+    assert found == {
+        ("16", "ida"): ("Hospital del Río", HOSPITAL),
+        ("16", "retorno"): ("Racar", RACAR),
+        ("11B", "ida"): ("Centenario", CENTENARIO),
+        ("31", "retorno"): ("Llacao", (-78.95098, -2.83318)),
+    }
+    assert len(corrected) == 4
+
+
+def test_a_correction_stops_applying_when_the_source_is_fixed():
+    fixed = [
+        _line_feature("11B", "Centenario", "ida", SAN_PEDRO, CENTENARIO),
+        _line_feature("16", "Hospital del Río", "ida", RACAR, HOSPITAL),
+        _line_feature("16", "Racar", "retorno", HOSPITAL, RACAR),
+        _line_feature("31", "Llacao", "retorno", (-78.99324, -2.89665), (-78.95098, -2.83318)),
+        _line_feature("33", "La Raya", "retorno", (-78.99324, -2.89665), (-78.94627, -2.79313)),
+    ]
+    features, corrected = route_shapes.correct_shapes(fixed)
+    assert corrected == []
+    assert all(f in fixed for f in features) and len(features) == len(fixed)
