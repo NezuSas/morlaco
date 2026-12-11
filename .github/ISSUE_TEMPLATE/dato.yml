@@ -6,9 +6,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Morlaco publica los datos tal como los dan EMAC EP, Centro Sur y el municipio. Si algo no
-        coincide con lo que ves en tu calle, cuéntanos: revisaremos si el error está en la fuente
-        o en Morlaco.
+        Cuenca Hoy muestra los datos como los dan la EMAC, el municipio y otras fuentes. Si algo no
+        coincide con lo que ve en su calle, cuéntenos: revisaremos si el error está en la fuente
+        o es nuestro. No escriba datos personales.
+        Si no tiene cuenta de GitHub, escriba a nezu.ec@nezuecuador.com.
   - type: dropdown
     id: tipo
     attributes:
@@ -16,9 +17,13 @@ body:
       options:
         - Recolección de basura (días u horario)
         - Calendario de recolección
+        - Cortes de agua
         - Cortes de luz
+        - Farmacias
         - Paradas o rutas de bus
-        - Calles del mapa
+        - Tranvía
+        - Calles o lugares del mapa
+        - La app se cierra o no abre
         - Otro
     validations:
       required: true
@@ -32,7 +37,7 @@ body:
   - type: textarea
     id: diferencia
     attributes:
-      label: ¿Qué dice Morlaco y qué pasa en realidad?
-      placeholder: Morlaco dice martes de 13:00 a 17:00, pero el recolector pasa los lunes por la noche.
+      label: ¿Qué dice Cuenca Hoy y qué pasa en realidad?
+      placeholder: Dice martes de 13:00 a 17:00, pero el recolector pasa los lunes por la noche.
     validations:
       required: true

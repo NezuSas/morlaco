@@ -53,7 +53,7 @@ Para ver la página en tu computadora, sirve la carpeta del proyecto y abre <htt
   después la prueba y al final el código. [`specs/README.md`](specs/README.md) tiene las reglas.
 - `src/morlaco/sources/` tiene una clase por fuente pública, que hereda de `Source` y separa la descarga de la
   lectura, hecha con funciones puras probadas con ejemplos.
-- `web/` es la portada que invita a la app, más datos abiertos y el cartel: HTML, CSS y JavaScript sin compilación. Los textos, sin DOM (`web/js/texts.js`), tienen
+- `web/` es la portada que invita a la app, más la basura por calle, datos abiertos y el cartel: HTML, CSS y JavaScript sin compilación. Los textos, sin DOM (`web/js/texts.js`), tienen
   pruebas en `tests/web/`.
 - `datos/` lo genera `morlaco update`; no se edita a mano, salvo `datos/manual/`, que guarda lo que no
   está en datos abiertos (pasaje, cambios de líneas, cortes de agua, feriados), cada dato con su fuente.
@@ -71,7 +71,7 @@ Para ver la página en tu computadora, sirve la carpeta del proyecto y abre <htt
 
 ### Estilo
 
-- Textos de la interfaz en español claro, en segunda persona y sin tecnicismos ("Saca la funda negra", no
+- Textos de la interfaz en español claro, de usted y sin tecnicismos ("Saque la bolsa negra", no
   "Depositar residuos").
 - El código, en inglés: nombres, comentarios y pruebas. Los datos, las páginas y los documentos, en español.
 - Clases con una sola tarea, que reciben lo que necesitan (la red, el reloj, el disco) por su constructor.

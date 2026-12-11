@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from morlaco import catalog
 from morlaco.sources import registry
 
@@ -42,6 +44,7 @@ def test_every_dataset_has_its_english_version():
             ), text
 
 
+@pytest.mark.data
 def test_the_files_of_the_catalogue_exist():
     for c in catalog.DATASET_CATALOG:
         for file in _files(c):
@@ -51,6 +54,7 @@ def test_the_files_of_the_catalogue_exist():
             assert (DATA / file).exists(), file
 
 
+@pytest.mark.data
 def test_everything_the_cli_writes_is_in_the_catalogue():
     state = json.loads((DATA / "estado.json").read_text(encoding="utf-8"))
     described = {a for c in catalog.DATASET_CATALOG for a in _files(c)}
@@ -61,6 +65,7 @@ def test_everything_the_cli_writes_is_in_the_catalogue():
             assert file in described, f"{name}: {file} is not in the catalogue"
 
 
+@pytest.mark.data
 def test_the_published_index_is_up_to_date():
     published = json.loads((DATA / "indice.json").read_text(encoding="utf-8"))
     assert published == json.loads(json.dumps(catalog.index())), (

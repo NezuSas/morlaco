@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 DATA = Path(__file__).parent.parent / "datos"
+pytestmark = pytest.mark.data
 # The city and its parishes, with some margin.
 SOUTH, WEST, NORTH, EAST = -3.14, -79.22, -2.72, -78.8
 

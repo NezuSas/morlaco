@@ -1,0 +1,10 @@
+# The exact versions the data robot installs: those tested. Raise them by hand, with the tests.
+iniconfig==2.3.1
+packaging==24.1
+pluggy==1.7.0
+Pygments==2.21.0
+pymupdf==1.28.2
+pyshp==2.4.2
+pytest==8.4.2
+ruff==0.17.6
+setuptools==80.9.0

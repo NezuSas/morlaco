@@ -1,4 +1,5 @@
 import { OpenData } from "./open-data.js";
+import { zoneSchedule } from "./zone-schedule.js";
 import { TranslatedPage } from "./translated-page.js";
 
 const A4_WIDTH_PX = 210 * (96 / 25.4);
@@ -68,19 +69,7 @@ export class PosterPage extends TranslatedPage {
     this.byId("poster-zone").hidden = !zone;
     if (!zone) return;
     this.byId("zone-title").textContent = this.text("posterZone", { zone: zone.zona });
-    this.byId("zone-text").textContent = this.#schedule(zone);
-  }
-
-  #schedule(zone) {
-    const { translator } = this;
-    const days = this.text("posterZoneDays", {
-      days: translator.list(zone.dias_iso.map((day) => translator.weekday(day))),
-      from: zone.desde,
-      until: translator.time(zone.hasta),
-    });
-    if (!zone.dia_reciclaje) return days;
-    const recyclingDay = zone.dias_iso[zone.dias.indexOf(zone.dia_reciclaje)];
-    return `${days} ${this.text("posterZoneRecycling", { day: translator.weekday(recyclingDay) })}`;
+    this.byId("zone-text").textContent = zoneSchedule(this.translator, zone).join(" ");
   }
 
   /** On narrow screens the sheet shrinks so it can be seen whole. */

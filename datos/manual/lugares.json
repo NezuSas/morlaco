@@ -4,7 +4,7 @@
     "nota": "Se mantiene a mano. Los lugares que más se buscan y que no son una esquina (terminal, mercados, hospitales, colegios, oficinas públicas, parques), para sugerirlos al escribir en la página sin preguntar a Nominatim, que no admite autocompletar. Las coordenadas son de OpenStreetMap; cada lugar lleva su elemento (osm) para revisarlo.",
     "fuente": "https://www.openstreetmap.org",
     "licencia": "ODbL 1.0, © colaboradores de OpenStreetMap",
-    "revisado": "2026-12-10"
+    "revisado": "2026-12-11"
   },
   "lugares": [
     {
@@ -468,6 +468,366 @@
       "lat": -2.906314,
       "lon": -78.975415,
       "osm": "way/65134261"
+    },
+    {
+      "nombre": "SRI, Servicio de Rentas Internas",
+      "lat": -2.902263,
+      "lon": -79.014362,
+      "osm": "way/296598916"
+    },
+    {
+      "nombre": "Centro Sur, Empresa Eléctrica",
+      "lat": -2.904623,
+      "lon": -78.98362,
+      "osm": "way/1357059997"
+    },
+    {
+      "nombre": "ETAPA (Gran Colombia)",
+      "lat": -2.895261,
+      "lon": -79.007455,
+      "osm": "node/9228693217"
+    },
+    {
+      "nombre": "ETAPA (Benigno Malo)",
+      "lat": -2.898098,
+      "lon": -79.004927,
+      "osm": "node/2403797497"
+    },
+    {
+      "nombre": "Basílica de la Santísima Trinidad",
+      "lat": -2.884665,
+      "lon": -79.007618,
+      "osm": "way/313906752"
+    },
+    {
+      "nombre": "Planetario",
+      "lat": -2.90523,
+      "lon": -79.004117,
+      "osm": "way/406209030"
+    },
+    {
+      "nombre": "El Barranco",
+      "lat": -2.900578,
+      "lon": -79.00769,
+      "osm": "way/545277050"
+    },
+    {
+      "nombre": "Kywi",
+      "lat": -2.887577,
+      "lon": -78.987606,
+      "osm": "way/192358868"
+    },
+    {
+      "nombre": "Sukasa",
+      "lat": -2.913491,
+      "lon": -78.989159,
+      "osm": "node/12255180359"
+    },
+    {
+      "nombre": "Tía (Calle Larga)",
+      "lat": -2.899762,
+      "lon": -79.00784,
+      "osm": "node/3375004218"
+    },
+    {
+      "nombre": "Tía (Gran Colombia)",
+      "lat": -2.896312,
+      "lon": -79.003042,
+      "osm": "node/1778441639"
+    },
+    {
+      "nombre": "Tía (Las Américas)",
+      "lat": -2.899402,
+      "lon": -79.027596,
+      "osm": "node/9328587117"
+    },
+    {
+      "nombre": "Banco Pichincha (Hurtado de Mendoza)",
+      "lat": -2.891338,
+      "lon": -78.984797,
+      "osm": "way/552031220"
+    },
+    {
+      "nombre": "Banco Pichincha (Huayna Cápac)",
+      "lat": -2.894309,
+      "lon": -78.996279,
+      "osm": "way/399475235"
+    },
+    {
+      "nombre": "Banco Pichincha (Remigio Crespo)",
+      "lat": -2.905865,
+      "lon": -79.011092,
+      "osm": "way/553337283"
+    },
+    {
+      "nombre": "Banco Pichincha (Ricaurte)",
+      "lat": -2.865967,
+      "lon": -78.966528,
+      "osm": "node/12019380969"
+    },
+    {
+      "nombre": "Banco Pichincha (José Peralta)",
+      "lat": -2.906096,
+      "lon": -79.00233,
+      "osm": "node/6577709885"
+    },
+    {
+      "nombre": "Banco del Austro (España)",
+      "lat": -2.895236,
+      "lon": -78.995729,
+      "osm": "way/755279208"
+    },
+    {
+      "nombre": "Banco del Austro (Manuel J. Calle)",
+      "lat": -2.907179,
+      "lon": -79.004877,
+      "osm": "way/399933404"
+    },
+    {
+      "nombre": "Banco del Austro (Hurtado de Mendoza)",
+      "lat": -2.889853,
+      "lon": -78.981931,
+      "osm": "way/552031216"
+    },
+    {
+      "nombre": "Banco del Austro (Turuhuayco)",
+      "lat": -2.882714,
+      "lon": -78.993855,
+      "osm": "way/1569304084"
+    },
+    {
+      "nombre": "Banco Central del Ecuador",
+      "lat": -2.905841,
+      "lon": -78.997361,
+      "osm": "way/399817218"
+    },
+    {
+      "nombre": "Banco de Guayaquil (Centro)",
+      "lat": -2.89839,
+      "lon": -79.002814,
+      "osm": "way/398524485"
+    },
+    {
+      "nombre": "Banco de Guayaquil (Federico Malo)",
+      "lat": -2.90394,
+      "lon": -79.004117,
+      "osm": "node/5076454524"
+    },
+    {
+      "nombre": "Produbanco (Simón Bolívar)",
+      "lat": -2.897446,
+      "lon": -79.001759,
+      "osm": "way/1148695163"
+    },
+    {
+      "nombre": "Produbanco (Ordóñez Lasso)",
+      "lat": -2.890628,
+      "lon": -79.028174,
+      "osm": "node/2924915349"
+    },
+    {
+      "nombre": "Cooperativa JEP (González Suárez)",
+      "lat": -2.898572,
+      "lon": -78.982038,
+      "osm": "way/300398956"
+    },
+    {
+      "nombre": "Cooperativa JEP (Remigio Crespo)",
+      "lat": -2.906431,
+      "lon": -79.008729,
+      "osm": "node/4721304389"
+    },
+    {
+      "nombre": "Cooperativa Jardín Azuayo (González Suárez)",
+      "lat": -2.899205,
+      "lon": -78.983896,
+      "osm": "way/313426553"
+    },
+    {
+      "nombre": "Cooperativa Jardín Azuayo (Benigno Malo)",
+      "lat": -2.895086,
+      "lon": -79.004815,
+      "osm": "node/5251228922"
+    },
+    {
+      "nombre": "Cooperativa Jardín Azuayo (Huayna Cápac)",
+      "lat": -2.895599,
+      "lon": -78.996654,
+      "osm": "node/5061012255"
+    },
+    {
+      "nombre": "Hotel El Dorado",
+      "lat": -2.8962,
+      "lon": -79.003253,
+      "osm": "way/1092752960"
+    },
+    {
+      "nombre": "Hotel Oro Verde",
+      "lat": -2.889789,
+      "lon": -79.032069,
+      "osm": "way/435722579"
+    },
+    {
+      "nombre": "Hotel Santa Lucía",
+      "lat": -2.897848,
+      "lon": -79.003001,
+      "osm": "node/2403805747"
+    },
+    {
+      "nombre": "Hotel Mansión Alcázar",
+      "lat": -2.896005,
+      "lon": -79.00829,
+      "osm": "node/4249644589"
+    },
+    {
+      "nombre": "Piedra de Agua (aguas termales)",
+      "lat": -2.921984,
+      "lon": -79.06355,
+      "osm": "way/700408009"
+    },
+    {
+      "nombre": "Hostería Durán (aguas termales)",
+      "lat": -2.920165,
+      "lon": -79.061963,
+      "osm": "node/2611167668"
+    },
+    {
+      "nombre": "Plaza de las Flores",
+      "lat": -2.897693,
+      "lon": -79.005816,
+      "osm": "way/567060337"
+    },
+    {
+      "nombre": "Catedral Vieja (El Sagrario)",
+      "lat": -2.897775,
+      "lon": -79.003861,
+      "osm": "way/252683990"
+    },
+    {
+      "nombre": "Museo de las Conceptas",
+      "lat": -2.900144,
+      "lon": -79.002526,
+      "osm": "node/2403818499"
+    },
+    {
+      "nombre": "Museo del Sombrero de Paja Toquilla",
+      "lat": -2.900313,
+      "lon": -79.006875,
+      "osm": "node/4243162214"
+    },
+    {
+      "nombre": "Museo Remigio Crespo Toral",
+      "lat": -2.902039,
+      "lon": -79.003964,
+      "osm": "way/1110327670"
+    },
+    {
+      "nombre": "CIDAP, Artes Populares",
+      "lat": -2.902653,
+      "lon": -79.003214,
+      "osm": "way/1110327745"
+    },
+    {
+      "nombre": "Plaza del Otorongo",
+      "lat": -2.897979,
+      "lon": -79.011137,
+      "osm": "way/48864864"
+    },
+    {
+      "nombre": "Clínica Santa Inés",
+      "lat": -2.902229,
+      "lon": -79.009089,
+      "osm": "way/274402537"
+    },
+    {
+      "nombre": "Cuenca Tenis y Golf Club",
+      "lat": -2.893621,
+      "lon": -79.063423,
+      "osm": "way/282993190"
+    },
+    {
+      "nombre": "Contraloría General del Estado",
+      "lat": -2.894756,
+      "lon": -79.004113,
+      "osm": "node/617197676"
+    },
+    {
+      "nombre": "Defensoría del Pueblo",
+      "lat": -2.910783,
+      "lon": -79.016145,
+      "osm": "node/10554460909"
+    },
+    {
+      "nombre": "Cámara de Comercio",
+      "lat": -2.903857,
+      "lon": -79.00421,
+      "osm": "way/745454248"
+    },
+    {
+      "nombre": "Cruz Roja",
+      "lat": -2.915019,
+      "lon": -78.990586,
+      "osm": "node/12696859401"
+    },
+    {
+      "nombre": "Parque Iberia",
+      "lat": -2.915371,
+      "lon": -79.019923,
+      "osm": "way/539256327"
+    },
+    {
+      "nombre": "Orquideario",
+      "lat": -2.891924,
+      "lon": -79.036044,
+      "osm": "node/2542236172"
+    },
+    {
+      "nombre": "Fiscalía del Azuay (Bolívar y Borrero)",
+      "lat": -2.897091,
+      "lon": -79.003062,
+      "osm": "way/552643696"
+    },
+    {
+      "nombre": "Fiscalía del Azuay (Paucarbamba)",
+      "lat": -2.90936,
+      "lon": -79.000238,
+      "osm": "way/691281819"
+    },
+    {
+      "nombre": "Bomberos, Estación Central",
+      "lat": -2.899245,
+      "lon": -79.003862,
+      "osm": "way/692000405"
+    },
+    {
+      "nombre": "Bomberos, oficinas (Av. de las Américas)",
+      "lat": -2.889252,
+      "lon": -79.011959,
+      "osm": "way/1159074127"
+    },
+    {
+      "nombre": "Bomberos, cuartel de la 27 de Febrero",
+      "lat": -2.915568,
+      "lon": -79.004584,
+      "osm": "way/260513511"
+    },
+    {
+      "nombre": "Bomberos, Estación 4",
+      "lat": -2.880176,
+      "lon": -78.976101,
+      "osm": "way/359825569"
+    },
+    {
+      "nombre": "Bomberos, Estación 7 (Ricaurte)",
+      "lat": -2.862522,
+      "lon": -78.967426,
+      "osm": "node/6367692686"
+    },
+    {
+      "nombre": "Bomberos, estación de Ucubamba",
+      "lat": -2.877673,
+      "lon": -78.941618,
+      "osm": "way/660211329"
     }
   ]
 }

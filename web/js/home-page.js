@@ -14,6 +14,11 @@ export class HomePage extends TranslatedPage {
     return "homePageTitle";
   }
 
+  /** The English home page (en/) starts in English whatever was saved. */
+  get requestedLanguage() {
+    return document.documentElement.dataset.language ?? null;
+  }
+
   async start() {
     await super.start();
     for (const button of document.querySelectorAll("[data-share]")) {

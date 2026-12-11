@@ -114,7 +114,7 @@ def test_a_guard_decides_what_is_published_of_a_file(update, tmp_path):
 
 def test_derived_files_are_rebuilt_without_the_hand_kept_data(tmp_path):
     DerivedFiles(DataStore(tmp_path), date(2026, 12, 9)).rebuild()
-    assert [path.name for path in tmp_path.iterdir()] == ["indice.json"]
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["huellas.json", "indice.json"]
 
 
 def test_derived_files_include_the_calendars_of_the_hand_kept_data(tmp_path):
@@ -124,3 +124,36 @@ def test_derived_files_include_the_calendars_of_the_hand_kept_data(tmp_path):
     DerivedFiles(store, date(2026, 12, 9)).rebuild()
     assert store.exists("agua/cortes.ics")
     assert "Navidad" in (tmp_path / "feriados" / "feriados.ics").read_text(encoding="utf-8")
+
+
+def _entry(tmp_path):
+    return json.loads((tmp_path / "estado.json").read_text(encoding="utf-8"))["x"]
+
+
+def test_what_did_not_come_is_noted_with_the_day_it_started(tmp_path):
+    partial = SourceResult(files={}, summary={}, warnings={"ide": "No responde"})
+    store = DataStore(tmp_path)
+    store.write("estado.json", {"x": {"ok": True, "incompleto": {"ide": {"desde": "2026-11-01"}}}})
+    assert SourceUpdater({"x": FakeSource(partial)}, store).update(["x"])
+    noted = _entry(tmp_path)["incompleto"]["ide"]
+    assert noted == {"desde": "2026-11-01", "motivo": "No responde"}
+    SourceUpdater({"x": FakeSource(GOOD)}, store).update(["x"])
+    assert "incompleto" not in _entry(tmp_path)
+
+
+def test_a_source_is_published_whole_or_not_at_all(update, tmp_path):
+    two = SourceResult(files={"a.json": {}, "b.json": {}}, summary={})
+
+    def broken(_):
+        raise ValueError("mal")
+
+    assert not update(guards={"b.json": broken}, x=FakeSource(two))
+    assert not (tmp_path / "a.json").exists()
+    assert _entry(tmp_path)["ok"] is False
+
+
+def test_a_derived_file_that_fails_does_not_stop_the_others(tmp_path):
+    store = DataStore(tmp_path)
+    store.write("manual/agua.json", {"cortes": [{"roto": True}]})
+    assert DerivedFiles(store, date(2026, 12, 9)).rebuild() is False
+    assert store.exists("indice.json") and store.exists("huellas.json")

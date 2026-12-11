@@ -1,16 +1,18 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-11T01:34:21+00:00",
+    "actualizado": "2026-12-11T03:44:35+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
+      "movilidad/carreteras.json",
       "movilidad/cierres.json"
     ],
     "resumen": {
-      "avisos": 1,
-      "cierres_movilidad": 3,
-      "avisos_luz": 3
+      "avisos": 3,
+      "cierres_movilidad": 4,
+      "avisos_luz": 3,
+      "carreteras_movilidad": 5
     }
   },
   "buses": {
@@ -92,6 +94,16 @@
     ],
     "resumen": {
       "avisos": 2
+    }
+  },
+  "lluvia": {
+    "ok": true,
+    "actualizado": "2026-12-11T11:33:46+00:00",
+    "archivos": [
+      "clima/lluvia.json"
+    ],
+    "resumen": {
+      "horas": 72
     }
   },
   "luz": {

@@ -208,3 +208,40 @@ def test_failures_are_tolerated_only_with_tolerance_and_recent_data():
     six_days_ago = {"ok": False, "actualizado": "2026-11-25T08:00:00+00:00", "error": "x"}
     assert is_tolerated_failure("movilidad", six_days_ago, today)
     assert not is_tolerated_failure("movilidad", recent, today)
+
+
+def _messages(folder, today):
+    return [finding.message for finding in _review(folder, today)]
+
+
+def test_a_source_that_comes_incomplete_for_days_is_reported(tmp_path):
+    _data(tmp_path)
+    entry = {"ok": True, "actualizado": "2026-11-10T12:00:00+00:00"}
+    missing = {"luz/avisos.json": {"desde": "2026-11-08", "motivo": "No se pudo buscar"}}
+    missing["ide"] = {"desde": "2026-11-08", "motivo": "El mapa no responde"}
+    _write(tmp_path, "estado.json", {"agua": {**entry, "incompleto": missing}})
+    messages = _messages(tmp_path, date(2026, 11, 10))
+    assert any("No se pudo buscar (desde el 2026-11-08)" in m for m in messages)
+    assert not any("El mapa no responde" in m for m in messages)
+    assert any("El mapa no responde" in m for m in _messages(tmp_path, date(2026, 11, 29)))
+
+
+def test_doubtful_press_notes_are_reported_for_a_few_days(tmp_path):
+    _data(tmp_path)
+    note = {"publicado": "2026-11-09", "titulo": "Obra en Gapal", "enlace": "https://x/gapal"}
+    _write(tmp_path, "movilidad/cierres.json", {"avisos": [], "dudosos": [note]})
+    today = date(2026, 11, 10)
+    assert any("Obra en Gapal" in m for m in _messages(tmp_path, today))
+    assert not any("Obra en Gapal" in m for m in _messages(tmp_path, date(2026, 11, 20)))
+    discarded = [{"enlace": note["enlace"]}]
+    _write(tmp_path, "manual/agua.json", {"cortes": [], "descartados": discarded})
+    assert not any("Obra en Gapal" in m for m in _messages(tmp_path, today))
+
+
+def test_what_was_done_by_hand_once_is_remembered(tmp_path):
+    _data(tmp_path)
+    entry = {"que": "Horarios", "revisado": "2025-10-01", "cada_dias": 180, "como": "Compara."}
+    _write(tmp_path, "manual/revisiones.json", {"revisiones": [entry]})
+    expected = "Horarios: lo último es del 2025-10-01"
+    assert any(m.startswith(expected) for m in _messages(tmp_path, date(2026, 11, 10)))
+    assert not any(m.startswith("Horarios") for m in _messages(tmp_path, date(2026, 1, 1)))

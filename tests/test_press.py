@@ -1,6 +1,8 @@
 import json
 from datetime import date
 
+import pytest
+
 from morlaco.sources import press, water
 
 
@@ -67,8 +69,9 @@ def test_read_stores_closures_and_power_cuts_without_repeats():
     def fake(url):
         return json.dumps([closure, power, other]).encode()
 
-    files = press.PressNoticesReader(fake, today=lambda: date(2026, 11, 13)).read()
-    assert list(files) == ["movilidad/cierres.json", "luz/avisos.json"]
+    files, failures = press.PressNoticesReader(fake, today=lambda: date(2026, 11, 13)).read()
+    assert list(files) == ["movilidad/cierres.json", "luz/avisos.json", "movilidad/carreteras.json"]
+    assert not failures
     (a_closure,) = files["movilidad/cierres.json"]["avisos"]
     assert a_closure["titulo"].startswith("Este fin de semana")
     assert (a_closure["fecha"], a_closure["desde"], a_closure["hasta"]) == (
@@ -88,12 +91,41 @@ def test_a_failing_topic_stops_neither_the_other_nor_the_water():
             raise OSError("sin respuesta")
         return b"[]"
 
-    files = press.PressNoticesReader(fake, today=lambda: date(2026, 11, 13)).read()
-    assert list(files) == ["movilidad/cierres.json"]
-    # And from the water source, the three files come out together.
+    files, failures = press.PressNoticesReader(fake, today=lambda: date(2026, 11, 13)).read()
+    assert list(files) == ["movilidad/cierres.json", "movilidad/carreteras.json"]
+    assert list(failures) == ["luz/avisos.json"]
+    # And from the water source, the four files come out together.
     result = water.WaterNoticesSource(lambda url: b"[]", lambda: date(2026, 11, 13)).fetch()
     assert list(result.files) == [
         "agua/avisos.json",
         "movilidad/cierres.json",
         "luz/avisos.json",
+        "movilidad/carreteras.json",
     ]
+
+
+@pytest.mark.parametrize(
+    ("title", "body"),
+    [
+        (
+            "Obras en el intercambiador de Gapal: fecha de inicio y plan de movilidad",
+            "Se cerrará la calzada de la autopista en Cuenca.",
+        ),
+    ],
+)
+def test_a_headline_that_does_not_say_it_is_doubtful(title, body):
+    (closure,) = [t for t in press.TOPICS if t.path == "movilidad/cierres.json"]
+    assert not closure.is_notice(title, body)
+    assert closure.is_doubtful(title, body)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Tres vías de El Valle tendrán restricciones por obras de ETAPA",
+        "Cierre en el acceso al mirador de Turi por 30 días debido a un socavón",
+        "Estas son las calles que se cerrarán en Cuenca este sábado 5 y domingo 6 de diciembre",
+    ],
+)
+def test_real_headlines_that_were_lost_are_closures(title):
+    assert press.is_road_closure(title, "La EMOV informó de los cierres en Cuenca.")

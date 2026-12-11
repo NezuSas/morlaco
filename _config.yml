@@ -1,0 +1,14 @@
+# GitHub Pages publishes the whole repository; this says what is not part of the website.
+# The website is web/, datos/, index.html and sitemap.xml.
+title: Cuenca Hoy
+exclude:
+  - CLAUDE.md
+  - CONTRIBUTING.md
+  - README.md
+  - LICENSE
+  - pyproject.toml
+  - docs
+  - specs
+  - src
+  - tests
+  - web/package.json

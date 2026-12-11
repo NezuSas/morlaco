@@ -6,15 +6,21 @@ import argparse
 import json
 from abc import ABC, abstractmethod
 from collections.abc import Sequence
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import ClassVar
 
+from morlaco import fingerprints
 from morlaco.changes import GitRepository, PublishDecision
 from morlaco.common import today_in_cuenca
+from morlaco.hospital_phones import HospitalPhones
 from morlaco.output import DataReader, DataStore
+from morlaco.pharmacy_places import PharmacyPlaces
 from morlaco.pharmacy_watch import PharmacyWatch
+from morlaco.quality import QualityGate
 from morlaco.review_report import DataReviewer, report
-from morlaco.sources import registry, water
+from morlaco.sources import rain, registry, water
+from morlaco.stop_names import StopNames
 from morlaco.updater import DerivedFiles, SourceUpdater
 
 DATA_FOLDER = Path("datos")
@@ -61,6 +67,11 @@ class UpdateCommand(Command):
             default=DATA_FOLDER,
             help="Carpeta de salida (por defecto, datos).",
         )
+        parser.add_argument(
+            "--accept-fewer",
+            action="store_true",
+            help="Aceptar que una fuente traiga mucho menos que antes (tras comprobarlo).",
+        )
 
     def run(self, args: argparse.Namespace) -> int:
         keys = registry.SOURCE_KEYS
@@ -74,11 +85,17 @@ class UpdateCommand(Command):
         updater = SourceUpdater(
             registry.create_sources(),
             store,
-            guards={PharmacyWatch.FILE: PharmacyWatch(store, today).guard},
+            guards={
+                PharmacyWatch.FILE: PharmacyWatch(store, today).guard,
+                PharmacyPlaces.FILE: PharmacyPlaces(store).guard,
+                StopNames.FILE: StopNames(store).guard,
+                HospitalPhones.FILE: HospitalPhones(store).guard,
+            },
+            gate=QualityGate(store, (args.sources or keys) if args.accept_fewer else ()).check,
         )
         all_good = updater.update(args.sources or keys)
-        DerivedFiles(store, today).rebuild()
-        return 0 if all_good else 1
+        rebuilt = DerivedFiles(store, today).rebuild()
+        return 0 if all_good and rebuilt else 1
 
 
 class ChangesCommand(Command):
@@ -103,6 +120,18 @@ class ChangesCommand(Command):
         return 0
 
 
+class FingerprintsCommand(Command):
+    name = "fingerprints"
+    help = "Escribe datos/huellas.json: qué contiene cada archivo, para no bajarlo dos veces."
+
+    def add_arguments(self, parser: argparse.ArgumentParser) -> None:
+        _add_data_folder(parser)
+
+    def run(self, args: argparse.Namespace) -> int:
+        fingerprints.write(DataStore(args.data))
+        return 0
+
+
 class WaterNoticesCommand(Command):
     name = "water-notices"
     help = "Lista las notas de cortes de agua que falta revisar (una por línea, JSON)."
@@ -116,6 +145,19 @@ class WaterNoticesCommand(Command):
         confirmed = reader.find_json("manual/agua.json")
         for notice in water.pending(notices, confirmed):
             print(json.dumps(notice, ensure_ascii=False))
+        return 0
+
+
+class RainIsOldCommand(Command):
+    name = "rain-is-old"
+    help = "Dice si hay que volver a leer el pronóstico de lluvia (imprime yes o no)."
+
+    def add_arguments(self, parser: argparse.ArgumentParser) -> None:
+        _add_data_folder(parser)
+
+    def run(self, args: argparse.Namespace) -> int:
+        forecast = DataReader(args.data).find_json(rain.FILE)
+        print("no" if rain.is_fresh(forecast, datetime.now(timezone.utc)) else "yes")
         return 0
 
 
@@ -142,7 +184,9 @@ class ReviewCommand(Command):
 COMMANDS: tuple[Command, ...] = (
     UpdateCommand(),
     ChangesCommand(),
+    FingerprintsCommand(),
     WaterNoticesCommand(),
+    RainIsOldCommand(),
     ReviewCommand(),
 )
 

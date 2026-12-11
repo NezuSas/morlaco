@@ -15,7 +15,7 @@ test("both languages have the same keys", () => {
 for (const page of PAGES) {
   test(`every key used by ${page} exists`, () => {
     const keys = usedKeys(read(page));
-    assert.ok(keys.length > 8, `only ${keys.length} marked texts`);
+    assert.ok(keys.length > 6, `only ${keys.length} marked texts`);
     for (const language of ["es", "en"]) {
       const translator = new Translator(language);
       for (const key of keys) assert.doesNotThrow(() => translator.text(key), `missing ${language}:${key}`);

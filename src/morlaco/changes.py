@@ -89,8 +89,11 @@ class PublishDecision:
         return self._reader.find_json(STATE_FILE)
 
 
-def _health(state: dict) -> dict[str, tuple[bool, str | None]]:
-    return {name: (bool(entry.get("ok")), entry.get("error")) for name, entry in state.items()}
+def _health(state: dict) -> dict[str, tuple[bool, str | None, list[str]]]:
+    return {
+        name: (bool(entry.get("ok")), entry.get("error"), sorted(entry.get("incompleto", {})))
+        for name, entry in state.items()
+    }
 
 
 def sources_of(files: Iterable[str], state: dict) -> list[str]:

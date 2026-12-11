@@ -23,6 +23,11 @@ export class OpenData {
     return zones.sort((a, b) => a.zona - b.zona);
   }
 
+  /** The streets and their garbage zones. */
+  streetZones() {
+    return this.#read("info/calles.json");
+  }
+
   async #read(path) {
     try {
       const response = await this.#fetch(path);

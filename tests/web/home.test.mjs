@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 
+import { englishHome } from "../../docs/english-home.mjs";
 import { PAGES, read, scripts, SITE } from "./site.mjs";
 
 const html = read("index.html");
@@ -40,4 +41,17 @@ test("every screenshot of the app is also in English, day and night", () => {
   const files = [...html.matchAll(/images\/((?:day|night)-[\w-]+\.webp)/g)].map((match) => match[1]);
   assert.ok(files.length >= 10);
   for (const file of files) assert.ok(existsSync(new URL(`images/en/${file}`, SITE)), `missing images/en/${file}`);
+});
+
+test("the home page leads to what can be seen today, before the invitation to the app", () => {
+  for (const path of ["basura.html", "info/farmacias-de-turno.html", "info/cortes-de-agua.html"]) {
+    const position = html.indexOf(`href="${path}"`);
+    assert.ok(position > 0 && position < html.indexOf("homeComingSoon"), path);
+  }
+});
+
+test("the English home page is up to date (node docs/english-home.mjs)", () => {
+  assert.equal(read("en/index.html"), englishHome());
+  for (const home of [html, englishHome()])
+    for (const language of ["es", "en"]) assert.match(home, new RegExp(`rel="alternate" hreflang="${language}"`));
 });

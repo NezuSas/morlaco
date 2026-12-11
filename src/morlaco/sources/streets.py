@@ -182,6 +182,14 @@ def _phone(tags: dict[str, str]) -> str | None:
     return clean(phone.split(";")[0]) if phone else None
 
 
+def _dialable(phone: str | None) -> str | None:
+    """The phone, or None if it has missing or extra digits: better none than somebody else's."""
+    digits = re.sub(r"\D", "", phone or "")
+    national = re.sub(r"^(?:593|0)0?", "", digits)
+    good = r"1[78]00\d{6}|[2-7]\d{7}|9\d{8}|[2-4]\d{6}"
+    return phone if re.fullmatch(good, national) else None
+
+
 def _metadata(title: str, note: str) -> dict[str, str]:
     return {
         "titulo": title,
@@ -243,7 +251,7 @@ def _keep_most_important(
     places: dict[str, dict[str, Any]], place: dict[str, Any], order: Sequence[str]
 ) -> None:
     """Adds a place; of two with the same name, the one whose kind comes first in `order` stays."""
-    key = place["nombre"].lower()
+    key = strip_accents(place["nombre"].lower())
     previous = places.get(key)
     if previous and order.index(previous["tipo"]) <= order.index(place["tipo"]):
         return
@@ -347,7 +355,7 @@ def parse_health(content: bytes) -> dict[str, Any]:
             "tipo": kind,
             "lat": round(point["lat"], 5),
             "lon": round(point["lon"], 5),
-            "telefono": _phone(tags),
+            "telefono": _dialable(_phone(tags)),
         }
         _keep_most_important(places, place, _HEALTH_ORDER)
     return {

@@ -40,7 +40,7 @@ def test_zone_pages_in_both_languages(tmp_path):
     done = _build(_data(tmp_path), date(2026, 11, 10))
     es = done["info/basura-zona-1.html"]
     assert "los lunes, miércoles y viernes, de 20:00 a medianoche" in es
-    assert "<title>Horario de la basura en la zona 1 de Cuenca | Morlaco</title>" in es
+    assert "<title>Horario de la basura en la zona 1 de Cuenca | Cuenca Hoy</title>" in es
     assert '"@type": "FAQPage"' in es
     assert 'href="basura-zona-2.html"' in es and 'href="basura-zona-1.html"' not in es
     assert "info/img/zona-1.png" in es
@@ -85,7 +85,7 @@ def test_sitemap(tmp_path):
     assert "<loc>https://nezusas.github.io/morlaco/web/</loc>" in sitemap
     assert "<loc>https://nezusas.github.io/morlaco/web/info/</loc>" in sitemap
     assert "<loc>https://nezusas.github.io/morlaco/web/info/en/basura-zona-2.html</loc>" in sitemap
-    assert sitemap.count("<url>") == 2 + 2 * (1 + 2 + 2)
+    assert sitemap.count("<url>") == 4 + 2 * (1 + 2 + 2)
 
 
 def test_writing_leaves_the_sitemap_next_to_web(tmp_path):
@@ -127,3 +127,28 @@ def test_unconfirmed_water_cuts_are_shown_as_such(tmp_path):
     # Once its date has passed it is no longer shown and the usual message comes back.
     after = _build(data, date(2026, 11, 12))["info/cortes-de-agua.html"]
     assert "por confirmar" not in after and "No hay cortes de agua anunciados" in after
+
+
+def test_the_day_the_shift_changes_both_are_shown(tmp_path):
+    page = _build(_data(tmp_path), date(2026, 11, 14))["info/farmacias-de-turno.html"]
+    assert page.index("Farmacia Uno") < page.index("Farmacia Dos")
+    assert 'data-until="2026-11-14T06:00:00-05:00"' in page
+    assert "todavía no ha publicado" not in page
+    last = _build(tmp_path, date(2026, 11, 21))["info/farmacias-de-turno.html"]
+    assert "Farmacia Dos" in last and "todavía no ha publicado" in last
+
+
+def test_a_zone_offers_to_subscribe_to_its_calendar(tmp_path):
+    page = _build(_data(tmp_path), date(2026, 11, 10))["info/basura-zona-1.html"]
+    address = "nezusas.github.io/morlaco/datos/recoleccion/calendarios/zona-1.ics"
+    assert f'href="webcal://{address}"' in page
+    assert "https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Fnezusas" in page
+
+
+def test_pages_carry_the_name_of_the_app_and_the_size_of_their_image(tmp_path):
+    pages = _build(_data(tmp_path), date(2026, 11, 10))
+    for path, page in pages.items():
+        if path.endswith(".html"):
+            assert "| Cuenca Hoy</title>" in page and "| Morlaco" not in page
+    assert 'og:image:height" content="640"' in pages["info/basura-zona-1.html"]
+    assert 'og:image:height" content="630"' in pages["info/cortes-de-agua.html"]

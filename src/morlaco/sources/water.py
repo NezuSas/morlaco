@@ -20,16 +20,47 @@ from morlaco import network
 from morlaco.common import SourceResult, strip_accents
 from morlaco.sources import el_mercurio
 from morlaco.sources.base import Source
-from morlaco.sources.press import PressNoticesReader
+from morlaco.sources.press import PressNoticesReader, names_cuenca
 
 DAYS = 21
 # WordPress requires every word of the search: several precise searches cover more than a single
 # one for "agua", which brings a hundred articles on any topic and does not reach back 3 weeks.
-SEARCHES = ("corte agua", "cortes agua", "suspensión agua", "racionamiento agua", "ETAPA agua")
+SEARCHES = (
+    "agua potable",
+    "corte agua",
+    "cortes agua",
+    "suspensión agua",
+    "racionamiento agua",
+    "ETAPA agua",
+)
 # The headline speaks of water and of being left without it.
 _WATER = re.compile(r"\bagua\b")
 _OUTAGE = re.compile(
-    r"\b(corte|cortes|suspension|suspenden|suspendera|racionamiento|sin servicio|sin agua)\b"
+    r"\b(cortes?|suspension(es)?|suspend(e|en|era|eran|io|ieron)|racionamientos?|racionar|racionan|"
+    r"sin (el )?(servicio|suministro)|(sin|cortan?( el)?) agua|"
+    r"no (tiene|tienen|tendra|tendran|hay|habra|contara|contaran|llega|llegara)( con)?"
+    r"( (el|servicio|suministro|de))* agua|"
+    r"(afecta|afectan|afectara|interrumpe|interrumpen|interrumpira)( el| la)? "
+    r"(servicio|suministro|abastecimiento|distribucion)|"
+    r"interrupcion(es)?|interrumpid[oa]s?|intermitencias?|desabastecimiento)\b"
+)
+# The article denies a cut, fears one or says it is over.
+_DENIAL = re.compile(
+    r"\b(no habra (cortes?|suspension|racionamientos?)|descartan?|niegan?|temen|"
+    r"se (restablece|restablecio|normaliza|normalizo))\b"
+)
+# Words that go with a cut without announcing it: an article with them is worth a look.
+_STRONG_HINT = re.compile(
+    r"\b(falta|escasez|turbiedad|racionamientos?|rotura|fuga|tanqueros?|plan de contingencia)\b"
+)
+_HINT = re.compile(
+    r"\b(sequia|estiaje|danos?|emergencia|planta|tuberias?|distribucion|abastecimiento|sectores)\b"
+)
+_WATER_OR_ETAPA = re.compile(r"\b(agua|etapa)\b")
+_BODY_OUTAGE = re.compile(
+    r"\b(cortes? (de|del) (servicio de )?agua|suspension del servicio|suspendera el servicio|"
+    r"sin (el )?(servicio|agua|suministro)|no (tienen|tendran) agua|"
+    r"racionamientos?|intermitencias?)\b"
 )
 # Other cantons with their own water company: neither ETAPA nor Cuenca.
 _OTHER_CANTON = re.compile(
@@ -40,25 +71,43 @@ _OTHER_CANTON = re.compile(
 def is_outage_notice(title: str, content: str = "") -> bool:
     """Does the article announce a water cut in Cuenca? The headline decides."""
     headline = strip_accents(title.lower())
-    if not (_WATER.search(headline) and _OUTAGE.search(headline)):
+    if not (_WATER.search(headline) and _OUTAGE.search(headline)) or _DENIAL.search(headline):
         return False
-    if _OTHER_CANTON.search(headline):
-        return False
-    # An article about Cuenca names ETAPA or the city.
+    return _is_about_cuenca(headline, strip_accents(content.lower()))
+
+
+def is_doubtful(title: str, content: str = "") -> bool:
+    """Could the article be about a water cut, although its headline does not say so?
+
+    Nothing is shown to people for these: a person reads them (see review_report.py)."""
+    headline = strip_accents(title.lower())
     body = strip_accents(content.lower())
-    return "etapa" in body or "cuenca" in body or "cuenca" in headline
+    if is_outage_notice(title, content) or not _WATER_OR_ETAPA.search(headline):
+        return False
+    hinted = _HINT.search(headline) or _OUTAGE.search(headline)
+    possible = _STRONG_HINT.search(headline) or (hinted and _BODY_OUTAGE.search(body))
+    return bool(possible) and _is_about_cuenca(headline, body)
+
+
+def _is_about_cuenca(headline: str, body: str) -> bool:
+    """An article about Cuenca names ETAPA, the city or one of its parishes."""
+    if "cuenca" in headline:
+        return True
+    return not _OTHER_CANTON.search(headline) and names_cuenca(f"{headline} {body}")
 
 
 def parse_notes(content: bytes) -> list[dict[str, Any]]:
-    """The water cut notices of a page of the API, newest first."""
+    """The water cut notices of a page of the API, newest first, and the doubtful articles, marked
+    as such."""
     notices = [
         {
             **article.as_notice(),
             "menciona_etapa": "etapa" in strip_accents(article.body.lower()),
             **el_mercurio.read_schedule(article.body, article.published, article.title),
+            **({"dudoso": True} if is_doubtful(article.title, article.body) else {}),
         }
         for article in el_mercurio.read_articles(content)
-        if is_outage_notice(article.title, article.body)
+        if is_outage_notice(article.title, article.body) or is_doubtful(article.title, article.body)
     ]
     return sorted(notices, key=lambda n: n["publicado"], reverse=True)
 
@@ -103,10 +152,12 @@ class WaterNoticesSource(Source):
     def fetch(self) -> SourceResult:
         start = self._today() - timedelta(days=DAYS)
         notices = el_mercurio.search_notices(self._download, SEARCHES, start, parse_notes)
-        press_files = self._press.read()
+        water_file = self._file(notices, start)
+        press_files, failures = self._press.read()
         return SourceResult(
-            files={"agua/avisos.json": self._file(notices, start), **press_files},
-            summary={"avisos": len(notices), **self._press_summary(press_files)},
+            files={"agua/avisos.json": water_file, **press_files},
+            summary={"avisos": len(water_file["avisos"]), **self._press_summary(press_files)},
+            warnings=failures,
         )
 
     @staticmethod
@@ -128,5 +179,6 @@ class WaterNoticesSource(Source):
         summary = {}
         for path, content in press_files.items():
             folder, name = path.split("/")
-            summary[f"{name.removesuffix('.json')}_{folder}"] = len(content["avisos"])
+            notices = content.get("avisos", content.get("vias", []))
+            summary[f"{name.removesuffix('.json')}_{folder}"] = len(notices)
         return summary

@@ -24,11 +24,14 @@ ODBL = "ODbL 1.0 (© colaboradores de OpenStreetMap)"
 PUBLIC = "Información pública de la institución; cita la fuente"
 MORLACO = "CC BY 4.0 (Morlaco); los datos de cada fuente conservan su licencia"
 
+OPEN_METEO = "CC BY 4.0 (Open-Meteo)"
+
 # The same licenses, in English.
 LICENSES_EN = {
     CC_NC: "CC BY-NC (Creative Commons Attribution-NonCommercial), per the Cuenca en Datos portal",
     ODBL: "ODbL 1.0 (© OpenStreetMap contributors)",
     PUBLIC: "Public information from the institution; cite the source",
+    OPEN_METEO: OPEN_METEO,
     MORLACO: "CC BY 4.0 (Morlaco); each source's data keeps its own license",
 }
 
@@ -54,6 +57,42 @@ SOURCES_EN = {
 
 # English version of each dataset: title, description, frequency and fields (same keys).
 EN: dict[str, dict[str, Any]] = {
+    "lluvia": {
+        "titulo": "Chance of rain, hour by hour",
+        "descripcion": "Hourly forecast for central Cuenca, for today and the next two days. It is a forecast by Open-Meteo, not a measurement.",
+        "frecuencia": "several times a day",
+        "campos": {
+            "hourly": "time (Cuenca time), precipitation_probability (%) and precipitation (mm), three lists in the same order"
+        },
+    },
+    "carreteras": {
+        "titulo": "Highways that are closed or partly open",
+        "descripcion": "The highways out of Cuenca that are not fully open, as read in the press road reports of today and yesterday. Not reviewed: each one has its date and its link.",
+        "frecuencia": "every two hours",
+        "campos": {
+            "vias[]": "via, estado (cerrada or parcial), detalle, fecha and fuente (nombre, url)"
+        },
+    },
+    "avisos-manual": {
+        "titulo": "City notices",
+        "descripcion": "Short hand-kept notices about the city (events, road work, weather), with their source. Each one is valid from fecha to hasta, both included. In Spanish and English.",
+        "frecuencia": "by hand",
+        "campos": {
+            "avisos[]": "fecha, hasta, tipo (luz, agua, via, lluvia, evento or otro), title and text (es, en) and source"
+        },
+    },
+    "hospitales-manual": {
+        "titulo": "Hospital phone numbers",
+        "descripcion": "Phone numbers of the main hospitals, hand-kept and with their source; they are already in ciudad/salud.json.",
+        "frecuencia": "by hand",
+        "campos": {"hospitales[]": "nombre (as in ciudad/salud.json), telefono and fuente"},
+    },
+    "huellas": {
+        "titulo": "File fingerprints",
+        "descripcion": "The SHA-256 of each JSON and GeoJSON file, except this one and estado.json, so as to download again only what changed.",
+        "frecuencia": "with every change",
+        "campos": {"(ruta)": "SHA-256 of the file's bytes, in hexadecimal"},
+    },
     "recargas": {
         "titulo": "Bus and tram card top-up points",
         "descripcion": "Shops where you can top up the bus and tram card, from the Consorcio SIR map. Only the shop name and its location: the source has no address or opening hours. Points outside Cuenca are dropped. Taken once; it is not updated automatically.",
@@ -525,6 +564,77 @@ DATASET_CATALOG: list[dict[str, Any]] = [
         "fuente_morlaco": None,
         "frecuencia": "a mano",
         "fuente": "Páginas oficiales de cada entidad",
+        "licencia": MORLACO,
+    },
+    {
+        "id": "lluvia",
+        "archivo": "clima/lluvia.json",
+        "formato": "JSON",
+        "tema": "ciudad",
+        "titulo": "Probabilidad de lluvia por horas",
+        "descripcion": "Pronóstico por horas para el centro de Cuenca, de hoy y los dos días siguientes. Es un pronóstico de Open-Meteo, no una medición.",
+        "campos": {
+            "hourly": "time (hora de Cuenca), precipitation_probability (%) y precipitation (mm), tres listas en el mismo orden"
+        },
+        "fuente_morlaco": "lluvia",
+        "frecuencia": "varias veces al día",
+        "fuente": "Open-Meteo",
+        "licencia": OPEN_METEO,
+    },
+    {
+        "id": "carreteras",
+        "archivo": "movilidad/carreteras.json",
+        "formato": "JSON",
+        "tema": "transporte",
+        "titulo": "Carreteras cerradas o con paso parcial",
+        "descripcion": "Las carreteras que salen de Cuenca y no están del todo abiertas, leídas en los reportes de vías de la prensa de hoy y de ayer. Sin revisar: cada una lleva su fecha y su enlace.",
+        "campos": {
+            "vias[]": "via, estado (cerrada o parcial), detalle, fecha y fuente (nombre, url)"
+        },
+        "fuente_morlaco": "agua",
+        "frecuencia": "cada dos horas",
+        "fuente": "El Mercurio",
+        "licencia": PUBLIC,
+    },
+    {
+        "id": "avisos-manual",
+        "archivo": "manual/avisos.json",
+        "formato": "JSON",
+        "tema": "ciudad",
+        "titulo": "Avisos de la ciudad",
+        "descripcion": "Avisos cortos de la ciudad (eventos, obras, lluvias), puestos a mano y con su fuente. Cada uno vale desde fecha hasta hasta, los dos incluidos. En español e inglés.",
+        "campos": {
+            "avisos[]": "fecha, hasta, tipo (luz, agua, via, lluvia, evento u otro), título y texto (es, en) y fuente"
+        },
+        "fuente_morlaco": None,
+        "frecuencia": "a mano",
+        "fuente": "El Mercurio",
+        "licencia": MORLACO,
+    },
+    {
+        "id": "hospitales-manual",
+        "archivo": "manual/hospitales.json",
+        "formato": "JSON",
+        "tema": "ciudad",
+        "titulo": "Teléfonos de los hospitales",
+        "descripcion": "Teléfonos de los principales hospitales, puestos a mano y con su fuente; ya están en ciudad/salud.json.",
+        "campos": {"hospitales[]": "nombre (como en ciudad/salud.json), telefono y fuente"},
+        "fuente_morlaco": None,
+        "frecuencia": "a mano",
+        "fuente": "Páginas oficiales de cada entidad",
+        "licencia": MORLACO,
+    },
+    {
+        "id": "huellas",
+        "archivo": "huellas.json",
+        "formato": "JSON",
+        "tema": "ciudad",
+        "titulo": "Huellas de los archivos",
+        "descripcion": "El SHA-256 de cada archivo JSON y GeoJSON, menos este y estado.json, para volver a bajar solo lo que cambió.",
+        "campos": {"(ruta)": "SHA-256 de los bytes del archivo, en hexadecimal"},
+        "fuente_morlaco": None,
+        "frecuencia": "con cada cambio",
+        "fuente": "Morlaco",
         "licencia": MORLACO,
     },
     {

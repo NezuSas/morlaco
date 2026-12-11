@@ -1,17 +1,18 @@
 # Keeps the data up to date without anyone having to remember.
 #
 # Every day before dawn (03:17 in Cuenca) it checks the sources that change often (garbage,
-# power, pharmacies, tram and water notices); in the evening (17:43) it checks the water
-# notices again, since ETAPA tends to announce at that time the cuts for the next morning; on
-# Mondays, all of them. It runs the tests with the new data and, only if something changed
-# and the tests pass, publishes it to main.
+# power, pharmacies, tram and press); on Mondays, all of them. The press is also read every
+# two hours by press.yml. Only if something changed it is published to main.
 #
 # The times are not on the hour on purpose: GitHub delays scheduled jobs when it is busy, and
 # it is busiest on the hour. With "0 11" (06:00 in Cuenca) this job started between six and
 # ten hours late, and a water cut announced the day before was found when it had already
 # begun.
-# If a source fails, the rest is published and the run turns red: GitHub sends an email and
-# the error stays in datos/estado.json.
+#
+# A source that fails, or comes incomplete, does not stop the others: its last good files stay,
+# the error is noted in datos/estado.json and the run turns red, so GitHub sends an email. The
+# tests of the code do stop the publication; those of the data only turn the run red, so that
+# one wrong hand-kept file does not leave the city without power and pharmacy notices.
 #
 # If the press announces a water cut in Cuenca, the page shows it right away as "por
 # confirmar" and an issue is opened so that a person reads it and, if it is real, copies it
@@ -21,12 +22,15 @@
 # hand-kept data without a review, failing sources, GTFS errors according to the official
 # validator) in an issue that is updated every day and closes itself once everything is up
 # to date.
+#
+# Only the job that publishes may write in the repository, and only the one that reports, in
+# the issues. Everything from outside has a fixed version: actions by commit, the validator by
+# its checksum and the packages in constraints.txt.
 name: Update data
 
 on:
   schedule:
     - cron: "17 8 * * *" # 03:17 in Cuenca (UTC-5): sources that change often
-    - cron: "43 22 * * *" # 17:43 in Cuenca: only the water notices
     - cron: "47 8 * * 1" # Monday 03:47: every source
   workflow_dispatch:
     inputs:
@@ -34,55 +38,69 @@ on:
         description: "Fuentes separadas por espacios (vacío = todas)"
         required: false
         default: ""
+      accept_fewer:
+        description: "Aceptar que traigan mucho menos que antes (ya lo comprobé)"
+        type: boolean
+        default: false
 
-permissions:
-  contents: write
-  issues: write
+permissions: {}
 
 concurrency:
   group: update-data
   cancel-in-progress: false
 
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
+
 jobs:
   update:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    outputs:
+      notices: ${{ steps.water.outputs.notices }}
     # If Overpass does not answer, its mirrors are tried one after another: on a bad day that
     # adds minutes to the OpenStreetMap sources (streets, mobility and the tram rails).
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            .github/constraints.txt
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
           node-version: "22"
 
       - name: Install
         run: pip install -e ".[dev]"
 
+      - name: Test the code
+        run: |
+          python -m pytest -q -m "not data"
+          node --test "tests/web/*.test.mjs"
+
       - name: Choose the sources
         id: plan
         env:
           SCHEDULE: ${{ github.event.schedule }}
           REQUESTED: ${{ inputs.sources }}
+          ACCEPT_FEWER: ${{ inputs.accept_fewer && '--accept-fewer' || '' }}
         run: |
-          if [ "$SCHEDULE" = "17 8 * * *" ]; then
-            echo "sources=recoleccion luz farmacias tranvia agua" >> "$GITHUB_OUTPUT"
-            echo "always=" >> "$GITHUB_OUTPUT"
-          elif [ "$SCHEDULE" = "43 22 * * *" ]; then
-            echo "sources=agua" >> "$GITHUB_OUTPUT"
-            echo "always=" >> "$GITHUB_OUTPUT"
-          elif [ "$SCHEDULE" = "47 8 * * 1" ]; then
-            echo "sources=" >> "$GITHUB_OUTPUT"
-            echo "always=--always" >> "$GITHUB_OUTPUT"
-          else
-            echo "sources=$REQUESTED" >> "$GITHUB_OUTPUT"
-            echo "always=" >> "$GITHUB_OUTPUT"
-          fi
+          case "$SCHEDULE" in
+            "17 8 * * *") sources="recoleccion luz farmacias tranvia agua"; always="" ;;
+            "47 8 * * 1") sources=""; always="--always" ;;
+            *) sources="$REQUESTED"; always="" ;;
+          esac
+          {
+            echo "sources=$sources $ACCEPT_FEWER"
+            echo "always=$always"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Download the sources
         id: download
@@ -96,10 +114,15 @@ jobs:
             echo "failed=yes" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Test with the new data
+      - name: Look for water cuts to review
+        id: water
+        if: ${{ !cancelled() }}
         run: |
-          python -m pytest -q
-          node --test "tests/web/*.test.mjs"
+          {
+            echo "notices<<END_OF_NOTICES"
+            morlaco water-notices
+            echo "END_OF_NOTICES"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Publish if something changed
         env:
@@ -107,90 +130,16 @@ jobs:
         run: |
           publish=$(morlaco changes $ALWAYS --message "$RUNNER_TEMP/message.txt")
           echo "Publish? $publish"
-          if [ "$publish" != "yes" ]; then
-            exit 0
+          if [ "$publish" = "yes" ]; then
+            cat "$RUNNER_TEMP/message.txt"
+            bash .github/scripts/publish.sh "$RUNNER_TEMP/message.txt"
           fi
-          cat "$RUNNER_TEMP/message.txt"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add datos web/info sitemap.xml
-          git commit -q -F "$RUNNER_TEMP/message.txt"
-          git pull -q --rebase origin main
-          git push -q origin HEAD:main
 
-      - name: Report the water cuts to review
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          morlaco water-notices > "$RUNNER_TEMP/water.jsonl"
-          if [ ! -s "$RUNNER_TEMP/water.jsonl" ]; then
-            echo "No water cuts to review."
-            exit 0
-          fi
-          gh label create corte-agua --color 1f4a96 --description "Corte de agua por revisar" --force
-          gh issue list --label corte-agua --state all --limit 200 --json body --jq '.[].body' > "$RUNNER_TEMP/reported.txt"
-          python - <<'PYTHON'
-          import json, os, subprocess
-          folder = os.environ["RUNNER_TEMP"]
-          reported = open(f"{folder}/reported.txt", encoding="utf-8").read()
-          for line in open(f"{folder}/water.jsonl", encoding="utf-8"):
-              notice = json.loads(line)
-              if notice["enlace"] in reported:
-                  continue
-              body = (
-                  f"El Mercurio publicó el {notice['publicado']} una nota que parece anunciar un corte de agua:\n\n"
-                  f"**{notice['titulo']}**\n\n{notice['resumen']}\n\n{notice['enlace']}\n\n"
-                  "Para publicarlo, lee la nota y copia el corte (fecha, horario, sectores y fuente) a "
-                  "`datos/manual/agua.json`. Si no es un corte de ETAPA en Cuenca, añade el enlace a "
-                  "`descartados`. Luego cierra este aviso."
-              )
-              subprocess.run(
-                  ["gh", "issue", "create", "--label", "corte-agua",
-                   "--title", f"Corte de agua por revisar: {notice['titulo']}"[:250], "--body", body],
-                  check=True,
-              )
-          PYTHON
-
-      # The official GTFS validator (MobilityData) needs Java. If the download or the
-      # validation fails, the review below warns that it could not be run.
-      - uses: actions/setup-java@v5
-        if: always()
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Validate the GTFS feed
-        if: always()
-        continue-on-error: true
-        env:
-          VERSION: "8.0.1"
-        run: |
-          curl -fsSL -o "$RUNNER_TEMP/validator.jar" "https://github.com/MobilityData/gtfs-validator/releases/download/v$VERSION/gtfs-validator-$VERSION-cli.jar"
-          java -jar "$RUNNER_TEMP/validator.jar" -i datos/gtfs/cuenca-buses.zip -o "$RUNNER_TEMP/validation" -c ec --skip_validator_update
-
-      - name: Review what is getting old
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          morlaco review --validation "$RUNNER_TEMP/validation" > "$RUNNER_TEMP/review.md"
-          gh label create revisar-datos --color b97a12 --description "Datos que se quedan viejos" --force
-          open_issue=$(gh issue list --label revisar-datos --state open --limit 1 --json number --jq '.[0].number // empty')
-          if [ -s "$RUNNER_TEMP/review.md" ]; then
-            cat "$RUNNER_TEMP/review.md"
-            if [ -n "$open_issue" ]; then
-              gh issue edit "$open_issue" --body-file "$RUNNER_TEMP/review.md"
-            else
-              gh issue create --label revisar-datos --title "Datos por revisar" --body-file "$RUNNER_TEMP/review.md"
-            fi
-          elif [ -n "$open_issue" ]; then
-            gh issue close "$open_issue" --comment "Todo está al día."
-          else
-            echo "Everything is up to date."
-          fi
+      - name: Test the data
+        run: python -m pytest -q -m data
 
       - name: Report the sources that failed
-        if: steps.download.outputs.failed == 'yes'
+        if: ${{ !cancelled() && steps.download.outputs.failed == 'yes' }}
         run: |
           # A source known to be down whose data is still good (for example buses, up to 3
           # weeks) stays as a warning and does not turn the run red.
@@ -211,3 +160,64 @@ jobs:
                   print(f"::error title=Falló {name}::{entry.get('error')}")
           sys.exit(1 if serious else 0)
           PYTHON
+
+  report:
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      # main, with what has just been published.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            .github/constraints.txt
+
+      - name: Report the water cuts to review
+        env:
+          WATER_NOTICES: ${{ needs.update.outputs.notices }}
+        run: python .github/scripts/report_water_cuts.py
+
+      - name: Install
+        if: ${{ !cancelled() }}
+        run: pip install -e .
+
+      # The official GTFS validator (MobilityData) needs Java. If the download or the
+      # validation fails, the review below warns that it could not be run.
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Validate the GTFS feed
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          VERSION: "8.0.1"
+          SHA256: 19293ddd9b6f954f216d4f12054bd8a3232921751c4484339e339764a91000e2
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/validator.jar" "https://github.com/MobilityData/gtfs-validator/releases/download/v$VERSION/gtfs-validator-$VERSION-cli.jar"
+          echo "$SHA256  $RUNNER_TEMP/validator.jar" | sha256sum --check
+          java -jar "$RUNNER_TEMP/validator.jar" -i datos/gtfs/cuenca-buses.zip -o "$RUNNER_TEMP/validation" -c ec --skip_validator_update
+
+      - name: Review what is getting old
+        if: ${{ !cancelled() }}
+        run: |
+          morlaco review --validation "$RUNNER_TEMP/validation" > "$RUNNER_TEMP/review.md"
+          bash .github/scripts/review_issue.sh "$RUNNER_TEMP/review.md"

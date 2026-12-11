@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
+import pytest
+
 from morlaco.sources import parish_centers, parishes, streets
 
 
@@ -283,6 +285,7 @@ def test_a_parish_without_its_center_is_reported():
     assert result.summary["parroquias_sin_centro"] == ["Chaucha"]
 
 
+@pytest.mark.data
 def test_the_published_parishes_are_inside_their_outline():
     city = Path(__file__).parent.parent / "datos" / "ciudad"
     places = json.loads((city / "barrios.json").read_text(encoding="utf-8"))["barrios"]
@@ -302,3 +305,19 @@ def _inside(point, ring):
         if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
             inside = not inside
     return inside
+
+
+def test_a_hospital_phone_that_cannot_be_dialled_is_dropped():
+    phones = ["+593 7 2847427", "(07) 2844-111", "0991234567", "+593 7 875739", "0728161500"]
+    elements = [
+        {
+            "type": "node",
+            "id": i,
+            "lat": -2.9,
+            "lon": -79.0 + i / 100,
+            "tags": {"amenity": "hospital", "name": f"Hospital {i}", "phone": phone},
+        }
+        for i, phone in enumerate(phones)
+    ]
+    data = streets.parse_health(json.dumps({"elements": elements}).encode())
+    assert [p["telefono"] for p in data["lugares"]] == [*phones[:3], None, None]

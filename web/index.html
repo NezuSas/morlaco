@@ -6,25 +6,27 @@
     <title>Cuenca Hoy: la basura, los buses y los cortes de su calle</title>
     <meta
       name="description"
-      content="Cuenca Hoy es una app gratuita para Android: a qué hora pasa el camión de la basura, qué bus le sirve, los cortes de agua y luz y las farmacias de turno de Cuenca."
+      content="Cuenca Hoy es una app gratuita para Android: a qué hora pasa el camión de la basura, qué bus le sirve, los cortes anunciados y las farmacias de turno de Cuenca."
     />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href="https://nezusas.github.io/morlaco/web/" />
+    <link rel="alternate" hreflang="es" href="https://nezusas.github.io/morlaco/web/" />
+    <link rel="alternate" hreflang="en" href="https://nezusas.github.io/morlaco/web/en/" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:site_name" content="Cuenca Hoy" />
     <meta property="og:title" content="Cuenca Hoy: lo que pasa hoy en su calle" />
     <meta
       property="og:description"
-      content="La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta."
+      content="La basura, los buses, los cortes anunciados y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta."
     />
     <meta property="og:url" content="https://nezusas.github.io/morlaco/web/" />
     <meta property="og:image" content="https://nezusas.github.io/morlaco/web/images/share.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="La app Cuenca Hoy en un teléfono, con el horario del camión de la basura y la parada de bus." />
+    <meta property="og:image:alt" content="La app Cuenca Hoy en un teléfono, con las líneas de bus cerca de su parada." />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="images/icon-180.png" />
@@ -50,8 +52,13 @@
         <div class="hero-text">
           <h1 data-t="homeTitle">Lo que pasa hoy en su calle</h1>
           <p class="lead" data-t="homeLead">
-            La basura, los buses, los cortes de agua y luz y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta.
+            La basura, los buses, los cortes anunciados y las farmacias de turno de Cuenca, en una app gratuita y sin cuenta.
           </p>
+          <nav class="quick" aria-label="Vea ahora" data-t-aria-label="homeNow">
+            <a href="basura.html" data-href-en="basura.html?lang=en" data-t="homeNowGarbage">La basura en su calle</a>
+            <a href="info/farmacias-de-turno.html" data-href-en="info/en/farmacias-de-turno.html" data-t="homeNowPharmacies">Farmacias de turno</a>
+            <a href="info/cortes-de-agua.html" data-href-en="info/en/cortes-de-agua.html" data-t="homeNowWater">Cortes de agua</a>
+          </nav>
           <div class="actions">
             <p class="store">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
@@ -70,19 +77,19 @@
         <div class="hero-phones">
           <figure class="phone phone-back">
             <picture>
-              <source srcset="images/night-garbage.webp" media="(prefers-color-scheme: dark)" />
-              <img src="images/day-garbage.webp" width="540" height="1200" alt="" loading="lazy" decoding="async" />
+              <source srcset="images/night-pharmacies.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/day-pharmacies.webp" width="540" height="1200" alt="" loading="lazy" decoding="async" />
             </picture>
           </figure>
           <figure class="phone phone-front">
             <picture>
-              <source srcset="images/night-today.webp" media="(prefers-color-scheme: dark)" />
+              <source srcset="images/night-buses.webp" media="(prefers-color-scheme: dark)" />
               <img
-                src="images/day-today.webp"
+                src="images/day-buses.webp"
                 width="540"
                 height="1200"
-                alt="La pantalla Hoy de la app: el camión de la basura, su parada de bus y la farmacia de turno."
-                data-t-alt="homeTodayAlt"
+                alt="Las líneas de bus cerca de su parada, con cada cuánto pasan."
+                data-t-alt="homeBusesAlt"
                 fetchpriority="high"
               />
             </picture>
@@ -139,8 +146,8 @@
             <span class="chip" aria-hidden="true">
               <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5s-6 6.6-6 10.8a6 6 0 0 0 12 0c0-4.2-6-10.8-6-10.8z" /></svg>
             </span>
-            <h3 data-t="homeNoticesTitle">Los cortes de agua y luz, a tiempo</h3>
-            <p data-t="homeNoticesText">Los cortes de agua de ETAPA, los de luz de Centro Sur, los feriados y los cierres de vías de la semana en Cuenca.</p>
+            <h3 data-t="homeNoticesTitle">Los cortes y cierres anunciados</h3>
+            <p data-t="homeNoticesText">Los cortes de agua que ETAPA anuncia y publica la prensa, los feriados y los cierres de vías. De luz, solo lo que Centro Sur publica: puede haber cortes que no salgan.</p>
           </div>
           <figure class="phone">
             <picture>
@@ -210,8 +217,8 @@
           </li>
           <li>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
-            <h3 data-t="homeOfficialTitle">Datos oficiales</h3>
-            <p data-t="homeOfficialText">De la EMAC, ETAPA, Centro Sur, ARCSA, la EMOV EP y los datos abiertos del Municipio, cada uno con su fuente.</p>
+            <h3 data-t="homeOfficialTitle">Datos con su fuente</h3>
+            <p data-t="homeOfficialText">De entidades públicas, de la prensa que las cita y de OpenStreetMap.</p>
           </li>
         </ul>
       </section>
@@ -238,7 +245,7 @@
 
     <footer class="footer">
       <ul>
-        <li><a href="info/" data-t="homeZoneSchedules">Horarios de la basura por zona</a></li>
+        <li><a href="info/" data-href-en="info/en/" data-t="homeZoneSchedules">Horarios de la basura por zona</a></li>
         <li><a href="datos.html" data-t="homeOpenData">Datos abiertos</a></li>
         <li><a href="cartel.html" data-t="homePoster">Cartel para imprimir</a></li>
       </ul>

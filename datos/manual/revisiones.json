@@ -1,0 +1,22 @@
+{
+  "revisiones": [
+    {
+      "que": "Horarios de los buses urbanos (`buses/turnos.json`)",
+      "revisado": "2025-10-01",
+      "cada_dias": 180,
+      "como": "La tabla es de octubre de 2025: compárala con los horarios de la EMOV o de la Cámara de Transporte."
+    },
+    {
+      "que": "Líneas parroquiales (`buses/parroquiales.json`)",
+      "revisado": "2024-10-31",
+      "cada_dias": 365,
+      "como": "Los documentos son de 2024 y muchas líneas no traen horario: pídelos a la EMOV."
+    },
+    {
+      "que": "Puntos de recarga de la tarjeta (`ciudad/recargas.geojson`)",
+      "revisado": "2026-12-09",
+      "cada_dias": 120,
+      "como": "Se bajaron una sola vez: compáralos con el mapa del Consorcio SIR."
+    }
+  ]
+}

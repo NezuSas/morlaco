@@ -33,7 +33,8 @@ SERVICES_DAYS = 5  # warn if a day off is closer than this and does not say what
 # GitHub in November 2026 and its data had not changed for months. Movilidad, from
 # OpenStreetMap: only the main Overpass server can handle its heavy query, and at times it
 # does not answer GitHub; bike lanes and charging points change little from day to day.)
-SOURCE_TOLERANCE_DAYS = {"buses": 21, "movilidad": 7}
+PARTIAL_DAYS = 2  # warn if a part of a source does not come for this long
+SOURCE_TOLERANCE_DAYS = {"buses": 21, "movilidad": 7, "lluvia": 2}
 
 
 @dataclass(frozen=True)
@@ -82,6 +83,62 @@ class FailingSources(Check):
             age = f" (su último dato bueno es del {last_good.isoformat()})" if last_good else ""
             error = entry.get("error", "error desconocido")
             yield Finding(name, f"La fuente `{name}` falla{age}: {error}")
+
+
+class IncompleteSources(Check):
+    """Sources that came without one of their parts: a press search, the city's map."""
+
+    TOLERANCE_DAYS = {"ide": 21}
+
+    def find(self) -> Iterator[Finding]:
+        for name, entry in sorted(self._reader.find_json(STATE_FILE).items()):
+            for part, missing in sorted(entry.get("incompleto", {}).items()):
+                since = parse_date(missing.get("desde"))
+                tolerance = timedelta(days=self.TOLERANCE_DAYS.get(part, PARTIAL_DAYS))
+                if since and self._today - since >= tolerance:
+                    yield Finding(name, f"{missing.get('motivo')} (desde el {since.isoformat()}).")
+
+
+class DoubtfulPressNotes(Check):
+    """Recent articles that may announce a cut or a closed road and nobody sees: their headline
+    is not clear, so a person has to read them."""
+
+    FILES = {
+        "agua/avisos.json": "un corte de agua",
+        "movilidad/cierres.json": "un cierre de vías",
+        "luz/avisos.json": "un corte de luz",
+    }
+    DAYS = 4
+
+    def find(self) -> Iterator[Finding]:
+        discarded = {
+            entry.get("enlace")
+            for entry in self._reader.find_json("manual/agua.json").get("descartados", [])
+        }
+        oldest = (self._today - timedelta(days=self.DAYS)).isoformat()
+        for path, what in self.FILES.items():
+            for note in self._reader.find_json(path).get("dudosos", []):
+                if note["publicado"] < oldest or note["enlace"] in discarded:
+                    continue
+                yield Finding(
+                    "prensa",
+                    f"¿Anuncia {what}? «{note['titulo']}» ({note['enlace']}). Si es así, "
+                    "anótalo en `datos/manual/`; si no, este punto se quita solo en unos días.",
+                )
+
+
+class ReviewReminders(Check):
+    """What was done once by hand, or comes from old papers, and nobody remembers to look at."""
+
+    def find(self) -> Iterator[Finding]:
+        for entry in self._reader.find_json("manual/revisiones.json").get("revisiones", []):
+            reviewed = parse_date(entry.get("revisado"))
+            if reviewed and self._today - reviewed > timedelta(days=entry["cada_dias"]):
+                yield Finding(
+                    "manual",
+                    f"{entry['que']}: lo último es del {reviewed.isoformat()}. {entry['como']} "
+                    "Después, pon la fecha en `datos/manual/revisiones.json`.",
+                )
 
 
 class DutyPharmaciesEnd(Check):
@@ -239,6 +296,9 @@ class ManualDataAge(Check):
         "transporte.json": "el pasaje y los cambios de líneas",
         "basura.json": "los feriados y dónde llevar cada cosa",
         "feriados.json": "los próximos días de descanso",
+        "lugares.json": "los lugares conocidos",
+        "tramites.json": "los enlaces de trámites",
+        "hospitales.json": "los teléfonos de los hospitales",
     }
 
     def find(self) -> Iterator[Finding]:
@@ -260,6 +320,8 @@ class DataReviewer:
         # A new check is a new class and one more line here.
         self._checks: Sequence[Check] = (
             FailingSources(reader, today),
+            IncompleteSources(reader, today),
+            DoubtfulPressNotes(reader, today),
             DutyPharmaciesEnd(reader, today),
             PharmacyChanges(reader, today),
             LineNoticesEnd(reader, today),
@@ -269,6 +331,7 @@ class DataReviewer:
             HolidayNotices(reader, today),
             GtfsFeed(reader, today, validation),
             ManualDataAge(reader, today),
+            ReviewReminders(reader, today),
         )
 
     def review(self) -> list[Finding]:

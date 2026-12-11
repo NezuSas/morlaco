@@ -18,6 +18,9 @@ Cada día se busca lo que se está quedando viejo y se lista en el aviso «Datos
 | REV-10 | Si se le da el informe del validador oficial de GTFS, avisa de sus errores o de que no se pudo ejecutar | `test_review_report.py::test_reads_the_official_validator_report_when_given` |
 | REV-11 | Avisa si un dato a mano lleva más de 90 días sin revisarse | `test_review_report.py::test_notices_for_the_same_day_go_together_and_expired_ones_do_not_count` |
 | REV-12 | El aviso es una lista de tareas | `test_review_report.py::test_warns_about_what_expires_and_pharmacies_running_out`, `test_cli.py::test_the_review_prints_a_task_list` |
+| REV-140 | Se avisa si a una fuente le falta una parte por dos días (21 el mapa del Municipio). | `test_review_report.py::test_a_source_that_comes_incomplete_for_days_is_reported` |
+| REV-141 | Las notas dudosas de los últimos días salen en el aviso para que alguien las lea. | `test_review_report.py::test_doubtful_press_notes_are_reported_for_a_few_days` |
+| REV-142 | Lo que se hizo una sola vez a mano (`manual/revisiones.json`) se recuerda cuando le toca. | `test_review_report.py::test_what_was_done_by_hand_once_is_remembered` |
 
 ## Farmacias de OpenStreetMap
 
@@ -42,3 +45,5 @@ Cualquiera puede editar OpenStreetMap: la lista nueva se compara con la publicad
 | MAN-04 | El pasaje, los cambios de líneas y la frecuencia del tranvía tienen valores razonables y fuente | `test_manual.py::test_fares_have_a_source_and_sensible_values`, `test_line_notices_are_complete_in_both_languages`, `test_line_notices_name_existing_lines`, `test_tram_frequency` |
 | MAN-06 | Los textos en inglés usan el inglés de Estados Unidos y las horas van con am/pm | `test_manual.py::test_the_english_is_american` |
 | MAN-05 | Los lugares conocidos caen en Cuenca y tienen su elemento de OpenStreetMap | `test_manual.py::test_known_places_are_in_cuenca_and_have_their_osm_element` |
+| MAN-140 | Cada aviso de la ciudad (`manual/avisos.json`) tiene fechas en orden, tipo, texto en los dos idiomas y su fuente | `test_manual.py::test_city_notices_are_complete_and_have_a_source` |
+| MAN-141 | Cada teléfono de hospital (`manual/hospitales.json`) tiene su fuente y es de un hospital publicado | `test_manual.py::test_hospital_phones_have_a_source_and_their_hospital` |

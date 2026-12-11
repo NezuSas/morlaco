@@ -28,7 +28,7 @@ sirve y cómo está el aire. Tiene tres partes:
 - **La app Cuenca Hoy**, para Android. Muy pronto en Google Play. Su código está en un repositorio aparte, privado; usa los datos de este.
 - **Los datos abiertos**, en [`datos/`](datos/): archivos que se actualizan solos cada día y que cualquiera
   puede usar.
-- **La web**, en [`web/`](web/): la portada que invita a usar la app, la página de datos abiertos, un cartel
+- **La web**, en [`web/`](web/): la portada que invita a usar la app, los días de la basura por calle, la página de datos abiertos, un cartel
   para imprimir y páginas simples con los horarios de la basura por zona.
 
 No pide cuenta, no tiene publicidad y no guarda nada de nadie en ningún servidor. Los datos salen de
@@ -86,7 +86,9 @@ oficial de cada línea.
 ## La web
 
 - **La portada**, <https://nezusas.github.io/morlaco/web/>: cuenta qué hace la app, con capturas de día o de
-  noche según el modo del teléfono, y en español o inglés.
+  noche según el modo del teléfono, y en español o [inglés](https://nezusas.github.io/morlaco/web/en/).
+- **[La basura en su calle](https://nezusas.github.io/morlaco/web/basura.html)**: se escribe la calle y dice
+  los días y la hora del camión. Sirve en cualquier teléfono, también en el iPhone.
 - **[Datos abiertos](https://nezusas.github.io/morlaco/web/datos.html)**: cada archivo de `datos/`, qué trae,
   de dónde sale y cómo usarlo.
 - **Un [cartel con código QR](https://nezusas.github.io/morlaco/web/cartel.html)** para la puerta de un
@@ -104,20 +106,25 @@ web quedó como portada.
 ## Privacidad
 
 - **No hay cuentas, cookies ni analítica**, ni en la app ni en la web.
-- La app guarda **solo en el teléfono** la calle elegida, el idioma y la alarma. «Usar mi ubicación» lee el
-  GPS una vez y no lo envía a nadie.
+- La app guarda **solo en el teléfono** la calle elegida, el idioma y la alarma. La
+  ubicación se usa solo con permiso y con la app abierta (para proponer su casa, mostrarle dónde está en el
+  mapa y seguir una ruta), y la app no la envía a nadie.
 - Las calles se buscan **dentro de la app**: lo que escribe la persona no sale del teléfono.
 - Los datos se bajan de `nezusas.github.io`, los mismos para todos, sin decir de qué calle se trata.
 - La calidad del aire se pide a la EMOV **sin enviar la ubicación**: la EMOV devuelve todas sus estaciones y
   la app elige la más cercana. La lluvia se pide a Open-Meteo siempre para el mismo punto, el centro de
   Cuenca.
-- El mapa pide sus imágenes a OpenFreeMap, como cualquier mapa en línea.
-- La web solo recuerda el idioma elegido, en el navegador.
+- El mapa pide sus imágenes a OpenFreeMap, como cualquier mapa en línea: OpenFreeMap ve qué parte de la ciudad
+  se mira.
+- La web solo recuerda el idioma elegido, en el navegador. La calle que se busca en la página de la basura
+  tampoco sale del teléfono.
 
 ## De dónde salen los datos
 
 Todo sale de **fuentes oficiales y públicas** y, cuando una institución solo lo anuncia en redes, de la
-**prensa local** que la cita, revisada a mano.
+**prensa local** que la cita. Los cortes de agua los confirma una persona; hasta entonces salen «por
+confirmar». Los cierres de vías y los cortes de luz de la prensa salen sin revisar, con el enlace a la nota.
+Las calles y parte de las farmacias son de OpenStreetMap.
 
 | Servicio | Fuente | Qué tan al día está |
 |---|---|---|
@@ -336,7 +343,8 @@ JavaScript sin dependencias que instalar ni paso de compilación.
 [`web/images/`](web/images/), de día y de noche (`day-today.webp`, `night-today.webp`…), y en inglés en
 `web/images/en/` con el mismo nombre: la página elige la de noche si el teléfono está en modo oscuro, y la
 carpeta según el idioma. Si la app cambia, hay que rehacer las capturas en los dos idiomas (una prueba avisa
-si falta alguna). El dibujo de la ciudad (el Puente Roto, las cúpulas de la Catedral y el Tomebamba) va
+si falta alguna). La portada en inglés (`web/en/index.html`) se hace con `node docs/english-home.mjs` después de
+cambiar la de español o sus textos. El dibujo de la ciudad (el Puente Roto, las cúpulas de la Catedral y el Tomebamba) va
 dentro del HTML y respeta a quien pide reducir el movimiento.
 
 **Idiomas.** Los textos de la web están en `web/js/texts.js`, en español e inglés. Lo que viene de las
@@ -348,9 +356,16 @@ fuentes (nombres de calles, paradas y destinos) se queda como se dice en Cuenca.
 hoja (`css/home.css`); datos abiertos y las páginas simples comparten `css/pages.css`. Las dos siguen el modo
 claro u oscuro del teléfono.
 
+**La basura por calle.** `basura.html` lee un solo archivo, `web/info/calles.json` (unos 40 KB comprimido), que
+`morlaco update` hace con las calles y las zonas: por cada calle, en qué zonas está. Si una calle cruza varias,
+pide la calle más cercana y que se confirme.
+
+**Qué se publica.** GitHub Pages publica `web/`, `datos/` e `index.html` (que lleva a la portada);
+[`_config.yml`](_config.yml) dice qué se queda fuera.
+
 **Páginas simples.** En [`web/info/`](web/info/) (y en inglés en `web/info/en/`) están el horario de la
 basura de cada zona, las farmacias de turno de la semana y los cortes de agua anunciados. Son HTML fijo, sin
-JavaScript, para que los buscadores las encuentren ("horario de basura zona 4 Cuenca"); cada zona tiene su
+que haga falta JavaScript, para que los buscadores las encuentren ("horario de basura zona 4 Cuenca"); cada zona tiene su
 imagen para compartir con el horario. Las escribe `morlaco update` con los datos del día, junto con el
 mapa del sitio para buscadores ([`sitemap.xml`](sitemap.xml)). Si EMAC cambia el horario de una zona, hay que
 rehacer su imagen en `web/info/img/` con [`docs/share-zone.html`](docs/share-zone.html), que dice
@@ -362,7 +377,7 @@ qué hora pasa la basura (`cartel.html?zona=4`).
 
 **La tarjeta al compartir.** La imagen que sale en WhatsApp o en redes al compartir la portada, datos
 abiertos y las páginas simples es `web/images/share.png`, hecha con `docs/share-home.html` (usa la
-captura `day-today.webp`: si cambia, hay que rehacerla); las de cada zona, las de `web/info/img/`.
+captura `day-buses.webp`, que no lleva fecha: si cambia, hay que rehacerla); las de cada zona, las de `web/info/img/`.
 
 **Accesibilidad.** Contraste suficiente en claro y en oscuro, navegación con teclado, títulos en orden para
 lectores de pantalla, textos alternativos en las capturas y botones de buen tamaño.
@@ -390,7 +405,7 @@ Actualizar todos los datos (escribe en `datos/`):
 ```
 
 O solo algunas fuentes: `recoleccion`, `luz`, `buses`, `parroquiales`, `turnos`, `calles`, `movilidad`,
-`farmacias`, `tranvia`, `agua`, `cerca`, `feriados`, `parroquias`.
+`farmacias`, `tranvia`, `agua`, `cerca`, `feriados`, `parroquias`, `lluvia`.
 
 ```bash
 .venv/Scripts/python -m morlaco update recoleccion buses
@@ -406,8 +421,8 @@ El workflow [`update-data.yml`](.github/workflows/update-data.yml) lo hace solo 
 
 - **Todos los días de madrugada** (03:17 de Cuenca) revisa las fuentes que cambian seguido: `recoleccion`, `luz`,
   `farmacias`, `tranvia` y `agua`.
-- **Todas las tardes** (17:43) vuelve a buscar avisos de cortes de agua: ETAPA suele anunciarlos a esa hora
-  para la mañana siguiente.
+- **Cada dos horas de día** otro workflow ([`press.yml`](.github/workflows/press.yml)) busca avisos en la prensa y,
+  si la última copia pasa de 5 horas, lee el pronóstico de lluvia (`lluvia`).
 - **Los lunes a las 03:47** revisa todas y publica aunque no haya cambios, para que conste la revisión.
 - Las horas no caen en punto a propósito: GitHub retrasa las tareas programadas, y a las horas en punto es
   cuando más (con las 06:00 en punto arrancaba entre seis y diez horas tarde).
@@ -455,6 +470,7 @@ src/morlaco/
   catalog.py          el catálogo de los datos (datos/indice.json) y su política de estabilidad
   calendars.py        calendarios .ics: basura por zona, cortes de agua y feriados
   pages.py            las páginas simples para buscadores (web/info/) y el mapa del sitio
+  street_zones.py     por qué zonas de basura pasa cada calle (web/info/calles.json)
   page_language.py    los textos de esas páginas, en español e inglés
   review_report.py    lo que se queda viejo: farmacias que se acaban, avisos que vencen, fuentes que fallan
   pharmacy_watch.py   vigila los cambios de farmacias en OpenStreetMap antes de publicarlos
@@ -479,6 +495,7 @@ src/morlaco/
     water.py          avisos de cortes de agua en la prensa, por confirmar
     holidays.py       avisos de días de descanso en la prensa, por revisar
     press.py          avisos de cierres de vías y cortes de luz en la prensa, sin revisar
+    rain.py           lluvia por horas (Open-Meteo)
     nearby.py         WiFi, mercados, pilas y Guardia Ciudadana (CSV del portal Cuenca en Datos)
     tram.py           estaciones del tranvía (API de su web)
     streets.py        índice de calles (API Overpass de OpenStreetMap)
@@ -487,6 +504,8 @@ src/morlaco/
     pdf.py            lectura de los PDF
 web/
   index.html          la portada: invita a usar la app Cuenca Hoy
+  basura.html         los días de la basura por calle
+  en/                 la portada en inglés (la escribe docs/english-home.mjs)
   datos.html          la página "Datos abiertos", hecha a partir del catálogo
   cartel.html         el cartel con código QR para imprimir
   js/                 lo que hace cada página y los textos en español e inglés (texts.js)
@@ -499,6 +518,7 @@ tests/web/            pruebas de la web (node --test)
 docs/
   sources.md          dónde está cada dato y qué tan al día está
   share-zone.html     de dónde salen las imágenes para compartir el horario de cada zona
+  english-home.mjs    hace la portada en inglés
   share-home.html     de dónde sale la imagen para compartir la portada (web/images/share.png)
 ```
 
@@ -514,7 +534,6 @@ a `registry.py` y escribe sus pruebas.
   se los pedimos el 19 de noviembre de 2026 con una solicitud de acceso a la información pública.
 - Tomar más trazados de la IDE del Municipio cuando confirme las condiciones de uso de sus capas (hoy solo
   se usan las líneas 4 y 27).
-- Un bot de Telegram o WhatsApp que responda con tu calle.
 
 ## Quién lo hace
 

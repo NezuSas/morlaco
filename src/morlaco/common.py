@@ -56,6 +56,8 @@ class SourceResult:
 
     files: dict[str, Any]
     summary: dict[str, Any] = field(default_factory=dict)
+    #: What could not be downloaded although the rest could: {key: what happened}.
+    warnings: dict[str, str] = field(default_factory=dict)
 
 
 def decode(content: bytes) -> str:

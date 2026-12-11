@@ -94,6 +94,7 @@ def _contains(feature, lon, lat):
     return inside
 
 
+@pytest.mark.data
 def test_the_published_outlines_cover_the_city_without_overlapping():
     features = json.loads(PUBLISHED.read_text(encoding="utf-8"))["features"]
     assert PUBLISHED.stat().st_size < 250_000
@@ -114,6 +115,7 @@ def test_the_published_outlines_cover_the_city_without_overlapping():
         (-78.9596, -2.85554, "Ricaurte"),
     ],
 )
+@pytest.mark.data
 def test_the_published_outlines_tell_the_parish_of_a_place(lon, lat, parish):
     features = json.loads(PUBLISHED.read_text(encoding="utf-8"))["features"]
     assert [f["properties"]["nombre"] for f in features if _contains(f, lon, lat)] == [parish]
@@ -128,6 +130,7 @@ def test_the_published_outlines_tell_the_parish_of_a_place(lon, lat, parish):
         ("Machángara", -2.85135, -78.98131),
     ],
 )
+@pytest.mark.data
 def test_the_two_unnamed_outlines_match_what_the_press_says(name, lat, lon):
     data = json.loads(PUBLISHED.read_text(encoding="utf-8"))
     (ring,) = next(

@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 MANUAL = Path(__file__).parent.parent / "datos" / "manual"
+pytestmark = pytest.mark.data
 
 
 @pytest.fixture(scope="module")
@@ -161,3 +162,31 @@ def test_the_english_is_american():
     for text in texts:
         # "Av. 24 de Mayo" is a street, not a date.
         assert not british.search(text), text
+
+
+def test_city_notices_are_complete_and_have_a_source():
+    notices = json.loads((MANUAL / "avisos.json").read_text(encoding="utf-8"))["avisos"]
+    for notice in notices:
+        assert _date(notice["fecha"]) <= _date(notice["hasta"])
+        assert notice["tipo"] in {"luz", "agua", "via", "lluvia", "evento", "otro"}
+        for language in ("es", "en"):
+            assert notice[language]["titulo"].strip() and len(notice[language]["titulo"]) <= 60
+            assert notice[language]["texto"].strip()
+        assert notice["fuente"]["nombre"] and notice["fuente"]["url"].startswith("https://")
+
+
+def test_hospital_phones_have_a_source_and_their_hospital():
+    hospitals = json.loads((MANUAL / "hospitales.json").read_text(encoding="utf-8"))["hospitales"]
+    health = MANUAL.parent / "ciudad" / "salud.json"
+    known = {p["nombre"] for p in json.loads(health.read_text(encoding="utf-8"))["lugares"]}
+    for hospital in hospitals:
+        assert hospital["nombre"] in known
+        assert re.fullmatch(r"\+593 7 \d{3} \d{4}", hospital["telefono"])
+        assert hospital["fuente"]["url"].startswith("https://")
+
+
+def test_reminders_have_a_date():
+    reminders = json.loads((MANUAL / "revisiones.json").read_text(encoding="utf-8"))["revisiones"]
+    for reminder in reminders:
+        assert reminder["que"] and reminder["como"] and reminder["cada_dias"] > 0
+        _date(reminder["revisado"])

@@ -1,0 +1,46 @@
+# When a person changes the data by hand, its fingerprints (datos/huellas.json) must say so:
+# phones look at them to know what to download again, and a confirmed water cut would not reach
+# them otherwise. What the robot publishes already brings its fingerprints.
+name: Fingerprints
+
+on:
+  push:
+    branches: [main]
+    paths: ["datos/**"]
+
+permissions: {}
+
+concurrency:
+  group: fingerprints
+  cancel-in-progress: false
+
+env:
+  PIP_CONSTRAINT: ${{ github.workspace }}/.github/constraints.txt
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            .github/constraints.txt
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Publish the fingerprints if they changed
+        run: |
+          morlaco fingerprints
+          echo "Huellas de los datos al día" > "$RUNNER_TEMP/message.txt"
+          bash .github/scripts/publish.sh "$RUNNER_TEMP/message.txt"

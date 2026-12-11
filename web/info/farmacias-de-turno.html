@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Farmacias de turno en Cuenca | Morlaco</title>
+    <title>Farmacias de turno en Cuenca | Cuenca Hoy</title>
     <meta name="description" content="Las farmacias de turno de Cuenca, abiertas las 24 horas, con dirección y teléfono. Según el calendario de ARCSA." />
     <link rel="canonical" href="https://nezusas.github.io/morlaco/web/info/farmacias-de-turno.html" />
     <link rel="alternate" hreflang="es" href="https://nezusas.github.io/morlaco/web/info/farmacias-de-turno.html" />
@@ -12,14 +12,14 @@
     <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Morlaco" />
+    <meta property="og:site_name" content="Cuenca Hoy" />
     <meta property="og:locale" content="es_EC" />
     <meta property="og:title" content="Farmacias de turno en Cuenca" />
     <meta property="og:description" content="Las farmacias de turno de Cuenca, abiertas las 24 horas, con dirección y teléfono. Según el calendario de ARCSA." />
     <meta property="og:url" content="https://nezusas.github.io/morlaco/web/info/farmacias-de-turno.html" />
     <meta property="og:image" content="https://nezusas.github.io/morlaco/web/images/share.png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../images/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../css/pages.css" />
@@ -42,8 +42,8 @@
       <p class="lead">Las farmacias de turno de Cuenca, abiertas las 24 horas, con dirección y teléfono. Según el calendario de ARCSA.</p>
     </div>
     <main class="content">
-      <section>
-        <h2>Del sábado 5 de diciembre al sábado 12 de diciembre a las 06:00</h2>
+      <section data-until="2026-12-12T06:00:00-05:00">
+        <h2>Del sábado 5 de diciembre al sábado 12 de diciembre, de 06:00 a 06:00</h2>
         <ul class="pharmacy-list">
           <li><span class="pharmacy-text"><strong>Farmacias Popular Unidas 34</strong><span>Antonio Ramírez y Av. Diez de Agosto</span></span> <a class="call" href="tel:+59372858703">07 285 8703</a></li>
           <li><span class="pharmacy-text"><strong>Farmacia Superahorro S.A.S.</strong><span>Plaza del Arte Gaspar Sangurima 17-100 y Octavio Cordero</span></span></li>
@@ -62,8 +62,8 @@
           <li><span class="pharmacy-text"><strong>CVS Pharmacy</strong><span>El Valle los Cipreces</span></span></li>
         </ul>
       </section>
-      <section>
-        <h2>La semana siguiente: Del sábado 12 de diciembre al sábado 19 de diciembre a las 06:00</h2>
+      <section data-until="2026-12-19T06:00:00-05:00">
+        <h2>Del sábado 12 de diciembre al sábado 19 de diciembre, de 06:00 a 06:00</h2>
         <ul class="pharmacy-list">
           <li><span class="pharmacy-text"><strong>Pharma Make</strong><span>Centro Eloy Riera Plaza Central Esquina</span></span> <a class="call" href="tel:+59372897345">07 289 7345</a></li>
           <li><span class="pharmacy-text"><strong>Aguirre Lojano Mónica Carolina</strong><span>Misicata 1 de Septiembre y Ciudad de Cuenca</span></span> <a class="call" href="tel:+59374195104">07 419 5104</a></li>
@@ -85,6 +85,12 @@
       <section>
         <p class="detail">Datos de ARCSA, que pueden tener errores: llame antes de ir. En la app Cuenca Hoy aparecen ordenadas por cercanía a su calle. Fuente: <a href="https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2026/11/12.-ARCSA-CZ6-Turno-de-farmacia-AZUAY-DICIEMBRE-2026.pdf">ARCSA</a>.</p>
       </section>
+      <script>
+        // The last two sections, what comes next and the source, always stay.
+        for (const section of [...document.querySelectorAll("main > section")].slice(0, -2)) {
+          if (Date.now() >= Date.parse(section.dataset.until)) section.hidden = true;
+        }
+      </script>
       <p class="info-action"><a class="action-button" href="../">Conozca la app Cuenca Hoy</a></p>
       <p class="detail credits">Morlaco no es un servicio oficial. Datos de EMAC EP, ARCSA, ETAPA EP y el portal Cuenca en Datos. Hecho en Cuenca por Nezu S.A.S.</p>
     </main>

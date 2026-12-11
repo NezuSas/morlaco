@@ -214,6 +214,33 @@ a {
   margin-top: 28px;
 }
 
+/* What can already be seen today, above the invitation to the app. */
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.quick a {
+  display: inline-flex;
+  align-items: center;
+  flex: 1 1 auto;
+  justify-content: center;
+  min-height: 52px;
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+
+.quick a:hover {
+  filter: brightness(1.08);
+}
+
 /* "Coming soon to Google Play" is not a button yet, so it does not look tappable. */
 .store {
   display: inline-flex;
@@ -284,7 +311,7 @@ a {
   transform: scale(0.97);
 }
 
-/* The two phones: Today in front and the garbage week behind, a little higher. */
+/* The two phones: the buses in front and the map behind, a little higher. */
 .hero-phones {
   position: relative;
   display: flex;

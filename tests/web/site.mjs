@@ -3,7 +3,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 
 export const SITE = new URL("../../web/", import.meta.url);
-export const PAGES = ["index.html", "datos.html", "cartel.html"];
+export const PAGES = ["index.html", "datos.html", "cartel.html", "basura.html"];
 
 /** The text of a file of the site. */
 export const read = (path) => readFileSync(new URL(path, SITE), "utf8");

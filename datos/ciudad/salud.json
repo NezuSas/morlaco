@@ -8,17 +8,10 @@
   },
   "lugares": [
     {
-      "nombre": "CENTRO DE SALUD CARLOS ELIZALDE",
+      "nombre": "Centro de Salud Carlos Elizalde",
       "tipo": "centro_salud",
       "lat": -2.92017,
       "lon": -79.04382,
-      "telefono": null
-    },
-    {
-      "nombre": "CENTRO DE SALUD LLACAO",
-      "tipo": "centro_salud",
-      "lat": -2.84016,
-      "lon": -78.94233,
       "telefono": null
     },
     {
@@ -29,10 +22,10 @@
       "telefono": null
     },
     {
-      "nombre": "Centro de Salud IESS",
+      "nombre": "Centro de Salud Llacao",
       "tipo": "centro_salud",
-      "lat": -2.90475,
-      "lon": -78.99143,
+      "lat": -2.84016,
+      "lon": -78.94233,
       "telefono": null
     },
     {
@@ -47,14 +40,14 @@
       "tipo": "centro_salud",
       "lat": -2.90993,
       "lon": -79.0244,
-      "telefono": null
+      "telefono": "+593 7 288 6908"
     },
     {
       "nombre": "Centro de Salud Pumapungo No 1",
       "tipo": "centro_salud",
       "lat": -2.90719,
       "lon": -78.9954,
-      "telefono": null
+      "telefono": "+593 7 410 9295"
     },
     {
       "nombre": "Centro de Salud Tomebamba - Monay",
@@ -82,27 +75,13 @@
       "tipo": "centro_salud",
       "lat": -2.888,
       "lon": -79.00767,
-      "telefono": null
+      "telefono": "+593 7 282 7778"
     },
     {
-      "nombre": "Centro de salud tipo C materno infantil del iess",
+      "nombre": "Centro de salud tipo C materno infantil del IESS",
       "tipo": "centro_salud",
       "lat": -2.90509,
       "lon": -78.99174,
-      "telefono": "0728161500"
-    },
-    {
-      "nombre": "Clinica Santa Ana hospital",
-      "tipo": "emergencias",
-      "lat": -2.90705,
-      "lon": -79.00096,
-      "telefono": null
-    },
-    {
-      "nombre": "Clinica Santa Cecilia",
-      "tipo": "hospital",
-      "lat": -2.9047,
-      "lon": -78.99837,
       "telefono": null
     },
     {
@@ -124,20 +103,34 @@
       "tipo": "hospital",
       "lat": -2.90345,
       "lon": -78.99457,
-      "telefono": null
+      "telefono": "+593 7 280 7046"
     },
     {
       "nombre": "Clínica Latinoamericana Cia. Ltda.",
       "tipo": "emergencias",
       "lat": -2.89289,
       "lon": -79.01769,
-      "telefono": null
+      "telefono": "+593 7 284 6666"
     },
     {
       "nombre": "Clínica Latinoamericana Torre 2",
       "tipo": "hospital",
       "lat": -2.89375,
       "lon": -79.01724,
+      "telefono": "+593 7 284 6666"
+    },
+    {
+      "nombre": "Clínica Santa Ana hospital",
+      "tipo": "emergencias",
+      "lat": -2.90705,
+      "lon": -79.00096,
+      "telefono": "+593 7 281 7564"
+    },
+    {
+      "nombre": "Clínica Santa Cecilia",
+      "tipo": "hospital",
+      "lat": -2.9047,
+      "lon": -78.99837,
       "telefono": null
     },
     {
@@ -159,63 +152,63 @@
       "tipo": "hospital",
       "lat": -2.89838,
       "lon": -79.02847,
-      "telefono": null
+      "telefono": "+593 7 500 1023"
     },
     {
       "nombre": "Hospital Militar",
       "tipo": "hospital",
       "lat": -2.9032,
       "lon": -79.00408,
-      "telefono": null
+      "telefono": "+593 7 282 2209"
     },
     {
       "nombre": "Hospital Monte Sinaí",
       "tipo": "emergencias",
       "lat": -2.9086,
       "lon": -79.00745,
-      "telefono": null
-    },
-    {
-      "nombre": "Hospital Municipal del Niño y la Mujer",
-      "tipo": "emergencias",
-      "lat": -2.86611,
-      "lon": -78.98206,
-      "telefono": null
+      "telefono": "+593 7 409 0685"
     },
     {
       "nombre": "Hospital Municipal MEDISOL 12 de Abril",
       "tipo": "hospital",
       "lat": -2.90258,
       "lon": -78.99278,
-      "telefono": null
+      "telefono": "+593 7 415 1459"
+    },
+    {
+      "nombre": "Hospital Municipal del Niño y la Mujer",
+      "tipo": "emergencias",
+      "lat": -2.86611,
+      "lon": -78.98206,
+      "telefono": "+593 7 290 1250"
     },
     {
       "nombre": "Hospital Regional Vicente Corral Moscoso",
       "tipo": "emergencias",
       "lat": -2.91117,
       "lon": -78.9927,
-      "telefono": null
+      "telefono": "+593 7 409 6006"
     },
     {
       "nombre": "Hospital San Juan de Dios",
       "tipo": "emergencias",
       "lat": -2.90826,
       "lon": -79.00068,
-      "telefono": null
+      "telefono": "+593 7 412 5046"
     },
     {
       "nombre": "Hospital Universitario Católico",
       "tipo": "emergencias",
       "lat": -2.89303,
       "lon": -78.99765,
-      "telefono": null
+      "telefono": "+593 7 412 3152"
     },
     {
       "nombre": "Hospital Universitario del Río",
       "tipo": "hospital",
       "lat": -2.89311,
       "lon": -78.96098,
-      "telefono": null
+      "telefono": "+593 7 245 9555"
     },
     {
       "nombre": "Hospital de Ricaurte",
@@ -225,28 +218,14 @@
       "telefono": null
     },
     {
-      "nombre": "Hospital del Rio",
-      "tipo": "hospital",
-      "lat": -2.89287,
-      "lon": -78.96106,
-      "telefono": null
-    },
-    {
       "nombre": "Hospital regional José Carrasco Arteaga (IESS)",
       "tipo": "emergencias",
       "lat": -2.89859,
       "lon": -78.97015,
-      "telefono": null
+      "telefono": "+593 7 286 1500"
     },
     {
-      "nombre": "SUBCENTRO DE SALUD EL VALLE",
-      "tipo": "centro_salud",
-      "lat": -2.93875,
-      "lon": -78.96355,
-      "telefono": null
-    },
-    {
-      "nombre": "Sub Centro de Salud Sayausi",
+      "nombre": "Sub Centro de Salud Sayausí",
       "tipo": "centro_salud",
       "lat": -2.874,
       "lon": -79.0744,
@@ -267,14 +246,14 @@
       "telefono": null
     },
     {
-      "nombre": "Subcentro de Salud El Paraiso",
+      "nombre": "Subcentro de Salud El Paraíso",
       "tipo": "centro_salud",
       "lat": -2.90698,
       "lon": -78.98786,
       "telefono": null
     },
     {
-      "nombre": "Subcentro de Salud Machangara",
+      "nombre": "Subcentro de Salud Machángara",
       "tipo": "centro_salud",
       "lat": -2.88193,
       "lon": -78.9659,
@@ -285,7 +264,7 @@
       "tipo": "centro_salud",
       "lat": -2.86798,
       "lon": -78.92852,
-      "telefono": "+593 7 875739"
+      "telefono": null
     },
     {
       "nombre": "Subcentro de Salud Ricaurte",
@@ -307,6 +286,13 @@
       "lat": -2.87135,
       "lon": -78.98095,
       "telefono": "+593 7 2900059"
+    },
+    {
+      "nombre": "Subcentro de Salud el Valle",
+      "tipo": "centro_salud",
+      "lat": -2.93875,
+      "lon": -78.96355,
+      "telefono": null
     },
     {
       "nombre": "Subcentro de San Joaquín",

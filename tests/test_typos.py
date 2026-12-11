@@ -27,6 +27,7 @@ def test_the_rest_is_left_alone(name):
     assert fix_typos(name) == name
 
 
+@pytest.mark.data
 @pytest.mark.parametrize(
     "file",
     [

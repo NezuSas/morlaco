@@ -60,6 +60,8 @@ class Article:
     excerpt: str
     published: str
     link: str | None
+    #: Date and time of publication, to tell which of two articles is the newest.
+    moment: str = ""
 
     @classmethod
     def from_api(cls, post: dict[str, Any]) -> Article:
@@ -69,6 +71,7 @@ class Article:
             excerpt=plain_text(post.get("excerpt", {}).get("rendered", "")),
             published=str(post.get("date", ""))[:10],
             link=post.get("link"),
+            moment=str(post.get("date", "")),
         )
 
     def as_notice(self) -> dict[str, Any]:
@@ -192,8 +195,10 @@ def search_notices(
 def notices_file(
     title: str, note: str, notices: list[dict[str, Any]], start: date, page: str = CUENCA_PAGE
 ) -> dict[str, Any]:
-    """The data file that publishes a list of notices."""
-    return {
+    """The data file that publishes a list of notices. The doubtful ones go apart: nobody shows
+    them, a person reads them."""
+    doubtful = [n for n in notices if n.get("dudoso")]
+    file = {
         "metadata": {
             "titulo": title,
             "fuente": "El Mercurio (Cuenca)",
@@ -202,5 +207,9 @@ def notices_file(
             "desde": start.isoformat(),
             "nota": note,
         },
-        "avisos": notices,
+        "avisos": [n for n in notices if not n.get("dudoso")],
     }
+    if doubtful:
+        keys = ("publicado", "titulo", "enlace")
+        file["dudosos"] = [{key: notice[key] for key in keys} for notice in doubtful]
+    return file

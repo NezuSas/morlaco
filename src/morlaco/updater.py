@@ -9,7 +9,7 @@ from collections.abc import Callable, Mapping, Sequence
 from datetime import date, datetime, timezone
 from typing import Any
 
-from morlaco import calendars, catalog, network
+from morlaco import calendars, catalog, fingerprints, network
 from morlaco.output import STATE_FILE, DataStore
 from morlaco.pages import SiteBuilder
 from morlaco.sources.base import Source
@@ -20,6 +20,8 @@ RETRY_WAIT = 120
 
 # Reviews the content of a file before it is published and returns what to publish instead.
 Guard = Callable[[Any], Any]
+# Raises an error if what a source brought must not be published.
+Gate = Callable[[str, Mapping[str, Any]], None]
 
 
 def utc_now() -> datetime:
@@ -40,6 +42,7 @@ class SourceUpdater:
         store: DataStore,
         *,
         guards: Mapping[str, Guard] | None = None,
+        gate: Gate | None = None,
         sleep: Callable[[float], None] = time.sleep,
         clock: Callable[[], datetime] = utc_now,
         retry_wait: float = RETRY_WAIT,
@@ -47,6 +50,7 @@ class SourceUpdater:
         self._sources = sources
         self._store = store
         self._guards = guards or {}
+        self._gate = gate
         self._sleep = sleep
         self._clock = clock
         self._retry_wait = retry_wait
@@ -79,20 +83,39 @@ class SourceUpdater:
     def _attempt(self, name: str, state: dict[str, Any]) -> Exception | None:
         try:
             result = self._sources[name].fetch()
+            if self._gate:
+                self._gate(name, result.files)
+            # All of them before writing any: a source is published whole or not at all.
+            files = {
+                path: self._guards[path](content) if path in self._guards else content
+                for path, content in result.files.items()
+            }
         except Exception as error:  # report it and go on with the next source
             print(f"[error] {name}: {type(error).__name__}: {error}", file=sys.stderr)
             return error
-        for path, content in result.files.items():
-            guard = self._guards.get(path)
-            self._store.write(path, guard(content) if guard else content)
+        for path, content in files.items():
+            self._store.write(path, content)
+        incomplete = self._incomplete(state.get(name, {}), result.warnings)
         state[name] = {
             "ok": True,
             "actualizado": self._timestamp(),
             "archivos": sorted(result.files),
             "resumen": result.summary,
+            **({"incompleto": incomplete} if incomplete else {}),
         }
         print(f"[ok] {name}: {json.dumps(result.summary, ensure_ascii=False)}")
         return None
+
+    def _incomplete(self, before: dict[str, Any], warnings: Mapping[str, str]) -> dict[str, Any]:
+        """What did not come, and since when: the date stays while it keeps failing."""
+        known = before.get("incompleto", {})
+        return {
+            part: {
+                "desde": known.get(part, {}).get("desde", self._timestamp()[:10]),
+                "motivo": reason,
+            }
+            for part, reason in warnings.items()
+        }
 
     def _timestamp(self) -> str:
         return self._clock().replace(microsecond=0).isoformat()
@@ -105,11 +128,29 @@ class DerivedFiles:
         self._store = store
         self._today = today
 
-    def rebuild(self) -> None:
-        self._write_calendars()
+    def rebuild(self) -> bool:
+        """Rebuild them all. Returns whether it went well: one that fails stops neither the
+        others nor the publication of the data, and its last good version stays."""
+        good = True
+        for build in (
+            self._write_calendars,
+            self._write_catalogue,
+            self._write_pages,
+            self._write_fingerprints,  # the last one: it looks at the others
+        ):
+            try:
+                build()
+            except Exception as error:
+                good = False
+                print(f"[error] {build.__name__}: {type(error).__name__}: {error}", file=sys.stderr)
+        return good
+
+    def _write_fingerprints(self) -> None:
+        fingerprints.write(self._store)
+
+    def _write_catalogue(self) -> None:
         # The catalogue has no dates: it only changes when the description of the data does.
         self._store.write(catalog.FILE, catalog.index())
-        self._write_pages()
 
     def _write_calendars(self) -> None:
         """The calendars of what is noted down by hand: water cuts and days off."""

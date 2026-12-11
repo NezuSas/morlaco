@@ -18,6 +18,13 @@ El comando `morlaco` descarga las fuentes, escribe `datos/` y dice si hay algo q
 | UPD-12 | Pedir una fuente que no existe es un error de uso y no actualiza nada | `test_cli.py::test_an_unknown_source_is_a_usage_error` |
 | UPD-13 | Las claves de las fuentes (`recoleccion`, `luz`…) y su orden no cambian: son públicas | `test_cli.py::test_every_source_is_registered_under_its_public_key` |
 | UPD-14 | `morlaco water-notices` lista las notas de cortes de agua que nadie ha revisado, una por línea | `test_cli.py::test_the_water_notices_to_review_are_listed_one_per_line` |
+| UPD-140 | Si a una fuente le falta una parte (una búsqueda, el mapa del Municipio), `estado.json` dice cuál y desde qué día. | `test_what_did_not_come_is_noted_with_the_day_it_started` |
+| UPD-141 | Una fuente se publica entera o no se publica: si uno de sus archivos está mal, quedan todos los anteriores. | `test_a_source_is_published_whole_or_not_at_all` |
+| UPD-142 | Un archivo derivado que falla (calendario, página) no frena a los demás ni a la publicación. | `test_a_derived_file_that_fails_does_not_stop_the_others` |
+| UPD-143 | Una lista que pierde más de la quinta parte no se publica hasta que una persona lo acepte. | `test_quality.py::test_a_list_that_loses_more_than_a_fifth_is_not_published` |
+| UPD-144 | Las zonas de basura son siempre ocho. | `test_quality.py::test_there_are_always_eight_garbage_zones` |
+| UPD-145 | Un punto fuera de Cuenca no se publica. | `test_quality.py::test_a_point_outside_cuenca_is_not_published` |
+| UPD-146 | La lluvia se lee para todos, con su hora, y solo cuando la última copia pasa de 5 horas; un pronóstico incompleto o de otro día no se publica. | `test_rain.py::test_another_forecast_is_asked_for_only_when_the_last_one_gets_old`, `test_an_incomplete_or_old_forecast_is_not_published` |
 
 ## Qué se publica
 
@@ -31,3 +38,6 @@ El comando `morlaco` descarga las fuentes, escribe `datos/` y dice si hay algo q
 | PUB-04 | El commit dice qué fuentes cambiaron, el resumen de cada una y cuáles fallan | `test_changes.py::test_commit_message` |
 | PUB-05 | Si solo cambiaron las páginas, el commit lo dice | `test_changes.py::test_the_commit_title_when_only_the_pages_change` |
 | PUB-06 | Los archivos de fuera de `datos/` se cuentan también | `test_changes.py::test_changed_paths_are_relative_to_the_data_folder` |
+| PUB-140 | `datos/huellas.json` lleva la huella SHA-256 de cada JSON y GeoJSON publicado, menos la suya y la de `estado.json`. | `test_fingerprints.py::test_every_data_file_has_its_fingerprint` |
+| PUB-141 | La prensa se lee cada dos horas durante el día; si la actualización completa no arranca en 20 horas se vuelve a lanzar, y si en 24 no sale bien, se avisa. | `test_robot.py::test_a_full_update_that_did_not_start_is_launched_and_then_reported` |
+| PUB-142 | Lo que corre solo usa versiones fijas y cada trabajo pide solo los permisos que necesita. | `test_robot.py::test_every_job_uses_fixed_versions_and_asks_for_its_own_permissions` |

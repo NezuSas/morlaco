@@ -2,7 +2,7 @@
   "metadata": {
     "titulo": "Pasaje y cambios recientes del transporte público de Cuenca",
     "nota": "Este archivo se mantiene a mano (no lo genera morlaco actualizar). Recoge lo que todavía no está en los datos abiertos del municipio: el pasaje vigente y los cambios de líneas anunciados en 2026. Cada dato lleva su fuente; los avisos dejan de mostrarse después de su fecha 'hasta'.",
-    "revisado": "2026-11-10"
+    "revisado": "2026-12-11"
   },
   "tarifas": {
     "bus": {
@@ -25,7 +25,9 @@
   },
   "avisos": [
     {
-      "lineas": ["1"],
+      "lineas": [
+        "1"
+      ],
       "desde": "2026-09-01",
       "hasta": "2027-03-31",
       "es": "Desde el 1 de septiembre llega hasta el ingreso a Llacao (Cuartel Dávalos).",
@@ -33,7 +35,9 @@
       "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/"
     },
     {
-      "lineas": ["5"],
+      "lineas": [
+        "5"
+      ],
       "desde": "2026-09-01",
       "hasta": "2027-03-31",
       "es": "Desde el 1 de septiembre llega hasta el parque Altiplano.",
@@ -41,15 +45,23 @@
       "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/"
     },
     {
-      "lineas": ["10"],
+      "lineas": [
+        "10"
+      ],
       "desde": "2026-09-01",
       "hasta": "2027-03-31",
       "es": "Desde el 1 de septiembre sigue del Puente Ochoa León a Bibín (2 salidas al día) y del Puente Paluncay al ingreso a Checa (6 al día).",
       "en": "Since September 1, it continues from Puente Ochoa León to Bibín (2 runs a day) and from Puente Paluncay to the Checa turnoff (6 a day).",
-      "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/"
+      "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/",
+      "salidas_al_dia": {
+        "Bibín": 2,
+        "Checa": 6
+      }
     },
     {
-      "lineas": ["13"],
+      "lineas": [
+        "13"
+      ],
       "desde": "2026-09-01",
       "hasta": "2027-03-31",
       "es": "Desde el 1 de septiembre llega hasta la iglesia Santísima Trinidad de Racar.",
@@ -57,7 +69,9 @@
       "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/"
     },
     {
-      "lineas": ["14"],
+      "lineas": [
+        "14"
+      ],
       "desde": "2026-08-20",
       "hasta": "2027-03-31",
       "es": "Ahora llega hasta el nuevo hospital municipal de El Valle.",
@@ -65,31 +79,47 @@
       "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/"
     },
     {
-      "lineas": ["23"],
+      "lineas": [
+        "23"
+      ],
       "desde": "2026-09-01",
       "hasta": "2027-03-31",
       "es": "Desde el 1 de septiembre sigue de Rayoloma a Cabullín (5 salidas al día).",
       "en": "Since September 1, it continues from Rayoloma to Cabullín (5 runs a day).",
-      "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/"
+      "fuente": "https://elmercurio.com.ec/cuenca/2026/08/20/buses-urbanos-recorridos-cuenca/",
+      "salidas_al_dia": {
+        "Cabullín": 5
+      }
     },
     {
-      "lineas": ["26"],
+      "lineas": [
+        "26"
+      ],
       "desde": "2026-09-01",
       "hasta": "2027-03-31",
       "es": "Sigue del Puente Ochoa León a Tixán (2 salidas al día, permanente desde el 19 de octubre) y de Jatumpamba al ingreso a Santa Rosa (3 al día).",
       "en": "It continues from Puente Ochoa León to Tixán (2 runs a day, permanent since October 19) and from Jatumpamba to the Santa Rosa turnoff (3 a day).",
-      "fuente": "https://elmercurio.com.ec/cuenca/2026/10/19/cuenca-registra-cambios-rutas-frecuencias-transporte-publico/"
+      "fuente": "https://elmercurio.com.ec/cuenca/2026/10/19/cuenca-registra-cambios-rutas-frecuencias-transporte-publico/",
+      "salidas_al_dia": {
+        "Tixán": 2,
+        "Santa Rosa": 3
+      }
     },
     {
-      "lineas": ["11", "11B"],
+      "lineas": [
+        "11",
+        "11B"
+      ],
       "desde": "2026-10-19",
-      "hasta": "2026-12-15",
-      "es": "Desvío temporal mientras siga cerrado el Camino a Turi por el socavón (desde mediados de octubre): entra por la Av. 12 de Octubre hasta la vía Turi-Tarqui.",
-      "en": "Temporary detour while Camino a Turi stays closed because of the sinkhole (since mid-October): it goes along Av. 12 de Octubre to the Turi-Tarqui road.",
+      "hasta": "2027-01-15",
+      "es": "Desvío temporal mientras siga cerrado el Camino a Turi por el socavón (desde el 12 de octubre; se anunció por unos 30 días y al 11 de diciembre no se había anunciado que abriera): entra por la Av. 12 de Octubre hasta la vía Turi-Tarqui. Carreras para estudiantes: 06:10 y 06:30 de San Pedro al GAD de Turi; 12:10 y 12:35 del Centenario a la UE Turi.",
+      "en": "Temporary detour while Camino a Turi stays closed because of the sinkhole (since October 12; it was announced for about 30 days and as of December 11 no reopening had been announced): it goes along Av. 12 de Octubre to the Turi-Tarqui road. Student runs: 6:10 am and 6:30 am from San Pedro to the Turi parish office; 12:10 pm and 12:35 pm from Centenario to the Turi school.",
       "fuente": "https://elmercurio.com.ec/cuenca/2026/10/19/cuenca-registra-cambios-rutas-frecuencias-transporte-publico/"
     },
     {
-      "lineas": ["16"],
+      "lineas": [
+        "16"
+      ],
       "desde": "2026-10-19",
       "hasta": "2027-03-31",
       "es": "Nueva parada en el Hospital del IESS: Av. 24 de Mayo, a la altura de la calle Rayoloma.",
@@ -98,8 +128,14 @@
     }
   ],
   "tranvia": {
-    "frecuencia_min": { "lunes_viernes": 8, "fin_de_semana": 15 },
-    "horas_pico": ["06:00-09:00", "12:00-19:00"],
+    "frecuencia_min": {
+      "lunes_viernes": 8,
+      "fin_de_semana": 15
+    },
+    "horas_pico": [
+      "06:00-09:00",
+      "12:00-19:00"
+    ],
     "horario": {
       "inicio": "05:50",
       "fin": "22:00",

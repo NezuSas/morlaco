@@ -6,11 +6,11 @@ body:
   - type: textarea
     id: idea
     attributes:
-      label: ¿Qué te gustaría que hiciera Morlaco?
+      label: ¿Qué le gustaría que hiciera Cuenca Hoy?
     validations:
       required: true
   - type: input
     id: fuente
     attributes:
       label: ¿Hay datos públicos para eso?
-      description: Si sabes dónde se publica la información (una web, un PDF, un portal), déjalo aquí.
+      description: Si sabe dónde se publica la información (una web, un PDF, un portal), déjelo aquí.

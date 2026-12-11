@@ -32,7 +32,7 @@
       "lon": -78.92044
     },
     {
-      "nombre": "Altos de Machangara",
+      "nombre": "Altos de Machángara",
       "tipo": "hamlet",
       "lat": -2.82661,
       "lon": -78.97978
@@ -44,7 +44,7 @@
       "lon": -79.06163
     },
     {
-      "nombre": "Ascención",
+      "nombre": "Ascensión",
       "tipo": "hamlet",
       "lat": -2.94757,
       "lon": -79.00505
@@ -104,7 +104,7 @@
       "lon": -79.04917
     },
     {
-      "nombre": "Barabon",
+      "nombre": "Barabón",
       "tipo": "hamlet",
       "lat": -2.9232,
       "lon": -79.09154
@@ -126,6 +126,12 @@
       "tipo": "neighbourhood",
       "lat": -2.87299,
       "lon": -78.9997
+    },
+    {
+      "nombre": "Barrio La Alborada",
+      "tipo": "neighbourhood",
+      "lat": -2.9047,
+      "lon": -78.97105
     },
     {
       "nombre": "Barrio La Floresta",
@@ -170,12 +176,6 @@
       "lon": -78.95366
     },
     {
-      "nombre": "Barrio la Alborada",
-      "tipo": "neighbourhood",
-      "lat": -2.9047,
-      "lon": -78.97105
-    },
-    {
       "nombre": "Baños",
       "tipo": "parroquia",
       "lat": -2.92328,
@@ -194,7 +194,7 @@
       "lon": -79.01178
     },
     {
-      "nombre": "Bellavista El valle",
+      "nombre": "Bellavista El Valle",
       "tipo": "neighbourhood",
       "lat": -2.9352,
       "lon": -78.95709
@@ -216,12 +216,6 @@
       "tipo": "hamlet",
       "lat": -2.85383,
       "lon": -78.92994
-    },
-    {
-      "nombre": "CONDOMINIO BALCONES DEL VALLE - ETAPA II",
-      "tipo": "urbanizacion",
-      "lat": -2.93686,
-      "lon": -78.96192
     },
     {
       "nombre": "Cabañas Caracol",
@@ -332,7 +326,7 @@
       "lon": -78.99214
     },
     {
-      "nombre": "Chicta rrumi",
+      "nombre": "Chicta Rrumi",
       "tipo": "neighbourhood",
       "lat": -2.86833,
       "lon": -79.0089
@@ -392,7 +386,7 @@
       "lon": -78.97242
     },
     {
-      "nombre": "Ciudadela Las Orquideas",
+      "nombre": "Ciudadela Las Orquídeas",
       "tipo": "neighbourhood",
       "lat": -2.86521,
       "lon": -78.98891
@@ -404,7 +398,7 @@
       "lon": -78.97638
     },
     {
-      "nombre": "Ciudadela de los Medicos",
+      "nombre": "Ciudadela de los Médicos",
       "tipo": "neighbourhood",
       "lat": -2.86728,
       "lon": -78.97725
@@ -488,6 +482,12 @@
       "lon": -78.96248
     },
     {
+      "nombre": "Condominio Balcones del Valle - Etapa 2",
+      "tipo": "urbanizacion",
+      "lat": -2.93686,
+      "lon": -78.96192
+    },
+    {
       "nombre": "Condominio Buenaventura",
       "tipo": "urbanizacion",
       "lat": -2.84489,
@@ -524,7 +524,7 @@
       "lon": -79.06242
     },
     {
-      "nombre": "Condominio Jardines del Machangara",
+      "nombre": "Condominio Jardines del Machángara",
       "tipo": "urbanizacion",
       "lat": -2.88477,
       "lon": -78.96001
@@ -560,7 +560,7 @@
       "lon": -78.99043
     },
     {
-      "nombre": "Condominio Paris",
+      "nombre": "Condominio París",
       "tipo": "urbanizacion",
       "lat": -2.88142,
       "lon": -78.95032
@@ -572,16 +572,16 @@
       "lon": -78.97411
     },
     {
-      "nombre": "Condominio Rio Machangara",
-      "tipo": "urbanizacion",
-      "lat": -2.88402,
-      "lon": -78.96372
-    },
-    {
       "nombre": "Condominio Riviera",
       "tipo": "urbanizacion",
       "lat": -2.86738,
       "lon": -78.96166
+    },
+    {
+      "nombre": "Condominio Río Machángara",
+      "tipo": "urbanizacion",
+      "lat": -2.88402,
+      "lon": -78.96372
     },
     {
       "nombre": "Condominio San Sebastián",
@@ -674,28 +674,16 @@
       "lon": -79.00703
     },
     {
-      "nombre": "Corazon de Jesus",
+      "nombre": "Corazón de Jesús",
       "tipo": "neighbourhood",
       "lat": -2.85782,
       "lon": -78.97787
     },
     {
-      "nombre": "Corazon de Jesus de Pumayunga",
+      "nombre": "Corazón de Jesús de Pumayunga",
       "tipo": "hamlet",
       "lat": -2.87276,
       "lon": -79.02174
-    },
-    {
-      "nombre": "Corazón de Jesus",
-      "tipo": "hamlet",
-      "lat": -2.85685,
-      "lon": -78.94139
-    },
-    {
-      "nombre": "Corazón de Jesús",
-      "tipo": "hamlet",
-      "lat": -2.85867,
-      "lon": -79.09234
     },
     {
       "nombre": "Cristo del Consuelo",
@@ -752,7 +740,7 @@
       "lon": -79.00327
     },
     {
-      "nombre": "Departamentos \"El Jardin\"",
+      "nombre": "Departamentos \"El Jardín\"",
       "tipo": "urbanizacion",
       "lat": -2.90742,
       "lon": -78.98994
@@ -794,7 +782,7 @@
       "lon": -78.92302
     },
     {
-      "nombre": "El Balcon del Guabo",
+      "nombre": "El Balcón del Guabo",
       "tipo": "hamlet",
       "lat": -2.8244,
       "lon": -78.95855
@@ -896,22 +884,22 @@
       "lon": -78.92419
     },
     {
-      "nombre": "El Tablon de Miraflores",
+      "nombre": "El Tablón",
+      "tipo": "hamlet",
+      "lat": -2.90929,
+      "lon": -78.95001
+    },
+    {
+      "nombre": "El Tablón de Miraflores",
       "tipo": "neighbourhood",
       "lat": -2.87036,
       "lon": -78.99424
     },
     {
-      "nombre": "El Tablon de las Orquideas",
+      "nombre": "El Tablón de las Orquídeas",
       "tipo": "neighbourhood",
       "lat": -2.86331,
       "lon": -78.9949
-    },
-    {
-      "nombre": "El Tablón",
-      "tipo": "hamlet",
-      "lat": -2.90929,
-      "lon": -78.95001
     },
     {
       "nombre": "El Valle",
@@ -1040,12 +1028,6 @@
       "lon": -78.93108
     },
     {
-      "nombre": "Jesus del Gran Poder",
-      "tipo": "hamlet",
-      "lat": -2.8309,
-      "lon": -78.9752
-    },
-    {
       "nombre": "Jesús del Gran Poder",
       "tipo": "village",
       "lat": -2.86541,
@@ -1166,7 +1148,7 @@
       "lon": -79.01597
     },
     {
-      "nombre": "Laguna del sol",
+      "nombre": "Laguna del Sol",
       "tipo": "quarter",
       "lat": -2.94151,
       "lon": -78.95823
@@ -1220,12 +1202,6 @@
       "lon": -78.9287
     },
     {
-      "nombre": "Los Angeles",
-      "tipo": "village",
-      "lat": -2.85135,
-      "lon": -78.98131
-    },
-    {
       "nombre": "Los Geranios",
       "tipo": "hamlet",
       "lat": -2.91593,
@@ -1266,6 +1242,12 @@
       "tipo": "urbanizacion",
       "lat": -2.90603,
       "lon": -79.05107
+    },
+    {
+      "nombre": "Los Ángeles",
+      "tipo": "village",
+      "lat": -2.85135,
+      "lon": -78.98131
     },
     {
       "nombre": "Lourdes",
@@ -1424,16 +1406,10 @@
       "lon": -78.96214
     },
     {
-      "nombre": "Orillas Del Rio",
+      "nombre": "Orillas del Río",
       "tipo": "urbanizacion",
       "lat": -2.88286,
       "lon": -78.94958
-    },
-    {
-      "nombre": "PLAZA DEL OTORONGO",
-      "tipo": "urbanizacion",
-      "lat": -2.89692,
-      "lon": -79.01251
     },
     {
       "nombre": "Paccha",
@@ -1508,19 +1484,25 @@
       "lon": -79.0805
     },
     {
-      "nombre": "Playa Los Angeles",
+      "nombre": "Playa Los Ángeles",
       "tipo": "hamlet",
       "lat": -2.97539,
       "lon": -78.92258
     },
     {
-      "nombre": "Playas del Machangara",
+      "nombre": "Playas del Machángara",
       "tipo": "neighbourhood",
       "lat": -2.86114,
       "lon": -78.98012
     },
     {
-      "nombre": "Poligono de Tiro",
+      "nombre": "Plaza del Otorongo",
+      "tipo": "urbanizacion",
+      "lat": -2.89692,
+      "lon": -79.01251
+    },
+    {
+      "nombre": "Polígono de Tiro",
       "tipo": "neighbourhood",
       "lat": -2.87998,
       "lon": -78.94223
@@ -1628,22 +1610,22 @@
       "lon": -78.96491
     },
     {
-      "nombre": "Rio Amarillo",
+      "nombre": "Rumiloma",
+      "tipo": "hamlet",
+      "lat": -2.94634,
+      "lon": -79.04005
+    },
+    {
+      "nombre": "Río Amarillo",
       "tipo": "neighbourhood",
       "lat": -2.88289,
       "lon": -79.05223
     },
     {
-      "nombre": "Rio Amarillo Putuzhi",
+      "nombre": "Río Amarillo Putuzhi",
       "tipo": "urbanizacion",
       "lat": -2.88517,
       "lon": -79.05367
-    },
-    {
-      "nombre": "Rumiloma",
-      "tipo": "hamlet",
-      "lat": -2.94634,
-      "lon": -79.04005
     },
     {
       "nombre": "Samana",
@@ -1652,16 +1634,16 @@
       "lon": -78.9244
     },
     {
-      "nombre": "San Andres Alto",
-      "tipo": "neighbourhood",
-      "lat": -2.82634,
-      "lon": -79.00452
-    },
-    {
       "nombre": "San Andrés",
       "tipo": "hamlet",
       "lat": -2.82205,
       "lon": -78.9907
+    },
+    {
+      "nombre": "San Andrés Alto",
+      "tipo": "neighbourhood",
+      "lat": -2.82634,
+      "lon": -79.00452
     },
     {
       "nombre": "San Antonio de Gapal",
@@ -1718,7 +1700,7 @@
       "lon": -78.97921
     },
     {
-      "nombre": "San José Barabon",
+      "nombre": "San José Barabón",
       "tipo": "hamlet",
       "lat": -2.9085,
       "lon": -79.07668
@@ -1730,7 +1712,7 @@
       "lon": -78.97092
     },
     {
-      "nombre": "San Martin",
+      "nombre": "San Martín",
       "tipo": "hamlet",
       "lat": -2.85267,
       "lon": -78.94125
@@ -1826,22 +1808,16 @@
       "lon": -78.95182
     },
     {
-      "nombre": "Santa Maria",
-      "tipo": "hamlet",
-      "lat": -2.83353,
-      "lon": -78.95126
-    },
-    {
-      "nombre": "Santa Maria del Vergel",
-      "tipo": "hamlet",
-      "lat": -2.91719,
-      "lon": -78.98882
-    },
-    {
       "nombre": "Santa Martha",
       "tipo": "hamlet",
       "lat": -2.95388,
       "lon": -78.98251
+    },
+    {
+      "nombre": "Santa María",
+      "tipo": "hamlet",
+      "lat": -2.83353,
+      "lon": -78.95126
     },
     {
       "nombre": "Santa María del Vergel",
@@ -2006,19 +1982,19 @@
       "lon": -78.9451
     },
     {
-      "nombre": "Union y Progreso",
+      "nombre": "Unión y Progreso",
       "tipo": "hamlet",
       "lat": -2.89233,
       "lon": -78.93686
     },
     {
-      "nombre": "Urbanización \"El Porton del Machangara\"",
+      "nombre": "Urbanización \"El Portón del Machángara\"",
       "tipo": "urbanizacion",
       "lat": -2.83754,
       "lon": -78.98396
     },
     {
-      "nombre": "Urbanización CICA Ochoa Leon",
+      "nombre": "Urbanización CICA Ochoa León",
       "tipo": "neighbourhood",
       "lat": -2.83859,
       "lon": -78.98411
@@ -2126,7 +2102,7 @@
       "lon": -79.06852
     },
     {
-      "nombre": "Urbanización Santa Sofia",
+      "nombre": "Urbanización Santa Sofía",
       "tipo": "neighbourhood",
       "lat": -2.92306,
       "lon": -78.95874

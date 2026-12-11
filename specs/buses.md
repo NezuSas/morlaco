@@ -22,6 +22,10 @@ Código: `sources/buses.py` (`BusesSource`), `sources/rural_buses.py` (`RuralBus
 | BUS-10 | Si la IDE no responde y tampoco hay trazados publicados, la fuente falla con el error de la IDE. | `test_fails_with_the_ide_error_if_there_are_no_published_shapes` |
 | BUS-11 | Si la IDE responde mal, la fuente falla: no se tapa con lo publicado. | `test_an_ide_data_error_is_not_covered_up_with_the_published_shapes`, `test_ide_stops_with_broken_data_fail` |
 | BUS-12 | De cada trazado que falta se dice qué fuente haría falta. | `test_missing_shapes_say_which_source_is_missing` |
+| BUS-140 | Si tres o más paradas se llaman igual, su nombre dice además la calle o el barrio que tienen al lado. | `test_stop_names.py::test_stops_with_the_same_name_say_what_is_next_to_them` |
+| BUS-143 | Entre lo que tiene cerca, cada una de esas paradas toma lo que menos comparte con las otras del mismo nombre; un lugar que el nombre ya dice, aunque escrito un poco distinto («Huizhil» y «Huishil»), no cuenta. | `test_stop_names.py::test_repeated_stops_take_what_tells_them_apart` |
+| BUS-141 | Una parada a más de 40 m de toda línea publicada lleva `sin_linea_cerca`. | `test_stop_names.py::test_a_stop_far_from_every_line_is_marked` |
+| BUS-142 | Una parada repetida con el mismo nombre a menos de 5 m de otra se publica una sola vez. | `test_a_stop_listed_several_times_in_one_place_is_merged` |
 
 ## Líneas a las parroquias
 

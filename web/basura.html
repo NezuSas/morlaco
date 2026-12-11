@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es-EC">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>¿Qué días pasa la basura por su calle? | Cuenca Hoy</title>
+    <meta name="description" content="Escriba su calle y vea qué días y a qué hora pasa el camión de la basura en Cuenca, Ecuador." />
+    <link rel="canonical" href="https://nezusas.github.io/morlaco/web/basura.html" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cuenca Hoy" />
+    <meta property="og:title" content="¿Qué días pasa la basura por su calle?" />
+    <meta property="og:description" content="Escriba su calle y vea qué días y a qué hora pasa el camión de la basura en Cuenca." />
+    <meta property="og:url" content="https://nezusas.github.io/morlaco/web/basura.html" />
+    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/images/share.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/icon-180.png" />
+    <link rel="preload" href="info/calles.json" as="fetch" crossorigin />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Cuenca Hoy, inicio" data-href-en="en/" data-t-aria-label="homeBrandLabel">
+        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect width="24" height="24" rx="6" />
+          <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
+        </svg>
+        <span>Cuenca Hoy</span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" id="language" class="language" lang="en" data-t="switchLanguage" data-t-aria-label="switchLanguageLabel" hidden>English</button>
+      </div>
+    </header>
+    <div class="banner">
+      <h1 data-t="garbageTitle">¿Qué días pasa la basura por su calle?</h1>
+      <p class="lead" data-t="garbageLead">Escriba su calle y vea los días y la hora del camión en Cuenca.</p>
+    </div>
+    <main class="content">
+      <section>
+        <form id="search" class="street-search" role="search">
+          <label for="street" data-t="garbageLabel">Su calle</label>
+          <input id="street" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Por ejemplo: Remigio Crespo" />
+          <ul id="streets" class="streets"></ul>
+        </form>
+        <p id="message" role="status"></p>
+        <div id="answer" class="answer" aria-live="polite"></div>
+      </section>
+      <section>
+        <p><a class="link-block" href="info/" data-href-en="info/en/" data-t="garbageByZone">Si ya sabe su zona</a></p>
+        <p class="detail" data-t="garbageSource">Días y horas de la EMAC EP. Calles: © colaboradores de OpenStreetMap. Lo que escribe no sale de su teléfono.</p>
+      </section>
+    </main>
+
+    <script type="module">
+      import { GarbagePage } from "./js/garbage-page.js";
+      GarbagePage.start();
+    </script>
+  </body>
+</html>

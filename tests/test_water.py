@@ -1,7 +1,9 @@
 import json
 from datetime import date
 
-from morlaco.sources import el_mercurio, press, water
+import pytest
+
+from morlaco.sources import el_mercurio, press, roads, water
 
 
 def article(title, content, published="2026-10-13T08:18:48", link=None):
@@ -68,10 +70,12 @@ def test_fetch_merges_the_searches_without_repeats():
         return json.dumps(ARTICLES).encode()
 
     result = water.WaterNoticesSource(download, today=lambda: date(2026, 11, 10)).fetch()
-    # The water searches and, in the same pass, those of road closures and power cuts.
-    others = len(press.CLOSURE_SEARCHES) + len(press.POWER_SEARCHES)
+    # The water searches and, in the same pass, those of road closures, power cuts and highways.
+    others = len(press.CLOSURE_SEARCHES) + len(press.POWER_SEARCHES) + len(roads.SEARCHES)
     assert len(requested) == len(water.SEARCHES) + others
-    assert all("after=2026-10-20" in url for url in requested)
+    weeks = [url for url in requested if "after=2026-11-09" not in url]
+    assert len(requested) - len(weeks) == len(roads.SEARCHES)  # only since yesterday
+    assert all("after=2026-10-20" in url for url in weeks)
     data = result.files["agua/avisos.json"]
     assert len(data["avisos"]) == 2  # the same articles in each search count once
     assert result.summary["avisos"] == 2
@@ -189,3 +193,31 @@ def test_unconfirmed_keeps_only_pending_current_etapa_notices():
     }
     current = water.unconfirmed(notices, confirmed, date(2026, 11, 20))
     assert [a["enlace"] for a in current] == ["sin-fecha-nuevo", "hoy", "manana"]
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Varios sectores de Cuenca no tendrán agua potable este 1 de agosto",
+        "ETAPA suspende hoy el servicio de agua potable en dos zonas de Cuenca",
+        "18.700 conexiones en Cuenca se quedaron sin agua potable por obstrucción",
+        "Turbiedad en la planta de Sústag afecta el servicio de agua en Cuenca",
+        "Consumo excesivo obliga a racionar el agua en 13 comunidades de El Valle",
+    ],
+)
+def test_real_headlines_that_were_lost_are_notices(title):
+    body = "ETAPA EP informó que en Cuenca se suspenderá el servicio."
+    assert water.is_outage_notice(title, body)
+
+
+def test_a_headline_that_is_not_clear_is_left_for_a_person():
+    doubtful = article(
+        "Falta de agua lleva a Santa Ana a amenazar con medidas de hecho",
+        "En Cuenca, los moradores dicen que llevan un mes sin servicio de agua de ETAPA.",
+    )
+    other = article("ETAPA invierte en la red de agua de Cuenca", "Nueva tubería.")
+    content = json.dumps([doubtful, other]).encode()
+    result = water.WaterNoticesSource(lambda _: content, lambda: date(2026, 11, 14)).fetch()
+    data = result.files["agua/avisos.json"]
+    assert data["avisos"] == []
+    assert [note["titulo"] for note in data["dudosos"]] == [doubtful["title"]["rendered"]]

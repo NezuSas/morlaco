@@ -52,4 +52,5 @@ Las pruebas no tocan la red. Para bajar una fuente de verdad: `morlaco update <f
   `revisado` en `datos/manual/farmacias.json`.
 - `revision-diaria`: para correr sola cada día en la PC de NEZU, en su carpeta
   `C:\Users\ocuen\Developer\Nezu\morlaco-diaria`: registra los cortes de agua
-  pendientes y avisa de las fuentes caídas por más de 3 días.
+  pendientes, avisa de las fuentes caídas por más de 3 días y lanza la
+  actualización si GitHub la atrasó más de 26 horas.

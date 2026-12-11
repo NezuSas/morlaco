@@ -1,5 +1,5 @@
 name: No encuentra mi dirección
-description: La búsqueda no encuentra tu esquina o la ubica en un lugar equivocado.
+description: La búsqueda no encuentra su esquina o la ubica en un lugar equivocado.
 title: "Dirección: "
 labels: ["búsqueda"]
 body:
@@ -7,11 +7,11 @@ body:
     attributes:
       value: |
         Gracias por avisar. Con estos datos podemos mejorar la búsqueda para todo Cuenca.
-        No escribas tu número de casa ni datos personales: basta con la esquina.
+        No escriba su número de casa ni datos personales: basta con la esquina.
   - type: input
     id: escribi
     attributes:
-      label: ¿Qué escribiste?
+      label: ¿Qué escribió?
       placeholder: Sucre y Borrero
     validations:
       required: true
@@ -35,4 +35,4 @@ body:
   - type: textarea
     id: detalles
     attributes:
-      label: Algo más que quieras contarnos
+      label: Algo más que quiera contarnos

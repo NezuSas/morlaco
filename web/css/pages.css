@@ -398,6 +398,71 @@ abbr[title] {
   font-size: 0.9375rem;
 }
 
+/* ---------- Garbage by street (basura.html) ---------- */
+
+.street-search label,
+.answer label {
+  display: block;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.street-search input,
+.answer select {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 0 16px;
+  border: 2px solid var(--accent);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.1875rem; /* 16 px or more: the iPhone does not zoom in */
+}
+
+.streets {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.streets button {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.answer > * + * {
+  margin-top: 14px;
+}
+
+.answer .zone {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.answer .zone > * + * {
+  margin-top: 10px;
+}
+
+.link-block {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
+}
+
 /* ---------- Simple pages (web/info/) ---------- */
 
 .summary {

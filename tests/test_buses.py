@@ -286,3 +286,22 @@ def test_missing_shapes_say_which_source_is_missing():
     named = {line for p in pending for line in p["lineas"]}
     assert {"100", "18", "1", "5", "10", "13", "14", "23", "26"} <= named
     assert all(p["falta"] and p["que"] for p in pending)
+
+
+def _named_stop(identifier, name, lon, **extra):
+    properties = {"id": identifier, "nombre": name, **extra}
+    geometry = {"type": "Point", "coordinates": [lon, -2.9]}
+    return {"type": "Feature", "properties": properties, "geometry": geometry}
+
+
+def test_a_stop_listed_several_times_in_one_place_is_merged():
+    stops = [
+        _named_stop(1, "San Joaquín", -79.0, tiene_paleta=False),
+        _named_stop(2, "San Joaquín", -79.0, tiene_paleta=True),
+        _named_stop(3, "San Joaquín", -79.0001, tiene_paleta=False),  # 11 m: the other side
+        _named_stop(4, "Otra", -79.0, tiene_paleta=False),
+    ]
+    merged = buses.merge_repeated_stops(stops)
+    assert [s["properties"]["id"] for s in merged] == [1, 3, 4]
+    assert merged[0]["properties"]["tiene_paleta"] is True
+    assert stops[0]["properties"]["tiene_paleta"] is False

@@ -47,6 +47,10 @@ export class TranslatedPage {
     for (const node of document.querySelectorAll("[data-t-html]")) node.innerHTML = this.text(node.dataset.tHtml);
     for (const node of document.querySelectorAll("[data-t-aria-label]")) node.setAttribute("aria-label", this.text(node.dataset.tAriaLabel));
     for (const node of document.querySelectorAll("[data-t-alt]")) node.setAttribute("alt", this.text(node.dataset.tAlt));
+    for (const node of document.querySelectorAll("[data-href-en]")) {
+      node.dataset.hrefEs ??= node.getAttribute("href");
+      node.setAttribute("href", this.translator.language === "en" ? node.dataset.hrefEn : node.dataset.hrefEs);
+    }
     this.byId("language").lang = this.translator.otherLanguage;
   }
 

@@ -38,5 +38,6 @@ def test_every_source_is_registered_under_its_public_key():
     assert list(sources) == [
         "recoleccion", "luz", "buses", "parroquiales", "turnos", "calles", "movilidad",
         "farmacias", "tranvia", "agua", "cerca", "feriados", "parroquias",
+        "lluvia",
     ]  # fmt: skip
     assert all(isinstance(source, Source) for source in sources.values())

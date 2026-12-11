@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>On-duty pharmacies in Cuenca | Morlaco</title>
+    <title>On-duty pharmacies in Cuenca | Cuenca Hoy</title>
     <meta name="description" content="Cuenca&#x27;s on-duty pharmacies, open 24 hours, with address and phone. From ARCSA&#x27;s schedule." />
     <link rel="canonical" href="https://nezusas.github.io/morlaco/web/info/en/farmacias-de-turno.html" />
     <link rel="alternate" hreflang="en" href="https://nezusas.github.io/morlaco/web/info/en/farmacias-de-turno.html" />
@@ -12,14 +12,14 @@
     <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Morlaco" />
+    <meta property="og:site_name" content="Cuenca Hoy" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="On-duty pharmacies in Cuenca" />
     <meta property="og:description" content="Cuenca&#x27;s on-duty pharmacies, open 24 hours, with address and phone. From ARCSA&#x27;s schedule." />
     <meta property="og:url" content="https://nezusas.github.io/morlaco/web/info/en/farmacias-de-turno.html" />
     <meta property="og:image" content="https://nezusas.github.io/morlaco/web/images/share.png" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="../../images/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="../../css/pages.css" />
@@ -42,8 +42,8 @@
       <p class="lead">Cuenca&#x27;s on-duty pharmacies, open 24 hours, with address and phone. From ARCSA&#x27;s schedule.</p>
     </div>
     <main class="content">
-      <section>
-        <h2>From Saturday December 5 to Saturday December 12 at 06:00</h2>
+      <section data-until="2026-12-12T06:00:00-05:00">
+        <h2>From Saturday December 5 to Saturday December 12, 06:00 to 06:00</h2>
         <ul class="pharmacy-list">
           <li><span class="pharmacy-text"><strong>Farmacias Popular Unidas 34</strong><span>Antonio Ramírez y Av. Diez de Agosto</span></span> <a class="call" href="tel:+59372858703">07 285 8703</a></li>
           <li><span class="pharmacy-text"><strong>Farmacia Superahorro S.A.S.</strong><span>Plaza del Arte Gaspar Sangurima 17-100 y Octavio Cordero</span></span></li>
@@ -62,8 +62,8 @@
           <li><span class="pharmacy-text"><strong>CVS Pharmacy</strong><span>El Valle los Cipreces</span></span></li>
         </ul>
       </section>
-      <section>
-        <h2>The following week: From Saturday December 12 to Saturday December 19 at 06:00</h2>
+      <section data-until="2026-12-19T06:00:00-05:00">
+        <h2>From Saturday December 12 to Saturday December 19, 06:00 to 06:00</h2>
         <ul class="pharmacy-list">
           <li><span class="pharmacy-text"><strong>Pharma Make</strong><span>Centro Eloy Riera Plaza Central Esquina</span></span> <a class="call" href="tel:+59372897345">07 289 7345</a></li>
           <li><span class="pharmacy-text"><strong>Aguirre Lojano Mónica Carolina</strong><span>Misicata 1 de Septiembre y Ciudad de Cuenca</span></span> <a class="call" href="tel:+59374195104">07 419 5104</a></li>
@@ -83,8 +83,14 @@
         </ul>
       </section>
       <section>
-        <p class="detail">ARCSA data, which may contain errors: call before you go. In Morlaco they’re sorted by distance from your street. Source: <a href="https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2026/11/12.-ARCSA-CZ6-Turno-de-farmacia-AZUAY-DICIEMBRE-2026.pdf">ARCSA</a>.</p>
+        <p class="detail">ARCSA data, which may contain errors: call before you go. In the Cuenca Hoy app they’re sorted by distance from your street. Source: <a href="https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2026/11/12.-ARCSA-CZ6-Turno-de-farmacia-AZUAY-DICIEMBRE-2026.pdf">ARCSA</a>.</p>
       </section>
+      <script>
+        // The last two sections, what comes next and the source, always stay.
+        for (const section of [...document.querySelectorAll("main > section")].slice(0, -2)) {
+          if (Date.now() >= Date.parse(section.dataset.until)) section.hidden = true;
+        }
+      </script>
       <p class="info-action"><a class="action-button" href="../../">Meet the Cuenca Hoy app</a></p>
       <p class="detail credits">Morlaco is not an official service. Data from EMAC EP, ARCSA, ETAPA EP and the Cuenca en Datos portal. Made in Cuenca by Nezu S.A.S.</p>
     </main>

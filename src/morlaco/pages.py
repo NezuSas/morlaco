@@ -15,19 +15,24 @@ from datetime import date
 from html import escape
 from pathlib import Path
 from typing import Any
+from urllib.parse import quote
 
 from morlaco.output import DataReader
 from morlaco.page_language import ENGLISH, SPANISH, Language
 from morlaco.sources.water import unconfirmed
+from morlaco.street_zones import street_zones_json
 
 SITE = "https://nezusas.github.io/morlaco/"
 WEB = SITE + "web/"
+# The streets and their garbage zones, read by web/basura.html.
+STREETS_FILE = "info/calles.json"
 
 
 class Page(ABC):
     """A complete page in the style of Cuenca Hoy, with its metadata and its translation."""
 
     image = "images/share.png"
+    image_size = (1200, 630)
 
     def __init__(self, language: Language) -> None:
         self.language = language
@@ -80,7 +85,7 @@ class Page(ABC):
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | Morlaco</title>
+    <title>{title} | Cuenca Hoy</title>
     <meta name="description" content="{description}" />
     <link rel="canonical" href="{url}" />
     <link rel="alternate" hreflang="{code}" href="{url}" />
@@ -89,14 +94,14 @@ class Page(ABC):
     <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Morlaco" />
+    <meta property="og:site_name" content="Cuenca Hoy" />
     <meta property="og:locale" content="{"es_EC" if spanish else "en_US"}" />
     <meta property="og:title" content="{title}" />
     <meta property="og:description" content="{description}" />
     <meta property="og:url" content="{url}" />
     <meta property="og:image" content="{WEB}{self.image}" />
-    <meta property="og:image:width" content="1280" />
-    <meta property="og:image:height" content="640" />
+    <meta property="og:image:width" content="{self.image_size[0]}" />
+    <meta property="og:image:height" content="{self.image_size[1]}" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="{root}images/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="{root}css/pages.css" />{ld}
@@ -130,6 +135,8 @@ class Page(ABC):
 
 class ZonePage(Page):
     """The collection schedule of a garbage zone."""
+
+    image_size = (1280, 640)
 
     def __init__(self, language: Language, zone: dict[str, Any], numbers: list[int]) -> None:
         super().__init__(language)
@@ -177,7 +184,11 @@ class ZonePage(Page):
         }
 
     def body(self) -> str:
-        calendar = f"{self.language.root}../datos/recoleccion/calendarios/zona-{self._number}.ics"
+        # With webcal: the phone subscribes to the calendar, instead of copying it only once.
+        calendar = f"{SITE}datos/recoleccion/calendarios/zona-{self._number}.ics".replace(
+            "https:", "webcal:"
+        )
+        google = f"https://calendar.google.com/calendar/r?cid={quote(calendar, safe='')}"
         return "\n".join(
             [
                 _section(
@@ -185,9 +196,17 @@ class ZonePage(Page):
                     f"<p>{self._escaped('zone_recycling')}</p>",
                     f"<p>{self._escaped('zone_bags')}</p>",
                     f'<p class="detail">{self._escaped("zone_put_out")}</p>',
-                    f'<p><a href="{calendar}">{self._escaped("zone_calendar")}</a></p>',
                 ),
-                _section(f"<p>{self._escaped('zone_find')}</p>"),
+                _section(
+                    f"<h2>{self._escaped('zone_calendar')}</h2>",
+                    _link_row(
+                        [
+                            (calendar, self._text("calendar_apple")),
+                            (google, self._text("calendar_google")),
+                        ]
+                    ),
+                ),
+                _section(f"<p>{self._escaped('zone_find')}</p>", _street_button(self.language)),
                 _section(
                     f"<h2>{self._text('other_zones')}</h2>",
                     _zone_links(self._others, self.language),
@@ -220,23 +239,21 @@ class PharmaciesPage(Page):
     def body(self) -> str:
         shifts = self._duties.get("turnos", [])
         today = self._today.isoformat()
-        current = next((s for s in shifts if s["inicio"] <= today < s["fin"]), None)
-        following = next((s for s in shifts if current and s["inicio"] == current["fin"]), None)
-        sections = []
-        if current:
-            sections.append(
-                _section(f"<h2>{self._dates(current)}</h2>", _pharmacy_list(current["farmacias"]))
+        # Shifts change at 6 in the morning and this page may be made before that, or be a day
+        # old: the one that ends today stays, and the page itself hides it once it is over.
+        current = [s for s in shifts if s["inicio"] <= today <= s["fin"]]
+        following = [s for s in shifts if current and s["inicio"] == current[-1]["fin"]]
+        sections = [
+            _section(
+                f"<h2>{self._dates(shift)}</h2>",
+                _pharmacy_list(shift["farmacias"]),
+                until=f"{shift['fin']}T06:00:00-05:00",
             )
-        else:
+            for shift in current + following
+        ]
+        if all(shift["fin"] == today for shift in current):
             sections.append(
                 _section(f'<p class="notice">{escape(self._text("pharmacies_none"))}</p>')
-            )
-        if following:
-            sections.append(
-                _section(
-                    f"<h2>{self._text('pharmacies_next_week')}: {self._dates(following)}</h2>",
-                    _pharmacy_list(following["farmacias"]),
-                )
             )
         metadata = self._duties.get("metadata", {})
         pdf = (metadata.get("pdfs") or [metadata.get("pagina", "")])[-1]
@@ -246,6 +263,7 @@ class PharmaciesPage(Page):
                 f'{self._text("source")}: <a href="{escape(pdf)}">ARCSA</a>.</p>'
             )
         )
+        sections.append(_HIDE_ENDED)
         return "\n".join(sections)
 
     def _dates(self, shift: dict[str, Any]) -> str:
@@ -356,6 +374,7 @@ class IndexPage(Page):
         }
         return "\n".join(
             [
+                _section(f"<h2>{self._text('index_street')}</h2>", _street_button(self.language)),
                 _section(
                     f"<h2>{self._text('index_garbage')}</h2>",
                     _zone_links(self._zone_numbers, self.language),
@@ -379,6 +398,8 @@ class SiteBuilder:
         """The content of each file, by its path inside web/."""
         files = {page.path: page.html() for page in self._pages()}
         files["../sitemap.xml"] = self._sitemap(sorted(files))
+        if self._reader.exists(_STREETS):
+            files[STREETS_FILE] = self._streets()
         return files
 
     def write(self, web: Path) -> None:
@@ -406,9 +427,18 @@ class SiteBuilder:
             yield PharmaciesPage(language, duties, self._today)
             yield WaterPage(language, water, notices, self._today)
 
+    def _streets(self) -> str:
+        rural = self._reader.find_json("manual/basura.json").get("rural", {})
+        return street_zones_json(
+            self._reader.read_json(_STREETS)["features"],
+            self._reader.read_json("recoleccion/zonas.geojson")["features"],
+            {code: text for code, text in rural.items() if code in ("es", "en")},
+        )
+
     @staticmethod
     def _sitemap(paths: list[str]) -> str:
-        urls = [WEB, WEB + "datos.html", *(WEB + path.removesuffix("index.html") for path in paths)]
+        pages = ("", "en/", "basura.html", "datos.html")
+        urls = [WEB + path for path in (*pages, *(p.removesuffix("index.html") for p in paths))]
         return (
             '<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -417,10 +447,33 @@ class SiteBuilder:
         )
 
 
-def _section(*paragraphs: str) -> str:
-    return (
-        "      <section>\n" + "\n".join(f"        {p}" for p in paragraphs) + "\n      </section>"
-    )
+_STREETS = "calles/calles.geojson"
+
+# Hides the shifts that are over, unless nothing else would be left.
+_HIDE_ENDED = """      <script>
+        // The last two sections, what comes next and the source, always stay.
+        for (const section of [...document.querySelectorAll("main > section")].slice(0, -2)) {
+          if (Date.now() >= Date.parse(section.dataset.until)) section.hidden = true;
+        }
+      </script>"""
+
+
+def _section(*paragraphs: str, until: str | None = None) -> str:
+    """A section of the page; `until` is when its content is over, if it is ever over."""
+    tag = f'<section data-until="{until}">' if until else "<section>"
+    return f"      {tag}\n" + "\n".join(f"        {p}" for p in paragraphs) + "\n      </section>"
+
+
+def _street_button(language: Language) -> str:
+    """The way to the page that gives the days from the street."""
+    query = "" if language.is_spanish else "?lang=en"
+    href = f"{language.root}basura.html{query}"
+    return f'<p><a class="action-button" href="{href}">{language.text("find_street")}</a></p>'
+
+
+def _link_row(links: list[tuple[str, str]]) -> str:
+    items = "".join(f'<li><a href="{escape(href)}">{escape(text)}</a></li>' for href, text in links)
+    return f'<ul class="zone-list">{items}</ul>'
 
 
 def _list(css_class: str, items: list[str]) -> str:
@@ -435,8 +488,7 @@ def _outage_list(items: Iterable[str]) -> str:
 def _zone_links(numbers: list[int], language: Language) -> str:
     """The links to the zones, as a list in a row (without middle dots between them)."""
     word = "Zona" if language.is_spanish else "Zone"
-    items = "".join(f'<li><a href="basura-zona-{n}.html">{word} {n}</a></li>' for n in numbers)
-    return f'<ul class="zone-list">{items}</ul>'
+    return _link_row([(f"basura-zona-{n}.html", f"{word} {n}") for n in numbers])
 
 
 def _pharmacy_list(pharmacies: list[dict[str, Any]]) -> str:

@@ -1,0 +1,72 @@
+{
+  "avisos": [
+    {
+      "fecha": "2026-12-10",
+      "hasta": "2026-12-11",
+      "tipo": "evento",
+      "es": {
+        "titulo": "Viernes 11: pregón del Pase del Niño",
+        "texto": "Sale a las 10:00 del parque San Blas, sigue por la Simón Bolívar hasta la General Torres y por la Sucre hasta el monasterio del Carmen. Puede haber demoras en el Centro."
+      },
+      "en": {
+        "titulo": "Friday 11: Pase del Niño opening parade",
+        "texto": "It leaves San Blas park at 10:00 am, follows Simón Bolívar to General Torres, then Sucre to the Carmen monastery. Expect delays downtown."
+      },
+      "fuente": {
+        "nombre": "El Mercurio",
+        "url": "https://elmercurio.com.ec/ultimas-noticias/2026/11/19/pregon-pase-nino-viajero-cuenca/"
+      }
+    },
+    {
+      "fecha": "2026-12-11",
+      "hasta": "2027-01-11",
+      "tipo": "otro",
+      "es": {
+        "titulo": "Bus al sector Patrón Santiago",
+        "texto": "Desde el 12 de octubre sale a las 05:50 de Patrón Santiago hacia el centro y regresa a las 19:15 desde la calle Tomás Ordóñez. El Municipio no dijo qué línea es."
+      },
+      "en": {
+        "titulo": "Bus to the Patrón Santiago area",
+        "texto": "Since October 12 it leaves Patrón Santiago at 5:50 am for downtown and returns at 7:15 pm from Tomás Ordóñez street. The city did not say which line it is."
+      },
+      "fuente": {
+        "nombre": "El Mercurio, citando a la Dirección de Movilidad del Municipio",
+        "url": "https://elmercurio.com.ec/cuenca/2026/10/19/cuenca-registra-cambios-rutas-frecuencias-transporte-publico/"
+      }
+    },
+    {
+      "fecha": "2026-12-17",
+      "hasta": "2027-01-08",
+      "tipo": "via",
+      "es": {
+        "titulo": "Obra en Gapal: cierre en la autopista",
+        "texto": "Empezaría el lunes 21 de diciembre (fecha tentativa) y dura 18 meses. Se cierra la calzada de Azogues a Cuenca entre la entrada a El Valle y el redondel de Gapal. Los autos livianos entran a la ciudad por la Av. 24 de Mayo, el redondel Quinta Bolívar y la Av. Gapal."
+      },
+      "en": {
+        "titulo": "Gapal road work: highway closure",
+        "texto": "It is set to start on Monday, December 21 (tentative date) and last 18 months. The Azogues-to-Cuenca side closes between the El Valle entrance and the Gapal roundabout. Cars enter the city along Av. 24 de Mayo, the Quinta Bolívar roundabout and Av. Gapal."
+      },
+      "fuente": {
+        "nombre": "El Mercurio",
+        "url": "https://elmercurio.com.ec/cuenca/2026/12/10/obras-intercambiador-gapal-fecha-inicio-plan-movilidad/"
+      }
+    },
+    {
+      "fecha": "2026-12-20",
+      "hasta": "2026-12-24",
+      "tipo": "evento",
+      "es": {
+        "titulo": "24 de diciembre: Pase del Niño Viajero",
+        "texto": "El Gran Pase sale a las 10:00 de San Sebastián. Los carros alegóricos se juntan desde temprano en la Av. 3 de Noviembre. Al 10 de diciembre todavía no se publicaban los cierres de calles."
+      },
+      "en": {
+        "titulo": "December 24: Pase del Niño Viajero",
+        "texto": "The big parade leaves San Sebastián at 10:00 am. Floats gather early on Av. 3 de Noviembre. As of December 10, the street closures had not been announced yet."
+      },
+      "fuente": {
+        "nombre": "El Mercurio",
+        "url": "https://elmercurio.com.ec/ultimas-noticias/2026/12/09/pase-nino-viajero-cuenca-2026/"
+      }
+    }
+  ]
+}

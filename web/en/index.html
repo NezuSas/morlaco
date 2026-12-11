@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" data-language="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cuenca Hoy: garbage, buses and outages on your street</title>
+    <meta
+      name="description"
+      content="Garbage collection, buses, announced cuts and on-duty pharmacies in Cuenca, in a free app with no account."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcf0f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#2e2427" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href="https://nezusas.github.io/morlaco/web/en/" />
+    <link rel="alternate" hreflang="es" href="https://nezusas.github.io/morlaco/web/" />
+    <link rel="alternate" hreflang="en" href="https://nezusas.github.io/morlaco/web/en/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Cuenca Hoy" />
+    <meta property="og:title" content="What’s happening on your street today" />
+    <meta
+      property="og:description"
+      content="Garbage collection, buses, announced cuts and on-duty pharmacies in Cuenca, in a free app with no account."
+    />
+    <meta property="og:url" content="https://nezusas.github.io/morlaco/web/en/" />
+    <meta property="og:image" content="https://nezusas.github.io/morlaco/web/images/share.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bus lines near your stop, with how often they run." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="images/icon-180.png" />
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="en/#content" data-t="skipToContent">Skip to content</a>
+
+    <header class="hero">
+      <nav class="topbar" aria-label="Cuenca Hoy">
+        <a class="brand" href="en/" aria-label="Cuenca Hoy, home" data-t-aria-label="homeBrandLabel">
+          <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect width="24" height="24" rx="6" />
+            <path d="M3.5 15.5a3 3 0 0 1 6 0V19h-6zM14.5 15.5a3 3 0 0 1 6 0V19h-6zM8 12.5a4 4 0 0 1 8 0V19H8zM12 8.5v-3M6.5 12.5v-1.6M17.5 12.5v-1.6M2.5 19h19" />
+          </svg>
+          <span>Cuenca Hoy</span>
+        </a>
+        <button type="button" id="language" class="language" lang="es" data-t="switchLanguage" data-t-aria-label="switchLanguageLabel" hidden>Español</button>
+      </nav>
+
+      <div class="hero-body">
+        <div class="hero-text">
+          <h1 data-t="homeTitle">What’s happening on your street today</h1>
+          <p class="lead" data-t="homeLead">Garbage collection, buses, announced cuts and on-duty pharmacies in Cuenca, in a free app with no account.</p>
+          <nav class="quick" aria-label="See now" data-t-aria-label="homeNow">
+            <a href="basura.html?lang=en" data-href-es="basura.html" data-href-en="basura.html?lang=en" data-t="homeNowGarbage">Garbage on your street</a>
+            <a href="info/en/farmacias-de-turno.html" data-href-es="info/farmacias-de-turno.html" data-href-en="info/en/farmacias-de-turno.html" data-t="homeNowPharmacies">On-duty pharmacies</a>
+            <a href="info/en/cortes-de-agua.html" data-href-es="info/cortes-de-agua.html" data-href-en="info/en/cortes-de-agua.html" data-t="homeNowWater">Water cuts</a>
+          </nav>
+          <div class="actions">
+            <p class="store">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
+              <span>
+                <b data-t="homeComingSoon">Coming soon to Google Play</b>
+                <small data-t="homeAndroid">For Android phones</small>
+              </span>
+            </p>
+            <button type="button" class="share" data-share hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+              <span data-t="homeShare">Tell a neighbour</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-phones">
+          <figure class="phone phone-back">
+            <picture>
+              <source srcset="images/en/night-pharmacies.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/en/day-pharmacies.webp" width="540" height="1200" alt="" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+          <figure class="phone phone-front">
+            <picture>
+              <source srcset="images/en/night-buses.webp" media="(prefers-color-scheme: dark)" />
+              <img
+                src="images/en/day-buses.webp"
+                width="540"
+                height="1200"
+                alt="Bus lines near your stop, with how often they run."
+                data-t-alt="homeBusesAlt"
+                fetchpriority="high"
+              />
+            </picture>
+          </figure>
+        </div>
+      </div>
+
+      <svg class="skyline" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs><clipPath id="river"><rect x="0" y="150" width="1200" height="50"/></clipPath></defs><g class="sun"><circle class="gold" cx="580" cy="46" r="12"/><path class="gold" d="M598 46L603 46"/><path class="gold" d="M592.7 58.7L596.3 62.3"/><path class="gold" d="M580 64L580 69"/><path class="gold" d="M567.3 58.7L563.7 62.3"/><path class="gold" d="M562 46L557 46"/><path class="gold" d="M567.3 33.3L563.7 29.7"/><path class="gold" d="M580 28L580 23"/><path class="gold" d="M592.7 33.3L596.3 29.7"/></g><path class="gold moon" d="M574 32a15 15 0 1 0 10 26a12 12 0 1 1-10-26z"/><rect class="wall" x="727" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M734.5 140.6V146.8"/><path class="charcoal" d="M742 140.6V146.8"/><path class="charcoal" d="M749.5 140.6V146.8"/><path class="dome" d="M727 137.4C727 117.2 757 117.2 757 137.4Z"/><path class="charcoal" d="M742 137.4V122.4"/><rect class="wall" x="739.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M742 116.7V110.4M740 112.5H744"/><rect class="wall" x="801" y="137.4" width="30" height="12.6"/><path class="charcoal" d="M808.5 140.6V146.8"/><path class="charcoal" d="M816 140.6V146.8"/><path class="charcoal" d="M823.5 140.6V146.8"/><path class="dome" d="M801 137.4C801 117.2 831 117.2 831 137.4Z"/><path class="charcoal" d="M816 137.4V122.4"/><rect class="wall" x="813.3" y="116.7" width="5.4" height="5.7"/><path class="gold" d="M816 116.7V110.4M814 112.5H818"/><rect class="wall" x="754" y="129" width="50" height="21"/><path class="charcoal" d="M766.5 134.2V144.8"/><path class="charcoal" d="M779 134.2V144.8"/><path class="charcoal" d="M791.5 134.2V144.8"/><path class="dome" d="M754 129C754 95.2 804 95.2 804 129Z"/><path class="charcoal" d="M779 129V104"/><rect class="wall" x="774.5" y="94.5" width="9" height="9.5"/><path class="gold" d="M779 94.5V84M775.8 87.5H782.2"/><path class="charcoal" d="M716 150H842"/><g class="red" transform="translate(360 42)"><path d="M4 58H96M4 66H100M10 66v-8M22 66v-8M34 66v-8M46 66v-8M58 66v-8M70 66v-8M82 66v-8M94 66v-8"/><path d="M4 76H98L102 72 99 68 103 64"/><path d="M98 76 101 80 97 84 100 88 96 92V108"/><path d="M8 108V90A14 14 0 0 1 36 90V108M36 90A14 14 0 0 1 64 90V108M64 90A14 14 0 0 1 92 90V108M92 90 96 92"/><path d="M4 108V76M22 76v6M50 76v6M78 76v6M8 98h4M32 98h8M60 98h8M88 98h4"/></g><path class="red" d="M0 150H1200"/><g clip-path="url(#river)"><path class="red wave wave-1" d="M-32 166q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/><path class="gold wave wave-2" d="M-32 182q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0q8 -4 16 0t16 0"/></g></svg>
+    </header>
+
+    <main id="content">
+      <section class="features" aria-labelledby="t-every-day">
+        <h2 id="t-every-day" class="section-title" data-t="homeEveryDay">What it tells you every day</h2>
+
+        <article class="feature">
+          <div class="feature-text">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M9.2 2.8 12 5.6l2.8-2.8M10 6.3h4" /><path d="M9.6 6.8h4.8c2.9 1.9 4.8 5.4 4.8 9 0 3-2.1 5.4-5 5.4h-4.4c-2.9 0-5-2.4-5-5.4 0-3.6 1.9-7.1 4.8-9z" /></svg>
+            </span>
+            <h3 data-t="homeGarbageTitle">Never miss the garbage again</h3>
+            <p data-t="homeGarbageText">Which days the truck comes down your street, at what time and which bag to put out. Set the alarm and you get a reminder an hour before, even with the app closed.</p>
+          </div>
+          <figure class="phone">
+            <picture>
+              <source srcset="images/en/night-garbage.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/en/day-garbage.webp" width="540" height="1200" alt="The garbage week: which days the truck comes and which bag to put out." data-t-alt="homeGarbageAlt" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><rect x="4.5" y="3" width="15" height="15" rx="3" /><path d="M4.5 11h15M8 21v-3M16 21v-3M8 14.5h.01M16 14.5h.01" /></svg>
+            </span>
+            <h3 data-t="homeBusesTitle">Which bus do I take?</h3>
+            <p data-t="homeBusesText">The lines near your stop, how often they run and when the first and last one leave. Type where you’re going and it tells you how to get there, even with a transfer.</p>
+            <p class="note" data-t="homeBusesNote">It uses each line’s official frequency: it doesn’t show buses live.</p>
+          </div>
+          <figure class="phone">
+            <picture>
+              <source srcset="images/en/night-buses.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/en/day-buses.webp" width="540" height="1200" alt="Bus lines near your stop, with how often they run." data-t-alt="homeBusesAlt" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 3.5s-6 6.6-6 10.8a6 6 0 0 0 12 0c0-4.2-6-10.8-6-10.8z" /></svg>
+            </span>
+            <h3 data-t="homeNoticesTitle">Announced cuts and closures</h3>
+            <p data-t="homeNoticesText">Water cuts announced by ETAPA and reported by the press, holidays and road closures. For power, only what Centro Sur publishes: some cuts may not appear.</p>
+          </div>
+          <figure class="phone">
+            <picture>
+              <source srcset="images/en/night-notices.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/en/day-notices.webp" width="540" height="1200" alt="This week’s notices: cuts, holidays and closures." data-t-alt="homeNoticesAlt" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z" /></svg>
+            </span>
+            <h3 data-t="homeMapTitle">The nearest on-duty pharmacy</h3>
+            <p data-t="homeMapText">The map shows today’s on-duty pharmacies, card top-up points, BiciPública bikes, free WiFi and markets near your home.</p>
+          </div>
+          <figure class="phone">
+            <picture>
+              <source srcset="images/en/night-pharmacies.webp" media="(prefers-color-scheme: dark)" />
+              <img src="images/en/day-pharmacies.webp" width="540" height="1200" alt="The map with on-duty pharmacies near your home." data-t-alt="homeMapAlt" loading="lazy" decoding="async" />
+            </picture>
+          </figure>
+        </article>
+      </section>
+
+      <section class="widgets" aria-labelledby="t-widgets">
+        <div class="widgets-text">
+          <h2 id="t-widgets" data-t="homeWidgetsTitle">Without opening the app</h2>
+          <p data-t="homeWidgetsText">Add a widget to your home screen and see at a glance when the truck comes, which bag goes out and the buses at your stop.</p>
+        </div>
+        <picture class="widgets-image">
+          <source srcset="images/en/night-widgets.webp" media="(prefers-color-scheme: dark)" />
+          <img
+            src="images/en/day-widgets.webp"
+            width="750"
+            height="570"
+            alt="Two widgets on the home screen: when the truck comes, which bag goes out and the buses at your stop."
+            data-t-alt="homeWidgetsAlt"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
+      </section>
+
+      <section class="trust" aria-labelledby="t-trust">
+        <h2 id="t-trust" class="section-title" data-t="homeTrustTitle">Simple, free and no account</h2>
+        <ul>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /><path d="M4 4l16 16" /></svg>
+            <h3 data-t="homeFreeTitle">Free, no account</h3>
+            <p data-t="homeFreeText">It doesn’t ask for your name, number or email.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0" /><path d="M12 19.5h.01" /><path d="M3.5 3.5l17 17" /></svg>
+            <h3 data-t="homeOfflineTitle">Works offline</h3>
+            <p data-t="homeOfflineText">Opens instantly with the latest saved data.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2" /></svg>
+            <h3 data-t="homePrivateTitle">Your data stays with you</h3>
+            <p data-t="homePrivateText">Your address is saved only on your phone.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+            <h3 data-t="homeOfficialTitle">Data with its source</h3>
+            <p data-t="homeOfficialText">From public agencies, the press that quotes them and OpenStreetMap.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="closing" aria-labelledby="t-closing">
+        <h2 id="t-closing" data-t="homeClosingTitle">Coming soon to your phone</h2>
+        <p data-t="homeClosingText">Cuenca Hoy is on its way to Google Play. In the meantime, tell your neighbours.</p>
+        <div class="actions">
+          <p class="store store-light">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="2.5" width="12" height="19" rx="2.5" /><path d="M10.5 18.5h3" /></svg>
+            <span>
+              <b data-t="homeComingSoon">Coming soon to Google Play</b>
+              <small data-t="homeAndroid">For Android phones</small>
+            </span>
+          </p>
+          <button type="button" class="share share-light" data-share hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></svg>
+            <span data-t="homeShare">Tell a neighbour</span>
+          </button>
+        </div>
+        <p class="copied-notice" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <ul>
+        <li><a href="info/en/" data-href-es="info/" data-href-en="info/en/" data-t="homeZoneSchedules">Garbage schedules by zone</a></li>
+        <li><a href="datos.html" data-t="homeOpenData">Open data</a></li>
+        <li><a href="cartel.html" data-t="homePoster">Printable poster</a></li>
+      </ul>
+      <p data-t="homeFooterNote">Map screenshots use data © OpenStreetMap contributors, with OpenFreeMap.</p>
+    </footer>
+
+    <script type="module">
+      import { HomePage } from "./js/home-page.js";
+      HomePage.start();
+    </script>
+  </body>
+</html>

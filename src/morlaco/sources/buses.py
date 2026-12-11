@@ -58,6 +58,8 @@ PUBLISHED_STOPS = "https://nezusas.github.io/morlaco/datos/buses/paradas.geojson
 IDE_ID_OFFSET = 100_000
 # An IDE stop closer than this to a portal stop is the same one.
 SAME_STOP_M = 30
+# Two stops with the same name this close are one listed twice (two sides of a street are farther).
+REPEATED_STOP_M = 5
 # A wide box around the canton of Cuenca, to discard wrong coordinates.
 LATITUDE = (-3.25, -2.6)
 LONGITUDE = (-79.45, -78.75)
@@ -264,6 +266,31 @@ def add_ide_stops(
     return portal + added, len(ide) - len(added)
 
 
+def merge_repeated_stops(stops: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The stops without the ones the city lists several times (up to nine) with one name and
+    one place. The first one stays, with a sign if any of them has it."""
+    merged: list[dict[str, Any]] = []
+    by_name: dict[str, list[dict[str, Any]]] = {}
+    for stop in stops:
+        same_name = by_name.setdefault(stop["properties"]["nombre"], [])
+        point = stop["geometry"]["coordinates"]
+        twin = next(
+            (
+                s
+                for s in same_name
+                if _meters(point, s["geometry"]["coordinates"]) < REPEATED_STOP_M
+            ),
+            None,
+        )
+        if twin is None:
+            stop = {**stop, "properties": dict(stop["properties"])}
+            same_name.append(stop)
+            merged.append(stop)
+        elif stop["properties"].get("tiene_paleta"):
+            twin["properties"]["tiene_paleta"] = True
+    return merged
+
+
 # ---------------------------------------------------------------- downloads
 
 
@@ -373,7 +400,17 @@ class BusesSource(Source):
                 "paradas_ide": stops["metadata"]["ide"]["sumadas"],
                 "gtfs": gtfs_summary,
             },
+            warnings=self._warnings(lines["metadata"], stops["metadata"]),
         )
+
+    @staticmethod
+    def _warnings(*metadata: dict[str, Any]) -> dict[str, str]:
+        if not any("ide_sin_respuesta" in part for part in metadata):
+            return {}
+        return {
+            "ide": "El mapa del Municipio (IDE) no responde: las líneas 4 y 27 y parte de las "
+            "paradas quedan como estaban"
+        }
 
     def _dataset(self, identifier: str) -> _Dataset:
         package = package_record(self._download, identifier)
@@ -428,13 +465,20 @@ class BusesSource(Source):
         ide_stops, responded = ide.stops()
         # The published IDE stops have no repeats, but the portal may have changed since.
         features, repeated = add_ide_stops(portal["features"], ide_stops)
-        metadata = {**dataset.metadata, "descartadas": discarded}
+        added = len(features) - len(portal["features"])
+        total = len(features)
+        features = merge_repeated_stops(features)
+        metadata = {
+            **dataset.metadata,
+            "descartadas": discarded,
+            "unidas": total - len(features),
+        }
         if not responded:
             metadata["ide_sin_respuesta"] = True
         metadata["ide"] = {
             "capa": "dahp_movilidad:paradas_bus_total",
             "pagina": route_shapes.IDE_PAGE,
-            "sumadas": len(features) - len(portal["features"]),
+            "sumadas": added,
             "repetidas": repeated,
             "nota": "Paradas de la IDE del Municipio sin una del portal a menos de "
             f"{SAME_STOP_M} m. "

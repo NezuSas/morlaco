@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "titulo": "Teléfonos de los hospitales de Cuenca",
+    "nota": "Se mantiene a mano. Solo teléfonos publicados por el propio hospital por una entidad oficial o, a falta de eso, por una aseguradora que atiende en él; ganan a los de OpenStreetMap. El nombre es el de ciudad/salud.json.",
+    "revisado": "2026-12-11"
+  },
+  "hospitales": [
+    {
+      "nombre": "Hospital Monte Sinaí",
+      "telefono": "+593 7 409 0685",
+      "fuente": {
+        "nombre": "Hospital Monte Sinaí (emergencias)",
+        "url": "https://hospitalmontesinai.org/"
+      }
+    },
+    {
+      "nombre": "Clínica Santa Ana hospital",
+      "telefono": "+593 7 281 7564",
+      "fuente": {
+        "nombre": "Lista de hospitales del Gobierno del Reino Unido",
+        "url": "https://www.gov.uk/government/publications/ecuador-hospitals-and-doctors/ecuador-list-of-hospitals"
+      }
+    },
+    {
+      "nombre": "Hospital Universitario del Río",
+      "telefono": "+593 7 245 9555",
+      "fuente": {
+        "nombre": "Hospital del Río (hospitalización)",
+        "url": "https://www.hospitaldelrio.com.ec/contacto"
+      }
+    },
+    {
+      "nombre": "Hospital Regional Vicente Corral Moscoso",
+      "telefono": "+593 7 409 6006",
+      "fuente": {
+        "nombre": "Lista de hospitales del Gobierno del Reino Unido",
+        "url": "https://www.gov.uk/government/publications/ecuador-hospitals-and-doctors/ecuador-list-of-hospitals"
+      }
+    },
+    {
+      "nombre": "Hospital regional José Carrasco Arteaga (IESS)",
+      "telefono": "+593 7 286 1500",
+      "fuente": {
+        "nombre": "IESS, rendición de cuentas 2025 del hospital",
+        "url": "https://www.iess.gob.ec/documents/10162/39151316/formulario+de+rendicion+de+cuentas+2025+hejca"
+      }
+    },
+    {
+      "nombre": "Hospital Municipal del Niño y la Mujer",
+      "telefono": "+593 7 290 1250",
+      "fuente": {
+        "nombre": "Hospital Municipal de Cuenca (emergencias, extensión 2203)",
+        "url": "https://www.hospitalmunicipalcuenca.gob.ec/contactanos-2/"
+      }
+    },
+    {
+      "nombre": "Hospital Municipal MEDISOL 12 de Abril",
+      "telefono": "+593 7 415 1459",
+      "fuente": {
+        "nombre": "Hospital Municipal de Cuenca, Medisol 12 de Abril",
+        "url": "https://www.hospitalmunicipalcuenca.gob.ec/12-de-abril-2-2/"
+      }
+    },
+    {
+      "nombre": "Hospital San Juan de Dios",
+      "telefono": "+593 7 412 5046",
+      "fuente": {
+        "nombre": "Red hospitalaria de Bupa Ecuador (marzo de 2026)",
+        "url": "https://www.bupasalud.com/sites/default/files/documentos/2026-03/central/Red%20Hospitalaria.pdf"
+      }
+    },
+    {
+      "nombre": "Clínica La Paz",
+      "telefono": "+593 7 280 7046",
+      "fuente": {
+        "nombre": "Red hospitalaria de Bupa Ecuador (marzo de 2026)",
+        "url": "https://www.bupasalud.com/sites/default/files/documentos/2026-03/central/Red%20Hospitalaria.pdf"
+      }
+    },
+    {
+      "nombre": "Clínica Latinoamericana Cia. Ltda.",
+      "telefono": "+593 7 284 6666",
+      "fuente": {
+        "nombre": "Clínica Latinoamericana",
+        "url": "https://www.clinicalatino.med.ec"
+      }
+    },
+    {
+      "nombre": "Clínica Latinoamericana Torre 2",
+      "telefono": "+593 7 284 6666",
+      "fuente": {
+        "nombre": "Clínica Latinoamericana",
+        "url": "https://www.clinicalatino.med.ec"
+      }
+    },
+    {
+      "nombre": "Hospital Universitario Católico",
+      "telefono": "+593 7 412 3152",
+      "fuente": {
+        "nombre": "Hospital Universitario Católico (emergencias)",
+        "url": "https://www.hucc.med.ec/"
+      }
+    },
+    {
+      "nombre": "Hospital Humanitario Pablo Jaramillo Crespo",
+      "telefono": "+593 7 500 1023",
+      "fuente": {
+        "nombre": "Hospital Humanitario Pablo Jaramillo",
+        "url": "https://www.hospitalhumanitario.org"
+      }
+    },
+    {
+      "nombre": "Hospital Militar",
+      "telefono": "+593 7 282 2209",
+      "fuente": {
+        "nombre": "RUC del Hospital Básico HG III de Tarqui, publicado por el Ejército",
+        "url": "https://ejercitoecuatoriano.mil.ec/images/IMAGENES/RENDICION_2023/Respaldos/1_ruc.pdf"
+      }
+    },
+    {
+      "nombre": "Centro de Salud Parque Iberia",
+      "telefono": "+593 7 288 6908",
+      "fuente": {
+        "nombre": "Ministerio de Salud Pública, centros de salud de la Zona 6 (2023)",
+        "url": "https://www.salud.gob.ec/wp-content/uploads/2023/07/ZONA-6_CENTROSDESALUD_BIVALENTE.pdf"
+      }
+    },
+    {
+      "nombre": "Centro de Salud Pumapungo No 1",
+      "telefono": "+593 7 410 9295",
+      "fuente": {
+        "nombre": "Ministerio de Salud Pública, centros de salud de la Zona 6 (2023)",
+        "url": "https://www.salud.gob.ec/wp-content/uploads/2023/07/ZONA-6_CENTROSDESALUD_BIVALENTE.pdf"
+      }
+    },
+    {
+      "nombre": "Centro de salud n°2",
+      "telefono": "+593 7 282 7778",
+      "fuente": {
+        "nombre": "Ministerio de Salud Pública, centros de salud de la Zona 6 (2023)",
+        "url": "https://www.salud.gob.ec/wp-content/uploads/2023/07/ZONA-6_CENTROSDESALUD_BIVALENTE.pdf"
+      }
+    }
+  ]
+}

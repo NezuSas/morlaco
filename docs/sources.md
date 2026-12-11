@@ -20,7 +20,7 @@ Cómo leer las tablas:
 | Servicio | Mejor fuente hoy | Estado | En Morlaco |
 |---|---|---|---|
 | Recolección urbana | Mapa de zonas de EMAC EP | Al día | Automática, diaria |
-| Recolección rural | Texto general de EMAC EP | Sin detalle | No está |
+| Recolección rural | Texto general de EMAC EP | Sin detalle | A mano: la regla general |
 | Feriados y dónde llevar cada cosa | Páginas de EMAC y ETAPA, y El Mercurio | Al día | A mano |
 | Cortes de luz programados | Ninguna web publica los de Cuenca | Sin fuente regular | Automática, avisa del vacío |
 | Cortes de agua | El Mercurio | Al día | Detectada a diario y mostrada como "por confirmar"; confirmada a mano |
@@ -60,8 +60,8 @@ pública o a cada junta parroquial.
   parroquia o comunidad.
 
 No se encontraron calendarios por parroquia en la web de EMAC, en El Mercurio (API, búsqueda «recolección
-parroquia») ni en búsquedas generales de las juntas parroquiales. La regla general no aparece hoy en la página
-de Morlaco: fuera de las 8 zonas solo dice que se consulte con EMAC.
+parroquia») ni en búsquedas generales de las juntas parroquiales. La app y la página de la basura por
+calle dicen la regla general fuera de las 8 zonas.
 
 **Contradicción conocida:** la web de EMAC dice que BIOEMAC abre todos los feriados; la prensa de 2026 lo
 reporta cerrado en feriados. Manda la prensa reciente.
@@ -95,12 +95,12 @@ Morlaco no dice "no hay cortes": dice desde cuándo Centro Sur no publica y remi
 
 **Cómo lo usa Morlaco:** el bot busca cada día en la API de El Mercurio las notas cuyo título anuncia un
 corte de agua en Cuenca y abre un aviso en GitHub (etiqueta `corte-agua`) por cada una. Las que citan a
-ETAPA se muestran enseguida en la página, marcadas "por confirmar" y con el enlace a la nota. Una persona
+ETAPA se muestran enseguida en la app y en la web, marcadas "por confirmar" y con el enlace a la nota. Una persona
 lee la nota y copia el corte a `datos/manual/agua.json` (pasa a mostrarse como confirmado), o lo descarta
 (deja de mostrarse). No existe un canal oficial que se pueda leer automáticamente.
 
 Hasta noviembre de 2026 nada se publicaba sin esa revisión. Se cambió porque ETAPA anuncia por la tarde
-cortes para la mañana siguiente: el del 20 de noviembre pasó entero sin salir en la página. Un aviso sin
+cortes para la mañana siguiente: el del 20 de noviembre pasó entero sin salir. Un aviso sin
 confirmar, dicho como tal, sirve más que un corte confirmado que llega tarde.
 
 ## Farmacias de turno (ARCSA)
@@ -110,16 +110,16 @@ confirmar, dicho como tal, sirve más que un corte confirmado que llega tarde.
 | [Turnos de farmacias](https://www.controlsanitario.gob.ec/turnos-de-farmacias/), PDF mensual de Azuay | Farmacias de turno por semana, con dirección y teléfono | Al día; el de noviembre llega al 28 | Automática, diaria |
 
 **Ojo:** el PDF tiene errores de la propia fuente (años mal escritos, farmacias de otros cantones). Morlaco
-corrige lo evidente y pide llamar antes de ir. Si un mes ARCSA tarda en publicar, la página se queda sin
-turno y lo dice.
+corrige lo evidente y pide llamar antes de ir. Si un mes ARCSA tarda en publicar, la app y la web se quedan
+sin turno y lo dicen.
 
 ARCSA solo publica las de turno (unas 13 por semana), que son las que abren de noche. De día casi todas
-atienden, así que la página muestra también **todas las farmacias que tiene OpenStreetMap** (unas 345 en
+atienden, así que la app muestra también **todas las farmacias que tiene OpenStreetMap** (unas 345 en
 noviembre de 2026), en `datos/ciudad/farmacias.json`, que se baja cada lunes con las calles. Pocas tienen
 horario (unas 26) y ninguna está marcada como abierta las 24 horas, así que de noche mandan las de turno. Una
 farmacia de OpenStreetMap se marca "de turno esta semana" solo si se llama parecido a una de turno ubicada
 en su esquina exacta, a menos de 200 m. Las que falten se pueden agregar en OpenStreetMap y Morlaco las toma
-el lunes siguiente (la página lo invita con «¿Falta una farmacia?»).
+el lunes siguiente.
 
 Como OpenStreetMap lo edita cualquiera, cada lunes se compara la lista nueva con la publicada
 (`src/morlaco/pharmacy_watch.py`):
@@ -156,14 +156,14 @@ Como OpenStreetMap lo edita cualquiera, cada lunes se compara la lista nueva con
   plataforma de Narancay, donde empieza el trazado de la IDE.
 - **Alargues como variantes (2026-11-20).** El shapefile solo trae el tramo extra de cada alargue, a veces en dos
   piezas (ida hasta el barrio y vuelta), y en los de terminal el rótulo de sentido no siempre es el del bus. La
-  página junta las piezas que se continúan y las pega a la ruta normal
+app junta las piezas que se continúan y las pega a la ruta normal
   donde encajan, como desvío, prolongación o comienzo. Los que no tocan su línea se unen a ella al generar los
   datos (`join_extensions` en `src/morlaco/sources/route_shapes.py`) por las calles del índice de OpenStreetMap: el
   camino más corto que menos cambia de calle, de 3 km como mucho, anotado en `union_calles_m`. La 8 a Dolorosa
   empieza en De los Ladrilleros y se une por el Camino del Tejar (unos 2 km), como hace el bus; la 18 a Yunga
   queda a más de 3 km y no se muestra. Las variantes entran en "¿qué bus me lleva?" como opción aparte, solo si
   ahorran caminar. Los recorridos oficiales de 2026 no mencionan los alargues ni hay datos de qué buses los
-  hacen; la página lo avisa. Pedir el recorrido real a la EMOV.
+  hacen; la app lo avisa. Pedir el recorrido real a la EMOV.
 - **Horarios.** Coinciden en 34 de 38 líneas. Difieren en la 7, la 11B, la 17 y la 100; el CSV de marzo de 2025
   parece más nuevo (la 100 tiene intervalos más cortos).
 - **Paradas.** Son conjuntos distintos. La IDE tiene 1.303 paradas, con foto, número de líneas y frecuencia, pero
@@ -186,8 +186,8 @@ datos propios: ninguna los publica abiertos.
 
 | Fuente | Qué tiene | Estado | Cómo se lee |
 |---|---|---|---|
-| API de la [Red de Monitoreo](https://caire.emov.gob.ec/) (`/datos/ica/obtener`) | Índice horario de 3 estaciones, con coordenadas y recomendación | Al día, con 1 a 2 horas de retraso | En vivo desde el navegador |
-| Índice UV (`/datos/iuv/obtenerUltimoIuv`) y temperatura (`/datos/datos/obtenerUltimosMeteorologico`) | Último valor de la estación del Centro Histórico | Al día | En vivo desde el navegador |
+| API de la [Red de Monitoreo](https://caire.emov.gob.ec/) (`/datos/ica/obtener`) | Índice horario de 3 estaciones, con coordenadas y recomendación | Al día, con 1 a 2 horas de retraso | En vivo, desde la app |
+| Índice UV (`/datos/iuv/obtenerUltimoIuv`) y temperatura (`/datos/datos/obtenerUltimosMeteorologico`) | Último valor de la estación del Centro Histórico | Al día | En vivo, desde la app |
 | Microsensores (`/datos/ica/obtenerIcaMicro`) | 7 sensores de bajo costo | Al día | No se usa todavía |
 
 **Ojo:** API sin documentar ni licencia explícita; el servidor envía el certificado sin el intermedio (falla en
@@ -232,13 +232,14 @@ Reglas para usarla en Morlaco:
 | Fuente | Qué da | Cómo se usa |
 |---|---|---|
 | [OpenStreetMap, vía Overpass](https://overpass-api.de/) | Rieles del tranvía; parroquias, barrios y urbanizaciones con nombre | Automática: los rieles con la fuente `tranvia` (diaria) y los barrios con `calles` (semanal). De ahí salen `datos/buses/tranvia-recorrido.geojson` y `datos/ciudad/barrios.json` |
-| [El Mercurio, API pública](https://elmercurio.com.ec/cuenca/) | Notas que anuncian cierres de vías y cortes de energía | Automática, en la misma pasada que los avisos de agua. Sin revisar: la página las muestra con su enlace (`datos/movilidad/cierres.json`, `datos/luz/avisos.json`) |
-| [Open-Meteo](https://open-meteo.com/) | Probabilidad de lluvia por horas | La pide la página en vivo, siempre para el centro de Cuenca (no se guarda en `datos/`) |
+| [El Mercurio, API pública](https://elmercurio.com.ec/cuenca/) | Notas que anuncian cierres de vías y cortes de energía | Automática, en la misma pasada que los avisos de agua. Sin revisar: la app las muestra con su enlace (`datos/movilidad/cierres.json`, `datos/luz/avisos.json`) |
+| [Open-Meteo](https://open-meteo.com/) | Probabilidad de lluvia por horas | `clima/lluvia.json` (fuente `lluvia`), unas cuatro veces al día y siempre para el centro de Cuenca; la app se lo pide en vivo solo si esa copia falta o es vieja |
 | Páginas oficiales de cada entidad | Enlaces para trámites, pagos y reclamos | A mano, en `datos/manual/tramites.json` |
 | [OpenStreetMap, vía Overpass](https://overpass-api.de/) | Hospitales y centros de salud | Automática, con `calles` (semanal): `datos/ciudad/salud.json` |
 | [OpenStreetMap, vía Overpass](https://overpass-api.de/) | Contornos de las 15 parroquias urbanas y las 21 rurales | Automática, con la fuente `parroquias` (semanal): `datos/ciudad/parroquias.geojson`. Los contornos de Hermano Miguel y Machángara no tienen nombre en OpenStreetMap: son los dos que sobran, y dentro caen Las Orquídeas y Challuabamba |
 
 No se encontró una fuente abierta con los días de feria de cada mercado, los horarios de las oficinas
-municipales, los puntos de recarga de las tarjetas del bus y del tranvía ni la disponibilidad en vivo de la
-BiciPública (el portal Cuenca en Datos solo tiene sus estaciones): por eso la página no los muestra.
+municipales ni la disponibilidad en vivo de la
+BiciPública (el portal Cuenca en Datos solo tiene sus estaciones): por eso la app no los muestra. Los puntos de
+recarga de la tarjeta se tomaron una vez del mapa del Consorcio SIR (`datos/ciudad/recargas.geojson`).
 

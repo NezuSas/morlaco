@@ -31,3 +31,5 @@ una dirección sin depender de otro servicio.
 | OSM-07 | Si un servidor manda una página de error en vez de los datos, aunque la dé por buena, se prueba con el siguiente; si ninguno responde, el error dice qué servidor fue. | `test_an_error_page_sent_as_a_good_answer_moves_on_to_the_next_server`, `test_an_error_page_from_every_server_names_the_server` |
 | OSM-05 | Si ninguno responde, el error es el del principal y dice también qué respondió cada uno de los otros. | `test_the_main_server_error_is_raised_when_none_answers`, `test_a_mirror_http_error_also_shows_in_the_message` |
 | OSM-06 | Un error en la consulta misma se informa enseguida, sin probar otros servidores. | `test_a_query_error_is_not_hidden_by_another_server` |
+| OSM-142 | Un teléfono de hospital con cifras de más o de menos no se publica. | `test_streets.py::test_a_hospital_phone_that_cannot_be_dialled_is_dropped` |
+| OSM-140 | El teléfono de un hospital puesto a mano gana al de OpenStreetMap. | `test_hospital_phones.py::test_the_phone_kept_by_hand_wins` |
