@@ -14,7 +14,7 @@ Arma y revisa el archivo GTFS de los buses urbanos, que usan las aplicaciones de
 | GTF-06 | Si una línea tiene dos trazados con el mismo sentido, se reparten según su destino. | `test_choose_shapes_splits_two_inbound_shapes_by_destination` |
 | GTF-07 | Si el horario y el trazado llaman al revés a los sentidos, se corrige. | `test_choose_shapes_swaps_directions_when_the_csv_names_them_backwards` |
 | GTF-08 | Si al horario le falta el origen o el destino, se toma del trazado. | `test_endpoints_fill_in_what_is_missing_from_the_shape` |
-| GTF-09 | Los nombres de empresas y paradas se escriben bien. | `test_company_name`, `test_stop_name_drops_calle_before_avenida` |
+| GTF-09 | Los nombres de empresas y paradas se escriben bien. | `test_company_name`, `test_stop_name_drops_calle_before_avenida`, `test_stop_name_keeps_house_numbers_and_road_forks` |
 | GTF-10 | El ZIP no cambia si no cambian los datos, en Windows ni en Linux. | `test_to_zip_does_not_change_when_the_data_does_not` |
 | GTF-11 | Un servicio puede terminar después de medianoche. | `test_gtfs_time_allows_more_than_24_hours` |
 | GTF-12 | De cada parada se sabe cuántos metros lleva recorridos el bus. | `test_project_onto_the_line` |

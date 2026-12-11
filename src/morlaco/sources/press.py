@@ -89,7 +89,7 @@ class PressTopic:
             {
                 **article.as_notice(),
                 self.mention_field: self._mentions_company(article.body),
-                **el_mercurio.read_schedule(article.body, article.published),
+                **el_mercurio.read_schedule(article.body, article.published, article.title),
             }
             for article in el_mercurio.read_articles(content)
             if self.is_notice(article.title, article.body)
@@ -106,7 +106,8 @@ TOPICS = (
         title="Cierres de vías y desvíos anunciados en la prensa",
         note="Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la "
         "página las muestra con su título y su enlace. La fecha y el horario se leen de la "
-        "nota automáticamente y pueden faltar.",
+        "nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y "
+        "fecha_fin, el último.",
         searches=CLOSURE_SEARCHES,
         is_notice=is_road_closure,
         mention_field="menciona_emov",
@@ -117,7 +118,8 @@ TOPICS = (
         title="Avisos de cortes de luz en la prensa",
         note="Notas cuyo título anuncia cortes de energía que tocan a Cuenca o al Azuay. Sin "
         "revisar: la página muestra las que citan a la Centro Sur, con su enlace. La fecha y "
-        "el horario se leen de la nota automáticamente y pueden faltar.",
+        "el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, "
+        "fecha es el primero y fecha_fin, el último.",
         searches=POWER_SEARCHES,
         is_notice=is_power_outage,
         mention_field="menciona_centrosur",

@@ -22,10 +22,10 @@ from __future__ import annotations
 import json
 import math
 import re
-from collections.abc import Sequence
+from collections.abc import Iterable, Sequence
 from typing import Any
 
-from morlaco.common import SourceResult, clean, decode
+from morlaco.common import SourceResult, clean, decode, proper_name, strip_accents
 from morlaco.sources import overpass
 from morlaco.sources.base import Source
 
@@ -84,6 +84,12 @@ _RESTRICTED_HOSPITAL = re.compile(r"militar|polic[ií]a", re.IGNORECASE)
 _HOSPITAL_OR_CLINIC = re.compile(r"hospital|cl[ií]nica", re.IGNORECASE)
 # When a name appears twice, the first kind in this list wins.
 _HEALTH_ORDER = ("emergencias", "centro_salud", "hospital")
+
+# Of two health places this close, one whose name is contained in the other's is the same one
+# seen twice: "Hospital del Río" and "Hospital Universitario del Río".
+_SAME_HEALTH_M = 60
+# A name that names nothing: nobody looks for "condominio".
+_GENERIC_PLACE = re.compile(r"(condominio|departamento|edificio|terr+eno)s?", re.IGNORECASE)
 
 # Roads that are no use to locate an address.
 EXCLUDED = {
@@ -259,7 +265,13 @@ def parse_neighborhoods(content: bytes) -> dict[str, Any]:
         kind = _neighborhood_kind(tags)
         name = clean(tags.get("name"))
         point = _point(element)
-        if kind not in PLACE_ORDER or not name or not point or "highway" in tags:
+        if (
+            kind not in PLACE_ORDER
+            or not name
+            or _GENERIC_PLACE.fullmatch(name)
+            or not point
+            or "highway" in tags
+        ):
             continue
         lat, lon = point["lat"], point["lon"]
         # The centre of a large rural parish can fall far from the city.
@@ -307,7 +319,7 @@ def parse_health(content: bytes) -> dict[str, Any]:
         if kind is None:
             continue
         place = {
-            "nombre": name,
+            "nombre": proper_name(name) if name.isupper() else name,
             "tipo": kind,
             "lat": round(point["lat"], 5),
             "lon": round(point["lon"], 5),
@@ -322,8 +334,28 @@ def parse_health(content: bytes) -> dict[str, Any]:
             "de atención general). Sin dentistas, rehabilitación ni laboratorios. Los datos "
             "son de la comunidad: conviene confirmar antes de ir.",
         ),
-        "lugares": sorted(places.values(), key=lambda place: place["nombre"]),
+        "lugares": sorted(_unrepeated(places.values()), key=lambda place: place["nombre"]),
     }
+
+
+def _unrepeated(places: Iterable[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The health places without the same one seen twice: the kind that says most stays (an
+    emergency room first) and, of the same kind, the longest name."""
+
+    def words(place: dict[str, Any]) -> set[str]:
+        return set(strip_accents(place["nombre"].lower()).split())
+
+    kept: list[dict[str, Any]] = []
+    for place in sorted(
+        places, key=lambda p: (_HEALTH_ORDER.index(p["tipo"]), -len(p["nombre"]), p["nombre"])
+    ):
+        if not any(
+            (words(place) <= words(other) or words(other) <= words(place))
+            and _meters_between(place, other) < _SAME_HEALTH_M
+            for other in kept
+        ):
+            kept.append(place)
+    return kept
 
 
 def _meters_between(a: dict[str, Any], b: dict[str, Any]) -> float:

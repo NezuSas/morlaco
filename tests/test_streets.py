@@ -124,6 +124,38 @@ def test_parse_neighborhoods_takes_places_parishes_and_developments():
     assert (totoracocha["lat"], totoracocha["lon"]) == (-2.89136, -78.98268)
 
 
+def test_parse_health_does_not_repeat_a_hospital_with_two_names():
+    def hospital(name, lat):
+        tags = {"amenity": "hospital", "name": name}
+        return {"type": "node", "lat": lat, "lon": -79.0, "tags": tags}
+
+    elements = [
+        hospital("Hospital del Rio", -2.90020),
+        hospital("Hospital Universitario del Río", -2.9),
+        hospital("Hospital Militar", -2.9),  # next door, but another one
+        hospital("HOSPITAL DE RICAURTE", -2.85),
+    ]
+    data = streets.parse_health(json.dumps({"elements": elements}).encode())
+    assert [place["nombre"] for place in data["lugares"]] == [
+        "Hospital Militar",
+        "Hospital Universitario del Río",
+        "Hospital de Ricaurte",
+    ]
+
+
+def test_parse_neighborhoods_leaves_out_names_that_name_nothing():
+    elements = [
+        {"type": "way", "center": {"lat": -2.9, "lon": -79.0}, "tags": tags}
+        for tags in (
+            {"landuse": "residential", "name": "condominio"},
+            {"landuse": "residential", "name": "Terrreno"},
+            {"landuse": "residential", "name": "Condominio Tarqui"},
+        )
+    ]
+    data = streets.parse_neighborhoods(json.dumps({"elements": elements}).encode())
+    assert [b["nombre"] for b in data["barrios"]] == ["Condominio Tarqui"]
+
+
 def test_parse_health_classifies_and_drops_what_is_not_general_care():
     def place(name, amenity="hospital", kind="node", **extra):
         point = {"lat": -2.9, "lon": -79.0}

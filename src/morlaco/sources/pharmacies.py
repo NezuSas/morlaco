@@ -27,6 +27,9 @@ _PDF = re.compile(
 )
 _DATE = re.compile(r"^(\d{1,2})/(\d{1,2})/(\d{4})$")
 _PHONE = re.compile(r"^\d{6,10}$")
+# With its prefix: a digit short ("098756092") it cannot be dialled.
+_LANDLINE = re.compile(r"^0[2-7]\d{7}$")
+_MOBILE = re.compile(r"^09\d{8}$")
 _OTHER_CANTON = re.compile(r"\bCANT[OÓ]N\s+(?!CUENCA\b)\w", re.IGNORECASE)
 _HEADER = {
     "FARMACIA",
@@ -87,24 +90,39 @@ def dialable_phone(text: str) -> str | None:
     digits = re.sub(r"\D", "", text or "")
     if not digits or set(digits) == {"0"} or len(digits) < 7:
         return None
+    if len(set(digits)) == 1:  # "1111111" is filler
+        return None
     if len(digits) == 7:  # Azuay landline without prefix
         return f"+5937{digits}"
-    if digits.startswith("0"):
+    if _LANDLINE.match(digits) or _MOBILE.match(digits):
         return f"+593{digits[1:]}"
     if len(digits) == 9 and digits.startswith("9"):  # mobile without the 0
         return f"+593{digits}"
-    if len(digits) == 8 and digits[0] in "2345678":  # landline with the prefix without 0
+    if len(digits) == 8 and digits[0] in "234567":  # landline with the prefix without 0
         return f"+593{digits}"
     return None
 
 
 _TAGS = re.compile(
-    r"\b(CALLE|BARRIO|CARRETERO|KIL[OÓ]METRO|MANZANA|CONJUNTO|BLOQUE|EDIFICIO|PISO|LOCAL|AV\.?ENIDA)\s*:\s*",
+    r"\b(CALLE|BARRIO|CARRETERO|KIL[OÓ]METRO|MANZANA|CONJUNTO|BLOQUE|EDIFICIO|PISO|LOCAL|AV\.?ENIDA|"
+    r"INTERSECCI[OÓ]N)\s*:\s*",
     re.IGNORECASE,
 )
 # "NA" (not applicable) is ARCSA's filler for empty fields: "NA LARGA NA NA NA 10-81".
 _NO_DATA = re.compile(r"\b(S/N|S/I|SIN INTERSECCI[OÓ]N)\b|(?<!\w)(SN|N/?A)(?!\w)", re.IGNORECASE)
-_HOUSE_NUMBER = re.compile(r"^(.*?\D)\s+(\d+\s*-\s*\d+)\s+(.+)$")
+# "6-72", or the number of the shop: "L-4".
+_HOUSE_NUMBER = re.compile(r"^(.*?\D)\s+(\d+\s*-\s*\d+|L[ -]?\d+)\s+(.+)$")
+# The "S/N" takes the place of the house number.
+_WITHOUT_NUMBER = re.compile(r"^(.*?\w)\s+(?:S/N|SN)(?=\s|$)(.*)$")
+# "VIA A SAN BARTOLOME BELLA UNION VIA A SAN BARTOLOME": the road, the neighbourhood and again
+# the road.
+_REPEATED_ROAD = re.compile(r"^(\w+(?: \w+)+?) (.+) \1$")
+_EMPTY_BUILDING = re.compile(r"\bEDIFICIO\s*:\s*EDIFICIO\b", re.IGNORECASE)
+_ADDRESS_TYPOS = (
+    (re.compile(r"\bMARISCAR\b"), "MARISCAL"),
+    (re.compile(r"\bENTREDA\b"), "ENTRADA"),
+    (re.compile(r"\bESQUIN$"), "ESQUINA"),
+)
 
 
 def readable_address(text: str) -> str:
@@ -112,11 +130,21 @@ def readable_address(text: str) -> str:
 
     Removes the labels of ARCSA's system ("CALLE:", "BARRIO:"), the "S/N" and the "NA"; if there
     is a Cuenca-style house number (or "S/N" in its place), what follows is the crossing street.
+    When ARCSA does not say which one, the street stays alone.
     """
-    cleaned = clean(_TAGS.sub(" ", text or ""))
+    cleaned = clean(_EMPTY_BUILDING.sub(" ", text or ""))
+    cleaned = clean(_TAGS.sub(" ", cleaned))
+    cleaned = re.sub(r"\b(CIUDADELA)\s*:", r"\1", cleaned, flags=re.IGNORECASE)
+    for typo, fixed in _ADDRESS_TYPOS:
+        cleaned = typo.sub(fixed, cleaned)
     cleaned = re.sub(r"\bAV\.(?=\w)", "AV. ", cleaned, flags=re.IGNORECASE)
-    # "MARISCAL SUCRE SN HERMANO MIGUEL": the S/N takes the place of the number.
-    cleaned = re.sub(r"^(.*?\w)\s+(?:S/N|SN)\s+(?!S/N|SN|S/I|SIN\b)(\w.*)$", r"\1 y \2", cleaned)
+    if found := _WITHOUT_NUMBER.match(cleaned):
+        street, crossing = (clean(_NO_DATA.sub(" ", part)) for part in found.groups())
+        street = _REPEATED_ROAD.sub(r"\1 \2", street)
+        # "S/N CALLE SN": the source did not say which one.
+        if crossing.upper() in {"CALLE", "AV", "AV.", "AVENIDA"}:
+            crossing = ""
+        cleaned = " y ".join(filter(None, [street, crossing]))
     cleaned = clean(_NO_DATA.sub(" ", cleaned))
     house = _HOUSE_NUMBER.match(cleaned)
     if house and " y " not in cleaned:
@@ -125,7 +153,10 @@ def readable_address(text: str) -> str:
     return proper_name(cleaned)
 
 
-_BRANCH_CODE = re.compile(r"\b(?:[A-Za-z]{2,4}\d{2,}|CUE)(?=\s|$)|\bN:\s*", re.IGNORECASE)
+# "MCU01" and "MRIC2" are branch codes; "N:", and "NÑ" (a badly exported "N°"), the number.
+_BRANCH_CODE = re.compile(
+    r"\b(?:[A-Za-z]{2,4}\d{2,}|M[A-Z]{2,3}\d|CUE)(?=\s|$)|\bN[Ñº°:]\s*(?=\d)", re.IGNORECASE
+)
 
 
 def pharmacy_name(text: str) -> str:
@@ -231,9 +262,10 @@ def _is_header(cells: list[str]) -> bool:
 
 
 def _city_column(cells: list[str]) -> int | None:
-    """The column that has a city; never the first one, which is the pharmacy's name."""
+    """The column that has a city, after the pharmacy's name. Without a name before it, it is
+    the end of an address ("AV. / CUENCA"), not another pharmacy."""
     return next(
-        (i for i, c in enumerate(cells) if i > 0 and c.isupper() and _is_canton(c)),
+        (i for i, c in enumerate(cells) if any(cells[:i]) and c.isupper() and _is_canton(c)),
         None,
     )
 
@@ -248,10 +280,23 @@ def parse_pdf(content: bytes, year: int, month: int | None = None) -> list[Liste
     return [pharmacy for table in pdf_tables(content) for pharmacy in reader.read(table)]
 
 
+def _phones_with_prefix(pharmacies: list[ListedPharmacy]) -> dict[str, str]:
+    """'2993100' -> '022993100', when the table itself writes it with one prefix elsewhere.
+
+    The chains list a Quito number, sometimes without the "02": dialled as Cuenca's, it would
+    ring somebody else."""
+    prefixed: dict[str, set[str]] = {}
+    for listed in pharmacies:
+        if _LANDLINE.match(listed.phone):
+            prefixed.setdefault(listed.phone[2:], set()).add(listed.phone)
+    return {short: min(full) for short, full in prefixed.items() if len(full) == 1}
+
+
 def group_cuenca(pharmacies: list[ListedPharmacy]) -> tuple[list[dict[str, Any]], int]:
     """Cuenca's pharmacies grouped by week, and how many were discarded."""
     weeks: dict[Week, list[dict[str, Any]]] = {}
     discarded = 0
+    full_phones = _phones_with_prefix(pharmacies)
     for listed in pharmacies:
         if strip_accents(listed.city).upper() != CITY:
             continue
@@ -259,11 +304,12 @@ def group_cuenca(pharmacies: list[ListedPharmacy]) -> tuple[list[dict[str, Any]]
             discarded += 1
             continue
         on_duty = weeks.setdefault(listed.week, [])
-        tel = dialable_phone(listed.phone)
+        phone = full_phones.get(listed.phone, listed.phone)
+        tel = dialable_phone(phone)
         pharmacy = {
             "nombre": pharmacy_name(listed.name),
             "direccion": readable_address(listed.address),
-            "telefono": listed.phone if tel else None,
+            "telefono": phone if tel else None,
             "tel": tel,
         }
         same = (pharmacy["nombre"], pharmacy["direccion"])

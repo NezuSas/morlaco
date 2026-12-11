@@ -133,7 +133,16 @@ def test_fetch_joins_the_four_layers():
         "wifi",
     ]
     wifi = next(f for f in data["features"] if f["properties"]["tipo"] == "wifi")
-    assert wifi["properties"]["nombre"] == "Av. de las Américas y Nicolas de Rocha"
+    assert wifi["properties"]["nombre"] == "Av. de las Américas y Nicolás de Rocha"
     assert wifi["properties"]["red"] == "Amor por Cuenca ETAPA"
     batteries = next(f for f in data["features"] if f["properties"]["tipo"] == "pilas")
     assert batteries["properties"]["direccion"] == "Diez de Agosto y Paucarbamba"
+
+
+def test_an_address_without_the_typos_of_the_source():
+    assert nearby._address("SIMON BOLIVAR ESQ Y CRNELVARGAS MACHUCA") == (
+        "Simón Bolívar y Coronel Vargas Machuca"
+    )
+    assert nearby._address("GRALJOSE MARIA URBINA") == "General José María Urbina"
+    assert nearby._address("DEL BATAN S7N Y UNIDAD NACIONAL") == "Del Batán y Unidad Nacional"
+    assert nearby._address("PASEO 3 DE NOVIEMBRE Y PIO XII") == "Paseo 3 de Noviembre y Pío XII"

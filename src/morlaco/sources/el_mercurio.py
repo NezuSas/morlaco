@@ -28,6 +28,19 @@ _EXCERPT_LENGTH = 400
 # 16h00").
 _DATE = re.compile(rf"\b(\d{{1,2}}) de ({'|'.join(MONTHS)})(?: del? (\d{{4}}))?\b")
 _THIS_DAY = re.compile(rf"\beste ({'|'.join(WEEKDAYS)})\b")
+# "sábado 5 y domingo 6 de diciembre", "del 5 al 7 de diciembre": a closure of several days.
+# The month of the first day may be missing. Not "09:00 a 12 de...": that is an hour.
+_SEVERAL_DAYS = re.compile(
+    rf"(?<![\d:h])(\d{{1,2}})(?: de ({'|'.join(MONTHS)}))?(?: del? \d{{4}})?,? (?:y|al?|hasta)"
+    rf" (?:el )?(?:(?:{'|'.join(WEEKDAYS)}),? )?(\d{{1,2}}) de ({'|'.join(MONTHS)})\b"
+    r"(?: del? (\d{4}))?"
+)
+_UNTIL_DAY = re.compile(
+    rf"\bhasta el (?:(?:{'|'.join(WEEKDAYS)}),? )?(\d{{1,2}} de (?:{'|'.join(MONTHS)})\b"
+    r"(?: del? \d{4})?)"
+)
+# What follows is the headlines of other articles, with their own dates.
+_OTHER_ARTICLES = re.compile(r"\b(?:mas noticias|le puede interesar)\b.*")
 _TIME_RANGE = re.compile(r"\b(\d{1,2})[:h](\d{2})\D{1,20}?(\d{1,2})[:h](\d{2})\b")
 # Cuts are announced a few days ahead: a date further away is something else (works, a deadline).
 _MAX_DAYS_AHEAD = 14
@@ -76,22 +89,49 @@ def read_articles(content: bytes) -> list[Article]:
     return [Article.from_api(post) for post in posts]
 
 
-def read_schedule(body: str, published: str) -> dict[str, str | None]:
+def read_schedule(body: str, published: str, title: str = "") -> dict[str, str | None]:
     """The day and hours an article announces, or None for whatever cannot be read.
 
     Takes the first written date ("20 de noviembre") between the day of the article and two
-    weeks later; failing that, the "este viernes" that follows the article. The hours are the
-    first range ("entre las 09:00 y las 18:00"). It is an automatic reading: it is good enough
-    to know until when to show the notice, and the page presents it as "por confirmar".
+    weeks later; failing that, the "este viernes" that follows the article. If it announces
+    several days ("sábado 5 y domingo 6"), `fecha` is the first one and `fecha_fin` the last;
+    with a single day there is no `fecha_fin`. The hours are those of the range the article
+    gives ("entre las 09:00 y las 18:00"); if it gives several, there is no telling which is
+    the last, so they stay empty. It is an automatic reading: it is good enough to know until
+    when to show the notice, and the page presents it as "por confirmar".
     """
     try:
         article_day = date.fromisoformat(published)
     except ValueError:
         return {"fecha": None, "desde": None, "hasta": None}
-    flat = strip_accents(body.lower())
-    day = _written_date(flat, article_day) or _this_weekday(flat, article_day)
-    start, until = _hours(flat)
-    return {"fecha": day.isoformat() if day else None, "desde": start, "hasta": until}
+    flat_body = _OTHER_ARTICLES.sub("", strip_accents(body.lower()))
+    flat = f"{strip_accents(title.lower())}. {flat_body}"
+    start, until = _hours(flat_body)
+    if days := _several_days(flat, article_day):
+        first, last = days
+    else:
+        first = last = _written_date(flat_body, article_day) or _this_weekday(flat, article_day)
+        if first and (end := _until_day(flat_body, article_day)):
+            last = max(first, end)
+    schedule = {"fecha": first.isoformat() if first else None, "desde": start, "hasta": until}
+    if first and last and last > first:
+        schedule["fecha_fin"] = last.isoformat()
+    return schedule
+
+
+def _several_days(flat: str, article_day: date) -> tuple[date, date] | None:
+    """The first and last days of an announcement that joins two of them, or None."""
+    for day, month, last_day, last_month, year in _SEVERAL_DAYS.findall(flat):
+        first = _written_date(f"{day} de {month or last_month}", article_day)
+        last = _written_date(f"{last_day} de {last_month}{year and f' de {year}'}", article_day)
+        if first and last and first < last:
+            return first, last
+    return None
+
+
+def _until_day(flat: str, article_day: date) -> date | None:
+    found = _UNTIL_DAY.search(flat)
+    return _written_date(found.group(1), article_day) if found else None
 
 
 def _written_date(flat: str, article_day: date) -> date | None:
@@ -114,12 +154,13 @@ def _this_weekday(flat: str, article_day: date) -> date | None:
 
 
 def _hours(flat: str) -> tuple[str | None, str | None]:
+    """The article's only range of hours; None if it gives none or several different ones."""
+    ranges = set()
     for h1, m1, h2, m2 in _TIME_RANGE.findall(flat):
-        start, until = f"{int(h1):02d}:{m1}", f"{int(h2):02d}:{m2}"
-        valid = int(h1) < 24 and int(h2) <= 24 and int(m1) < 60 and int(m2) < 60
-        if valid and start < until:
-            return start, until
-    return None, None
+        if int(h1) < 24 and int(h2) <= 24 and int(m1) < 60 and int(m2) < 60:
+            ranges.add((f"{int(h1):02d}:{m1}", f"{int(h2):02d}:{m2}"))
+    start, until = ranges.pop() if len(ranges) == 1 else ("", "")
+    return (start, until) if start < until else (None, None)
 
 
 def search_url(start: date, words: str) -> str:

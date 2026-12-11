@@ -62,6 +62,10 @@ def test_fix_week():
         ("00000000", None),
         ("", None),
         ("123", None),
+        ("1111111", None),  # filler
+        ("098756092", None),  # a mobile and a landline, a digit short
+        ("07824681", None),
+        ("73702200", "+59373702200"),
     ],
 )
 def test_dialable_phone(text, expected):
@@ -76,6 +80,15 @@ def test_dialable_phone(text, expected):
         ("CALLE: AV.HURTADO DE MENDOZA 11-73 AV. PASEO DE LOS CANARIS", "Av. Hurtado de Mendoza 11-73 y Av. Paseo de los Cañaris"),
         ("CALLE: BELLA UNION S/N SIN INTERSECCION", "Bella Unión"),
         ("CALLE: NA LARGA NA NA NA 10-81 SANTA TERESITA", "Larga 10-81 y Santa Teresita"),
+        # ARCSA does not say the crossing street: the first one stays alone.
+        ("BARRIO: EL CARMEN S/N INTERSECCION:S/N", "El Carmen"),
+        ("CALLE: CAMINO A MAYANCELA 1 S/N N/A", "Camino a Mayancela 1"),
+        ("CALLE: VIA AL VALLE S/N CALLE SN", "Vía al Valle"),
+        ("CALLE: CARLOS MARIATEGUI SN SN RUBEN DARIO", "Carlos Mariátegui y Rubén Darío"),
+        ("CALLE: MANUEL AGUSTIN LANDIVAR L-4 AV. 10 DE AGOSTO", "Manuel Agustín Landívar L-4 y Av. 10 de Agosto"),
+        ("CIUDADELA: TOMEBAMBA CALLE: LAS PRIMICIAS S/N EL ZURRIAGO", "Ciudadela Tomebamba las Primicias y el Zurriago"),
+        ("CALLE: YANA URCO EDIFICIO: EDIFICIO S/N ANTISANA", "Yana Urco y Antisana"),
+        ("CARRETERO: VIA A SAN BARTOLOME BARRIO: BELLA UNION CALLE: VIA A SAN BARTOLOME S/N SN", "Vía a San Bartolomé Bella Unión"),
     ],
 )  # fmt: skip
 def test_readable_address(text, expected):
@@ -102,6 +115,38 @@ def test_table_reader_joins_rows_and_inherits_dates():
     assert amiga.city == "PAUTE"
 
 
+def test_table_reader_does_not_take_the_end_of_an_address_for_a_city():
+    rows = [
+        [
+            "FARMACIA SUIZA",
+            "CUENCA",
+            "CALLE: SUCRE S/N AV.",
+            "968357616",
+            "5/12/2026",
+            "12/12/2026",
+        ],
+        ["", "GIRON", "", "", "", ""],
+        ["FARMACIA SOL", "CUENCA", "CALLE: LARGA S/N", "968357617", "", ""],
+    ]
+    suiza, sol = pharmacies.DutyTableReader(2026).read(rows)
+    assert suiza.address == "CALLE: SUCRE S/N AV. GIRON"
+    assert sol.week == suiza.week == (date(2026, 12, 5), date(2026, 12, 12))
+
+
+def test_group_cuenca_completes_a_phone_the_table_writes_with_prefix():
+    week = (date(2026, 12, 5), date(2026, 12, 12))
+    listed = [
+        pharmacies.ListedPharmacy("CUENCA", f"FARMACIA {i}", "CALLE: SUCRE S/N", phone, week)
+        for i, phone in enumerate(["2993100", "022993100", "4191011"])
+    ]
+    duties, _ = pharmacies.group_cuenca(listed)
+    assert [(p["telefono"], p["tel"]) for p in duties[0]["farmacias"]] == [
+        ("022993100", "+59322993100"),
+        ("022993100", "+59322993100"),
+        ("4191011", "+59374191011"),
+    ]
+
+
 def test_group_cuenca_discards_other_cantons():
     listed = pharmacies.DutyTableReader(2026).read(ROWS)
     duties, discarded = pharmacies.group_cuenca(listed)
@@ -113,7 +158,7 @@ def test_group_cuenca_discards_other_cantons():
     rey = duties[1]["farmacias"][0]
     assert rey == {
         "nombre": "Farmacia Rey David",
-        "direccion": "Av. Ordoñez Lazo 4-113 y el Huando",
+        "direccion": "Av. Ordóñez Lazo 4-113 y el Huando",
         "telefono": "4191011",
         "tel": "+59374191011",
     }
@@ -128,6 +173,9 @@ def test_group_cuenca_discards_other_cantons():
         ("FARMCIA CRUZ AZUL CUE TURUHUAYCO", "Farmacia Cruz Azul Turuhuayco"),
         ("POPULAR UNIDAS N:16", "Popular Unidas 16"),
         ("FARMACIA FARMA7", "Farmacia Farma7"),
+        ("FARMACIAS MIA MRIC2", "Farmacias Mia"),
+        ("FARMACIA POPULAR UNIDAS NÑ 23", "Farmacia Popular Unidas 23"),
+        ("FARMACIA SUPERAHORRO S.A.S.", "Farmacia Superahorro S.A.S."),
         ("FARMACIA SANTA INES 2", "Farmacia Santa Inés 2"),
     ],
 )

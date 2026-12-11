@@ -205,9 +205,15 @@ def test_to_zip_does_not_change_when_the_data_does_not():
         assert {i.create_system for i in z.infolist()} == {3}
 
 
+def test_stop_name_keeps_house_numbers_and_road_forks():
+    assert gtfs.stop_name("12 DE ABRIL INTERSECCION 1-17") == "12 de Abril 1-17"
+    assert gtfs.stop_name("Camino a Ricaurte y la Y") == "Camino a Ricaurte y la Y"
+    assert gtfs.stop_name("CALLE LA Y DE LA DOLOROSA") == "Calle la Y de la Dolorosa"
+
+
 def test_stop_name_drops_calle_before_avenida():
     assert gtfs.stop_name("CALLE AV. REMIGIO CRESPO INTERSECCION AGUSTIN CUEVA") == (
-        "Av. Remigio Crespo y Agustin Cueva"
+        "Av. Remigio Crespo y Agustín Cueva"
     )
     assert gtfs.stop_name("CALLE SANGURIMA INTERSECCION LUIS CORDERO") == (
         "Calle Sangurima y Luis Cordero"

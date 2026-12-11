@@ -100,11 +100,14 @@ def today_in_cuenca() -> date:
 ABBREVIATIONS = {
     "sta": "Santa", "sta.": "Santa", "sto": "Santo", "sto.": "Santo", "gral": "General",
     "gral.": "General", "pdte": "Presidente", "pdte.": "Presidente", "cdla": "Ciudadela",
-    "cdla.": "Ciudadela", "univ": "Universidad", "univ.": "Universidad", "av": "Av.",
+    "cdla.": "Ciudadela", "crnel": "Coronel",
+    "crnel.": "Coronel", "cnel.": "Coronel", "univ": "Universidad", "univ.": "Universidad",
+    "av": "Av.",
 }  # fmt: skip
 ACRONYMS = {
     "iess", "ups", "sit", "etapa", "emac", "sas", "uda", "ucuenca", "gad", "ii", "iii",
-    "jep", "secap", "innfa", "iece", "cedfi", "crea",
+    "jep", "sri", "ep", "cvs", "s.a.s.", "s/n", "xii", "xiii", "secap", "innfa", "iece", "cedfi",
+    "crea",
 }  # fmt: skip
 ACCENTS = {
     "banos": "Baños", "rio": "Río", "rios": "Ríos", "sayausi": "Sayausí", "joaquin": "Joaquín",
@@ -149,6 +152,15 @@ ACCENTS = {
     "suenos": "Sueños", "tecnico": "Técnico", "telefonica": "Telefónica",
     "urbanizacion": "Urbanización", "vasquez": "Vásquez", "velez": "Vélez",
     "zoologico": "Zoológico",
+    # Seen in the duty pharmacies and the nearby places (December 2026).
+    "agustin": "Agustín", "alegria": "Alegría", "almacen": "Almacén", "atencion": "Atención",
+    "barabon": "Barabón", "barcenas": "Bárcenas", "benalcazar": "Benalcázar", "canton": "Cantón",
+    "chacon": "Chacón", "circunvalacion": "Circunvalación", "dario": "Darío",
+    "educacion": "Educación", "electronica": "Electrónica", "espin": "Espín",
+    "fernandez": "Fernández", "historico": "Histórico", "lopez": "López",
+    "mariategui": "Mariátegui", "menendez": "Menéndez", "moises": "Moisés",
+    "montufar": "Montúfar", "nicolas": "Nicolás", "ordoñez": "Ordóñez", "papeleria": "Papelería",
+    "pio": "Pío", "principe": "Príncipe", "ruben": "Rubén", "vazquez": "Vázquez",
     # The source sometimes writes Ñ as "NI": ESPANIA, BANIOS.
     "espania": "España", "banios": "Baños", "ingenieria": "Ingeniería",
 }  # fmt: skip

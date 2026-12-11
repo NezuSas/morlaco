@@ -155,7 +155,10 @@ def schedule(text: str | None) -> dict[str, str] | None:
 
 def _address(text: str | None) -> str | None:
     """The readable address, without the "ND" and "S/N" fillers."""
-    text = re.sub(r"(?i)\b(nd|s/?n)\b", " ", _value(text) or "")
+    # "S7N" and "S00N" are also "S/N", mistyped; "ESQ", a corner already told by the crossing.
+    text = re.sub(r"(?i)\b(nd|s[/\d]*n|esq)\b", " ", _value(text) or "")
+    # "CRNELVARGAS MACHUCA", "GRALJOSE MARIA": the rank stuck to the name.
+    text = re.sub(r"(?i)\b(crnel|gral)(?=[a-z])", r"\1 ", text)
     # "PADRE AGUIRRE AGUIRRE": the source sometimes repeats the last word.
     text = re.sub(r"(?i)\b(\w+)(\s+\1\b)+", r"\1", clean(text))
     return proper_name(text) if text else None

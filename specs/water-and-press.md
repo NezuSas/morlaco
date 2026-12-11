@@ -17,7 +17,9 @@ Código: `sources/el_mercurio.py`, `sources/water.py` (`WaterNoticesSource`), `s
 | WAT-04 | De la nota se leen el día y el horario. Lo que no se puede leer queda vacío: no se adivina. | `test_read_schedule_reads_the_day_and_hours_of_the_article` |
 | WAT-05 | Una fecha pasada o a más de dos semanas de la nota no se toma como la del corte. | `test_read_schedule_reads_the_day_and_hours_of_the_article` |
 | WAT-06 | Un aviso está pendiente hasta que una persona lo copia como corte o lo descarta. | `test_pending_leaves_out_confirmed_and_discarded` |
-| WAT-07 | «Por confirmar» solo se muestran los pendientes que citan a ETAPA y no han pasado; sin fecha, duran dos días. | `test_unconfirmed_keeps_only_pending_current_etapa_notices` |
+| WAT-07 | «Por confirmar» solo se muestran los pendientes que citan a ETAPA y no han pasado (si duran varios días, hasta el último); sin fecha, duran dos días. | `test_unconfirmed_keeps_only_pending_current_etapa_notices`, `test_unconfirmed_keeps_a_notice_until_its_last_day` |
+| WAT-08 | Si la nota anuncia varios días («sábado 5 y domingo 6»), `fecha` es el primero y se añade `fecha_fin`, el último; con un solo día no hay `fecha_fin`. Vale también para los cierres y la luz. | `test_read_schedule_reads_every_day_of_a_notice_of_several_days` |
+| WAT-09 | Si la nota da varios horarios distintos, `desde` y `hasta` quedan vacíos: con el primero, el aviso se quitaría antes de tiempo. | `test_read_schedule_reads_every_day_of_a_notice_of_several_days` |
 
 ## Cierres de vías y cortes de luz en la prensa
 

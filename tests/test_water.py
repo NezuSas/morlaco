@@ -118,6 +118,57 @@ def test_read_schedule_reads_the_day_and_hours_of_the_article():
     assert el_mercurio.read_schedule("Corte el 2 de enero.", "2026-12-30")["fecha"] == "2027-01-02"
 
 
+def test_read_schedule_reads_every_day_of_a_notice_of_several_days():
+    read = el_mercurio.read_schedule
+    # The headline joins the days; the article tells them apart, each with its own hours, so
+    # there is no telling until what time it is.
+    body = (
+        "Los dos del sábado 5 de diciembre serán cierres parciales. El del domingo 6 de "
+        "diciembre, total. El desfile, entre las 09:00 y 12:00. La pasada, entre las 18:00 y "
+        "20:30."
+    )
+    title = "Las calles que se cerrarán en Cuenca este sábado 5 y domingo 6 de diciembre"
+    assert read(body, "2026-12-04", title) == {
+        "fecha": "2026-12-05",
+        "fecha_fin": "2026-12-06",
+        "desde": None,
+        "hasta": None,
+    }
+    # The same hours every day.
+    body = "Un cierre para el martes 20 y miércoles 21 de octubre de 2026, de 09:00 a 17:00."
+    assert read(body, "2026-10-19") == {
+        "fecha": "2026-10-20",
+        "fecha_fin": "2026-10-21",
+        "desde": "09:00",
+        "hasta": "17:00",
+    }
+
+    def days(body):
+        schedule = read(body, "2026-12-30")
+        return schedule["fecha"], schedule.get("fecha_fin")
+
+    assert days("Cierre del 31 de diciembre al 2 de enero.") == ("2026-12-31", "2027-01-02")
+    assert days("Desde el lunes 4 de enero, hasta el 9 de enero.") == ("2027-01-04", "2027-01-09")
+    # A single day: the end of the closure, two hours, or another article's headline.
+    assert days("Se mantendrá hasta el domingo 3 de enero.") == ("2027-01-03", None)
+    assert days("Desde las 09:00 a 3 de enero.") == ("2027-01-03", None)
+    assert days("Cierre el 2 de enero. Más noticias Qué hacer el 2 y 3 de enero") == (
+        "2027-01-02",
+        None,
+    )
+
+
+def test_unconfirmed_keeps_a_notice_until_its_last_day():
+    notice = {
+        "enlace": "a",
+        "menciona_etapa": True,
+        "fecha": "2026-11-18",
+        "fecha_fin": "2026-11-20",
+    }
+    assert water.unconfirmed({"avisos": [notice]}, {}, date(2026, 11, 20)) == [notice]
+    assert water.unconfirmed({"avisos": [notice]}, {}, date(2026, 11, 21)) == []
+
+
 def test_unconfirmed_keeps_only_pending_current_etapa_notices():
     notice = lambda link, **more: {"enlace": link, "menciona_etapa": True, **more}  # noqa: E731
     notices = {

@@ -127,10 +127,13 @@ def _slug(text: str) -> str:
 def stop_name(location: str) -> str:
     """'CALLE SANGURIMA INTERSECCION LUIS CORDERO' -> 'Calle Sangurima y Luis Cordero'.
 
-    "CALLE AV. REMIGIO CRESPO" stays as "Av. Remigio Crespo"."""
-    text = re.sub(r"\s+INTERSECCI[OÓ]N\s+", " y ", clean(location), flags=re.IGNORECASE)
+    "CALLE AV. REMIGIO CRESPO" stays as "Av. Remigio Crespo". A house number in place of the
+    crossing street stays after the street: "12 de Abril 1-17"."""
+    text = re.sub(r"\s+INTERSECCI[OÓ]N\s+(?=\d+-\d+$)", " ", clean(location), flags=re.IGNORECASE)
+    text = re.sub(r"\s+INTERSECCI[OÓ]N\s+", " y ", text, flags=re.IGNORECASE)
     text = re.sub(r"\bCALLE\s+(?=AV\b|AVENIDA\b)", "", text, flags=re.IGNORECASE)
-    return proper_name(text)
+    # "la Y" is a fork of the road, not the conjunction.
+    return re.sub(r"\bla y(?= de\b|$)", "la Y", proper_name(text))
 
 
 def _similarity(a: str, b: str) -> int:

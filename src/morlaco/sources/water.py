@@ -55,7 +55,7 @@ def parse_notes(content: bytes) -> list[dict[str, Any]]:
         {
             **article.as_notice(),
             "menciona_etapa": "etapa" in strip_accents(article.body.lower()),
-            **el_mercurio.read_schedule(article.body, article.published),
+            **el_mercurio.read_schedule(article.body, article.published, article.title),
         }
         for article in el_mercurio.read_articles(content)
         if is_outage_notice(article.title, article.body)
@@ -78,8 +78,8 @@ def unconfirmed(
     oldest = (today - timedelta(days=2)).isoformat()
 
     def is_current(notice: dict[str, Any]) -> bool:
-        if notice.get("fecha"):
-            return notice["fecha"] >= today.isoformat()
+        if last_day := notice.get("fecha_fin") or notice.get("fecha"):
+            return last_day >= today.isoformat()
         return notice.get("publicado", "") >= oldest
 
     current = [n for n in pending(notices, confirmed) if n.get("menciona_etapa") and is_current(n)]
@@ -116,7 +116,8 @@ class WaterNoticesSource(Source):
             "Notas cuyo título anuncia un corte de agua. Las que citan a ETAPA se "
             "muestran en la página como 'por confirmar' hasta que pasa su fecha; una persona las "
             "lee y copia los cortes confirmados a datos/manual/agua.json o las descarta. La fecha "
-            "y el horario se leen de la nota automáticamente y pueden faltar.",
+            "y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, "
+            "fecha es el primero y fecha_fin, el último.",
             notices,
             start,
         )
