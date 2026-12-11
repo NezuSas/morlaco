@@ -5,56 +5,5 @@
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "nota": "Solo las que no están habilitadas del todo, según las notas de hoy y de ayer. Se lee automáticamente: puede faltar alguna. Vale el día de su fecha."
   },
-  "vias": [
-    {
-      "via": "Cuenca – Girón – Pasaje",
-      "estado": "parcial",
-      "detalle": "Hay restricciones por trabajos de mantenimiento vial en el km 32, el km 41, el km 66, del km 67 al km 105 y en el km 119.",
-      "fecha": "2026-12-09",
-      "fuente": {
-        "nombre": "El Mercurio, con el reporte del ECU 911",
-        "url": "https://elmercurio.com.ec/nacional/2026/12/09/vias-azuay-estado-9-diciembre/"
-      }
-    },
-    {
-      "via": "Cuenca – Molleturo – Naranjal",
-      "estado": "parcial",
-      "detalle": "El paso es parcial en los kilómetros 71, 80, 90, 92, 94, 96, 98 y 101.",
-      "fecha": "2026-12-09",
-      "fuente": {
-        "nombre": "El Mercurio, con el reporte del ECU 911",
-        "url": "https://elmercurio.com.ec/nacional/2026/12/09/vias-azuay-estado-9-diciembre/"
-      }
-    },
-    {
-      "via": "Cumbe – La Jarata – Oña",
-      "estado": "parcial",
-      "detalle": "El paso es parcial en el sector Gañadel.",
-      "fecha": "2026-12-09",
-      "fuente": {
-        "nombre": "El Mercurio, con el reporte del ECU 911",
-        "url": "https://elmercurio.com.ec/nacional/2026/12/09/vias-azuay-estado-9-diciembre/"
-      }
-    },
-    {
-      "via": "Paute – Guarumales – Méndez",
-      "estado": "parcial",
-      "detalle": "El paso es parcial en el sector Sacre y en el kilómetro 61.",
-      "fecha": "2026-12-09",
-      "fuente": {
-        "nombre": "El Mercurio, con el reporte del ECU 911",
-        "url": "https://elmercurio.com.ec/nacional/2026/12/09/vias-azuay-estado-9-diciembre/"
-      }
-    },
-    {
-      "via": "Zhud – Cochancay – El Triunfo",
-      "estado": "parcial",
-      "detalle": "El paso es parcial en el sector Javín.",
-      "fecha": "2026-12-09",
-      "fuente": {
-        "nombre": "El Mercurio, con el reporte del ECU 911",
-        "url": "https://elmercurio.com.ec/nacional/2026/12/09/vias-azuay-estado-9-diciembre/"
-      }
-    }
-  ]
+  "vias": []
 }
