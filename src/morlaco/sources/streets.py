@@ -26,8 +26,9 @@ from collections.abc import Iterable, Sequence
 from typing import Any
 
 from morlaco.common import SourceResult, clean, decode, proper_name, strip_accents
-from morlaco.sources import overpass
+from morlaco.sources import overpass, parish_centers
 from morlaco.sources.base import Source
+from morlaco.typos import fix_typos
 
 # South, west, north, east: the city of Cuenca and its immediate surroundings.
 BOX = (-2.98, -79.10, -2.82, -78.92)
@@ -35,8 +36,7 @@ _OVERPASS_BOX = f"({BOX[0]},{BOX[1]},{BOX[2]},{BOX[3]})"
 # What OpenStreetMap calls a neighbourhood, a sector or a settlement.
 PLACES = ("town", "suburb", "village", "quarter", "neighbourhood", "hamlet", "locality")
 # When a name appears twice, the first kind in this list wins. "parroquia" are the
-# administrative limits (urban and rural parishes) and "urbanizacion" the named residential
-# areas.
+# 36 parishes of Cuenca (see parish_centers) and "urbanizacion" the named residential areas.
 PLACE_ORDER = (
     "parroquia",
     "town",
@@ -50,8 +50,9 @@ PLACE_ORDER = (
 )
 _PLACES_QUERY = (
     f'node["place"~"^({"|".join(PLACES)})$"]["name"]{_OVERPASS_BOX};'
-    f'relation["boundary"="administrative"]["admin_level"~"^(8|9)$"]["name"]{_OVERPASS_BOX};'
+    f'relation["boundary"="administrative"]["admin_level"="9"]["name"]{_OVERPASS_BOX};'
     f'way["landuse"="residential"]["name"]{_OVERPASS_BOX};'
+    f"{parish_centers.query()}"
 )
 _HEALTH_QUERY = (
     f'nwr["amenity"="hospital"]{_OVERPASS_BOX};'
@@ -251,39 +252,62 @@ def _keep_most_important(
 
 def _neighborhood_kind(tags: dict[str, str]) -> str | None:
     if tags.get("boundary") == "administrative":
-        return "parroquia"
+        # Level 9 also has the communities of a parish, drawn as areas (those of Santa Ana).
+        return "hamlet"
     if tags.get("landuse") == "residential":
         return "urbanizacion"
     return tags.get("place")
 
 
+def _plain(name: str) -> str:
+    return strip_accents(name).lower()
+
+
+def _place(name: str, kind: str, point: dict[str, Any]) -> dict[str, Any]:
+    lat, lon = round(point["lat"], 5), round(point["lon"], 5)
+    return {"nombre": name, "tipo": kind, "lat": lat, "lon": lon}
+
+
+def missing_parishes(neighborhoods: dict[str, Any]) -> list[str]:
+    """The parishes whose centre OpenStreetMap did not send (someone deleted it there)."""
+    found = {place["nombre"] for place in neighborhoods["barrios"] if place["tipo"] == "parroquia"}
+    return sorted(set(parish_centers.CENTERS.values()) - found)
+
+
 def parse_neighborhoods(content: bytes) -> dict[str, Any]:
     """The named neighbourhoods, sectors and settlements: one point each."""
     neighborhoods: dict[str, dict[str, Any]] = {}
+    parishes = {_plain(name) for name in parish_centers.CENTERS.values()}
     for element in _elements(content):
+        parish = parish_centers.CENTERS.get((element.get("type"), element.get("id")))
+        if parish and (point := _point(element)):
+            # The parishes of Cuenca count even outside the city: Molleturo is an hour away.
+            place = _place(parish, "parroquia", point)
+            _keep_most_important(neighborhoods, place, PLACE_ORDER)
+            continue
         tags = element.get("tags", {})
         kind = _neighborhood_kind(tags)
-        name = clean(tags.get("name"))
+        name = fix_typos(clean(tags.get("name")))
         point = _point(element)
         if (
             kind not in PLACE_ORDER
             or not name
+            # A parish already comes out with its centre, also if here it lacks the accents.
+            or _plain(name) in parishes
             or _GENERIC_PLACE.fullmatch(name)
             or not point
             or "highway" in tags
         ):
             continue
         lat, lon = point["lat"], point["lon"]
-        # The centre of a large rural parish can fall far from the city.
         if not _in_city(lat, lon):
             continue
-        place = {"nombre": name, "tipo": kind, "lat": round(lat, 5), "lon": round(lon, 5)}
-        _keep_most_important(neighborhoods, place, PLACE_ORDER)
+        _keep_most_important(neighborhoods, _place(name, kind, point), PLACE_ORDER)
     return {
         "metadata": _metadata(
             "Barrios, sectores y poblados de Cuenca",
-            "Un punto por lugar (no su contorno). tipo es parroquia (límite "
-            "administrativo), urbanizacion (área residencial con nombre) o la etiqueta place de "
+            "Un punto por lugar (no su contorno). tipo es parroquia (su centro "
+            "poblado), urbanizacion (área residencial con nombre) o la etiqueta place de "
             "OpenStreetMap: suburb, neighbourhood, quarter, village, hamlet, locality o town.",
         ),
         "barrios": sorted(neighborhoods.values(), key=lambda b: b["nombre"]),
@@ -311,7 +335,7 @@ def parse_health(content: bytes) -> dict[str, Any]:
     places: dict[str, dict[str, Any]] = {}
     for element in _elements(content):
         tags = element.get("tags", {})
-        name = clean(tags.get("name"))
+        name = fix_typos(clean(tags.get("name")))
         point = _point(element)
         if tags.get("amenity") not in {"hospital", "clinic"} or not name or not point:
             continue
@@ -377,7 +401,7 @@ def _pharmacy(element: dict[str, Any]) -> dict[str, Any] | None:
     number = clean(tags.get("addr:housenumber"))
     return {
         "osm": f"{element.get('type', 'node')}/{element.get('id')}",
-        "nombre": clean(tags.get("name") or tags.get("brand")) or None,
+        "nombre": fix_typos(clean(tags.get("name") or tags.get("brand"))) or None,
         "lat": lat,
         "lon": lon,
         "direccion": " ".join(filter(None, [street, number])) or None,
@@ -430,6 +454,7 @@ class StreetsSource(Source):
         neighborhoods = parse_neighborhoods(content)
         health = parse_health(content)
         pharmacies = parse_pharmacies(content)
+        missing = missing_parishes(neighborhoods)
         return SourceResult(
             files={
                 "calles/calles.geojson": streets,
@@ -443,5 +468,6 @@ class StreetsSource(Source):
                 "barrios": len(neighborhoods["barrios"]),
                 "salud": len(health["lugares"]),
                 "farmacias": len(pharmacies["farmacias"]),
+                **({"parroquias_sin_centro": missing} if missing else {}),
             },
         )

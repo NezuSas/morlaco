@@ -843,7 +843,7 @@ DATASET_CATALOG: list[dict[str, Any]] = [
         "buscar por barrio y para saber si un corte de agua anunciado cae cerca de una calle.",
         "campos": {
             "nombre": "Nombre",
-            "tipo": "parroquia, urbanizacion o el tipo de lugar de OpenStreetMap (suburb, village…)",
+            "tipo": "parroquia (el punto es su centro poblado), urbanizacion o el tipo de lugar de OpenStreetMap (suburb, village…)",
             "lat, lon": "Coordenadas del punto",
         },
         "fuente_morlaco": "calles",

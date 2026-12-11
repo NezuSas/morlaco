@@ -40,4 +40,5 @@ Cualquiera puede editar OpenStreetMap: la lista nueva se compara con la publicad
 | MAN-02 | Los feriados están en orden, sin repetir, en los dos idiomas y con su fuente | `test_manual.py::test_holidays_are_complete_sorted_and_have_a_source` |
 | MAN-03 | Lo de la basura (feriados, dónde llevar cada cosa, regla rural) va en los dos idiomas y con su fuente | `test_manual.py::test_garbage_holidays_have_a_source_and_an_expiry_date`, `test_garbage_drop_off_places_are_complete_in_both_languages`, `test_garbage_rural_rule_in_both_languages_with_a_source` |
 | MAN-04 | El pasaje, los cambios de líneas y la frecuencia del tranvía tienen valores razonables y fuente | `test_manual.py::test_fares_have_a_source_and_sensible_values`, `test_line_notices_are_complete_in_both_languages`, `test_line_notices_name_existing_lines`, `test_tram_frequency` |
+| MAN-06 | Los textos en inglés usan el inglés de Estados Unidos y las horas van con am/pm | `test_manual.py::test_the_english_is_american` |
 | MAN-05 | Los lugares conocidos caen en Cuenca y tienen su elemento de OpenStreetMap | `test_manual.py::test_known_places_are_in_cuenca_and_have_their_osm_element` |

@@ -583,7 +583,7 @@
     },
     {
       "osm": "node/13176186054",
-      "nombre": "Famacia MM",
+      "nombre": "Farmacia MM",
       "lat": -2.91782,
       "lon": -79.04844,
       "direccion": null,
@@ -655,7 +655,7 @@
     },
     {
       "osm": "node/14295407001",
-      "nombre": "Farmaci VIDA",
+      "nombre": "Farmacia Vida",
       "lat": -2.90648,
       "lon": -79.0436,
       "direccion": "1 de septiembre",
@@ -1807,7 +1807,7 @@
     },
     {
       "osm": "node/1777917865",
-      "nombre": "Farmacía Sana Sana",
+      "nombre": "Farmacia Sana Sana",
       "lat": -2.91356,
       "lon": -79.02137,
       "direccion": null,
@@ -2446,7 +2446,7 @@
     },
     {
       "osm": "node/5058344824",
-      "nombre": "Panalera",
+      "nombre": "Pañalera",
       "lat": -2.89532,
       "lon": -79.00221,
       "direccion": null,
@@ -2455,7 +2455,7 @@
     },
     {
       "osm": "node/11342050569",
-      "nombre": "Phamarcy's",
+      "nombre": "Pharmacy's",
       "lat": -2.90202,
       "lon": -79.00833,
       "direccion": null,
@@ -2986,7 +2986,7 @@
     },
     {
       "osm": "node/12051081495",
-      "nombre": "farmacia po´pular",
+      "nombre": "Farmacia Popular",
       "lat": -2.88599,
       "lon": -78.98784,
       "direccion": null,

@@ -10,10 +10,14 @@ una dirección sin depender de otro servicio.
 | STR-01 | El trazado se simplifica con 4 m de tolerancia: se quitan los puntos casi alineados y se conservan las esquinas. | `test_simplify_removes_nearly_aligned_points` |
 | STR-02 | Cada calle sale una vez, con todos sus tramos, sus otros nombres y su tipo más importante; las gradas y los senderos no salen. | `test_parse_overpass_groups_by_name_and_filters` |
 | STR-03 | Con una sola consulta se escriben calles, barrios, salud y farmacias. | `test_fetch_queries_overpass_inside_cuenca` |
-| STR-04 | Cada barrio, parroquia o urbanización es un punto dentro de la ciudad; si dos se llaman igual, queda el más importante. | `test_parse_neighborhoods_takes_places_parishes_and_developments` |
+| STR-04 | Cada barrio o urbanización es un punto dentro de la ciudad; si dos se llaman igual, queda el más importante. | `test_parse_neighborhoods_takes_places_parishes_and_developments` |
 | STR-05 | Los hospitales con emergencias, los centros de salud y los demás hospitales se distinguen; lo que no es atención general no sale. | `test_parse_health_classifies_and_drops_what_is_not_general_care` |
 | STR-07 | Un hospital o centro de salud anotado dos veces casi en el mismo sitio («Hospital del Río» y «Hospital Universitario del Río») sale una sola vez. | `test_parse_health_does_not_repeat_a_hospital_with_two_names` |
 | STR-08 | Un barrio cuyo nombre no nombra nada («condominio», «departamentos») no sale. | `test_parse_neighborhoods_leaves_out_names_that_name_nothing` |
+| STR-09 | Salen como `parroquia` las 36 del cantón y ninguna más, también las que quedan lejos de la ciudad. Su punto es el centro poblado que tiene OpenStreetMap (el pueblo, la plaza, la iglesia o un servicio público), nunca el centro geométrico, y cae dentro de su contorno. | `test_parishes_are_the_36_of_the_canton_at_their_town_center`, `test_the_published_parishes_are_inside_their_outline` |
+| STR-10 | Una comunidad que OpenStreetMap dibuja como área sale como `hamlet`, no como parroquia. | `test_a_community_is_not_a_parish` |
+| STR-11 | Si OpenStreetMap ya no tiene el centro de una parroquia, lo demás se publica y el resumen dice cuál falta. | `test_a_parish_without_its_center_is_reported` |
+| STR-12 | Los nombres con un error evidente se corrigen al bajar, con una lista corta hecha a mano (también los de paradas y otros datos de la ciudad); los demás no se tocan. | `test_typos.py::test_known_mistakes_are_corrected`, `test_typos.py::test_the_rest_is_left_alone`, `test_typos.py::test_no_published_name_has_a_known_mistake` |
 | STR-06 | Salen todas las farmacias de la ciudad, sin repetir la misma. | `test_parse_pharmacies_takes_all_without_repeating_any` |
 
 ## Consultas a OpenStreetMap (Overpass)

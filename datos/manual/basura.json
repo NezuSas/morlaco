@@ -13,7 +13,7 @@
   },
   "rural": {
     "es": "Ese punto no está en ninguna de las 8 zonas urbanas de EMAC. En las parroquias rurales y sus comunidades, EMAC recoge la basura dos días por semana entre las 08:00 y las 15:00, con vehículos contratados. No publica qué días toca en cada comunidad: pregunte en su junta parroquial o en la línea 139.",
-    "en": "That point isn’t in any of EMAC’s 8 urban zones. In the rural parishes and their communities, EMAC collects twice a week between 08:00 and 15:00, with contracted trucks. It doesn’t publish which days each community gets: ask your parish council or call 139.",
+    "en": "That point isn’t in any of EMAC’s 8 urban zones. In the rural parishes and their communities, EMAC collects twice a week between 8:00 am and 3:00 pm, with contracted trucks. It doesn’t publish which days each community gets: ask your parish council or call 139.",
     "fuente": {
       "nombre": "EMAC EP",
       "url": "https://emac.gob.ec/servicio-de-recoleccion-de-desechos-y-residuos-solidos/"
@@ -39,7 +39,7 @@
       },
       "en": {
         "que": "Fruit and vegetable scraps, peels, grass and thin branches",
-        "donde": "BIOEMAC, at Av. 24 de Mayo and Ambato (across from Garaicoa school), every day 07:00–17:00. It takes up to 300 kg and gives you back 10% of the weight as compost. No meat, seafood or liquids. Over 300 kg goes to the El Valle composting plant, Monday to Friday 08:00–16:00."
+        "donde": "BIOEMAC, at Av. 24 de Mayo and Ambato (across from Garaicoa school), every day 7:00 am–5:00 pm. It takes up to 300 kg and gives you back 10% of the weight as compost. No meat, seafood or liquids. Over 300 kg goes to the El Valle composting plant, Monday to Friday 8:00 am–4:00 pm."
       },
       "fuente": { "nombre": "EMAC EP", "url": "https://emac.gob.ec/bioemac/" }
     },
@@ -51,7 +51,7 @@
       },
       "en": {
         "que": "Glass bottles and electronics",
-        "donde": "The Punto Limpio at BIOEMAC (Av. 24 de Mayo and Ambato), Monday to Saturday 09:00–17:00. It also takes plastic containers, cardboard, paper and Tetra Pak."
+        "donde": "The Punto Limpio at BIOEMAC (Av. 24 de Mayo and Ambato), Monday to Saturday 9:00 am–5:00 pm. It also takes plastic containers, cardboard, paper and Tetra Pak."
       },
       "fuente": { "nombre": "EMAC EP", "url": "https://emac.gob.ec/bioemac/" }
     },
@@ -87,7 +87,7 @@
       },
       "en": {
         "que": "Rubble and construction waste",
-        "donde": "The San Pedro de Llacao rubble dump, 08:00–17:00. You pay per cubic metre: check the price and requirements with EMAC before you go."
+        "donde": "The San Pedro de Llacao rubble dump, 8:00 am–5:00 pm. You pay per cubic meter: check the price and requirements with EMAC before you go."
       },
       "fuente": { "nombre": "EMAC EP", "url": "https://emac.gob.ec/gestion-de-escombros/" }
     },

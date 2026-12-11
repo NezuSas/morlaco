@@ -4,7 +4,7 @@
     "fuente": "OpenStreetMap, vía la API Overpass",
     "atribucion": "© colaboradores de OpenStreetMap",
     "licencia": "Open Database License (ODbL) 1.0",
-    "nota": "Un punto por lugar (no su contorno). tipo es parroquia (límite administrativo), urbanizacion (área residencial con nombre) o la etiqueta place de OpenStreetMap: suburb, neighbourhood, quarter, village, hamlet, locality o town."
+    "nota": "Un punto por lugar (no su contorno). tipo es parroquia (su centro poblado), urbanizacion (área residencial con nombre) o la etiqueta place de OpenStreetMap: suburb, neighbourhood, quarter, village, hamlet, locality o town."
   },
   "barrios": [
     {
@@ -57,9 +57,9 @@
     },
     {
       "nombre": "Auquilula",
-      "tipo": "parroquia",
-      "lat": -2.93483,
-      "lon": -78.92917
+      "tipo": "hamlet",
+      "lat": -2.93464,
+      "lon": -78.93197
     },
     {
       "nombre": "Auzhangata",
@@ -177,7 +177,7 @@
     },
     {
       "nombre": "Baños",
-      "tipo": "village",
+      "tipo": "parroquia",
       "lat": -2.92328,
       "lon": -79.0659
     },
@@ -190,8 +190,8 @@
     {
       "nombre": "Bellavista",
       "tipo": "parroquia",
-      "lat": -2.88313,
-      "lon": -79.01641
+      "lat": -2.88453,
+      "lon": -79.01178
     },
     {
       "nombre": "Bellavista El valle",
@@ -292,8 +292,8 @@
     {
       "nombre": "Cañaribamba",
       "tipo": "parroquia",
-      "lat": -2.90463,
-      "lon": -78.98992
+      "lat": -2.90273,
+      "lon": -78.98535
     },
     {
       "nombre": "Cdla. de los Ingenieros",
@@ -314,6 +314,18 @@
       "lon": -79.01419
     },
     {
+      "nombre": "Chaucha",
+      "tipo": "parroquia",
+      "lat": -2.9134,
+      "lon": -79.43316
+    },
+    {
+      "nombre": "Checa",
+      "tipo": "parroquia",
+      "lat": -2.80501,
+      "lon": -78.99282
+    },
+    {
       "nombre": "Chicapamba",
       "tipo": "hamlet",
       "lat": -2.92663,
@@ -330,6 +342,12 @@
       "tipo": "village",
       "lat": -2.92626,
       "lon": -78.9759
+    },
+    {
+      "nombre": "Chiquintad",
+      "tipo": "parroquia",
+      "lat": -2.81302,
+      "lon": -79.0022
     },
     {
       "nombre": "Chugchuguzo",
@@ -366,6 +384,12 @@
       "tipo": "neighbourhood",
       "lat": -2.8591,
       "lon": -78.99024
+    },
+    {
+      "nombre": "Ciudadela Jardín de la Sierra",
+      "tipo": "urbanizacion",
+      "lat": -2.90586,
+      "lon": -78.97242
     },
     {
       "nombre": "Ciudadela Las Orquideas",
@@ -542,7 +566,7 @@
       "lon": -78.95032
     },
     {
-      "nombre": "Condominio Ricuarte",
+      "nombre": "Condominio Ricaurte",
       "tipo": "urbanizacion",
       "lat": -2.85986,
       "lon": -78.97411
@@ -552,6 +576,12 @@
       "tipo": "urbanizacion",
       "lat": -2.88402,
       "lon": -78.96372
+    },
+    {
+      "nombre": "Condominio Riviera",
+      "tipo": "urbanizacion",
+      "lat": -2.86738,
+      "lon": -78.96166
     },
     {
       "nombre": "Condominio San Sebastián",
@@ -584,6 +614,12 @@
       "lon": -79.02569
     },
     {
+      "nombre": "Condominio Turín",
+      "tipo": "urbanizacion",
+      "lat": -2.91234,
+      "lon": -79.06214
+    },
+    {
       "nombre": "Condominio la Pradera",
       "tipo": "urbanizacion",
       "lat": -2.86206,
@@ -594,12 +630,6 @@
       "tipo": "urbanizacion",
       "lat": -2.91002,
       "lon": -79.0626
-    },
-    {
-      "nombre": "CondominioTurin",
-      "tipo": "urbanizacion",
-      "lat": -2.91234,
-      "lon": -79.06214
     },
     {
       "nombre": "Condominios Araucana",
@@ -626,12 +656,6 @@
       "lon": -78.96078
     },
     {
-      "nombre": "Condominnio Riviera",
-      "tipo": "urbanizacion",
-      "lat": -2.86738,
-      "lon": -78.96166
-    },
-    {
       "nombre": "Conjunto Portones del Río",
       "tipo": "urbanizacion",
       "lat": -2.91798,
@@ -644,7 +668,7 @@
       "lon": -78.99062
     },
     {
-      "nombre": "Conjunto Residencial Tres de Noviemrbre",
+      "nombre": "Conjunto Residencial Tres de Noviembre",
       "tipo": "urbanizacion",
       "lat": -2.90235,
       "lon": -79.00703
@@ -710,10 +734,10 @@
       "lon": -78.9418
     },
     {
-      "nombre": "Cuidadela Jardin de laSierra",
-      "tipo": "urbanizacion",
-      "lat": -2.90586,
-      "lon": -78.97242
+      "nombre": "Cumbe",
+      "tipo": "parroquia",
+      "lat": -3.08712,
+      "lon": -79.01109
     },
     {
       "nombre": "Cumbres de Loreto",
@@ -778,8 +802,8 @@
     {
       "nombre": "El Batán",
       "tipo": "parroquia",
-      "lat": -2.89307,
-      "lon": -79.04494
+      "lat": -2.89667,
+      "lon": -79.02563
     },
     {
       "nombre": "El Calvario",
@@ -813,9 +837,9 @@
     },
     {
       "nombre": "El Chorro",
-      "tipo": "parroquia",
-      "lat": -2.96119,
-      "lon": -78.93065
+      "tipo": "neighbourhood",
+      "lat": -2.8506,
+      "lon": -79.02498
     },
     {
       "nombre": "El Cisne",
@@ -862,14 +886,14 @@
     {
       "nombre": "El Sagrario",
       "tipo": "parroquia",
-      "lat": -2.8993,
-      "lon": -79.00215
+      "lat": -2.89775,
+      "lon": -79.00387
     },
     {
       "nombre": "El Salado",
-      "tipo": "parroquia",
-      "lat": -2.92808,
-      "lon": -78.92523
+      "tipo": "hamlet",
+      "lat": -2.92861,
+      "lon": -78.92419
     },
     {
       "nombre": "El Tablon de Miraflores",
@@ -892,14 +916,14 @@
     {
       "nombre": "El Valle",
       "tipo": "parroquia",
-      "lat": -2.94599,
-      "lon": -78.96832
+      "lat": -2.93788,
+      "lon": -78.9665
     },
     {
       "nombre": "El Vecino",
       "tipo": "parroquia",
-      "lat": -2.88046,
-      "lon": -78.99084
+      "lat": -2.89161,
+      "lon": -78.99731
     },
     {
       "nombre": "El Verde",
@@ -940,8 +964,8 @@
     {
       "nombre": "Gil Ramírez Dávalos",
       "tipo": "parroquia",
-      "lat": -2.89649,
-      "lon": -79.00786
+      "lat": -2.89817,
+      "lon": -79.00658
     },
     {
       "nombre": "Guadalupano Alto",
@@ -980,6 +1004,12 @@
       "lon": -78.96081
     },
     {
+      "nombre": "Hermano Miguel",
+      "tipo": "parroquia",
+      "lat": -2.86506,
+      "lon": -78.98846
+    },
+    {
       "nombre": "Higospamba",
       "tipo": "hamlet",
       "lat": -2.89073,
@@ -988,8 +1018,8 @@
     {
       "nombre": "Huayna Cápac",
       "tipo": "parroquia",
-      "lat": -2.91247,
-      "lon": -78.99879
+      "lat": -2.91189,
+      "lon": -78.99512
     },
     {
       "nombre": "Huayraloma",
@@ -1167,13 +1197,13 @@
     },
     {
       "nombre": "Laureles",
-      "tipo": "parroquia",
-      "lat": -2.94081,
-      "lon": -78.92552
+      "tipo": "hamlet",
+      "lat": -2.93522,
+      "lon": -78.92568
     },
     {
       "nombre": "Llacao",
-      "tipo": "village",
+      "tipo": "parroquia",
       "lat": -2.83729,
       "lon": -78.94176
     },
@@ -1242,6 +1272,12 @@
       "tipo": "hamlet",
       "lat": -2.84656,
       "lon": -78.95372
+    },
+    {
+      "nombre": "Machángara",
+      "tipo": "parroquia",
+      "lat": -2.88193,
+      "lon": -78.9659
     },
     {
       "nombre": "Maluay",
@@ -1316,10 +1352,16 @@
       "lon": -78.95441
     },
     {
+      "nombre": "Molleturo",
+      "tipo": "parroquia",
+      "lat": -2.76617,
+      "lon": -79.39686
+    },
+    {
       "nombre": "Monay",
       "tipo": "parroquia",
-      "lat": -2.90106,
-      "lon": -78.97437
+      "lat": -2.90294,
+      "lon": -78.97737
     },
     {
       "nombre": "Monay Chico",
@@ -1365,7 +1407,7 @@
     },
     {
       "nombre": "Nulti",
-      "tipo": "village",
+      "tipo": "parroquia",
       "lat": -2.86663,
       "lon": -78.93001
     },
@@ -1374,6 +1416,12 @@
       "tipo": "village",
       "lat": -2.83379,
       "lon": -78.98493
+    },
+    {
+      "nombre": "Octavio Cordero Palacios",
+      "tipo": "parroquia",
+      "lat": -2.78786,
+      "lon": -78.96214
     },
     {
       "nombre": "Orillas Del Rio",
@@ -1390,8 +1438,8 @@
     {
       "nombre": "Paccha",
       "tipo": "parroquia",
-      "lat": -2.90176,
-      "lon": -78.92767
+      "lat": -2.89985,
+      "lon": -78.93472
     },
     {
       "nombre": "Pachamama",
@@ -1461,9 +1509,9 @@
     },
     {
       "nombre": "Playa Los Angeles",
-      "tipo": "parroquia",
-      "lat": -2.97656,
-      "lon": -78.92728
+      "tipo": "hamlet",
+      "lat": -2.97539,
+      "lon": -78.92258
     },
     {
       "nombre": "Playas del Machangara",
@@ -1538,6 +1586,12 @@
       "lon": -78.97654
     },
     {
+      "nombre": "Quingeo",
+      "tipo": "parroquia",
+      "lat": -3.03072,
+      "lon": -78.93226
+    },
+    {
       "nombre": "Quituiña",
       "tipo": "hamlet",
       "lat": -2.8949,
@@ -1570,8 +1624,8 @@
     {
       "nombre": "Ricaurte",
       "tipo": "parroquia",
-      "lat": -2.85554,
-      "lon": -78.9596
+      "lat": -2.86281,
+      "lon": -78.96491
     },
     {
       "nombre": "Rio Amarillo",
@@ -1617,21 +1671,21 @@
     },
     {
       "nombre": "San Antonio de los Laureles",
-      "tipo": "parroquia",
-      "lat": -2.94988,
-      "lon": -78.92668
+      "tipo": "hamlet",
+      "lat": -2.94612,
+      "lon": -78.92599
     },
     {
       "nombre": "San Blas",
       "tipo": "parroquia",
-      "lat": -2.90103,
-      "lon": -78.99507
+      "lat": -2.89862,
+      "lon": -78.99769
     },
     {
       "nombre": "San Francisco de Mosquera",
-      "tipo": "parroquia",
-      "lat": -2.97543,
-      "lon": -78.9382
+      "tipo": "hamlet",
+      "lat": -2.97581,
+      "lon": -78.93773
     },
     {
       "nombre": "San Francisco de Tixán",
@@ -1653,7 +1707,7 @@
     },
     {
       "nombre": "San Joaquín",
-      "tipo": "village",
+      "tipo": "parroquia",
       "lat": -2.89534,
       "lon": -79.0517
     },
@@ -1682,7 +1736,7 @@
       "lon": -78.94125
     },
     {
-      "nombre": "San Martin de Ricaute",
+      "nombre": "San Martín de Ricaurte",
       "tipo": "neighbourhood",
       "lat": -2.8526,
       "lon": -78.95376
@@ -1726,8 +1780,8 @@
     {
       "nombre": "San Sebastián",
       "tipo": "parroquia",
-      "lat": -2.87117,
-      "lon": -79.0406
+      "lat": -2.89525,
+      "lon": -79.01121
     },
     {
       "nombre": "San Vicente",
@@ -1743,7 +1797,7 @@
     },
     {
       "nombre": "Santa Ana",
-      "tipo": "village",
+      "tipo": "parroquia",
       "lat": -2.93649,
       "lon": -78.92009
     },
@@ -1796,7 +1850,7 @@
       "lon": -78.99452
     },
     {
-      "nombre": "SantaTeresita",
+      "nombre": "Santa Teresita",
       "tipo": "hamlet",
       "lat": -2.88191,
       "lon": -79.07146
@@ -1808,8 +1862,8 @@
       "lon": -78.97304
     },
     {
-      "nombre": "Sayausi",
-      "tipo": "village",
+      "nombre": "Sayausí",
+      "tipo": "parroquia",
       "lat": -2.87318,
       "lon": -79.0731
     },
@@ -1820,10 +1874,16 @@
       "lon": -79.06895
     },
     {
+      "nombre": "Sidcay",
+      "tipo": "parroquia",
+      "lat": -2.81775,
+      "lon": -78.96495
+    },
+    {
       "nombre": "Sinincay",
       "tipo": "parroquia",
-      "lat": -2.84991,
-      "lon": -79.01474
+      "lat": -2.85075,
+      "lon": -79.01484
     },
     {
       "nombre": "Solispay",
@@ -1834,8 +1894,8 @@
     {
       "nombre": "Sucre",
       "tipo": "parroquia",
-      "lat": -2.90408,
-      "lon": -79.01623
+      "lat": -2.91067,
+      "lon": -79.01187
     },
     {
       "nombre": "Sunsun",
@@ -1845,21 +1905,21 @@
     },
     {
       "nombre": "Tacalzhapa",
+      "tipo": "hamlet",
+      "lat": -2.94463,
+      "lon": -78.93684
+    },
+    {
+      "nombre": "Tarqui",
       "tipo": "parroquia",
-      "lat": -2.94587,
-      "lon": -78.93646
+      "lat": -3.01367,
+      "lon": -79.03434
     },
     {
       "nombre": "Templo Chino",
       "tipo": "neighbourhood",
       "lat": -2.8696,
       "lon": -79.05606
-    },
-    {
-      "nombre": "Terrreno",
-      "tipo": "urbanizacion",
-      "lat": -2.91455,
-      "lon": -79.00139
     },
     {
       "nombre": "Tierra Blanca",
@@ -1869,15 +1929,15 @@
     },
     {
       "nombre": "Toctepamba",
-      "tipo": "parroquia",
-      "lat": -2.92194,
-      "lon": -78.92443
+      "tipo": "hamlet",
+      "lat": -2.91637,
+      "lon": -78.92562
     },
     {
       "nombre": "Totoracocha",
       "tipo": "parroquia",
-      "lat": -2.89136,
-      "lon": -78.98268
+      "lat": -2.89126,
+      "lon": -78.97804
     },
     {
       "nombre": "Totoracocha Baja",
@@ -1906,8 +1966,8 @@
     {
       "nombre": "Turi",
       "tipo": "parroquia",
-      "lat": -2.94634,
-      "lon": -79.01999
+      "lat": -2.92247,
+      "lon": -79.01009
     },
     {
       "nombre": "Turupamba",
@@ -1926,12 +1986,6 @@
       "tipo": "hamlet",
       "lat": -2.97883,
       "lon": -79.08615
-    },
-    {
-      "nombre": "URBANIZACIÓN LOS CAPULIES",
-      "tipo": "neighbourhood",
-      "lat": -2.83976,
-      "lon": -78.98377
     },
     {
       "nombre": "Ucholoma",
@@ -2025,9 +2079,9 @@
     },
     {
       "nombre": "Urbanización Los Capulíes",
-      "tipo": "urbanizacion",
-      "lat": -2.84021,
-      "lon": -78.98371
+      "tipo": "neighbourhood",
+      "lat": -2.83976,
+      "lon": -78.98377
     },
     {
       "nombre": "Urbanización Los Cerezos",
@@ -2120,6 +2174,12 @@
       "lon": -78.92807
     },
     {
+      "nombre": "Victoria del Portete",
+      "tipo": "parroquia",
+      "lat": -3.05979,
+      "lon": -79.06411
+    },
+    {
       "nombre": "Viola",
       "tipo": "hamlet",
       "lat": -2.88363,
@@ -2176,8 +2236,8 @@
     {
       "nombre": "Yanuncay",
       "tipo": "parroquia",
-      "lat": -2.91828,
-      "lon": -79.03359
+      "lat": -2.91836,
+      "lon": -79.03096
     },
     {
       "nombre": "Zhiquir",
@@ -2190,18 +2250,6 @@
       "tipo": "hamlet",
       "lat": -2.96073,
       "lon": -79.04993
-    },
-    {
-      "nombre": "condominio",
-      "tipo": "urbanizacion",
-      "lat": -2.90944,
-      "lon": -79.04014
-    },
-    {
-      "nombre": "departamentos",
-      "tipo": "urbanizacion",
-      "lat": -2.88576,
-      "lon": -78.9868
     }
   ]
 }

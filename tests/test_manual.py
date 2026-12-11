@@ -1,6 +1,7 @@
 """Checks the hand-kept data (datos/manual/), so that no mistake is published."""
 
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -118,7 +119,7 @@ def test_tram_frequency(transport):
 
 def test_garbage_rural_rule_in_both_languages_with_a_source(garbage):
     rural = garbage["rural"]
-    assert "08:00" in rural["es"] and "08:00" in rural["en"]
+    assert "08:00" in rural["es"] and "8:00 am" in rural["en"]
     assert rural["fuente"]["url"].startswith("https://emac.gob.ec/")
 
 
@@ -132,3 +133,31 @@ def test_known_places_are_in_cuenca_and_have_their_osm_element():
     for place in places:
         assert -3.0 < place["lat"] < -2.8 and -79.1 < place["lon"] < -78.9, place["nombre"]
         assert place["osm"].split("/")[0] in {"node", "way", "relation"}, place["nombre"]
+
+
+def _english(value, inside=False):
+    """The texts under an "en" key, at any depth."""
+    if isinstance(value, str):
+        return [value] if inside else []
+    if isinstance(value, dict):
+        return [t for key, v in value.items() for t in _english(v, inside or key == "en")]
+    if isinstance(value, list):
+        return [t for v in value for t in _english(v, inside)]
+    return []
+
+
+def test_the_english_is_american():
+    months = "January|February|March|April|May|June|July|August|September|October|November|December"
+    british = re.compile(
+        r"(?i:labour|\b(centi|kilo)?met(re)s?\b|neighbour|rubbish|licences?\b|timetable|colour|"
+        rf"centre\b)|\b\d{{1,2}} (?:{months})\b|\b\d{{1,2}}:\d{{2}}(?! [ap]m)"
+    )
+    texts = [
+        text
+        for file in sorted(MANUAL.glob("*.json"))
+        for text in _english(json.loads(file.read_text(encoding="utf-8")))
+    ]
+    assert texts
+    for text in texts:
+        # "Av. 24 de Mayo" is a street, not a date.
+        assert not british.search(text), text

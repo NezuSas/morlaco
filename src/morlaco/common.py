@@ -8,6 +8,8 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
+from morlaco.typos import fix_typos
+
 # Cuenca is at UTC-5 all year round (Ecuador does not change its clocks).
 CUENCA_TZ = timezone(timedelta(hours=-5))
 
@@ -201,4 +203,4 @@ def polish_word(word: str, is_first: bool) -> str:
 def proper_name(text: str) -> str:
     """'STA. MARIA DEL VERGEL' -> 'Santa María del Vergel'; 'IESS' stays an acronym."""
     words = clean(fix_encoding(text or "")).split()
-    return " ".join(polish_word(word, i == 0) for i, word in enumerate(words))
+    return fix_typos(" ".join(polish_word(word, i == 0) for i, word in enumerate(words)))

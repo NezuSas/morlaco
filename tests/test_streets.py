@@ -1,7 +1,8 @@
 import json
+from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from morlaco.sources import streets
+from morlaco.sources import parish_centers, parishes, streets
 
 
 def road(name, kind, points, **extra):
@@ -66,6 +67,7 @@ def test_fetch_queries_overpass_inside_cuenca():
     assert '"highway"' in query and "-2.98,-79.1,-2.82,-78.92" in query
     # The same query includes neighbourhoods, parishes and housing developments.
     assert '"place"' in query and '"boundary"="administrative"' in query
+    assert len(result.summary.pop("parroquias_sin_centro")) == 36
     assert result.summary == {"calles": 2, "tramos": 3, "barrios": 0, "salud": 0, "farmacias": 0}
     assert list(result.files) == [
         "calles/calles.geojson",
@@ -84,7 +86,7 @@ def test_parse_neighborhoods_takes_places_parishes_and_developments():
             "lon": -79.0,
             "tags": {"place": "neighbourhood", "name": "El Vergel"},
         },
-        # A parish (area): its centre is kept, and it beats a neighbourhood of the same name.
+        # A parish: its centre is kept, and it beats a neighbourhood of the same name.
         {
             "type": "node",
             "lat": -2.89,
@@ -92,20 +94,22 @@ def test_parse_neighborhoods_takes_places_parishes_and_developments():
             "tags": {"place": "hamlet", "name": "Totoracocha"},
         },
         {
-            "type": "relation",
-            "center": {"lat": -2.8913562, "lon": -78.9826757},
-            "tags": {"boundary": "administrative", "admin_level": "9", "name": "Totoracocha"},
+            "type": "node",
+            "id": 1349270696,
+            "lat": -2.8913562,
+            "lon": -78.9826757,
+            "tags": {"amenity": "place_of_worship", "name": "Iglesia San Pablo"},
         },
         {
             "type": "way",
             "center": {"lat": -2.89, "lon": -78.96},
             "tags": {"landuse": "residential", "name": "Cdla. de los Ingenieros"},
         },
-        # A rural parish whose centre falls outside the city, a street and an unnamed place.
+        # A settlement outside the city, a street and an unnamed place.
         {
             "type": "relation",
             "center": {"lat": -2.98, "lon": -79.2},
-            "tags": {"boundary": "administrative", "name": "Baños"},
+            "tags": {"boundary": "administrative", "name": "Angas"},
         },
         {
             "type": "way",
@@ -228,3 +232,73 @@ def test_parse_pharmacies_takes_all_without_repeating_any():
     cruz_azul = data["farmacias"][2]
     assert (cruz_azul["horario"], cruz_azul["telefono"]) == ("24/7", "+593 7 2800000")
     assert data["farmacias"][3]["direccion"] == "Calle Larga 7-45"
+
+
+def center(element, lat=-2.9, lon=-79.0, **tags):
+    kind, id_ = element
+    point = {"lat": lat, "lon": lon}
+    return {"type": kind, "id": id_, **point, "center": point, "tags": tags}
+
+
+def neighborhoods_of(*elements):
+    data = streets.parse_neighborhoods(json.dumps({"elements": elements}).encode())
+    return {b["nombre"]: (b["tipo"], b["lat"], b["lon"]) for b in data["barrios"]}
+
+
+def test_parishes_are_the_36_of_the_canton_at_their_town_center():
+    assert sorted(parish_centers.CENTERS.values()) == sorted(
+        p.name for p in parishes.PARISHES.values()
+    )
+    found = neighborhoods_of(
+        # The village of a parish outside the city, and one written without its accent.
+        center(("node", 249596733), -2.76617, -79.39686, place="village", name="Molleturo"),
+        center(("node", 774502743), place="village", name="Sayausi"),
+        # The outline of a parish, with its geometric centre.
+        {
+            "type": "relation",
+            "id": 3693327,
+            "center": {"lat": -2.85, "lon": -79.08},
+            "tags": {"boundary": "administrative", "admin_level": "8", "name": "Sayausí"},
+        },
+    )
+    assert found == {
+        "Molleturo": ("parroquia", -2.76617, -79.39686),
+        "Sayausí": ("parroquia", -2.9, -79.0),
+    }
+    # The query asks for the centres by their id.
+    assert "249596733" in streets.QUERY
+
+
+def test_a_community_is_not_a_parish():
+    tags = {"boundary": "administrative", "admin_level": "9", "name": "Auquilula"}
+    relation = {"type": "relation", "id": 1, "center": {"lat": -2.93, "lon": -78.93}, "tags": tags}
+    assert neighborhoods_of(relation) == {"Auquilula": ("hamlet", -2.93, -78.93)}
+
+
+def test_a_parish_without_its_center_is_reported():
+    elements = [center(e) for e, name in parish_centers.CENTERS.items() if name != "Chaucha"]
+    roads = json.loads(OVERPASS)["elements"]
+    content = json.dumps({"elements": roads + elements}).encode()
+    result = streets.StreetsSource(lambda _url: content).fetch()
+    assert result.summary["parroquias_sin_centro"] == ["Chaucha"]
+
+
+def test_the_published_parishes_are_inside_their_outline():
+    city = Path(__file__).parent.parent / "datos" / "ciudad"
+    places = json.loads((city / "barrios.json").read_text(encoding="utf-8"))["barrios"]
+    outlines = json.loads((city / "parroquias.geojson").read_text(encoding="utf-8"))["features"]
+    points = {p["nombre"]: (p["lon"], p["lat"]) for p in places if p["tipo"] == "parroquia"}
+    assert set(points) == {f["properties"]["nombre"] for f in outlines}
+    for outline in outlines:
+        name = outline["properties"]["nombre"]
+        (ring,) = outline["geometry"]["coordinates"]
+        assert _inside(points[name], ring), name
+
+
+def _inside(point, ring):
+    lon, lat = point
+    inside = False
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:], strict=False):
+        if (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return inside

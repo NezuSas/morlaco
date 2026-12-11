@@ -89,7 +89,7 @@ def test_bulleted_stops_in_two_columns():
     assert stops["ida"] == [
         "Cementerio Municipal",
         "Núñez de Bonilla",
-        "Gonzales Suárez y Paseo de los Cañaris",
+        "González Suárez y Paseo de los Cañaris",
     ]
     # A hyphenated name is joined without a space; «LA Y» is the junction.
     assert stops["regreso"] == ["Centro de Salud", "Escuela Carolina de Febres Cordero", "La Y"]

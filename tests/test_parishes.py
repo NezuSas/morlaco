@@ -117,3 +117,24 @@ def test_the_published_outlines_cover_the_city_without_overlapping():
 def test_the_published_outlines_tell_the_parish_of_a_place(lon, lat, parish):
     features = json.loads(PUBLISHED.read_text(encoding="utf-8"))["features"]
     assert [f["properties"]["nombre"] for f in features if _contains(f, lon, lat)] == [parish]
+
+
+@pytest.mark.parametrize(
+    ("name", "lat", "lon"),
+    [
+        # El Mercurio, 10 September 2026: Las Orquídeas and Av. del Toril, in Hermano Miguel.
+        ("Hermano Miguel", -2.86521, -78.98891),
+        # El Mercurio (?p=1284554): Los Ángeles, along Av. de los Migrantes, in Machángara.
+        ("Machángara", -2.85135, -78.98131),
+    ],
+)
+def test_the_two_unnamed_outlines_match_what_the_press_says(name, lat, lon):
+    data = json.loads(PUBLISHED.read_text(encoding="utf-8"))
+    (ring,) = next(
+        f["geometry"]["coordinates"] for f in data["features"] if f["properties"]["nombre"] == name
+    )
+    crossings = [
+        (y1 > lat) != (y2 > lat) and lon < (x2 - x1) * (lat - y1) / (y2 - y1) + x1
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:], strict=False)
+    ]
+    assert sum(crossings) % 2 == 1

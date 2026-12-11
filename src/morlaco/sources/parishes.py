@@ -1,6 +1,6 @@
 """Outlines of the 36 parishes of Cuenca (15 urban, 21 rural), from OpenStreetMap.
 
-The neighbourhood index only has the centre of each parish, and the closest centre is often
+The neighbourhood index only has a point for each parish, and the closest centre is often
 the one of the parish next door. The outline tells which parish a house really belongs to.
 """
 
@@ -20,8 +20,11 @@ TOLERANCE_METERS = 10.0
 # The relation of each parish in OpenStreetMap. They are listed by hand because its tags do not
 # tell a parish from a village of one (both admin_level 9), an urban parish from a rural one
 # (Ricaurte is tagged as the urban ones) or a parish of Cuenca from one of the next canton, and
-# the relations of Hermano Miguel and Machángara have no name: they are the two left over, and
-# Las Orquídeas and Challuabamba fall, respectively, inside them.
+# the relations of Hermano Miguel and Machángara have no name. The press tells which is which:
+# it puts Las Orquídeas and Av. del Toril in Hermano Miguel, and Los Ángeles, along Av. de los
+# Migrantes, in Machángara; all of them fall inside these outlines.
+# https://elmercurio.com.ec/cuenca/2026/09/10/parroquia-hermano-miguel-acorralada-delincuencia/
+# https://elmercurio.com.ec/?p=1284554
 URBAN = {
     3845825: "Bellavista",
     3845812: "Cañaribamba",
