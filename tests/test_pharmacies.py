@@ -158,7 +158,7 @@ def test_group_cuenca_discards_other_cantons():
     rey = duties[1]["farmacias"][0]
     assert rey == {
         "nombre": "Farmacia Rey David",
-        "direccion": "Av. Ordóñez Lazo 4-113 y el Huando",
+        "direccion": "Av. Ordóñez Lasso 4-113 y el Huando",
         "telefono": "4191011",
         "tel": "+59374191011",
     }

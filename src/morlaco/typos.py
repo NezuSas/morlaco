@@ -82,7 +82,10 @@ CORRECTIONS = {
     "los Ceresos": "los Cerezos",
     "Lupe de Vega": "Lope de Vega",
     "Mareano Cueva": "Mariano Cueva",
-    "Ordóñez Laso": "Ordóñez Lazo",
+    # The avenue is Ordóñez Lasso, as the Municipio and the press write it.
+    "Ordóñez Laso": "Ordóñez Lasso",
+    "Ordóñez Lazo": "Ordóñez Lasso",
+    "Ordoñez Lazo": "Ordoñez Lasso",
     "Ordóñez Yvirgen": "Ordóñez y Virgen",
     "Panamamericana": "Panamericana",
     "Parroquia Chuquintad": "Parroquia Chiquintad",

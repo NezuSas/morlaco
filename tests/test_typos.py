@@ -22,6 +22,20 @@ def test_known_mistakes_are_corrected():
     assert pharmacies["farmacias"][0]["nombre"] == "Farmacia MM"
 
 
+def test_a_street_written_two_ways_comes_out_as_one():
+    def road(way_id, name, lon):
+        geometry = [{"lat": -2.89, "lon": lon}, {"lat": -2.89, "lon": lon + 0.001}]
+        tags = {"highway": "primary", "name": name}
+        return {"type": "way", "id": way_id, "tags": tags, "geometry": geometry}
+
+    roads = [road(1, "Avenida Ordoñez Lasso", -79.03), road(2, "Avenida Ordoñez Lazo", -79.02)]
+    data = streets.parse_overpass(json.dumps({"elements": roads}).encode())
+    (street,) = data["features"]
+    assert street["properties"]["nombre"] == "Avenida Ordoñez Lasso"
+    assert street["properties"]["otros_nombres"] == []
+    assert len(street["geometry"]["coordinates"]) == 2
+
+
 @pytest.mark.parametrize("name", ["Farmacias Cuxibamba", "Farmacia MM", "Famaciales", "Av. Loja"])
 def test_the_rest_is_left_alone(name):
     assert fix_typos(name) == name
@@ -31,6 +45,7 @@ def test_the_rest_is_left_alone(name):
 @pytest.mark.parametrize(
     "file",
     [
+        "calles/calles.geojson",
         "ciudad/barrios.json",
         "ciudad/cerca.geojson",
         "ciudad/farmacias.json",

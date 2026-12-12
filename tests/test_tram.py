@@ -48,7 +48,7 @@ def test_parse_stations_merges_both_directions():
     assert len(by_id["RTA"]) == 2
     assert by_id["HMI"][0]["properties"]["hacia"] == ["Parque Industrial"]
     assert by_id["HMI"][0]["properties"]["orden"] == {}  # the API did not bring it
-    assert by_id["OLA"][0]["properties"]["nombre"] == "Ordóñez Lazo"
+    assert by_id["OLA"][0]["properties"]["nombre"] == "Ordóñez Lasso"
 
 
 def test_parse_stations_rejects_odd_responses():

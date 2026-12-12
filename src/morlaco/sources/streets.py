@@ -201,7 +201,7 @@ def _metadata(title: str, note: str) -> dict[str, str]:
 
 
 def _other_names(tags: dict[str, str], name: str) -> set[str]:
-    names = {clean(n) for key in OTHER_NAMES for n in (tags.get(key) or "").split(";")}
+    names = {fix_typos(clean(n)) for key in OTHER_NAMES for n in (tags.get(key) or "").split(";")}
     return names - {"", name}
 
 
@@ -224,7 +224,7 @@ def parse_overpass(content: bytes) -> dict[str, Any]:
     for road in _elements(content):
         tags = road.get("tags", {})
         kind = tags.get("highway", "")
-        name = clean(tags.get("name"))
+        name = fix_typos(clean(tags.get("name")))
         geometry = road.get("geometry") or []
         if not name or kind in EXCLUDED or len(geometry) < 2:
             continue
@@ -405,7 +405,7 @@ def _pharmacy(element: dict[str, Any]) -> dict[str, Any] | None:
     lat, lon = round(point["lat"], 5), round(point["lon"], 5)
     if not _in_city(lat, lon):
         return None
-    street = clean(tags.get("addr:street"))
+    street = fix_typos(clean(tags.get("addr:street")))
     number = clean(tags.get("addr:housenumber"))
     return {
         "osm": f"{element.get('type', 'node')}/{element.get('id')}",
