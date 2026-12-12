@@ -1,5 +1,5 @@
 {
-  "agua/avisos.json": "d8f4414f64381da40a2c6cdcbfbfe1b46e6cfa34de94d08e180b9515372ceef2",
+  "agua/avisos.json": "7634b1e4d80176299fb68a0f78bbbcf67575625fcd108f98cca24c9fd64a40d3",
   "app.json": "8b85ee2584eb9ead71a7d4fb56c6792cd93d7bc927595fd0b159a7a9a9306318",
   "buses/lineas.geojson": "860ff30b548fbf9c2fb678b07c0450cebd04dd26e0718114ac46babcfc0db1b4",
   "buses/paradas.geojson": "37c62d6dc4c4192ef13b7f7eac122e0dfe90b82a39f1fd13f84a4cd4bd9f2136",
@@ -20,7 +20,7 @@
   "farmacias/turnos.json": "174a547cc6f270a512e6bc0cea2c2f26a2932e4d78fc39501c3d0bac8fd2a11b",
   "feriados/avisos.json": "74aa3149c9a4c9eea0032328d2186385e488a2ce48c8ff0533040f83c79f0d32",
   "indice.json": "c381e5ee90690632d8de0d1280eb5469eb01e8e3932c44dbcb6a61853b1e12e0",
-  "luz/avisos.json": "ca3779fdf7dc897919011b678121aacc414f0d1187efa874e632be3a48da4c55",
+  "luz/avisos.json": "aa67061fa6b8d1d007d62f8cc5f7e736468cf37779b5de9ac88dc7d64b640eb4",
   "luz/suspensiones.json": "92dc05def01a3522da8edcb04608af493f9759b842fc771717f3dcdeaa8fd9b5",
   "manual/agua.json": "5d32d48bb28ad3559885bc93cddb90f4fff32de65fde486bd5b3f259d0e2134d",
   "manual/avisos.json": "66dfbefb683114cf434ccb04ed51f4916e8df34dff1f0c99ddad833eb2be34c2",
@@ -36,6 +36,6 @@
   "movilidad/carga.geojson": "98e8cfade8f950bd61efe2de477f0bb755d9f8bc9bc699008175d6fb9960f751",
   "movilidad/carreteras.json": "3127e23cb3660f52691273e6031fb8605550e850b1921af69069ecd312cb5eb4",
   "movilidad/ciclovias.geojson": "8f811d9e11b607d4f371b2537cecdad1ce56709d2af5822cf655c160cbee9789",
-  "movilidad/cierres.json": "97e7987ef7983658ca9107d777c50672132c27108587144657efe0e82fccdb47",
+  "movilidad/cierres.json": "dced27506e85a5a849557830a9b30d406fc7fd2678005120e659b11f98afc6cf",
   "recoleccion/zonas.geojson": "a1941bf7a6c946428b2418ac5133d62420ed06721d4068f2f3542a208ed52179"
 }

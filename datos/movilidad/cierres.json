@@ -4,10 +4,21 @@
     "fuente": "El Mercurio (Cuenca)",
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "datos": "https://elmercurio.com.ec/wp-json/wp/v2/posts",
-    "desde": "2026-11-20",
+    "desde": "2026-11-21",
     "nota": "Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la página las muestra con su título y su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y fecha_fin, el último."
   },
   "avisos": [
+    {
+      "publicado": "2026-12-11",
+      "titulo": "Dos días se cerrará la vía Cuenca – Girón – Pasaje a la altura del kilómetro 41 ¿Cuáles son las alternativas?",
+      "enlace": "https://elmercurio.com.ec/ultimas-noticias/2026/12/11/cierre-vial-cuenca-giron-pasaje-lunes-martes/",
+      "resumen": "Los días lunes 14 y martes 15 de diciembre de 2026 se cerrará la vía Cuenca – Girón – Pasaje a la altura del kilómetro 41. El Ministerio de Infraestructura y Tecnología (MIT) habilitó dos rutas alternas. El cierre al tránsito vehicular se dará debido a trabajos de desfogue de aguas y recuperación de la…",
+      "menciona_emov": false,
+      "fecha": "2026-12-14",
+      "desde": null,
+      "hasta": null,
+      "fecha_fin": "2026-12-15"
+    },
     {
       "publicado": "2026-12-09",
       "titulo": "Un carril de la avenida 24 de Mayo se cerrará este jueves por asfaltado",
