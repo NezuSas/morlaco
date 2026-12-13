@@ -2,7 +2,7 @@
   "metadata": {
     "titulo": "Cortes de agua confirmados",
     "nota": "Se mantiene a mano. Cada corte sale de una nota de prensa que cita a ETAPA EP: se copia aquí solo después de leerla. Los avisos por confirmar están en datos/agua/avisos.json y el bot abre un aviso en GitHub por cada uno. Un corte deja de mostrarse cuando pasa su fecha.",
-    "revisado": "2026-12-09"
+    "revisado": "2026-12-13"
   },
   "cortes": [
     {
@@ -24,6 +24,10 @@
     }
   ],
   "descartados": [
+    {
+      "enlace": "https://elmercurio.com.ec/cuenca/2026/12/07/agua-cuenca-sin-servicio-turbiedad/",
+      "motivo": "Intermitencias de emergencia por turbiedad en la planta de Sústag (desde el 6 de diciembre), no un corte programado: la nota no da horario ni lista de sectores de ETAPA; es el mismo evento ya descartado del 8 de diciembre y ya pasó."
+    },
     {
       "enlace": "https://elmercurio.com.ec/cuenca/2026/12/08/corte-agua-cuenca-bloqueo-planta-sustag/",
       "motivo": "Interrupción de emergencia por lluvias en la planta de Sústag (del 4 al 8 de diciembre), no un corte programado: la nota no da sectores ni horario y el servicio ya se estaba recuperando; ya pasó."
