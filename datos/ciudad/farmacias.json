@@ -5,22 +5,7 @@
     "atribucion": "© colaboradores de OpenStreetMap",
     "licencia": "Open Database License (ODbL) 1.0",
     "nota": "Todas las farmacias que OpenStreetMap tiene en la ciudad, no solo las de turno. horario es la etiqueta opening_hours de OpenStreetMap tal cual (null si no la tiene; \"24/7\" es abierta siempre). nombre es null si no lo tiene. Los datos son de la comunidad y pueden faltar farmacias: conviene llamar antes de ir.",
-    "cambios": [
-      {
-        "fecha": "2026-11-30",
-        "nuevas": [],
-        "quitadas": [],
-        "cambiadas": [
-          {
-            "osm": "node/4929218921",
-            "nombre": "Farmacia Popular",
-            "campos": [
-              "nombre"
-            ]
-          }
-        ]
-      }
-    ]
+    "cambios": []
   },
   "farmacias": [
     {
@@ -582,15 +567,6 @@
       "horario": "Mo-Fr 09:00-18:00"
     },
     {
-      "osm": "node/13176186054",
-      "nombre": "Farmacia MM",
-      "lat": -2.91782,
-      "lon": -79.04844,
-      "direccion": null,
-      "telefono": null,
-      "horario": null
-    },
-    {
       "osm": "node/14020226401",
       "nombre": "FarmAlianza",
       "lat": -2.90462,
@@ -650,15 +626,6 @@
       "lat": -2.93571,
       "lon": -79.04573,
       "direccion": "Panamerica Sur",
-      "telefono": null,
-      "horario": null
-    },
-    {
-      "osm": "node/14295407001",
-      "nombre": "Farmacia Vida",
-      "lat": -2.90648,
-      "lon": -79.0436,
-      "direccion": "1 de septiembre",
       "telefono": null,
       "horario": null
     },
@@ -861,6 +828,15 @@
       "horario": null
     },
     {
+      "osm": "node/13176186054",
+      "nombre": "Farmacia MM",
+      "lat": -2.91782,
+      "lon": -79.04844,
+      "direccion": null,
+      "telefono": null,
+      "horario": null
+    },
+    {
       "osm": "node/6949298818",
       "nombre": "Farmacia Medical",
       "lat": -2.91234,
@@ -978,6 +954,15 @@
       "horario": null
     },
     {
+      "osm": "node/12051081495",
+      "nombre": "Farmacia Popular",
+      "lat": -2.88599,
+      "lon": -78.98784,
+      "direccion": null,
+      "telefono": null,
+      "horario": "08:00-21:00"
+    },
+    {
       "osm": "node/13289188101",
       "nombre": "Farmacia RedMed",
       "lat": -2.9134,
@@ -1041,6 +1026,15 @@
       "horario": null
     },
     {
+      "osm": "node/1777917865",
+      "nombre": "Farmacia Sana Sana",
+      "lat": -2.91356,
+      "lon": -79.02137,
+      "direccion": null,
+      "telefono": null,
+      "horario": null
+    },
+    {
       "osm": "node/3673577404",
       "nombre": "Farmacia Sayausí",
       "lat": -2.87367,
@@ -1055,6 +1049,15 @@
       "lat": -2.85177,
       "lon": -79.01405,
       "direccion": null,
+      "telefono": null,
+      "horario": null
+    },
+    {
+      "osm": "node/14295407001",
+      "nombre": "Farmacia Vida",
+      "lat": -2.90648,
+      "lon": -79.0436,
+      "direccion": "1 de septiembre",
       "telefono": null,
       "horario": null
     },
@@ -1806,15 +1809,6 @@
       "horario": null
     },
     {
-      "osm": "node/1777917865",
-      "nombre": "Farmacia Sana Sana",
-      "lat": -2.91356,
-      "lon": -79.02137,
-      "direccion": null,
-      "telefono": null,
-      "horario": null
-    },
-    {
       "osm": "way/658562722",
       "nombre": "Farmahorro",
       "lat": -2.88614,
@@ -2454,15 +2448,6 @@
       "horario": null
     },
     {
-      "osm": "node/11342050569",
-      "nombre": "Pharmacy's",
-      "lat": -2.90202,
-      "lon": -79.00833,
-      "direccion": null,
-      "telefono": null,
-      "horario": null
-    },
-    {
       "osm": "node/14156069501",
       "nombre": "Pharma Salud",
       "lat": -2.89443,
@@ -2512,6 +2497,15 @@
       "nombre": "Pharmacy's",
       "lat": -2.90203,
       "lon": -78.99662,
+      "direccion": null,
+      "telefono": null,
+      "horario": null
+    },
+    {
+      "osm": "node/11342050569",
+      "nombre": "Pharmacy's",
+      "lat": -2.90202,
+      "lon": -79.00833,
       "direccion": null,
       "telefono": null,
       "horario": null
@@ -2983,15 +2977,6 @@
       "direccion": null,
       "telefono": null,
       "horario": null
-    },
-    {
-      "osm": "node/12051081495",
-      "nombre": "Farmacia Popular",
-      "lat": -2.88599,
-      "lon": -78.98784,
-      "direccion": null,
-      "telefono": null,
-      "horario": "08:00-21:00"
     },
     {
       "osm": "node/4272459191",

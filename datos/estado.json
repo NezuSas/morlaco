@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-14T01:50:21+00:00",
+    "actualizado": "2026-12-14T08:23:33+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -17,7 +17,7 @@
   },
   "buses": {
     "ok": true,
-    "actualizado": "2026-12-10T04:15:59+00:00",
+    "actualizado": "2026-12-14T08:23:10+00:00",
     "archivos": [
       "buses/lineas.geojson",
       "buses/paradas.geojson",
@@ -30,22 +30,28 @@
       "rutas": 76,
       "lineas": 38,
       "lineas_con_recorrido": 37,
-      "paradas": 1540,
+      "paradas": 1485,
       "paradas_descartadas": 1,
-      "paradas_ide": 1158,
+      "paradas_ide": 1128,
       "gtfs": {
         "rutas": 38,
         "viajes": 220,
-        "paradas": 1071,
-        "paradas_registradas": 982,
+        "paradas": 1059,
+        "paradas_registradas": 972,
         "sin_trazado": [],
-        "version": "fb1f049e59db"
+        "version": "221fdad62813"
+      }
+    },
+    "incompleto": {
+      "ide": {
+        "desde": "2026-12-14",
+        "motivo": "El mapa del Municipio (IDE) no responde: las líneas 4 y 27 y parte de las paradas quedan como estaban"
       }
     }
   },
   "calles": {
     "ok": true,
-    "actualizado": "2026-12-10T04:16:46+00:00",
+    "actualizado": "2026-12-14T08:25:50+00:00",
     "archivos": [
       "calles/calles.geojson",
       "ciudad/barrios.json",
@@ -53,16 +59,16 @@
       "ciudad/salud.json"
     ],
     "resumen": {
-      "calles": 2832,
+      "calles": 2829,
       "tramos": 6796,
-      "barrios": 366,
-      "salud": 44,
+      "barrios": 370,
+      "salud": 42,
       "farmacias": 345
     }
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-12-10T04:17:50+00:00",
+    "actualizado": "2026-12-14T08:23:36+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -76,7 +82,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-13T23:47:41+00:00",
+    "actualizado": "2026-12-14T08:23:23+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -88,7 +94,7 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-12-10T04:17:51+00:00",
+    "actualizado": "2026-12-14T08:23:37+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
@@ -98,7 +104,7 @@
   },
   "lluvia": {
     "ok": true,
-    "actualizado": "2026-12-14T01:50:26+00:00",
+    "actualizado": "2026-12-14T08:23:40+00:00",
     "archivos": [
       "clima/lluvia.json"
     ],
@@ -108,7 +114,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-12-13T23:47:31+00:00",
+    "actualizado": "2026-12-14T08:17:44+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -122,7 +128,7 @@
     }
   },
   "movilidad": {
-    "ok": true,
+    "ok": false,
     "actualizado": "2026-12-10T04:17:01+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
@@ -133,10 +139,12 @@
       "bicicletas": 21,
       "carga": 12,
       "ciclovias": 174
-    }
+    },
+    "ultimo_intento": "2026-12-14T08:25:56+00:00",
+    "error": "URLError: <urlopen error overpass-api.de: [Errno 101] Network is unreachable (espejos: https://overpass.private.coffee/api/interpreter: respondió con algo que no son datos; HTTP 504 maps.mail.ru: Gateway Time-out; https://overpass.kumi.systems/api/interpreter: respondió con algo que no son datos)>"
   },
   "parroquiales": {
-    "ok": true,
+    "ok": false,
     "actualizado": "2026-12-10T04:16:32+00:00",
     "archivos": [
       "buses/parroquiales.json"
@@ -145,11 +153,18 @@
       "lineas": 46,
       "con_horario": 8,
       "con_paradas": 41
-    }
+    },
+    "ultimo_intento": "2026-12-14T08:25:56+00:00",
+    "error": "ValueError: la página de empresas de transporte no trae ninguna línea"
+  },
+  "parroquias": {
+    "ok": false,
+    "ultimo_intento": "2026-12-14T08:25:56+00:00",
+    "error": "URLError: <urlopen error overpass-api.de: [Errno 101] Network is unreachable (espejos: https://overpass.private.coffee/api/interpreter: respondió con algo que no son datos; HTTP 504 maps.mail.ru: Gateway Time-out; https://overpass.kumi.systems/api/interpreter: respondió con algo que no son datos)>"
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-13T23:47:14+00:00",
+    "actualizado": "2026-12-14T08:17:33+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -178,7 +193,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-13T23:47:47+00:00",
+    "actualizado": "2026-12-14T08:23:28+00:00",
     "archivos": [
       "buses/tranvia.geojson"
     ],
@@ -187,7 +202,7 @@
     }
   },
   "turnos": {
-    "ok": true,
+    "ok": false,
     "actualizado": "2026-12-10T04:16:33+00:00",
     "archivos": [
       "buses/turnos.json"
@@ -197,6 +212,8 @@
       "emparejadas": 35,
       "sentidos": 70,
       "sin_punta": 14
-    }
+    },
+    "ultimo_intento": "2026-12-14T08:25:56+00:00",
+    "error": "ValueError: la página de noticias del Consorcio SIR ya no enlaza «HORARIOS»"
   }
 }
