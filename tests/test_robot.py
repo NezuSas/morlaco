@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from morlaco.run_watch import watch
+from morlaco.sources.registry import FROM_CUENCA
 
 WORKFLOWS = sorted((Path(__file__).parent.parent / ".github" / "workflows").glob("*.yml"))
 NOW = datetime(2026, 12, 10, 20, tzinfo=timezone.utc)
@@ -40,3 +41,8 @@ def test_one_that_runs_but_fails_is_reported_without_launching_it_again():
     result = watch([_run(2, "failure"), _run(26)], NOW)
     assert not result["relaunch"] and result["alarm"]
     assert watch([], NOW)["alarm"]
+
+
+def test_github_skips_the_sources_downloaded_from_cuenca():
+    text = (WORKFLOWS[0].parent / "update-data.yml").read_text(encoding="utf-8")
+    assert f'sources="--skip {" ".join(FROM_CUENCA)}"' in text

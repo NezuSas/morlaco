@@ -97,6 +97,8 @@ jobs:
             "47 8 * * 1") sources=""; always="--always" ;;
             *) sources="$REQUESTED"; always="" ;;
           esac
+          # The Consorcio SIR does not answer GitHub: NEZU's PC in Cuenca downloads these two.
+          if [ -z "${sources// /}" ]; then sources="--skip parroquiales turnos"; fi
           {
             echo "sources=$sources $ACCEPT_FEWER"
             echo "always=$always"

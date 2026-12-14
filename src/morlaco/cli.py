@@ -68,6 +68,13 @@ class UpdateCommand(Command):
             help="Carpeta de salida (por defecto, datos).",
         )
         parser.add_argument(
+            "--skip",
+            metavar="fuente",
+            nargs="+",
+            default=[],
+            help="Fuentes a dejar fuera (por ejemplo, las que se bajan desde Cuenca).",
+        )
+        parser.add_argument(
             "--accept-fewer",
             action="store_true",
             help="Aceptar que una fuente traiga mucho menos que antes (tras comprobarlo).",
@@ -75,11 +82,12 @@ class UpdateCommand(Command):
 
     def run(self, args: argparse.Namespace) -> int:
         keys = registry.SOURCE_KEYS
-        unknown = [name for name in args.sources if name not in keys]
+        unknown = [name for name in [*args.sources, *args.skip] if name not in keys]
         if unknown:
             raise UsageError(
                 f"fuente desconocida: {', '.join(unknown)} (opciones: {', '.join(keys)})"
             )
+        chosen = [name for name in (args.sources or keys) if name not in args.skip]
         store = DataStore(args.output)
         today = today_in_cuenca()
         updater = SourceUpdater(
@@ -91,9 +99,9 @@ class UpdateCommand(Command):
                 StopNames.FILE: StopNames(store).guard,
                 HospitalPhones.FILE: HospitalPhones(store).guard,
             },
-            gate=QualityGate(store, (args.sources or keys) if args.accept_fewer else ()).check,
+            gate=QualityGate(store, chosen if args.accept_fewer else ()).check,
         )
-        all_good = updater.update(args.sources or keys)
+        all_good = updater.update(chosen)
         rebuilt = DerivedFiles(store, today).rebuild()
         return 0 if all_good and rebuilt else 1
 

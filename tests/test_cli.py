@@ -41,3 +41,29 @@ def test_every_source_is_registered_under_its_public_key():
         "lluvia",
     ]  # fmt: skip
     assert all(isinstance(source, Source) for source in sources.values())
+
+
+def test_skipped_sources_are_not_updated(tmp_path, monkeypatch):
+    asked = []
+
+    class FakeUpdater:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def update(self, keys):
+            asked.extend(keys)
+            return True
+
+    class FakeDerived:
+        def __init__(self, *args):
+            pass
+
+        def rebuild(self):
+            return True
+
+    monkeypatch.setattr(cli, "SourceUpdater", FakeUpdater)
+    monkeypatch.setattr(cli, "DerivedFiles", FakeDerived)
+    assert cli.main(["update", "--output", str(tmp_path), "--skip", "parroquiales", "turnos"]) == 0
+    assert asked == [key for key in registry.SOURCE_KEYS if key not in ("parroquiales", "turnos")]
+    with pytest.raises(SystemExit):
+        cli.main(["update", "--skip", "inexistente"])

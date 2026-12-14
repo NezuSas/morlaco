@@ -39,6 +39,10 @@ SOURCE_CLASSES: tuple[type[Source], ...] = (
 
 SOURCE_KEYS: tuple[str, ...] = tuple(source.key for source in SOURCE_CLASSES)
 
+#: Sources whose page does not answer GitHub's servers (the Consorcio SIR, since 2026-12-10).
+#: GitHub skips them and NEZU's PC in Cuenca downloads them every Monday.
+FROM_CUENCA: tuple[str, ...] = ("parroquiales", "turnos")
+
 
 def create_sources(download: network.Downloader = network.download) -> dict[str, Source]:
     """One instance of each source, by its key."""

@@ -25,6 +25,7 @@ El comando `morlaco` descarga las fuentes, escribe `datos/` y dice si hay algo q
 | UPD-144 | Las zonas de basura son siempre ocho. | `test_quality.py::test_there_are_always_eight_garbage_zones` |
 | UPD-145 | Un punto fuera de Cuenca no se publica. | `test_quality.py::test_a_point_outside_cuenca_is_not_published` |
 | UPD-146 | La lluvia se lee para todos, con su hora, y solo cuando la última copia pasa de 5 horas; un pronóstico incompleto o de otro día no se publica. | `test_rain.py::test_another_forecast_is_asked_for_only_when_the_last_one_gets_old`, `test_an_incomplete_or_old_forecast_is_not_published` |
+| UPD-147 | `--skip` deja fuera unas fuentes. GitHub no baja `parroquiales` ni `turnos`, porque la página del Consorcio SIR no le responde desde el 10 de diciembre de 2026: las baja cada lunes la PC de NEZU en Cuenca y las publica antes de lanzar la actualización completa. | `test_cli.py::test_skipped_sources_are_not_updated`, `test_robot.py::test_github_skips_the_sources_downloaded_from_cuenca` |
 
 ## Qué se publica
 
