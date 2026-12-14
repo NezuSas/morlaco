@@ -1,5 +1,5 @@
 {
-  "agua/avisos.json": "8cff555421ef316e17ad3a43e4e61ece490d949c2b30a28dc195317576bfccf1",
+  "agua/avisos.json": "04709c118683627544cc990f3e83fe51090e5575e72b91738946ecc3f7b0c421",
   "app.json": "8b85ee2584eb9ead71a7d4fb56c6792cd93d7bc927595fd0b159a7a9a9306318",
   "buses/lineas.geojson": "860ff30b548fbf9c2fb678b07c0450cebd04dd26e0718114ac46babcfc0db1b4",
   "buses/paradas.geojson": "d7a42f66cd3ac5ca92cd89a4f86ff6ae94adc7e85ff2279d138a9f13a74739a6",
@@ -16,11 +16,11 @@
   "ciudad/parroquias.geojson": "05a909776e859c4330bcfb15e6737d542df0c1214b2fa721aad0fdddfe622847",
   "ciudad/recargas.geojson": "51883a4c009dc31ae35d77c8c20d11d20f5c384956e95078dbf6c734bdb1e0d8",
   "ciudad/salud.json": "c0f3e2949570888e0a3de3594bc030577cbd2def1fbb52f61436a1c11661ae46",
-  "clima/lluvia.json": "2ee748188841214c7a255dcfa661f397dad87591fd6ce811c7957cea19008785",
+  "clima/lluvia.json": "8c9d5f48920619ba31fa66435b4bcbb343be830bc75e0885852ff00c384d33aa",
   "farmacias/turnos.json": "174a547cc6f270a512e6bc0cea2c2f26a2932e4d78fc39501c3d0bac8fd2a11b",
   "feriados/avisos.json": "74aa3149c9a4c9eea0032328d2186385e488a2ce48c8ff0533040f83c79f0d32",
   "indice.json": "c381e5ee90690632d8de0d1280eb5469eb01e8e3932c44dbcb6a61853b1e12e0",
-  "luz/avisos.json": "0df58453d69ef239f7f487bf12cf4feae83525ea86cebef7ed2f25535bac7be9",
+  "luz/avisos.json": "78bddccab2b9d2cbb05678ae89b9cbad106866d0ef12557c7002b7d2dcd981e6",
   "luz/suspensiones.json": "92dc05def01a3522da8edcb04608af493f9759b842fc771717f3dcdeaa8fd9b5",
   "manual/agua.json": "a3f6f9cea8c034ef4bd8c90b0521e5f17716247fa0f808f7de524c51f7321d27",
   "manual/avisos.json": "66dfbefb683114cf434ccb04ed51f4916e8df34dff1f0c99ddad833eb2be34c2",
@@ -36,6 +36,6 @@
   "movilidad/carga.geojson": "98e8cfade8f950bd61efe2de477f0bb755d9f8bc9bc699008175d6fb9960f751",
   "movilidad/carreteras.json": "3127e23cb3660f52691273e6031fb8605550e850b1921af69069ecd312cb5eb4",
   "movilidad/ciclovias.geojson": "8f811d9e11b607d4f371b2537cecdad1ce56709d2af5822cf655c160cbee9789",
-  "movilidad/cierres.json": "8ad07efd9fab61230da7e9f2e3bef226b3a93da3c7e00b6ef1f2ce94469f4c7c",
+  "movilidad/cierres.json": "0f3e415b624f377fef7cfa2434db218fb4796a841a2e25a93500a071bba89576",
   "recoleccion/zonas.geojson": "a1941bf7a6c946428b2418ac5133d62420ed06721d4068f2f3542a208ed52179"
 }
