@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-15T05:05:37+00:00",
+    "actualizado": "2026-12-15T05:50:05+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -17,7 +17,7 @@
   },
   "buses": {
     "ok": true,
-    "actualizado": "2026-12-14T08:23:10+00:00",
+    "actualizado": "2026-12-15T05:47:41+00:00",
     "archivos": [
       "buses/lineas.geojson",
       "buses/paradas.geojson",
@@ -51,7 +51,7 @@
   },
   "calles": {
     "ok": true,
-    "actualizado": "2026-12-14T08:25:50+00:00",
+    "actualizado": "2026-12-15T05:48:29+00:00",
     "archivos": [
       "calles/calles.geojson",
       "ciudad/barrios.json",
@@ -59,8 +59,8 @@
       "ciudad/salud.json"
     ],
     "resumen": {
-      "calles": 2829,
-      "tramos": 6796,
+      "calles": 2830,
+      "tramos": 6799,
       "barrios": 370,
       "salud": 42,
       "farmacias": 345
@@ -68,7 +68,7 @@
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-12-14T08:23:36+00:00",
+    "actualizado": "2026-12-15T05:50:16+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -82,7 +82,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-15T05:05:23+00:00",
+    "actualizado": "2026-12-15T05:49:18+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -94,7 +94,7 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-12-14T08:23:37+00:00",
+    "actualizado": "2026-12-15T05:50:18+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
@@ -104,7 +104,7 @@
   },
   "lluvia": {
     "ok": true,
-    "actualizado": "2026-12-14T17:15:47+00:00",
+    "actualizado": "2026-12-15T05:51:00+00:00",
     "archivos": [
       "clima/lluvia.json"
     ],
@@ -114,7 +114,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-12-15T05:05:15+00:00",
+    "actualizado": "2026-12-15T05:41:56+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -128,8 +128,8 @@
     }
   },
   "movilidad": {
-    "ok": false,
-    "actualizado": "2026-12-10T04:17:01+00:00",
+    "ok": true,
+    "actualizado": "2026-12-15T05:49:08+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
       "movilidad/carga.geojson",
@@ -139,9 +139,7 @@
       "bicicletas": 21,
       "carga": 12,
       "ciclovias": 174
-    },
-    "ultimo_intento": "2026-12-14T08:25:56+00:00",
-    "error": "URLError: <urlopen error overpass-api.de: [Errno 101] Network is unreachable (espejos: https://overpass.private.coffee/api/interpreter: respondió con algo que no son datos; HTTP 504 maps.mail.ru: Gateway Time-out; https://overpass.kumi.systems/api/interpreter: respondió con algo que no son datos)>"
+    }
   },
   "parroquiales": {
     "ok": false,
@@ -158,13 +156,19 @@
     "error": "ValueError: la página de empresas de transporte no trae ninguna línea"
   },
   "parroquias": {
-    "ok": false,
-    "ultimo_intento": "2026-12-14T08:25:56+00:00",
-    "error": "URLError: <urlopen error overpass-api.de: [Errno 101] Network is unreachable (espejos: https://overpass.private.coffee/api/interpreter: respondió con algo que no son datos; HTTP 504 maps.mail.ru: Gateway Time-out; https://overpass.kumi.systems/api/interpreter: respondió con algo que no son datos)>"
+    "ok": true,
+    "actualizado": "2026-12-15T05:50:59+00:00",
+    "archivos": [
+      "ciudad/parroquias.geojson"
+    ],
+    "resumen": {
+      "urbanas": 15,
+      "rurales": 21
+    }
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-15T05:04:59+00:00",
+    "actualizado": "2026-12-15T05:41:33+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -193,12 +197,14 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-15T05:05:29+00:00",
+    "actualizado": "2026-12-15T05:49:57+00:00",
     "archivos": [
+      "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"
     ],
     "resumen": {
-      "estaciones": 28
+      "estaciones": 28,
+      "recorrido_km": 19.897
     }
   },
   "turnos": {
