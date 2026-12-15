@@ -218,8 +218,8 @@
           "direccion": "Ricardo Muñoz Dávila y Luis Cordero Dávila",
           "telefono": "994059397",
           "tel": "+593994059397",
-          "lat": -2.90489,
-          "lon": -79.01512
+          "lat": -2.90478,
+          "lon": -79.01468
         },
         {
           "nombre": "Farmalianza",
@@ -387,9 +387,7 @@
           "nombre": "Cruz Azul San Joaquín Centro",
           "direccion": "Av. Carlos Arízaga Vega y Monseñor Leonidas Proaño",
           "telefono": "074177200",
-          "tel": "+59374177200",
-          "lat": -2.8961,
-          "lon": -79.05167
+          "tel": "+59374177200"
         },
         {
           "nombre": "Botica Molleturo",
