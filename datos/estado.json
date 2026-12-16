@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-15T13:52:49+00:00",
+    "actualizado": "2026-12-16T03:45:11+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -10,9 +10,9 @@
     ],
     "resumen": {
       "avisos": 2,
-      "cierres_movilidad": 5,
-      "avisos_luz": 2,
-      "carreteras_movilidad": 1
+      "cierres_movilidad": 6,
+      "avisos_luz": 1,
+      "carreteras_movilidad": 0
     }
   },
   "buses": {
@@ -82,7 +82,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-15T05:49:18+00:00",
+    "actualizado": "2026-12-16T03:44:49+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -114,7 +114,7 @@
   },
   "luz": {
     "ok": true,
-    "actualizado": "2026-12-15T05:41:56+00:00",
+    "actualizado": "2026-12-16T03:44:41+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -168,7 +168,7 @@
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-15T05:41:33+00:00",
+    "actualizado": "2026-12-16T03:44:30+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -197,7 +197,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-15T05:49:57+00:00",
+    "actualizado": "2026-12-16T03:45:04+00:00",
     "archivos": [
       "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"

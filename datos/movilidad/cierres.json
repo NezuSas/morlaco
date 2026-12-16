@@ -4,10 +4,20 @@
     "fuente": "El Mercurio (Cuenca)",
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "datos": "https://elmercurio.com.ec/wp-json/wp/v2/posts",
-    "desde": "2026-11-24",
+    "desde": "2026-11-25",
     "nota": "Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la página las muestra con su título y su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y fecha_fin, el último."
   },
   "avisos": [
+    {
+      "publicado": "2026-12-15",
+      "titulo": "Se prolonga el cierre de la vía Cuenca – Girón – Pasaje hasta el miércoles",
+      "enlace": "https://elmercurio.com.ec/ultimas-noticias/2026/12/15/prolonga-cierre-cuenca-giron-pasaje/",
+      "resumen": "Hasta el miércoles, 16 de diciembre de 2026, se prolongó el cierre de la vía Cuenca – Girón – Pasaje por trabajos en el desfogue de aguas y recuperación de la mesa vial. De acuerdo con el Ministerio de Infraestructura y Tecnología (MIT), los trabajos se ejecutan en el kilómetro 41 de la vía E59,…",
+      "menciona_emov": false,
+      "fecha": "2026-12-16",
+      "desde": null,
+      "hasta": null
+    },
     {
       "publicado": "2026-12-11",
       "titulo": "Dos días se cerrará la vía Cuenca – Girón – Pasaje a la altura del kilómetro 41 ¿Cuáles son las alternativas?",

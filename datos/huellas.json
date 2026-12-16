@@ -1,5 +1,5 @@
 {
-  "agua/avisos.json": "f9ecb2884c20b2ea2bc39dd2829af9ec688cbde2da588659a428aeb924df369e",
+  "agua/avisos.json": "500e929396adfb87e7f2ba6115d51f0c9c65b4d9379def535d3fc6a124551ed2",
   "app.json": "8b85ee2584eb9ead71a7d4fb56c6792cd93d7bc927595fd0b159a7a9a9306318",
   "buses/lineas.geojson": "711c7ad9bdc026eb960b12875ca91891a9fa0cefc7e6ad510997a59bacc3fd0f",
   "buses/paradas.geojson": "b4b9881844d8a68c6fa57a152adf903cc75c1dea749ab39184c271a15b5615c3",
@@ -20,7 +20,7 @@
   "farmacias/turnos.json": "63e152d6168dc0bd92f51250574c908436520d2c2abe4485f2bb5b1b459695f6",
   "feriados/avisos.json": "604be5658bf1f3f8f28417f7fdbb9e5981686e8ea0162fab71824d8628a657ff",
   "indice.json": "c381e5ee90690632d8de0d1280eb5469eb01e8e3932c44dbcb6a61853b1e12e0",
-  "luz/avisos.json": "47bfbc67721e3ae926f52a11196db758b76546f1b2e3b96445084f3e9f739145",
+  "luz/avisos.json": "67368eb6ca2aa2b5dc371d4b9f6a30155c47bbe05ce10c5f4014fa58dc39c1ac",
   "luz/suspensiones.json": "92dc05def01a3522da8edcb04608af493f9759b842fc771717f3dcdeaa8fd9b5",
   "manual/agua.json": "a3f6f9cea8c034ef4bd8c90b0521e5f17716247fa0f808f7de524c51f7321d27",
   "manual/avisos.json": "66dfbefb683114cf434ccb04ed51f4916e8df34dff1f0c99ddad833eb2be34c2",
@@ -34,8 +34,8 @@
   "manual/transporte.json": "f89c7300b47b194a5856b76a84ff05546e84e084fcea22f8d2ef3fb0c5e3b5f7",
   "movilidad/bicicletas.geojson": "7bd6c15eb2e78fa00c3cdd2c3d2875702b64c830a2ef2530bfadd6e6d2e50aa0",
   "movilidad/carga.geojson": "98e8cfade8f950bd61efe2de477f0bb755d9f8bc9bc699008175d6fb9960f751",
-  "movilidad/carreteras.json": "1dbc7864883ed076bad36e8457ed4ad71fc56c7c5134fba3c63917df4c1e1c81",
+  "movilidad/carreteras.json": "3127e23cb3660f52691273e6031fb8605550e850b1921af69069ecd312cb5eb4",
   "movilidad/ciclovias.geojson": "8f811d9e11b607d4f371b2537cecdad1ce56709d2af5822cf655c160cbee9789",
-  "movilidad/cierres.json": "7ea3fca966938198d01b4d8665345de2ac98b6c2f10a6b2f85db2bcf860d023e",
+  "movilidad/cierres.json": "0c9c25d66c8475f2dbe0a57e7d293a0e2a29828e8d8c2c557db380821931425a",
   "recoleccion/zonas.geojson": "a1941bf7a6c946428b2418ac5133d62420ed06721d4068f2f3542a208ed52179"
 }
