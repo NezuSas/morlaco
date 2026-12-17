@@ -4,19 +4,8 @@
     "fuente": "El Mercurio (Cuenca)",
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "datos": "https://elmercurio.com.ec/wp-json/wp/v2/posts",
-    "desde": "2026-11-25",
+    "desde": "2026-11-26",
     "nota": "Notas cuyo título anuncia cortes de energía que tocan a Cuenca o al Azuay. Sin revisar: la página muestra las que citan a la Centro Sur, con su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y fecha_fin, el último."
   },
-  "avisos": [
-    {
-      "publicado": "2026-11-25",
-      "titulo": "Apagón expone el déficit eléctrico de Ecuador y la situación crítica de Mazar",
-      "enlace": "https://elmercurio.com.ec/nacional/2026/11/25/apagones-ecuador-deficit-electrico-mazar-nivel-noviembre-2026/",
-      "resumen": "La interrupción del suministro eléctrico registrada en varias ciudades del país la noche del lunes 23 de noviembre de 2026, puso en duda la capacidad del sistema nacional para atender la demanda. Aunque el Gobierno atribuyó el episodio a una falla técnica y descartó nuevos racionamientos, el apagón ocurrió en un escenario de restricciones de…",
-      "menciona_centrosur": false,
-      "fecha": "2026-11-26",
-      "desde": null,
-      "hasta": null
-    }
-  ]
+  "avisos": []
 }
