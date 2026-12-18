@@ -5,16 +5,5 @@
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "nota": "Solo las que no están habilitadas del todo, según las notas de hoy y de ayer. Se lee automáticamente: puede faltar alguna. Vale el día de su fecha."
   },
-  "vias": [
-    {
-      "via": "Cuenca – Girón – Pasaje",
-      "estado": "parcial",
-      "detalle": "",
-      "fecha": "2026-12-16",
-      "fuente": {
-        "nombre": "El Mercurio",
-        "url": "https://elmercurio.com.ec/ultimas-noticias/2026/12/16/habilitan-paso-via-cuenca-giron-pasaje/"
-      }
-    }
-  ]
+  "vias": []
 }
