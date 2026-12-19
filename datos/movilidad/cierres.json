@@ -4,10 +4,31 @@
     "fuente": "El Mercurio (Cuenca)",
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "datos": "https://elmercurio.com.ec/wp-json/wp/v2/posts",
-    "desde": "2026-11-27",
+    "desde": "2026-11-28",
     "nota": "Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la página las muestra con su título y su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y fecha_fin, el último."
   },
   "avisos": [
+    {
+      "publicado": "2026-12-18",
+      "titulo": "Cierre vial por Pasada del Niño Parroquia San Alfonso",
+      "enlace": "https://elmercurio.com.ec/ultimas-noticias/2026/12/18/pase-nino-parroquia-san-alfonso-cuenca/",
+      "resumen": "Un cierre temporal de la calle Bolívar en el centro histórico de Cuenca se tiene previsto para el sábado, 19 de diciembre de 2026, por el Pase del Niño Parroquia San Alfonso. El recorrido de la pasada tendrá lugar de 09:00 a 10:30, por tal motivo, se prevé un el cierre progresivo de la calle….",
+      "menciona_emov": false,
+      "fecha": "2026-12-19",
+      "desde": "09:00",
+      "hasta": "10:30"
+    },
+    {
+      "publicado": "2026-12-18",
+      "titulo": "Estas vías se cerrarán en Cuenca este fin de semana",
+      "enlace": "https://elmercurio.com.ec/cuenca/2026/12/18/vias-cuenca-cerradas-fin-de-semana/",
+      "resumen": "Los pases del Niño, una carrera y un agasajo navñLideño provocarán cierres de vías en varios sectores de Cuenca el sábado 19 y el domingo 20 de diciembre. La Dirección General de Gestión de Movilidad del Municipio informó que en casi todos los recorridos el cierre será progresivo, es decir, las calles se cerrarán a…",
+      "menciona_emov": false,
+      "fecha": "2026-12-19",
+      "desde": null,
+      "hasta": null,
+      "fecha_fin": "2026-12-20"
+    },
     {
       "publicado": "2026-12-17",
       "titulo": "Conductor irrespeta cierre vial en Guachapala",

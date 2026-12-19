@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-18T21:52:48+00:00",
+    "actualizado": "2026-12-19T01:13:26+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -10,9 +10,9 @@
     ],
     "resumen": {
       "avisos": 2,
-      "cierres_movilidad": 7,
+      "cierres_movilidad": 9,
       "avisos_luz": 0,
-      "carreteras_movilidad": 0
+      "carreteras_movilidad": 1
     }
   },
   "buses": {
