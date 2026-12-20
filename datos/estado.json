@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-20T15:39:55+00:00",
+    "actualizado": "2026-12-20T19:58:08+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -103,16 +103,14 @@
     }
   },
   "lluvia": {
-    "ok": false,
-    "actualizado": "2026-12-20T04:49:19+00:00",
+    "ok": true,
+    "actualizado": "2026-12-20T19:58:11+00:00",
     "archivos": [
       "clima/lluvia.json"
     ],
     "resumen": {
       "horas": 72
-    },
-    "ultimo_intento": "2026-12-20T15:39:58+00:00",
-    "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    }
   },
   "luz": {
     "ok": true,
