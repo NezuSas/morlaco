@@ -5,16 +5,5 @@
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "nota": "Solo las que no están habilitadas del todo, según las notas de hoy y de ayer. Se lee automáticamente: puede faltar alguna. Vale el día de su fecha."
   },
-  "vias": [
-    {
-      "via": "Cuenca – Molleturo – Naranjal",
-      "estado": "parcial",
-      "detalle": "Desde la tarde del 18 de diciembre, la carretera que conecta Cuenca con la provincia del Guayas estuvo cerrada por un deslizamiento de material en el kilómetro 95.",
-      "fecha": "2026-12-19",
-      "fuente": {
-        "nombre": "El Mercurio, con el reporte del ECU 911",
-        "url": "https://elmercurio.com.ec/cuenca/2026/12/19/estado-vias-cuenca-molleturo-19-diciembre/"
-      }
-    }
-  ]
+  "vias": []
 }
