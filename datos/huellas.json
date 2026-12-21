@@ -3,7 +3,7 @@
   "app.json": "8b85ee2584eb9ead71a7d4fb56c6792cd93d7bc927595fd0b159a7a9a9306318",
   "buses/lineas.geojson": "711c7ad9bdc026eb960b12875ca91891a9fa0cefc7e6ad510997a59bacc3fd0f",
   "buses/paradas.geojson": "b4b9881844d8a68c6fa57a152adf903cc75c1dea749ab39184c271a15b5615c3",
-  "buses/parroquiales.json": "22fb7f62b479f3ea968b0f23257c66affd4f98919a7b25c4f91b172bb8a07b90",
+  "buses/parroquiales.json": "8d94d6a05358f72e75dd56d5a30074bfc375241936693149bf132fe73716c553",
   "buses/recorridos.json": "32467ae11706d22f4d8a394ac48ec9e5707bf8cd254317ac11d7bcdfd8c421c4",
   "buses/rutas.json": "ec4bffa07f7482bb3cd4523ee6a6019bf1266e90b2e7eb31631dba3758045db8",
   "buses/tranvia-recorrido.geojson": "7832fb623d658b6439c6a01fa9611253289596cba554e0444d05a02d9243a343",

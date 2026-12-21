@@ -142,8 +142,8 @@
     }
   },
   "parroquiales": {
-    "ok": false,
-    "actualizado": "2026-12-10T04:16:32+00:00",
+    "ok": true,
+    "actualizado": "2026-12-21T08:18:25+00:00",
     "archivos": [
       "buses/parroquiales.json"
     ],
@@ -151,9 +151,7 @@
       "lineas": 46,
       "con_horario": 8,
       "con_paradas": 41
-    },
-    "ultimo_intento": "2026-12-14T08:25:56+00:00",
-    "error": "ValueError: la página de empresas de transporte no trae ninguna línea"
+    }
   },
   "parroquias": {
     "ok": true,
@@ -206,8 +204,8 @@
     }
   },
   "turnos": {
-    "ok": false,
-    "actualizado": "2026-12-10T04:16:33+00:00",
+    "ok": true,
+    "actualizado": "2026-12-21T08:18:29+00:00",
     "archivos": [
       "buses/turnos.json"
     ],
@@ -215,9 +213,7 @@
       "lineas": 37,
       "emparejadas": 35,
       "sentidos": 70,
-      "sin_punta": 14
-    },
-    "ultimo_intento": "2026-12-14T08:25:56+00:00",
-    "error": "ValueError: la página de noticias del Consorcio SIR ya no enlaza «HORARIOS»"
+      "sin_punta": 0
+    }
   }
 }
