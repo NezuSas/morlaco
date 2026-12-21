@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-21T05:23:39+00:00",
+    "actualizado": "2026-12-21T08:32:42+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -17,7 +17,7 @@
   },
   "buses": {
     "ok": true,
-    "actualizado": "2026-12-15T05:47:41+00:00",
+    "actualizado": "2026-12-21T08:31:18+00:00",
     "archivos": [
       "buses/lineas.geojson",
       "buses/paradas.geojson",
@@ -50,7 +50,7 @@
     }
   },
   "calles": {
-    "ok": true,
+    "ok": false,
     "actualizado": "2026-12-15T05:48:29+00:00",
     "archivos": [
       "calles/calles.geojson",
@@ -64,11 +64,13 @@
       "barrios": 370,
       "salud": 42,
       "farmacias": 345
-    }
+    },
+    "ultimo_intento": "2026-12-21T08:42:28+00:00",
+    "error": "URLError: <urlopen error overpass-api.de: [Errno 101] Network is unreachable (espejos: https://overpass.private.coffee/api/interpreter: respondió con algo que no son datos; HTTP 504 maps.mail.ru: Gateway Time-out; https://overpass.kumi.systems/api/interpreter: respondió con algo que no son datos)>"
   },
   "cerca": {
     "ok": true,
-    "actualizado": "2026-12-15T05:50:16+00:00",
+    "actualizado": "2026-12-21T08:32:46+00:00",
     "archivos": [
       "ciudad/cerca.geojson"
     ],
@@ -82,7 +84,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-20T14:32:48+00:00",
+    "actualizado": "2026-12-21T08:32:22+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -94,17 +96,17 @@
   },
   "feriados": {
     "ok": true,
-    "actualizado": "2026-12-15T05:50:18+00:00",
+    "actualizado": "2026-12-21T08:32:48+00:00",
     "archivos": [
       "feriados/avisos.json"
     ],
     "resumen": {
-      "avisos": 2
+      "avisos": 1
     }
   },
   "lluvia": {
     "ok": true,
-    "actualizado": "2026-12-21T05:23:44+00:00",
+    "actualizado": "2026-12-21T08:33:02+00:00",
     "archivos": [
       "clima/lluvia.json"
     ],
@@ -113,7 +115,7 @@
     }
   },
   "luz": {
-    "ok": true,
+    "ok": false,
     "actualizado": "2026-12-20T14:32:41+00:00",
     "archivos": [
       "luz/suspensiones.json"
@@ -125,10 +127,12 @@
       "pdfs_no_disponibles": 1,
       "otras_publicaciones": 1,
       "otras_mencionan_cuenca": 0
-    }
+    },
+    "ultimo_intento": "2026-12-21T08:42:28+00:00",
+    "error": "URLError: <urlopen error www.centrosur.gob.ec: [Errno 110] Connection timed out>"
   },
   "movilidad": {
-    "ok": true,
+    "ok": false,
     "actualizado": "2026-12-15T05:49:08+00:00",
     "archivos": [
       "movilidad/bicicletas.geojson",
@@ -139,7 +143,9 @@
       "bicicletas": 21,
       "carga": 12,
       "ciclovias": 174
-    }
+    },
+    "ultimo_intento": "2026-12-21T08:42:28+00:00",
+    "error": "URLError: <urlopen error overpass-api.de: [Errno 101] Network is unreachable (espejos: https://overpass.private.coffee/api/interpreter: respondió con algo que no son datos; HTTP 504 maps.mail.ru: Gateway Timeout; https://overpass.kumi.systems/api/interpreter: respondió con algo que no son datos)>"
   },
   "parroquiales": {
     "ok": true,
@@ -155,7 +161,7 @@
   },
   "parroquias": {
     "ok": true,
-    "actualizado": "2026-12-15T05:50:59+00:00",
+    "actualizado": "2026-12-21T08:33:02+00:00",
     "archivos": [
       "ciudad/parroquias.geojson"
     ],
@@ -166,7 +172,7 @@
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-20T14:32:31+00:00",
+    "actualizado": "2026-12-21T08:19:03+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -195,12 +201,14 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-20T14:33:15+00:00",
+    "actualizado": "2026-12-21T08:32:34+00:00",
     "archivos": [
+      "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"
     ],
     "resumen": {
-      "estaciones": 28
+      "estaciones": 28,
+      "recorrido_km": 19.897
     }
   },
   "turnos": {
