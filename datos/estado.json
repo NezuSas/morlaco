@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-21T08:32:42+00:00",
+    "actualizado": "2026-12-21T17:55:32+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -84,7 +84,7 @@
   },
   "farmacias": {
     "ok": true,
-    "actualizado": "2026-12-21T08:32:22+00:00",
+    "actualizado": "2026-12-21T17:55:05+00:00",
     "archivos": [
       "farmacias/turnos.json"
     ],
@@ -115,8 +115,8 @@
     }
   },
   "luz": {
-    "ok": false,
-    "actualizado": "2026-12-20T14:32:41+00:00",
+    "ok": true,
+    "actualizado": "2026-12-21T17:54:52+00:00",
     "archivos": [
       "luz/suspensiones.json"
     ],
@@ -127,9 +127,7 @@
       "pdfs_no_disponibles": 1,
       "otras_publicaciones": 1,
       "otras_mencionan_cuenca": 0
-    },
-    "ultimo_intento": "2026-12-21T08:42:28+00:00",
-    "error": "URLError: <urlopen error www.centrosur.gob.ec: [Errno 110] Connection timed out>"
+    }
   },
   "movilidad": {
     "ok": false,
@@ -172,7 +170,7 @@
   },
   "recoleccion": {
     "ok": true,
-    "actualizado": "2026-12-21T08:19:03+00:00",
+    "actualizado": "2026-12-21T17:54:30+00:00",
     "archivos": [
       "recoleccion/calendarios/zona-1.ics",
       "recoleccion/calendarios/zona-2.ics",
@@ -201,7 +199,7 @@
   },
   "tranvia": {
     "ok": true,
-    "actualizado": "2026-12-21T08:32:34+00:00",
+    "actualizado": "2026-12-21T17:55:25+00:00",
     "archivos": [
       "buses/tranvia-recorrido.geojson",
       "buses/tranvia.geojson"
