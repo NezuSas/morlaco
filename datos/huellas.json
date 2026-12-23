@@ -16,7 +16,7 @@
   "ciudad/parroquias.geojson": "05a909776e859c4330bcfb15e6737d542df0c1214b2fa721aad0fdddfe622847",
   "ciudad/recargas.geojson": "51883a4c009dc31ae35d77c8c20d11d20f5c384956e95078dbf6c734bdb1e0d8",
   "ciudad/salud.json": "c0f3e2949570888e0a3de3594bc030577cbd2def1fbb52f61436a1c11661ae46",
-  "clima/lluvia.json": "7ed28f3d75c663b0a7ce453406aa8c9bc8bf17a8dba90c91499590c575c5e956",
+  "clima/lluvia.json": "1adc612416be94cf64763c435aaad566bda88c25c0ca5aa26bf84f025c2207bc",
   "farmacias/turnos.json": "63e152d6168dc0bd92f51250574c908436520d2c2abe4485f2bb5b1b459695f6",
   "feriados/avisos.json": "847cf672ced23c318600dd1debe9c1a22f4268d067e71ea281ebeea7d18f3e79",
   "indice.json": "c381e5ee90690632d8de0d1280eb5469eb01e8e3932c44dbcb6a61853b1e12e0",
@@ -34,8 +34,8 @@
   "manual/transporte.json": "f89c7300b47b194a5856b76a84ff05546e84e084fcea22f8d2ef3fb0c5e3b5f7",
   "movilidad/bicicletas.geojson": "7bd6c15eb2e78fa00c3cdd2c3d2875702b64c830a2ef2530bfadd6e6d2e50aa0",
   "movilidad/carga.geojson": "98e8cfade8f950bd61efe2de477f0bb755d9f8bc9bc699008175d6fb9960f751",
-  "movilidad/carreteras.json": "213a2a4565b7d8766192c613408aee4f5a271ac8f7ec777e372d6c8637535588",
+  "movilidad/carreteras.json": "2196261a9b4c6ae2daf7d743ae54291f9c91caab0de139b540da7cafe4ad7513",
   "movilidad/ciclovias.geojson": "8f811d9e11b607d4f371b2537cecdad1ce56709d2af5822cf655c160cbee9789",
-  "movilidad/cierres.json": "bd0d6c8c450a9cbe7bc58c43849c849513d29ed1f4d87228941496eb64ed0716",
+  "movilidad/cierres.json": "45f54bd686532d4ba4ec8bd4b4acfee683d7c379b78bcd0e8efde364e5225b4f",
   "recoleccion/zonas.geojson": "a1941bf7a6c946428b2418ac5133d62420ed06721d4068f2f3542a208ed52179"
 }
