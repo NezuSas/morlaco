@@ -4,10 +4,30 @@
     "fuente": "El Mercurio (Cuenca)",
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "datos": "https://elmercurio.com.ec/wp-json/wp/v2/posts",
-    "desde": "2026-12-01",
+    "desde": "2026-12-02",
     "nota": "Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la página las muestra con su título y su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y fecha_fin, el último."
   },
   "avisos": [
+    {
+      "publicado": "2026-12-22",
+      "titulo": "Deslizamientos provocan cierre de la vía Cuenca – Molleturo – El Empalme",
+      "enlace": "https://elmercurio.com.ec/ultimas-noticias/2026/12/22/via-cuenca-molleturo-cajas-cerrada/",
+      "resumen": "Dos deslizamientos provocaron el cierre de la vía Cuenca – Molleturo – El Empalme. Esto se genera debido a las fuertes lluvias que se registran en la zona del Cajas este martes, 22 de diciembre de 2026. De acuerdo con información del Ministerio Infraestructura y Tecnología (MIT), se conoce que los dos deslizamientos se presentaron…",
+      "menciona_emov": false,
+      "fecha": "2026-12-22",
+      "desde": null,
+      "hasta": null
+    },
+    {
+      "publicado": "2026-12-22",
+      "titulo": "Pase del Niño Viajero 2026: conozca el recorrido, los cierres viales y puntos de encuentro",
+      "enlace": "https://elmercurio.com.ec/cuenca/2026/12/22/pase-nino-recorrido-2026-cuenca/",
+      "resumen": "El Pase del Niño Viajero 2026 recorrerá este jueves 24 de diciembre el Centro Histórico de Cuenca, con un plan operativo y de seguridad que ya está listo. Se estima que unas 90 mil personas participarán en esta tradición, considerada una de las más importantes de los cuencanos. El recorrido comenzará a las 10:00 en…",
+      "menciona_emov": false,
+      "fecha": "2026-12-24",
+      "desde": "00:01",
+      "hasta": "18:00"
+    },
     {
       "publicado": "2026-12-18",
       "titulo": "Cierre vial por Pasada del Niño Parroquia San Alfonso",
