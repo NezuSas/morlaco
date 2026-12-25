@@ -8,12 +8,12 @@
   "vias": [
     {
       "via": "Cuenca – Molleturo – Naranjal",
-      "estado": "cerrada",
-      "detalle": "De acuerdo con el informe del ECU 9-1-1, un grave deslizamiento cubrió la calzada a la altura del kilómetro 96.",
-      "fecha": "2026-12-25",
+      "estado": "parcial",
+      "detalle": "",
+      "fecha": "2026-12-24",
       "fuente": {
         "nombre": "El Mercurio",
-        "url": "https://elmercurio.com.ec/ultimas-noticias/2026/12/25/cerrada-via-cuenca-molleturo-3/"
+        "url": "https://elmercurio.com.ec/ultimas-noticias/2026/12/24/habilitada-via-cuenca-molleturo-elempalme/"
       }
     }
   ]
