@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-25T22:46:44+00:00",
+    "actualizado": "2026-12-26T05:43:12+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -10,7 +10,7 @@
     ],
     "resumen": {
       "avisos": 3,
-      "cierres_movilidad": 11,
+      "cierres_movilidad": 10,
       "avisos_luz": 0,
       "carreteras_movilidad": 1
     }
@@ -103,16 +103,14 @@
     }
   },
   "lluvia": {
-    "ok": false,
-    "actualizado": "2026-12-25T17:13:05+00:00",
+    "ok": true,
+    "actualizado": "2026-12-26T05:43:15+00:00",
     "archivos": [
       "clima/lluvia.json"
     ],
     "resumen": {
       "horas": 72
-    },
-    "ultimo_intento": "2026-12-25T22:46:47+00:00",
-    "error": "HTTPError: HTTP Error 429: Too Many Requests"
+    }
   },
   "luz": {
     "ok": true,
