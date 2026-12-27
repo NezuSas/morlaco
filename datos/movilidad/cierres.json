@@ -4,7 +4,7 @@
     "fuente": "El Mercurio (Cuenca)",
     "pagina": "https://elmercurio.com.ec/cuenca/",
     "datos": "https://elmercurio.com.ec/wp-json/wp/v2/posts",
-    "desde": "2026-12-05",
+    "desde": "2026-12-06",
     "nota": "Notas cuyo título anuncia un cierre de vías o un desvío en Cuenca. Sin revisar: la página las muestra con su título y su enlace. La fecha y el horario se leen de la nota automáticamente y pueden faltar. Si dura varios días, fecha es el primero y fecha_fin, el último."
   },
   "avisos": [
@@ -97,16 +97,6 @@
       "resumen": "Debido a la procesión de La Inmaculada Concepción se cerrarán algunas calles en el centro histórico este martes, 8 de diciembre de 2026. El acto religioso arrancará a las 19:00 desde el parque de San Sebastián, seguirá por la calle Sucre, hasta la calle Luis Cordero en el Parque Calderón. Luego dará la vuelta al…",
       "menciona_emov": true,
       "fecha": "2026-12-08",
-      "desde": null,
-      "hasta": null
-    },
-    {
-      "publicado": "2026-12-05",
-      "titulo": "Dos vías cerradas por deslizamientos en Azuay y Cañar este sábado",
-      "enlace": "https://elmercurio.com.ec/nacional/2026/12/05/vias-azuay-canar-estado-5-diciembre-hoy/",
-      "resumen": "Dos carreteras de Azuay y Cañar amanecieron cerradas la mañana de este 5 de diciembre de 2026: la vía Cuenca–Molleturo–Naranjal y la Zhud–Cochancay–El Triunfo. Así consta en el reporte vial que publicó el ECU 911 Austro con hora de corte a las 06:00. En la Cuenca–Molleturo–Naranjal, que une la capital azuaya con la Costa, el…",
-      "menciona_emov": false,
-      "fecha": "2026-12-05",
       "desde": null,
       "hasta": null
     }
