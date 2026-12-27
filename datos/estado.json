@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2026-12-27T08:17:55+00:00",
+    "actualizado": "2026-12-27T08:42:52+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -104,7 +104,7 @@
   },
   "lluvia": {
     "ok": true,
-    "actualizado": "2026-12-26T21:41:58+00:00",
+    "actualizado": "2026-12-27T08:42:57+00:00",
     "archivos": [
       "clima/lluvia.json"
     ],
