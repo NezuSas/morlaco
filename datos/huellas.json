@@ -1,5 +1,5 @@
 {
-  "agua/avisos.json": "ee134f4c4c0c4d846ba69997952f43eeacd8ae1cda5f79d7f1ad5a5f3a097f9a",
+  "agua/avisos.json": "25d3d4fb57b961b61adad542949cb760e7627adcf5a8735be260775499d7bbe6",
   "app.json": "8b85ee2584eb9ead71a7d4fb56c6792cd93d7bc927595fd0b159a7a9a9306318",
   "buses/lineas.geojson": "711c7ad9bdc026eb960b12875ca91891a9fa0cefc7e6ad510997a59bacc3fd0f",
   "buses/paradas.geojson": "b4b9881844d8a68c6fa57a152adf903cc75c1dea749ab39184c271a15b5615c3",
@@ -16,7 +16,7 @@
   "ciudad/parroquias.geojson": "05a909776e859c4330bcfb15e6737d542df0c1214b2fa721aad0fdddfe622847",
   "ciudad/recargas.geojson": "51883a4c009dc31ae35d77c8c20d11d20f5c384956e95078dbf6c734bdb1e0d8",
   "ciudad/salud.json": "c0f3e2949570888e0a3de3594bc030577cbd2def1fbb52f61436a1c11661ae46",
-  "clima/lluvia.json": "fae1b0e1b70e639847c00d7c541b8d7f69554a1dd259f950175551357d153efb",
+  "clima/lluvia.json": "6bc98d0e73227b58b4d82ef815de900dbd44b4866e9f755c3527b516486ef7a9",
   "farmacias/turnos.json": "63e152d6168dc0bd92f51250574c908436520d2c2abe4485f2bb5b1b459695f6",
   "feriados/avisos.json": "73006010a39b3cea7857de23bfc6cdb726bc813ec0b6baf9a13b96fb46c191eb",
   "indice.json": "c381e5ee90690632d8de0d1280eb5469eb01e8e3932c44dbcb6a61853b1e12e0",
