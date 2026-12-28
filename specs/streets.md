@@ -18,6 +18,7 @@ una dirección sin depender de otro servicio.
 | STR-10 | Una comunidad que OpenStreetMap dibuja como área sale como `hamlet`, no como parroquia. | `test_a_community_is_not_a_parish` |
 | STR-11 | Si OpenStreetMap ya no tiene el centro de una parroquia, lo demás se publica y el resumen dice cuál falta. | `test_a_parish_without_its_center_is_reported` |
 | STR-12 | Los nombres con un error evidente se corrigen al bajar, con una lista corta hecha a mano (también los de calles, paradas, direcciones y otros datos de la ciudad); los demás no se tocan. Una calle escrita de dos formas sale una sola vez: la avenida es «Ordóñez Lasso», como la escriben el Municipio y la prensa, no «Lazo». | `test_typos.py::test_known_mistakes_are_corrected`, `test_typos.py::test_a_street_written_two_ways_comes_out_as_one`, `test_typos.py::test_the_rest_is_left_alone`, `test_typos.py::test_no_published_name_has_a_known_mistake` |
+| STR-13 | Una calle cuyo «nombre» es una nota y no un nombre («Entrada privada», «Calle sin nombre») no sale: nadie la busca así y tapa a las calles de verdad en el buscador. | `test_a_street_named_with_a_note_is_left_out` |
 | STR-06 | Salen todas las farmacias de la ciudad, sin repetir la misma. | `test_parse_pharmacies_takes_all_without_repeating_any` |
 
 ## Consultas a OpenStreetMap (Overpass)

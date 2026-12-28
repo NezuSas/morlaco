@@ -51,7 +51,7 @@
   },
   "calles": {
     "ok": true,
-    "actualizado": "2026-12-28T19:33:24+00:00",
+    "actualizado": "2026-12-28T20:44:19+00:00",
     "archivos": [
       "calles/calles.geojson",
       "ciudad/barrios.json",
@@ -59,8 +59,8 @@
       "ciudad/salud.json"
     ],
     "resumen": {
-      "calles": 2831,
-      "tramos": 6801,
+      "calles": 2810,
+      "tramos": 6651,
       "barrios": 370,
       "salud": 42,
       "farmacias": 345

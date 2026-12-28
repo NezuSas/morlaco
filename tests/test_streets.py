@@ -57,6 +57,23 @@ def test_parse_overpass_groups_by_name_and_filters():
     assert collection["metadata"]["licencia"].startswith("Open Database License")
 
 
+def test_a_street_named_with_a_note_is_left_out():
+    notes = [
+        "Calle PRIVADA",
+        "Entrada privada",
+        'Calle sin nombre, es una entrada "privada"',
+        'Es una calle "privada no tiene nombre de momento"',
+        "Ingreso a propiedad privada",
+    ]
+    line = [{"lat": -2.9, "lon": -79.0}, {"lat": -2.901, "lon": -79.001}]
+    roads = [{"tags": {"highway": "residential", "name": n}, "geometry": line} for n in notes]
+    roads.append({"tags": {"highway": "residential", "name": "Primera"}, "geometry": line})
+    content = json.dumps({"elements": roads}).encode()
+    assert [f["properties"]["nombre"] for f in streets.parse_overpass(content)["features"]] == [
+        "Primera"
+    ]
+
+
 def test_fetch_queries_overpass_inside_cuenca():
     requested = []
 

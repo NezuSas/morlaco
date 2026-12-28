@@ -92,6 +92,9 @@ _SAME_HEALTH_M = 60
 # A name that names nothing: nobody looks for "condominio".
 _GENERIC_PLACE = re.compile(r"(condominio|departamento|edificio|terr+eno)s?", re.IGNORECASE)
 
+# A street "name" that is a note about the road: "Entrada privada", "Calle sin nombre".
+_NOTE_NOT_NAME = re.compile(r"\bprivad[ao]s?\b|\bsin nombre\b|\bno tiene nombre\b", re.IGNORECASE)
+
 # Roads that are no use to locate an address.
 EXCLUDED = {
     "path",
@@ -226,7 +229,7 @@ def parse_overpass(content: bytes) -> dict[str, Any]:
         kind = tags.get("highway", "")
         name = fix_typos(clean(tags.get("name")))
         geometry = road.get("geometry") or []
-        if not name or kind in EXCLUDED or len(geometry) < 2:
+        if not name or _NOTE_NOT_NAME.search(name) or kind in EXCLUDED or len(geometry) < 2:
             continue
         line = [[round(p["lon"], 5), round(p["lat"], 5)] for p in geometry]
         street = streets.setdefault(name, {"others": set(), "rank": 0, "kind": kind, "lines": []})
