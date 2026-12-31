@@ -4,479 +4,13 @@
     "fuente": "ARCSA, Coordinación Zonal 6",
     "pagina": "https://www.controlsanitario.gob.ec/turnos-de-farmacias/",
     "pdfs": [
-      "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2026/11/12.-ARCSA-CZ6-Turno-de-farmacia-AZUAY-DICIEMBRE-2026.pdf"
+      "https://www.controlsanitario.gob.ec/wp-content/uploads/downloads/2026/12/ARCSA-CZ6-Turno-de-farmacia-AZUAY-ENERO-2027.pdf"
     ],
     "horario": "Cada turno va de las 06:00 del día de inicio a las 06:00 del día final.",
     "descartadas": 0,
     "nota": "Datos tal como los publica ARCSA, que pueden tener errores. Se descartan las farmacias cuya dirección nombra otro cantón y se corrigen los años mal escritos. Llama antes de ir."
   },
   "turnos": [
-    {
-      "inicio": "2026-11-28",
-      "fin": "2026-12-05",
-      "farmacias": [
-        {
-          "nombre": "Medilyf",
-          "direccion": "Vía a Icto Cruz Ciudadela Santa María del Verg Julio Verne y Johan Moliere",
-          "telefono": "4097680",
-          "tel": "+59374097680",
-          "lat": -2.92056,
-          "lon": -78.9933
-        },
-        {
-          "nombre": "Farmacia Superahorro S.A.S.",
-          "direccion": "Totoracocha Yaguarcocha 02-96 y Hurtado de Mendoza",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.88577,
-          "lon": -78.97686
-        },
-        {
-          "nombre": "Farmasol Monay",
-          "direccion": "Ciudadela Tomebamba las Primicias y el Zurriago",
-          "telefono": "4199746",
-          "tel": "+59374199746",
-          "lat": -2.90334,
-          "lon": -78.97906
-        },
-        {
-          "nombre": "Tu Farmacia",
-          "direccion": "Daniel Durán y Vía a Deleg",
-          "telefono": null,
-          "tel": null
-        },
-        {
-          "nombre": "Farmacia Universal",
-          "direccion": "Simón Bolívar Antonio de Ricaurte y Av. 18 de Noviembre",
-          "telefono": "998009900",
-          "tel": "+593998009900",
-          "lat": -2.86673,
-          "lon": -78.96555
-        },
-        {
-          "nombre": "Farmacia Comunitaria Profarma",
-          "direccion": "El Cebollar Abelardo J Andrade y Euclides",
-          "telefono": "074056725",
-          "tel": "+59374056725",
-          "lat": -2.88254,
-          "lon": -79.01803
-        },
-        {
-          "nombre": "Farmacias Económicas Cuenca Totoracocha",
-          "direccion": "Av. Hurtado Mendoza y Calle Bulan",
-          "telefono": "022993100",
-          "tel": "+59322993100",
-          "lat": -2.89261,
-          "lon": -78.98587
-        },
-        {
-          "nombre": "Farmacia Suiza",
-          "direccion": "Remigio Crespo Toral 8-94 y Cañar 1",
-          "telefono": "994127613",
-          "tel": "+593994127613",
-          "lat": -2.89928,
-          "lon": -79.01675
-        },
-        {
-          "nombre": "Farmacias Mia",
-          "direccion": "25 de Marzo y Juan Estrobel",
-          "telefono": "3702200",
-          "tel": "+59373702200",
-          "lat": -2.86437,
-          "lon": -78.96858
-        },
-        {
-          "nombre": "Farmacias Económicas Cuenca Gaspar de Sangurima",
-          "direccion": "Gaspar de Sangurima y Tomás Ordóñez Esquina",
-          "telefono": "022993100",
-          "tel": "+59322993100",
-          "lat": -2.89511,
-          "lon": -78.99847
-        },
-        {
-          "nombre": "Farmacia Familyfarma",
-          "direccion": "Pío Bravo 4-65 y Mariano Cueva",
-          "telefono": "4115465",
-          "tel": "+59374115465",
-          "lat": -2.89268,
-          "lon": -79.00008
-        },
-        {
-          "nombre": "Naturequimic Farmacia",
-          "direccion": "Av. de las Américas 1031 Luis Cordero y Miguel Cordero",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.88499,
-          "lon": -79.00086
-        },
-        {
-          "nombre": "Popular Unidas 59",
-          "direccion": "Control Sur Panamericana Sur",
-          "telefono": "072858703",
-          "tel": "+59372858703"
-        },
-        {
-          "nombre": "Farmacia Quinde",
-          "direccion": "La Inmaculada Emilio López Ortega 3 Abelardo J Andrade",
-          "telefono": "979424151",
-          "tel": "+593979424151",
-          "lat": -2.88184,
-          "lon": -79.02508
-        },
-        {
-          "nombre": "Farmasol San Alfonso II",
-          "direccion": "Pte. Antonio Borrero y Gran Colombia Esquina",
-          "telefono": "2813059",
-          "tel": "+59372813059",
-          "lat": -2.8963,
-          "lon": -79.00278
-        }
-      ]
-    },
-    {
-      "inicio": "2026-12-05",
-      "fin": "2026-12-12",
-      "farmacias": [
-        {
-          "nombre": "Farmacias Popular Unidas 34",
-          "direccion": "Antonio Ramírez y Av. Diez de Agosto",
-          "telefono": "072858703",
-          "tel": "+59372858703",
-          "lat": -2.9116,
-          "lon": -79.00671
-        },
-        {
-          "nombre": "Farmacia Superahorro S.A.S.",
-          "direccion": "Plaza del Arte Gaspar Sangurima 17-100 y Octavio Cordero",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.89144,
-          "lon": -79.01321
-        },
-        {
-          "nombre": "Santa Martha 681",
-          "direccion": "Adolfo Torres y Francisco Carrasco",
-          "telefono": "052627852",
-          "tel": "+59352627852",
-          "lat": -2.91178,
-          "lon": -79.00791
-        },
-        {
-          "nombre": "Popular Unidas 78",
-          "direccion": "Camino a Racar",
-          "telefono": "072858703",
-          "tel": "+59372858703"
-        },
-        {
-          "nombre": "Farmacias Cruz Azul",
-          "direccion": "Tomás Ordóñez y Av. Héroes de Verdeloma",
-          "telefono": "4205003",
-          "tel": "+59374205003",
-          "lat": -2.89004,
-          "lon": -78.99767
-        },
-        {
-          "nombre": "Corpdesfa",
-          "direccion": "General Córdova 1-15 y Av. de las Américas",
-          "telefono": "2867252",
-          "tel": "+59372867252",
-          "lat": -2.87911,
-          "lon": -78.98072
-        },
-        {
-          "nombre": "Pharmacy's",
-          "direccion": "Miguel Cordero 6-50 y Av. Solano",
-          "telefono": "043731390",
-          "tel": "+59343731390",
-          "lat": -2.90884,
-          "lon": -79.00781
-        },
-        {
-          "nombre": "Farmacia Popular Unidas 28",
-          "direccion": "Turuhaico y Enrique Espín",
-          "telefono": "072858703",
-          "tel": "+59372858703",
-          "lat": -2.88359,
-          "lon": -78.99143
-        },
-        {
-          "nombre": "Farmacia Farmalife",
-          "direccion": "Puerto de Palos y Francisco de Orellana",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.92146,
-          "lon": -79.03144
-        },
-        {
-          "nombre": "El Descuento San Vicente",
-          "direccion": "Camino a Mayancela 1",
-          "telefono": null,
-          "tel": null
-        },
-        {
-          "nombre": "Sufarmacia San Andrés",
-          "direccion": "Ricardo Muñoz Dávila y Luis Cordero Dávila",
-          "telefono": "994059397",
-          "tel": "+593994059397",
-          "lat": -2.90478,
-          "lon": -79.01468
-        },
-        {
-          "nombre": "Farmalianza",
-          "direccion": "José Alvear Laboratorio Biomolecular y Tadeo Torres",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.90442,
-          "lon": -79.00512
-        },
-        {
-          "nombre": "Farmacia Lafarma",
-          "direccion": "Daniel Fernández de Córdova y Víctor Tinoco Chacón",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.90118,
-          "lon": -79.03587
-        },
-        {
-          "nombre": "Farmacia Don Víctor",
-          "direccion": "El Carmen",
-          "telefono": "996231366",
-          "tel": "+593996231366"
-        },
-        {
-          "nombre": "CVS Pharmacy",
-          "direccion": "El Valle los Cipreces",
-          "telefono": null,
-          "tel": null
-        }
-      ]
-    },
-    {
-      "inicio": "2026-12-12",
-      "fin": "2026-12-19",
-      "farmacias": [
-        {
-          "nombre": "Pharma Make",
-          "direccion": "Centro Eloy Riera Plaza Central Esquina",
-          "telefono": "072897345",
-          "tel": "+59372897345"
-        },
-        {
-          "nombre": "Aguirre Lojano Mónica Carolina",
-          "direccion": "Misicata 1 de Septiembre y Ciudad de Cuenca",
-          "telefono": "074195104",
-          "tel": "+59374195104",
-          "lat": -2.90527,
-          "lon": -79.04953
-        },
-        {
-          "nombre": "Farmacias Medicity Cuenca Challuabamba",
-          "direccion": "Sector Challuabamba Cultura Jama Coaque y Av. del Bombero",
-          "telefono": "992862748",
-          "tel": "+593992862748"
-        },
-        {
-          "nombre": "Farmacias Económicas Cuenca Ricaurte",
-          "direccion": "Antonio Ricaurte y Benigno Vásquez",
-          "telefono": "022993100",
-          "tel": "+59322993100",
-          "lat": -2.86323,
-          "lon": -78.96534
-        },
-        {
-          "nombre": "Farmacia Medicnatural 1",
-          "direccion": "Antonio de Ricaurte",
-          "telefono": "072862971",
-          "tel": "+59372862971"
-        },
-        {
-          "nombre": "Farmacia Santa Martha",
-          "direccion": "Hermano Miguel 11-46 y Mariscal Lamar",
-          "telefono": "2255080",
-          "tel": "+59372255080",
-          "lat": -2.89554,
-          "lon": -79.00159
-        },
-        {
-          "nombre": "Farmacia Popular Unidas 23",
-          "direccion": "Ricardo Durán y José Mejía Lequerica",
-          "telefono": "072858703",
-          "tel": "+59372858703",
-          "lat": -2.92264,
-          "lon": -79.04258
-        },
-        {
-          "nombre": "Farmacias Económicas Cuenca el Valle",
-          "direccion": "Vía al Valle",
-          "telefono": "022993100",
-          "tel": "+59322993100"
-        },
-        {
-          "nombre": "Family Farmacy 2",
-          "direccion": "Av. Hurtado de Mendoza 6-46",
-          "telefono": "969254266",
-          "tel": "+593969254266"
-        },
-        {
-          "nombre": "Farma Vida",
-          "direccion": "Vía a Mayancela y del Retorno",
-          "telefono": "074207652",
-          "tel": "+59374207652"
-        },
-        {
-          "nombre": "Farmacia el Descuento Barrial Blanco",
-          "direccion": "Barrial Blanco y Obispo Ordóñez Crespo",
-          "telefono": "074189178",
-          "tel": "+59374189178",
-          "lat": -2.87991,
-          "lon": -78.98821
-        },
-        {
-          "nombre": "Farmacia Reina del Rosario",
-          "direccion": "Camino a Soldados Barabón Chico y Av. Enrique Arízaga Toral",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.8963,
-          "lon": -79.05501
-        },
-        {
-          "nombre": "Hospirio",
-          "direccion": "Av. 24 de Mayo y Av. de las Américas",
-          "telefono": "072459555",
-          "tel": "+59372459555",
-          "lat": -2.89238,
-          "lon": -78.96251
-        },
-        {
-          "nombre": "Infinity Farmacia",
-          "direccion": "General Escandón y Víctor Manuel Albornoz",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.89534,
-          "lon": -79.02704
-        },
-        {
-          "nombre": "Farmasol Centro Histórico",
-          "direccion": "Benigno Malo y Sucre",
-          "telefono": "2839479",
-          "tel": "+59372839479",
-          "lat": -2.89779,
-          "lon": -79.00498
-        }
-      ]
-    },
-    {
-      "inicio": "2026-12-19",
-      "fin": "2026-12-26",
-      "farmacias": [
-        {
-          "nombre": "Pharmacy's",
-          "direccion": "Av. Fray Vicente Solano L1 y Av. Remigio Crespo",
-          "telefono": "043731390",
-          "tel": "+59343731390",
-          "lat": -2.90588,
-          "lon": -79.00732
-        },
-        {
-          "nombre": "Farmacia Popular Unidas 31",
-          "direccion": "El Despacho y Santa Ana",
-          "telefono": "072858703",
-          "tel": "+59372858703"
-        },
-        {
-          "nombre": "Cruz Azul San Joaquín Centro",
-          "direccion": "Av. Carlos Arízaga Vega y Monseñor Leonidas Proaño",
-          "telefono": "074177200",
-          "tel": "+59374177200"
-        },
-        {
-          "nombre": "Botica Molleturo",
-          "direccion": "Parroquia Central Cas Molleturo 1 Molleturo y Calle el Mercado",
-          "telefono": "995368465",
-          "tel": "+593995368465"
-        },
-        {
-          "nombre": "Bio Salud Mi Comunitaria",
-          "direccion": "Turuhuaico y Calle Vieja",
-          "telefono": "4058765",
-          "tel": "+59374058765",
-          "lat": -2.8855,
-          "lon": -78.9875
-        },
-        {
-          "nombre": "Farmacia Servifarm",
-          "direccion": "Los Andes y Charruas",
-          "telefono": null,
-          "tel": null,
-          "lat": -2.89512,
-          "lon": -78.97527
-        },
-        {
-          "nombre": "Farmacia Comunitaria Cordero",
-          "direccion": "Cristóbal Colón y Miguel de Cervantes",
-          "telefono": "984975240",
-          "tel": "+593984975240",
-          "lat": -2.91173,
-          "lon": -79.02693
-        },
-        {
-          "nombre": "Farmacias Medicity Cuenca Luis de León",
-          "direccion": "Quinta Lucrecia Av. Isabel la Católica y Calle Fray Luis de León Esquina",
-          "telefono": "022993100",
-          "tel": "+59322993100",
-          "lat": -2.91055,
-          "lon": -79.0196
-        },
-        {
-          "nombre": "Farmatodo",
-          "direccion": "Aurelio Aguilar Vásquez y Fray Vicente Solano",
-          "telefono": "4175147",
-          "tel": "+59374175147",
-          "lat": -2.90412,
-          "lon": -79.00682
-        },
-        {
-          "nombre": "Farmacia Rotary",
-          "direccion": "Av. del Cóndor y los Andes",
-          "telefono": "2901242",
-          "tel": "+59372901242",
-          "lat": -2.8915,
-          "lon": -78.97634
-        },
-        {
-          "nombre": "Farmasol Terminal Terrestre",
-          "direccion": "Av. España Terminal Terrestre y Sebastián de Benalcázar",
-          "telefono": "2845502",
-          "tel": "+59372845502",
-          "lat": -2.89347,
-          "lon": -78.99373
-        },
-        {
-          "nombre": "Fybeca Vista Linda",
-          "direccion": "Av. 12 de Octubre y Francisco de Quevedo",
-          "telefono": "042446520",
-          "tel": "+59342446520",
-          "lat": -2.91464,
-          "lon": -79.02267
-        },
-        {
-          "nombre": "Farmacia Virgen de la Nube",
-          "direccion": "Av. 24 de Mayo 8-144 y Ángel Paredes",
-          "telefono": "4098451",
-          "tel": "+59374098451",
-          "lat": -2.91471,
-          "lon": -78.99251
-        },
-        {
-          "nombre": "Farmacia Suiza",
-          "direccion": "Los Andes 2-199 y Av. Hurtado de Mendoza 1",
-          "telefono": "968078776",
-          "tel": "+593968078776",
-          "lat": -2.8875,
-          "lon": -78.97914
-        }
-      ]
-    },
     {
       "inicio": "2026-12-26",
       "fin": "2027-01-02",
@@ -538,7 +72,7 @@
         {
           "nombre": "Farmafrank",
           "direccion": "Octavio Díaz 1-09 y General Eloy Alfaro",
-          "telefono": "999061282",
+          "telefono": "0999061282",
           "tel": "+593999061282",
           "lat": -2.90189,
           "lon": -78.99277
@@ -560,27 +94,19 @@
         {
           "nombre": "Farmacia Suiza",
           "direccion": "Av. Pichincha y Sucre",
-          "telefono": "990292013",
+          "telefono": "0990292013",
           "tel": "+593990292013"
         },
         {
           "nombre": "Farmacia Ximena",
           "direccion": "Panamericana Sur y Entrada a Punta Corral",
-          "telefono": "980105444",
+          "telefono": "0980105444",
           "tel": "+593980105444"
-        },
-        {
-          "nombre": "Farmacias Mia",
-          "direccion": "Carlos Mariátegui y Rubén Darío",
-          "telefono": "73702200",
-          "tel": "+59373702200",
-          "lat": -2.89854,
-          "lon": -78.98077
         },
         {
           "nombre": "Pharma Health",
           "direccion": "Ricardo Durán y Vicente Melo",
-          "telefono": "993532291",
+          "telefono": "0993532291",
           "tel": "+593993532291",
           "lat": -2.92178,
           "lon": -79.04515
@@ -592,6 +118,616 @@
           "tel": null,
           "lat": -2.89433,
           "lon": -78.97916
+        }
+      ]
+    },
+    {
+      "inicio": "2027-01-02",
+      "fin": "2027-01-09",
+      "farmacias": [
+        {
+          "nombre": "Farmacia Tu Vecino",
+          "direccion": "El Vecino Tomás Ordóñez 15-48 y Muñoz Vernaza",
+          "telefono": "0993461785",
+          "tel": "+593993461785",
+          "lat": -2.89103,
+          "lon": -78.99783
+        },
+        {
+          "nombre": "Smart Farma",
+          "direccion": "El Sagrario Benigno Malo 1242 12-42 Antonio Vega Muñoz",
+          "telefono": "4119134",
+          "tel": "+59374119134",
+          "lat": -2.89282,
+          "lon": -79.00406
+        },
+        {
+          "nombre": "Farmasol Santa Ana",
+          "direccion": "Vía Tepal y Vía al Cementerio",
+          "telefono": "2851119",
+          "tel": "+59372851119"
+        },
+        {
+          "nombre": "Farmacias Mia",
+          "direccion": "Av. Remigio Crespo Toral",
+          "telefono": "3702200",
+          "tel": "+59373702200",
+          "lat": -2.90634,
+          "lon": -79.00901
+        },
+        {
+          "nombre": "Farmacia San Antonio",
+          "direccion": "Sin Nombre y Subida a las Pencas",
+          "telefono": "074936714",
+          "tel": "+59374936714"
+        },
+        {
+          "nombre": "Farmacia Vitasalud",
+          "direccion": "Vía a Baños 41/2 Huizhil y 1ero de Septiembre 510250699 Calle 12 de Septiembre",
+          "telefono": "0994826363",
+          "tel": "+593994826363"
+        },
+        {
+          "nombre": "Fybeca Benigno Malo",
+          "direccion": "Benigno Malo S Secundaria",
+          "telefono": "023829800",
+          "tel": "+59323829800",
+          "lat": -2.89826,
+          "lon": -79.00521
+        },
+        {
+          "nombre": "Sanasana San Joaquín",
+          "direccion": "Av. Carlos Arízaga y Av. de las Américas",
+          "telefono": "042446520",
+          "tel": "+59342446520",
+          "lat": -2.90033,
+          "lon": -79.02772
+        },
+        {
+          "nombre": "Popular Unidas 61",
+          "direccion": "San Sebastián Ordóñez Lasso y Paseo 3 de Noviembre",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.8868,
+          "lon": -79.04392
+        },
+        {
+          "nombre": "Farmacia Rotary",
+          "direccion": "Av. del Cóndor y los Andes",
+          "telefono": "072901242",
+          "tel": "+59372901242",
+          "lat": -2.8915,
+          "lon": -78.97634
+        },
+        {
+          "nombre": "Popular Unidas 51",
+          "direccion": "Gil Ramírez Dávalos Calle Larga 10-93 y General Torres",
+          "telefono": "984407240",
+          "tel": "+593984407240",
+          "lat": -2.89987,
+          "lon": -79.00748
+        },
+        {
+          "nombre": "Farmacias Económicas Cuenca Av. Don Bosco",
+          "direccion": "Don Bosco 758 Bartolomé Ruiz",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.91532,
+          "lon": -79.02574
+        },
+        {
+          "nombre": "Farmacias Medi Cuenca del Río",
+          "direccion": "Av. 24 de Mayo y Calle Alfredo Mora Montesdeoca",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.89233,
+          "lon": -78.96014
+        },
+        {
+          "nombre": "Farmamedic",
+          "direccion": "San Vicente Calle la Compañía y Vía a Bemani",
+          "telefono": "074132501",
+          "tel": "+59374132501"
+        },
+        {
+          "nombre": "Galatea Farm",
+          "direccion": "Parque Calderón Gran Colombia y Luis Cordero",
+          "telefono": "072858527",
+          "tel": "+59372858527",
+          "lat": -2.89605,
+          "lon": -79.00376
+        }
+      ]
+    },
+    {
+      "inicio": "2027-01-09",
+      "fin": "2027-01-16",
+      "farmacias": [
+        {
+          "nombre": "Farmacia Ecofarm",
+          "direccion": "Cayambe 4-139 y Paseo Cayambe",
+          "telefono": "074074368",
+          "tel": "+59374074368",
+          "lat": -2.88792,
+          "lon": -79.02092
+        },
+        {
+          "nombre": "Farmacia la Farma",
+          "direccion": "Daniel Fernández de Córdova y Víctor Tinoco Chacón",
+          "telefono": "072849917",
+          "tel": "+59372849917",
+          "lat": -2.90118,
+          "lon": -79.03587
+        },
+        {
+          "nombre": "Farmasol el Valle",
+          "direccion": "Vía Principal y Vía Santa Ana",
+          "telefono": "2896432",
+          "tel": "+59372896432"
+        },
+        {
+          "nombre": "Farmacia San Nicolás",
+          "direccion": "Av. de las Américas y Camino Viejo a Baños",
+          "telefono": "4111778",
+          "tel": "+59374111778",
+          "lat": -2.9131,
+          "lon": -79.03688
+        },
+        {
+          "nombre": "Farmacia Biofarma",
+          "direccion": "Cieza de León y Av. 1 de Mayo",
+          "telefono": "0939330183",
+          "tel": "+593939330183",
+          "lat": -2.90796,
+          "lon": -79.02906
+        },
+        {
+          "nombre": "Farmacias Económicas Cuenca Patamarca",
+          "direccion": "Sector la Campiña Vía a Patamarca y Av. los Chasquis",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.86735,
+          "lon": -78.98392
+        },
+        {
+          "nombre": "Medicity Cuenca Estadio",
+          "direccion": "Av. del Estadio 4-33 y Manuel J. Calle",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.90734,
+          "lon": -79.00524
+        },
+        {
+          "nombre": "Farmacia Cruz Azul Turuhuayco",
+          "direccion": "Mirafloes Av. Américas y Av. Turuhuayco",
+          "telefono": "074092860",
+          "tel": "+59374092860",
+          "lat": -2.88284,
+          "lon": -78.99886
+        },
+        {
+          "nombre": "Farmacias Cruz Azul",
+          "direccion": "Roberto Crespo y Eduardo Arias",
+          "telefono": "043731390",
+          "tel": "+59343731390",
+          "lat": -2.89599,
+          "lon": -79.02689
+        },
+        {
+          "nombre": "Popular Unidas 16",
+          "direccion": "Max Uhle y Paseo de los Cañaris",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.90105,
+          "lon": -78.9846
+        },
+        {
+          "nombre": "Farmacia Adriancito",
+          "direccion": "Av. 5 de Febrero 1-45 y Dionicio Quizhpi",
+          "telefono": "074031599",
+          "tel": "+59374031599",
+          "lat": -2.85096,
+          "lon": -79.01368
+        },
+        {
+          "nombre": "Pharma Make",
+          "direccion": "Centro Eloy Riera Plaza Central Esquina",
+          "telefono": "072897345",
+          "tel": "+59372897345"
+        },
+        {
+          "nombre": "Farmacia Popular Unidas 53",
+          "direccion": "San Sebastián Miguel Vélez y Baltazara de Calderón",
+          "telefono": "0984407240",
+          "tel": "+593984407240",
+          "lat": -2.89469,
+          "lon": -79.01177
+        },
+        {
+          "nombre": "Santa Martha 658",
+          "direccion": "Av. Ricardo Durán y 24 de Dicie",
+          "telefono": "052627852",
+          "tel": "+59352627852"
+        },
+        {
+          "nombre": "Farmacia Santa Martha 566",
+          "direccion": "Remigio Crespo Toral 5-80 y Lorenzo Piedra 1",
+          "telefono": "052627852",
+          "tel": "+59352627852",
+          "lat": -2.90216,
+          "lon": -79.01489
+        },
+        {
+          "nombre": "Fafrmacia Vitamed",
+          "direccion": "Carlos Arízaga Vega",
+          "telefono": "0992229611",
+          "tel": "+593992229611"
+        }
+      ]
+    },
+    {
+      "inicio": "2027-01-16",
+      "fin": "2027-01-23",
+      "farmacias": [
+        {
+          "nombre": "Popular Unidas 65",
+          "direccion": "12 de Octubre 4-18 y Don Bosco",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.9159,
+          "lon": -79.02315
+        },
+        {
+          "nombre": "Farmacia Servifarma",
+          "direccion": "Los Andes y Charruas",
+          "telefono": "0988457204",
+          "tel": "+593988457204",
+          "lat": -2.89512,
+          "lon": -78.97527
+        },
+        {
+          "nombre": "Farmasol Ricaurte",
+          "direccion": "Antonio Ricaurte y Vicente Pacheco",
+          "telefono": "2476030",
+          "tel": "+59372476030",
+          "lat": -2.87498,
+          "lon": -78.96626
+        },
+        {
+          "nombre": "Farmacia Vaurpharma",
+          "direccion": "Francisco Moscoso Arknova y Miguel Moreno",
+          "telefono": "74088933",
+          "tel": "+59374088933",
+          "lat": -2.91433,
+          "lon": -79.00105
+        },
+        {
+          "nombre": "Cruz Azul 24 de Mayo",
+          "direccion": "Av. Abelardo J Andrade y Av. del Chofer",
+          "telefono": "0992512887",
+          "tel": "+593992512887",
+          "lat": -2.88409,
+          "lon": -79.0161
+        },
+        {
+          "nombre": "Farmacia Popular Unidas 14",
+          "direccion": "González Suárez 7-06 y Guapondelig",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.89906,
+          "lon": -78.99058
+        },
+        {
+          "nombre": "Farmacia Magistral Mayu",
+          "direccion": "Cuenca Remigio Crespo y Lorenzo Piedra",
+          "telefono": "0962320665",
+          "tel": "+593962320665"
+        },
+        {
+          "nombre": "Biofarma",
+          "direccion": "Vía a Octavio Cordero y \"y\"hacia Ochoa León",
+          "telefono": "0939096604",
+          "tel": "+593939096604"
+        },
+        {
+          "nombre": "Ph Primero de Mayo",
+          "direccion": "Pasaje Carlos V Alvear 3-23 y Av. Primero de Mayo",
+          "telefono": "043731390",
+          "tel": "+59343731390"
+        },
+        {
+          "nombre": "Redmed",
+          "direccion": "De los Pensamientos y de los Geranios",
+          "telefono": "074141066",
+          "tel": "+59374141066",
+          "lat": -2.91331,
+          "lon": -78.9968
+        },
+        {
+          "nombre": "Pharmavita",
+          "direccion": "Honorato Vásquez 5-25 y Mariano Cueva",
+          "telefono": "0993852880",
+          "tel": "+593993852880",
+          "lat": -2.90176,
+          "lon": -79.00174
+        },
+        {
+          "nombre": "Corpdesfa",
+          "direccion": "Avenida de las Américas y Mariscal Lamar",
+          "telefono": "2824063",
+          "tel": "+59372824063",
+          "lat": -2.88935,
+          "lon": -79.02236
+        },
+        {
+          "nombre": "Farmacia Central",
+          "direccion": "Federico Malo 1-10 y Avenida 12 de Abril",
+          "telefono": "0962836137",
+          "tel": "+593962836137",
+          "lat": -2.90336,
+          "lon": -79.00347
+        },
+        {
+          "nombre": "Farmacia San Joaquín",
+          "direccion": "Mariano Estrella y Francisco Aguilar",
+          "telefono": "4100364",
+          "tel": "+59374100364",
+          "lat": -2.90029,
+          "lon": -79.0334
+        }
+      ]
+    },
+    {
+      "inicio": "2027-01-23",
+      "fin": "2027-01-30",
+      "farmacias": [
+        {
+          "nombre": "Farmasol San Joaquín",
+          "direccion": "Av. Carlos Arízaga Vega GAD Parroquial San Joaquín y Sin Nombre",
+          "telefono": "4177893",
+          "tel": "+59374177893"
+        },
+        {
+          "nombre": "Ca Mercado 9 de Octubre",
+          "direccion": "Mariscal Lamar 6-03 y Hermano Miguel",
+          "telefono": "043731390",
+          "tel": "+59343731390",
+          "lat": -2.89554,
+          "lon": -79.00159
+        },
+        {
+          "nombre": "Farmacia Hospitalaria el Valle",
+          "direccion": "Sin Nombre y Cam. Antigua",
+          "telefono": "2885443",
+          "tel": "+59372885443"
+        },
+        {
+          "nombre": "Farmacia Pumapungo",
+          "direccion": "Huayna Cápac 2-45 y Calle Larga",
+          "telefono": "072823349",
+          "tel": "+59372823349",
+          "lat": -2.90578,
+          "lon": -78.99645
+        },
+        {
+          "nombre": "Farmacia Suiza",
+          "direccion": "Av. González Suárez L-11 y Av. Cumanda",
+          "telefono": "0939005750",
+          "tel": "+593939005750",
+          "lat": -2.89004,
+          "lon": -78.96522
+        },
+        {
+          "nombre": "Farmacia Puente del Valle",
+          "direccion": "Sin Nombre y Vía a San Juan Loma",
+          "telefono": "2480754",
+          "tel": "+59372480754"
+        },
+        {
+          "nombre": "Farmacia Veloz",
+          "direccion": "Ricaurte 25 de Marzo y Calle del Retorno",
+          "telefono": null,
+          "tel": null
+        },
+        {
+          "nombre": "Fybeca Monte Sinai",
+          "direccion": "Miguel Cordero Dávila 6-135 y Fray Vicente Solano 1",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.90884,
+          "lon": -79.00781
+        },
+        {
+          "nombre": "Farmacia la Paz",
+          "direccion": "Centro Jacinto Flores 1-08 y Av. Antonio Ricaurte",
+          "telefono": "0984635397",
+          "tel": "+593984635397",
+          "lat": -2.86371,
+          "lon": -78.96562
+        },
+        {
+          "nombre": "Farmacia Rotary",
+          "direccion": "Santa Ana y Santa Ana",
+          "telefono": "074173354",
+          "tel": "+59374173354",
+          "lat": -2.93709,
+          "lon": -78.91995
+        },
+        {
+          "nombre": "Farmacia Suiza 8",
+          "direccion": "Jama Coaque y de la Cultura Cosanga",
+          "telefono": "0994127549",
+          "tel": "+593994127549"
+        },
+        {
+          "nombre": "Farmasol Don Bosco",
+          "direccion": "Av. Don Bosco 3-65 y Juan de Sama",
+          "telefono": "2888759",
+          "tel": "+59372888759",
+          "lat": -2.91577,
+          "lon": -79.02133
+        },
+        {
+          "nombre": "Farmacia Popular Unidas 33",
+          "direccion": "Bernardo Houssay 14-110 y Av. González Suárez",
+          "telefono": "0984407240",
+          "tel": "+593984407240",
+          "lat": -2.89769,
+          "lon": -78.98019
+        },
+        {
+          "nombre": "Farmacias Medicity Cuenca Juan Strobel",
+          "direccion": "Av. 25 de Marzo y Calle Juan Strobel",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.86437,
+          "lon": -78.96858
+        },
+        {
+          "nombre": "Farmacia San Pedro de Sayausí",
+          "direccion": "Santa María Avenida del Tejar y Hierba Luisa",
+          "telefono": "074181562",
+          "tel": "+59374181562"
+        },
+        {
+          "nombre": "Farmacias Mia",
+          "direccion": "Av. Doce de Octubre y Calle Juan Ramón y Cristóbal C",
+          "telefono": "3702200",
+          "tel": "+59373702200"
+        }
+      ]
+    },
+    {
+      "inicio": "2027-01-30",
+      "fin": "2027-02-06",
+      "farmacias": [
+        {
+          "nombre": "Ca Huaynacapac",
+          "direccion": "Sangurima y Av. Huaynacapac",
+          "telefono": "043731390",
+          "tel": "+59343731390"
+        },
+        {
+          "nombre": "Farmacias Disa 2",
+          "direccion": "Av. Don Bosco y Miguel Cervantes",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.91434,
+          "lon": -79.02837
+        },
+        {
+          "nombre": "Farmacias Cruz Azul",
+          "direccion": "Antonio Vega Muñoz 9-99 y Padre Aguirre",
+          "telefono": "2824599",
+          "tel": "+59372824599",
+          "lat": -2.89258,
+          "lon": -79.00503
+        },
+        {
+          "nombre": "Farmacias Bravo",
+          "direccion": "Av. Loja y Rodrigo de Triana",
+          "telefono": "0986140563",
+          "tel": "+593986140563",
+          "lat": -2.91601,
+          "lon": -79.0331
+        },
+        {
+          "nombre": "Ca el Tejar y Guayacan",
+          "direccion": "Camino del Tejar y Guayacan",
+          "telefono": "043731390",
+          "tel": "+59343731390",
+          "lat": -2.88862,
+          "lon": -79.02618
+        },
+        {
+          "nombre": "Salud Farm",
+          "direccion": "Vía a Bellavista y .",
+          "telefono": "72370419",
+          "tel": "+59372370419"
+        },
+        {
+          "nombre": "Fybeca Centros Medicos",
+          "direccion": "Federico Proaño 213 Av. Daniel Córdova",
+          "telefono": "023829800",
+          "tel": "+59323829800",
+          "lat": -2.9023,
+          "lon": -79.00815
+        },
+        {
+          "nombre": "Austro Farmacias",
+          "direccion": "San Sebastián Camino del Tejar",
+          "telefono": "0968739505",
+          "tel": "+593968739505",
+          "lat": -2.88879,
+          "lon": -79.02602
+        },
+        {
+          "nombre": "Pharmacy's",
+          "direccion": "Av. José Peralta 1-129 y Paucarbamba",
+          "telefono": "043731390",
+          "tel": "+59343731390",
+          "lat": -2.90636,
+          "lon": -79.00043
+        },
+        {
+          "nombre": "Farmacia Comunitaria Cebollar",
+          "direccion": "Abelardo J Andrade y Alexander Fleming",
+          "telefono": "072386936",
+          "tel": "+59372386936",
+          "lat": -2.88288,
+          "lon": -79.01786
+        },
+        {
+          "nombre": "Santo Remedio 5",
+          "direccion": "Ricaurte Av. Antonio Ricaurte y Juan Estrobel",
+          "telefono": "072858527",
+          "tel": "+59372858527",
+          "lat": -2.86552,
+          "lon": -78.96675
+        },
+        {
+          "nombre": "Farmas Store",
+          "direccion": "1 de Septiembre y Ricardo Durán",
+          "telefono": null,
+          "tel": null,
+          "lat": -2.92075,
+          "lon": -79.06564
+        },
+        {
+          "nombre": "Farmalianza",
+          "direccion": "José Alvear Laboratorio Biomolecular y Tadeo Torres",
+          "telefono": "0986516656",
+          "tel": "+593986516656",
+          "lat": -2.90442,
+          "lon": -79.00512
+        },
+        {
+          "nombre": "Ph los Totems",
+          "direccion": "Remigio Crespo Toral 5-18 y Esmeraldas 1",
+          "telefono": "043731390",
+          "tel": "+59343731390",
+          "lat": -2.89807,
+          "lon": -79.01892
+        },
+        {
+          "nombre": "Lunacare Farmacia",
+          "direccion": "Pedro León 11-18",
+          "telefono": "0967526973",
+          "tel": "+593967526973"
+        },
+        {
+          "nombre": "Santo Remedio",
+          "direccion": "Manuel J Calle Plaza Medica 139 Paucarbamba",
+          "telefono": "072858527",
+          "tel": "+59372858527",
+          "lat": -2.9079,
+          "lon": -79.00007
+        },
+        {
+          "nombre": "Farmacias Corazón de Jesús",
+          "direccion": "Panamericana Sur y Vía Loja",
+          "telefono": "072320389",
+          "tel": "+59372320389"
         }
       ]
     }

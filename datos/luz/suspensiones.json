@@ -276,14 +276,5 @@
       ]
     }
   ],
-  "otras_publicaciones": [
-    {
-      "pdf": "https://www.centrosur.gob.ec/wp-content/uploads/2026/10/Mesa-de-trabajo-1.pdf",
-      "fecha": "2026-10-28",
-      "provincias": [
-        "Morona Santiago"
-      ],
-      "menciona_cuenca": false
-    }
-  ]
+  "otras_publicaciones": []
 }
