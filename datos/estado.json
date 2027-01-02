@@ -1,7 +1,7 @@
 {
   "agua": {
     "ok": true,
-    "actualizado": "2027-01-01T23:30:34+00:00",
+    "actualizado": "2027-01-02T05:56:02+00:00",
     "archivos": [
       "agua/avisos.json",
       "luz/avisos.json",
@@ -10,7 +10,7 @@
     ],
     "resumen": {
       "avisos": 3,
-      "cierres_movilidad": 7,
+      "cierres_movilidad": 6,
       "avisos_luz": 0,
       "carreteras_movilidad": 0
     }
@@ -104,7 +104,7 @@
   },
   "lluvia": {
     "ok": true,
-    "actualizado": "2027-01-01T23:30:38+00:00",
+    "actualizado": "2027-01-02T05:56:05+00:00",
     "archivos": [
       "clima/lluvia.json"
     ],
